@@ -14,17 +14,20 @@
       {
         "frage": "Wie heißt der böse Löwe, der in „Der König der Löwen“ seinen Bruder Mufasa vom Thron stürzt?",
         "optionen": ["Scar", "Shir Khan", "Aslan", "Simba"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Scar ist Englisch und bedeutet „Narbe“, passend zur Narbe über seinem Auge."
       },
       {
         "frage": "Wie heißt Harry Potters Gegenspieler, dessen Namen die meisten Zauberer nicht auszusprechen wagen?",
         "optionen": ["Grindelwald", "Voldemort", "Draco Malfoy", "Severus Snape"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Voldemort heißt eigentlich Tom Riddle, in der deutschen Übersetzung Tom Vorlost Riddle."
       },
       {
         "frage": "Welche Bösewichtin will in „101 Dalmatiner“ einen Mantel aus Welpenfell?",
         "optionen": ["Ursula", "Malefiz", "Cruella de Vil", "Madame Medusa"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name Cruella erinnert an das englische Wort „cruel“, das „grausam“ bedeutet."
       }
     ]
   },
@@ -43,17 +46,20 @@
       {
         "frage": "In welcher Serie überfällt eine Bande in roten Overalls und Dalí-Masken die spanische Banknotendruckerei?",
         "optionen": ["Narcos", "Élite", "Dark", "Haus des Geldes"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Mitglieder der Bande sind nach Städten benannt, etwa Tokio, Berlin und Rio."
       },
       {
         "frage": "Um welche Königin dreht sich die Serie „The Crown“?",
         "optionen": ["Elisabeth II.", "Victoria", "Anne", "Margaret"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In „The Crown“ wurde die Queen nacheinander von drei verschiedenen Schauspielerinnen gespielt."
       },
       {
         "frage": "In welcher Serie ist die Schachspielerin Beth Harmon die Hauptfigur?",
         "optionen": ["Bridgerton", "Das Damengambit", "Wednesday", "Unorthodox"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Damengambit ist eine echte Schacheröffnung, bei der Weiß früh einen Bauern anbietet."
       }
     ]
   },
@@ -101,7 +107,8 @@
       {
         "frage": "Welche Schulkomödie mit Elyas M’Barek bekam zwei Fortsetzungen?",
         "optionen": ["Türkisch für Anfänger", "Fack ju Göhte", "Die Welle", "Klassentreffen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Elyas M’Barek spielt darin einen Ganoven, der sich als Aushilfslehrer ausgibt."
       },
       {
         "frage": "Wer spielte in „Keinohrhasen“ die Hauptrolle und führte auch Regie?",
@@ -111,12 +118,14 @@
           "Til Schweiger",
           "Michael Bully Herbig"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In „Keinohrhasen“ spielt Til Schweiger einen Klatschreporter, der Sozialstunden in einem Kinderhort leisten muss."
       },
       {
         "frage": "Welche Komödie von Helmut Dietl erzählt von gefälschten Hitler-Tagebüchern?",
         "optionen": ["Kir Royal", "Rossini", "Late Show", "Schtonk!"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Film beruht auf dem echten Skandal von 1983, als der „Stern“ gefälschte Tagebücher veröffentlichte."
       }
     ]
   },
@@ -169,17 +178,20 @@
       {
         "frage": "In welchem Film lebt ein grüner Oger allein in einem Sumpf, bis Märchenfiguren ihn stören?",
         "optionen": ["Shrek", "Madagascar", "Kung Fu Panda", "Große Haie – Kleine Fische"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Shrek“ gewann 2002 den allerersten Oscar für den besten Animationsfilm."
       },
       {
         "frage": "Wie heißt der schwarze Drache, mit dem sich Hicks in „Drachenzähmen leicht gemacht“ anfreundet?",
         "optionen": ["Fuchur", "Ohnezahn", "Smaug", "Mushu"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ohnezahn kann seine Zähne einziehen, daher hat er seinen Namen."
       },
       {
         "frage": "Wen soll Shrek für Lord Farquaad aus einem Turm befreien?",
         "optionen": ["Rapunzel", "Dornröschen", "Prinzessin Fiona", "Aschenputtel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Wegen eines Fluchs verwandelt sich Fiona jede Nacht in eine Ogerin."
       }
     ]
   },
@@ -198,17 +210,20 @@
       {
         "frage": "In welcher Serie arbeitet der Physiker Sheldon Cooper?",
         "optionen": ["How I Met Your Mother", "Scrubs", "The Big Bang Theory", "Friends"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„The Big Bang Theory“ lief zwölf Staffeln lang, von 2007 bis 2019."
       },
       {
         "frage": "Wie heißt der Chemielehrer, der in „Breaking Bad“ zum Drogenkoch wird?",
         "optionen": ["Jesse Pinkman", "Saul Goodman", "Hank Schrader", "Walter White"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Als Drogenkoch nennt sich Walter White „Heisenberg“, nach einem berühmten deutschen Physiker."
       },
       {
         "frage": "Welche Figur aus „Friends“ arbeitet als Köchin?",
         "optionen": ["Monica Geller", "Rachel Green", "Phoebe Buffay", "Carol Willick"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Monica ist die Schwester von Ross und heiratet später Chandler."
       }
     ]
   },
@@ -227,17 +242,20 @@
       {
         "frage": "In welchem Film sieht ein kleiner Junge Geister und vertraut sich einem Kinderpsychologen an, gespielt von Bruce Willis?",
         "optionen": ["The Others", "The Sixth Sense", "Poltergeist", "Das Omen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Regie führte M. Night Shyamalan, berühmt wurde der Film vor allem durch seine Wendung am Ende."
       },
       {
         "frage": "In welchem Hotel verbringt Jack Torrance mit seiner Familie den Winter in „Shining“?",
         "optionen": ["Bates Motel", "Hotel Cortez", "Grand Hotel", "Overlook Hotel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Vorbild für das Hotel im Roman war das Stanley Hotel in Colorado."
       },
       {
         "frage": "Wer schrieb die Romane, nach denen „Carrie“, „Es“ und „Friedhof der Kuscheltiere“ verfilmt wurden?",
         "optionen": ["Dean Koontz", "Clive Barker", "Stephen King", "H. P. Lovecraft"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Viele Romane von Stephen King spielen in seinem Heimatstaat Maine."
       }
     ]
   },
@@ -261,12 +279,14 @@
           "Schloss Pillnitz",
           "Festung Königstein"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf Schloss Moritzburg gibt es jeden Winter eine Ausstellung zum Film."
       },
       {
         "frage": "Welches Märchen von Wilhelm Hauff erzählt vom Köhler Peter Munk, der sein Herz gegen einen Stein tauscht?",
         "optionen": ["Zwerg Nase", "Der kleine Muck", "Kalif Storch", "Das kalte Herz"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Märchen spielt im Schwarzwald, wo Peter dem Glasmännlein und dem Holländer-Michel begegnet."
       },
       {
         "frage": "Unter welchem Titel zeigt die ARD seit 2008 jedes Jahr neue Märchenverfilmungen?",
@@ -276,7 +296,8 @@
           "Sechs auf einen Streich",
           "Die Märchenbraut"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Titel spielt auf „Sieben auf einen Streich“ aus dem Märchen „Das tapfere Schneiderlein“ an."
       }
     ]
   },
@@ -300,17 +321,20 @@
           "Schindlers Liste",
           "Jurassic Park"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Spielberg drehte „Schindlers Liste“ fast vollständig in Schwarz-Weiß."
       },
       {
         "frage": "Welcher Spielberg-Film zeigt gleich zu Beginn ausführlich die Landung der Alliierten am Omaha Beach in der Normandie?",
         "optionen": ["Der Soldat James Ryan", "Das Reich der Sonne", "Gefährten", "München"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Für „Der Soldat James Ryan“ bekam Spielberg seinen zweiten Regie-Oscar."
       },
       {
         "frage": "Bei welcher Filmreihe führte Spielberg Regie, während George Lucas die Geschichte entwickelte?",
         "optionen": ["Star Wars", "Zurück in die Zukunft", "Gremlins", "Indiana Jones"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Indiana Jones wird von Harrison Ford gespielt, der auch Han Solo in „Star Wars“ war."
       }
     ]
   },
@@ -329,17 +353,20 @@
       {
         "frage": "Wie heißt der Kontinent, auf dem die Sieben Königslande liegen?",
         "optionen": ["Essos", "Westeros", "Valyria", "Sothoryos"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Romanvorlage „Das Lied von Eis und Feuer“ stammt von George R. R. Martin."
       },
       {
         "frage": "Welches Bauwerk trennt die Sieben Königslande von den Gebieten der Wildlinge?",
         "optionen": ["Sturmkap", "Die Zwillinge", "Die Mauer", "Hohenehr"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Mauer besteht aus Eis und wird von der Nachtwache bewacht."
       },
       {
         "frage": "Wie heißt der größte der drei Drachen von Daenerys Targaryen?",
         "optionen": ["Rhaegal", "Viserion", "Balerion", "Drogon"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Daenerys benannte Drogon nach ihrem verstorbenen Ehemann Khal Drogo."
       }
     ]
   },
@@ -358,17 +385,20 @@
       {
         "frage": "Wer schrieb den Roman, nach dem „Der Pate“ verfilmt wurde?",
         "optionen": ["Mario Puzo", "Dennis Lehane", "Elmore Leonard", "James Ellroy"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mario Puzo schrieb auch an den Drehbüchern der „Pate“-Filme mit."
       },
       {
         "frage": "Wessen Roman liegt Tom Tykwers Film „Das Parfum“ zugrunde?",
         "optionen": ["Daniel Kehlmann", "Patrick Süskind", "Bernhard Schlink", "Siegfried Lenz"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Süskinds Roman „Das Parfum“ spielt im Frankreich des 18. Jahrhunderts."
       },
       {
         "frage": "Auf wessen Roman beruht Spielbergs „Jurassic Park“?",
         "optionen": ["Dan Brown", "Tom Clancy", "Michael Crichton", "John Grisham"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Michael Crichton hatte Medizin studiert, bevor er Bestsellerautor wurde."
       }
     ]
   },

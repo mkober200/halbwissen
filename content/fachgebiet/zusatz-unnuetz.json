@@ -97,7 +97,8 @@
           "Ein Gutsverwalter in Irland",
           "Ein Bürgermeister in Liverpool"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Pächter weigerten sich 1880, für Charles Boycott zu arbeiten oder mit ihm zu handeln."
       },
       {
         "frage": "Wer war Étienne de Silhouette, nach dem der Schattenriss heißt?",
@@ -107,12 +108,14 @@
           "Ein Schattenspieler am Hof",
           "Ein Maler von Porträts"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Weil er so knauserig war, nannte man billige, schlichte Dinge spöttisch „à la Silhouette“."
       },
       {
         "frage": "Woher stammte Adolphe Sax, der Erfinder des Saxophons?",
         "optionen": ["Aus Sachsen", "Aus New Orleans", "Aus Wien", "Aus Belgien"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Adolphe Sax ließ das Saxophon 1846 in Paris patentieren."
       }
     ]
   },
@@ -131,17 +134,20 @@
       {
         "frage": "Wer ging 1932 in Westaustralien als Sieger aus dem „Emu-Krieg“ hervor?",
         "optionen": ["Die australische Armee", "Die Emus", "Die Weizenfarmer", "Die Schafzüchter"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Soldaten mit Maschinengewehren konnten die riesigen Emu-Schwärme kaum aufhalten."
       },
       {
         "frage": "Welches einzige Opfer forderte der „Schweinekrieg“ von 1859 zwischen den USA und Großbritannien?",
         "optionen": ["Einen Soldaten", "Zwei Farmer", "Ein Schwein", "Einen Hund"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Streit begann, weil ein Amerikaner auf der Insel San Juan ein britisches Schwein erschoss."
       },
       {
         "frage": "Wen wollte Kaiser Caligula angeblich zum Konsul machen, wie der Geschichtsschreiber Sueton berichtet?",
         "optionen": ["Sein Pferd", "Seinen Hund", "Seinen Affen", "Seinen Papagei"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Caligulas Lieblingspferd hieß Incitatus und soll einen Stall aus Marmor gehabt haben."
       }
     ]
   },
@@ -165,7 +171,8 @@
           "Für eine Taschenuhr",
           "Für Ersatznieten"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei Levi’s heißt die kleine Tasche bis heute „Watch Pocket“, also Uhrentasche."
       },
       {
         "frage": "Wozu haben die Tasten F und J auf der Computertastatur kleine Erhebungen?",
@@ -175,7 +182,8 @@
           "Damit Staub besser abfällt",
           "Damit sie in der Fabrik richtig sitzen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf dem Ziffernblock trägt die Taste 5 aus demselben Grund eine kleine Erhebung."
       },
       {
         "frage": "Wofür ist das winzige Loch in den Fenstern von Passagierflugzeugen?",
@@ -185,7 +193,8 @@
           "Damit man Geräusche von außen hört",
           "Zum Druckausgleich zwischen den Scheiben"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Loch sitzt in der mittleren Scheibe, den Druck der Kabine hält die äußere Scheibe."
       }
     ]
   },
@@ -204,17 +213,20 @@
       {
         "frage": "Welche Stadt nennt man wegen ihrer Hochhäuser „Mainhattan“?",
         "optionen": ["Offenbach", "Würzburg", "Frankfurt am Main", "Mainz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name verbindet den Fluss Main mit dem New Yorker Stadtteil Manhattan."
       },
       {
         "frage": "Welche Stadt wird scherzhaft „Millionendorf“ genannt?",
         "optionen": ["München", "Hamburg", "Köln", "Berlin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "München hat weit über eine Million Einwohner, wirkt auf viele aber gemütlich wie ein Dorf."
       },
       {
         "frage": "Welche Stadt nannte man als Regierungssitz der alten Bundesrepublik spöttisch „Bundesdorf“?",
         "optionen": ["Karlsruhe", "Wiesbaden", "Kassel", "Bonn"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bonn war von 1949 bis 1990 Hauptstadt der Bundesrepublik."
       }
     ]
   },
@@ -233,17 +245,20 @@
       {
         "frage": "Welches Tier trägt die Modemarke Lacoste im Logo?",
         "optionen": ["Einen Tiger", "Ein Krokodil", "Ein Pferd", "Einen Adler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "René Lacoste wurde schon als Tennisspieler „das Krokodil“ genannt."
       },
       {
         "frage": "Welches Tier zeigt das Logo des Autoherstellers Peugeot?",
         "optionen": ["Einen Bären", "Einen Adler", "Einen Stier", "Einen Löwen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Peugeot-Löwe war zuerst ein Zeichen für Sägeblätter und Werkzeuge der Firma."
       },
       {
         "frage": "Welches Tier steht in der Mitte des Porsche-Wappens?",
         "optionen": ["Ein Pferd", "Ein Hirsch", "Ein Stier", "Ein Löwe"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Pferd im Porsche-Wappen stammt aus dem Stadtwappen von Stuttgart."
       }
     ]
   },
@@ -262,17 +277,20 @@
       {
         "frage": "In welchem Gebirge soll der Yeti leben?",
         "optionen": ["In den Anden", "In den Alpen", "Im Himalaya", "In den Rocky Mountains"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im Englischen nennt man den Yeti auch „Abominable Snowman“, den abscheulichen Schneemenschen."
       },
       {
         "frage": "Aus welcher Gegend stammt der Wolpertinger, ein Fabeltier mit Geweih und Flügeln?",
         "optionen": ["Aus Bayern", "Aus Ostfriesland", "Aus dem Saarland", "Aus Mecklenburg"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ausgestopfte Wolpertinger kann man im Deutschen Jagd- und Fischereimuseum in München sehen."
       },
       {
         "frage": "Wo jagt man der Sage nach den Elwetritsch, einen hühnerartigen Fabelvogel?",
         "optionen": ["Im Allgäu", "In Thüringen", "Im Spreewald", "In der Pfalz"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In Neustadt an der Weinstraße steht sogar ein Elwetritschenbrunnen."
       }
     ]
   },
@@ -320,12 +338,14 @@
       {
         "frage": "Wie viele Stück sind ein „Bäckerdutzend“?",
         "optionen": ["12", "13", "14", "15"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bäcker sollen ein Stück extra beigelegt haben, um nicht wegen zu leichter Ware bestraft zu werden."
       },
       {
         "frage": "Wie viele Stück sind ein „Gros“, ein altes Zählmaß im Handel?",
         "optionen": ["120", "100", "144", "160"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Gros sind zwölf Dutzend."
       },
       {
         "frage": "Wie viele Stück sind eine „Stiege“, eine alte Zählmenge etwa für Eier?",
@@ -354,12 +374,14 @@
           "Fischsoße aus Spanien",
           "Mist aus den Pferdeställen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Öffentliche Pissoirs heißen in Frankreich bis heute „Vespasiennes“."
       },
       {
         "frage": "Welche Tiere retteten der Sage nach das Kapitol vor einem nächtlichen Angriff der Gallier?",
         "optionen": ["Hunde", "Pferde", "Gänse", "Raben"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Sage nach waren die Gänse der Göttin Juno heilig und schnatterten laut, als die Gallier anrückten."
       },
       {
         "frage": "Woher kommt das Wort „Kandidat“?",
@@ -369,7 +391,8 @@
           "Von „cantare“, dem Singen",
           "Von „canis“, dem Hund"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wer sich in Rom um ein Amt bewarb, trug eine besonders weiß gebleichte Toga."
       }
     ]
   },
@@ -388,17 +411,20 @@
       {
         "frage": "Auf welcher Wolke schwebt man, wenn man sehr verliebt oder glücklich ist?",
         "optionen": ["Auf Wolke drei", "Auf Wolke sieben", "Auf Wolke acht", "Auf Wolke zwölf"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Englischen schwebt man dagegen auf „cloud nine“, also auf Wolke neun."
       },
       {
         "frage": "Das wievielte Rad am Wagen ist jemand, der überflüssig ist?",
         "optionen": ["Das vierte", "Das sechste", "Das fünfte", "Das dritte"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Wagen fährt auf vier Rädern, ein weiteres Rad braucht man dafür nicht."
       },
       {
         "frage": "Wer etwas ahnt, das man nicht sehen kann, hat einen …",
         "optionen": ["sechsten Sinn", "zweiten Sinn", "achten Sinn", "zehnten Sinn"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Gemeint ist ein Gespür, das über Sehen, Hören, Riechen, Schmecken und Tasten hinausgeht."
       }
     ]
   },
@@ -417,7 +443,8 @@
       {
         "frage": "Was bedeutet der aus dem Lateinischen abgeleitete Markenname „Nivea“?",
         "optionen": ["Die Weiche", "Die Reine", "Die Schneeweiße", "Die Frische"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Nivea“ kommt vom lateinischen Wort „nix, nivis“ für Schnee."
       },
       {
         "frage": "Wofür steht der Name der Waffel „Hanuta“?",
@@ -427,7 +454,8 @@
           "Halbe Nusstorte",
           "Hafer-Nuss-Taler"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hanuta wird von Ferrero hergestellt, derselben Firma, die auch Nutella macht."
       },
       {
         "frage": "Wofür stand „Edeka“ ursprünglich?",
@@ -437,7 +465,8 @@
           "Einheitlicher Dienst für Kaufmannsläden und Kontore",
           "Echter Deutscher Kaufleutebund zu Köln am Rhein"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Aus den Anfangsbuchstaben E. d. K. wurde gesprochen „Edeka“."
       }
     ]
   },
@@ -456,17 +485,20 @@
       {
         "frage": "In welchem Bundesland liegt die Gemeinde Linsengericht?",
         "optionen": ["Bayern", "Niedersachsen", "Sachsen", "Hessen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Linsengericht liegt im Main-Kinzig-Kreis östlich von Frankfurt."
       },
       {
         "frage": "Wie heißt das österreichische Dorf Fucking seit dem 1. Januar 2021?",
         "optionen": ["Fugging", "Fuckingdorf", "Fuggerau", "Fuchsing"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Gemeinde benannte sich um, weil immer wieder Ortsschilder gestohlen wurden."
       },
       {
         "frage": "In welchem Teil Großbritanniens liegt der Ort, dessen 58 Buchstaben langer Name mit „Llanfairpwllgwyngyll“ beginnt?",
         "optionen": ["Schottland", "Wales", "England", "Nordirland"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Ort liegt auf der Insel Anglesey und wird meist kurz „Llanfair PG“ genannt."
       }
     ]
   },

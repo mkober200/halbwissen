@@ -402,7 +402,7 @@
     "frage": "Wie viele Kilometer pro Sekunde legt das Licht in einem Glasfaserkabel ungefähr zurück?",
     "antwort": 200000,
     "einheit": "Kilometer pro Sekunde",
-    "zusatzfakt": "Im Glas ist Licht rund ein Drittel langsamer als im leeren Raum. Trotzdem schafft ein Signal so in einer Zehntelsekunde den Weg von Frankfurt nach New York und zurück."
+    "zusatzfakt": "So schafft ein Signal in einer Zehntelsekunde den Weg von Frankfurt nach New York und zurück."
   },
   {
     "id": "sw-919003",
@@ -522,7 +522,7 @@
     "frage": "In wie vielen Kilometern Höhe kreisen Fernsehsatelliten, die von der Erde aus immer an derselben Stelle am Himmel stehen?",
     "antwort": 35786,
     "einheit": "Kilometer",
-    "zusatzfakt": "In dieser Höhe braucht ein Satellit genau einen Tag für eine Runde und dreht sich so mit der Erde mit. Darum müssen Satellitenschüsseln nie nachgeführt werden."
+    "zusatzfakt": "In dieser Höhe braucht ein Satellit genau einen Tag für eine Runde und dreht sich so mit der Erde mit."
   },
   {
     "id": "sw-919011",
@@ -642,7 +642,7 @@
     "frage": "Wie viele Kästchen breit ist das Spielfeld beim klassischen Tetris?",
     "antwort": 10,
     "einheit": "Kästchen",
-    "zusatzfakt": "Die sieben Steinformen bestehen alle aus genau vier Quadraten. Der Name verbindet das griechische „tetra“ für vier mit Tennis, dem Lieblingssport des Erfinders."
+    "zusatzfakt": "Der Name verbindet das griechische „tetra“ für vier mit Tennis, dem Lieblingssport des Erfinders."
   },
   {
     "id": "sw-919019",

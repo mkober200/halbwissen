@@ -14,12 +14,14 @@
       {
         "frage": "Wie heißt „Baby“ aus „Dirty Dancing“ mit richtigem Vornamen?",
         "optionen": ["Frances", "Penny", "Lisa", "Marjorie"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Baby wird von Jennifer Grey gespielt, ihr Tanzlehrer Johnny von Patrick Swayze."
       },
       {
         "frage": "Was verkauft Hugh Grant als William in „Notting Hill“ in seinem Laden?",
         "optionen": ["Schallplatten", "Reisebücher", "Antiquitäten", "Blumen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Notting Hill ist ein Londoner Viertel, bekannt für den Straßenmarkt in der Portobello Road."
       },
       {
         "frage": "Auf welchem Gebäude treffen sich die Hauptfiguren am Ende von „Schlaflos in Seattle“?",
@@ -29,7 +31,8 @@
           "Empire State Building",
           "Golden Gate Bridge"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Ende spielt auf den Film „Die große Liebe meines Lebens“ an, in dem sich ein Paar ebenfalls dort verabredet."
       }
     ]
   },
@@ -48,17 +51,20 @@
       {
         "frage": "Wer sang 1984 „I Just Called to Say I Love You“?",
         "optionen": ["Lionel Richie", "Phil Collins", "Billy Ocean", "Stevie Wonder"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Song stammt aus dem Film „Die Frau in Rot“ und gewann einen Oscar."
       },
       {
         "frage": "Welche Band veröffentlichte 1962 „Love Me Do“ als ihre erste Single?",
         "optionen": ["The Beatles", "The Kinks", "The Hollies", "The Animals"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei „Love Me Do“ spielt John Lennon die markante Mundharmonika."
       },
       {
         "frage": "Welche Band sang 2002 „Ein Kompliment“?",
         "optionen": ["Die Prinzen", "Sportfreunde Stiller", "Wir sind Helden", "Juli"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Band benannte sich nach Hans Stiller, dem früheren Fußballtrainer beim SV Germering."
       }
     ]
   },
@@ -77,12 +83,14 @@
       {
         "frage": "Wer schrieb das Drama „Kabale und Liebe“?",
         "optionen": ["Lessing", "Goethe", "Schiller", "Kleist"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Kabale und Liebe“ erzählt von der Liebe zwischen einem jungen Adligen und einer Musikertochter."
       },
       {
         "frage": "Wie heißt der deutlich ältere Ehemann von Effi Briest in Fontanes Roman?",
         "optionen": ["Crampas", "Gieshübler", "Wüllersdorf", "Innstetten"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Fontanes Roman „Effi Briest“ beruht auf einer wahren Geschichte um Elisabeth von Ardenne."
       },
       {
         "frage": "Wer schrieb den Roman „Die Liebe in den Zeiten der Cholera“?",
@@ -92,7 +100,8 @@
           "Mario Vargas Llosa",
           "Jorge Luis Borges"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Gabriel García Márquez stammte aus Kolumbien und bekam 1982 den Literaturnobelpreis."
       }
     ]
   },
@@ -111,17 +120,20 @@
       {
         "frage": "Wie heißt die römische Göttin der Liebe?",
         "optionen": ["Juno", "Venus", "Minerva", "Diana"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nach Venus ist auch der zweite Planet unseres Sonnensystems benannt."
       },
       {
         "frage": "Welcher griechische Gott trifft Menschen mit Liebespfeilen?",
         "optionen": ["Hermes", "Apollon", "Eros", "Hephaistos"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei den Römern hieß der Gott mit den Liebespfeilen Amor oder Cupido."
       },
       {
         "frage": "In welchem Land schenken am Valentinstag vor allem Frauen den Männern Schokolade, die sich einen Monat später revanchieren?",
         "optionen": ["China", "Indien", "Thailand", "Japan"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Tag der Gegengeschenke am 14. März nennt man in Japan „White Day“."
       }
     ]
   },
@@ -140,17 +152,20 @@
       {
         "frage": "Wie heißt die Frau von Homer Simpson?",
         "optionen": ["Marge", "Patty", "Selma", "Lurleen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Marge heißt eigentlich Marjorie, ihr Mädchenname ist Bouvier."
       },
       {
         "frage": "In welchem Film verlieben sich Danny und Sandy in einem Sommer?",
         "optionen": ["„Dirty Dancing“", "„Grease“", "„Footloose“", "„Flashdance“"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In „Grease“ spielen John Travolta und Olivia Newton-John das Liebespaar."
       },
       {
         "frage": "In wen verliebt sich Bella in der „Twilight“-Reihe zuerst?",
         "optionen": ["Jacob", "Damon", "Edward", "Stefan"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Edward Cullen ist in der Geschichte ein Vampir."
       }
     ]
   },
@@ -169,17 +184,20 @@
       {
         "frage": "Welche Märchenfigur verliert auf der Schlosstreppe ihren Schuh?",
         "optionen": ["Schneewittchen", "Rapunzel", "Dornröschen", "Aschenputtel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei den Brüdern Grimm verliert Aschenputtel einen goldenen Schuh, keinen gläsernen."
       },
       {
         "frage": "Wie viele Jahre schläft Dornröschen im Märchen der Brüder Grimm?",
         "optionen": ["100", "7", "50", "1000"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit Dornröschen schläft das ganze Schloss ein, und um alles wächst eine Dornenhecke."
       },
       {
         "frage": "Wer lässt im Märchen ihr langes Haar vom Turm herunter, damit der Prinz hinaufklettern kann?",
         "optionen": ["Rotkäppchen", "Rapunzel", "Frau Holle", "Gretel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Rapunzel ist auch ein alter Name für den Feldsalat."
       }
     ]
   },
@@ -232,17 +250,20 @@
       {
         "frage": "Aus welcher englischen Region stammte Rosamunde Pilcher, die dort viele ihrer Romane spielen ließ?",
         "optionen": ["Yorkshire", "Cornwall", "Devon", "Lake District"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das ZDF verfilmt seit den 1990er-Jahren Geschichten von Rosamunde Pilcher und dreht dafür oft in Cornwall."
       },
       {
         "frage": "Wer schrieb den Roman „Vom Winde verweht“?",
         "optionen": ["Harper Lee", "Pearl S. Buck", "Margaret Mitchell", "Edith Wharton"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Margaret Mitchell bekam für „Vom Winde verweht“ den Pulitzer-Preis und veröffentlichte zu Lebzeiten keinen weiteren Roman."
       },
       {
         "frage": "Wer schrieb den Roman „Wie ein einziger Tag“, verfilmt als „The Notebook“?",
         "optionen": ["John Grisham", "Dan Brown", "Stephen King", "Nicholas Sparks"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In der Verfilmung spielen Ryan Gosling und Rachel McAdams das Liebespaar."
       }
     ]
   },
@@ -290,17 +311,20 @@
       {
         "frage": "Wie heißt der Hochzeitstag nach 25 Ehejahren?",
         "optionen": ["Goldene Hochzeit", "Perlenhochzeit", "Rubinhochzeit", "Silberne Hochzeit"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Zur Silbernen Hochzeit schmückt man in vielen Gegenden die Haustür mit einem Kranz."
       },
       {
         "frage": "Nach wie vielen Ehejahren feiert man die Diamantene Hochzeit?",
         "optionen": ["60", "40", "50", "75"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach 65 Ehejahren folgt dann die Eiserne Hochzeit."
       },
       {
         "frage": "Welcher Edelstein gibt dem 40. Hochzeitstag seinen Namen?",
         "optionen": ["Smaragd", "Rubin", "Saphir", "Diamant"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die rote Farbe des Rubins soll für tiefe, beständige Liebe stehen."
       }
     ]
   },
@@ -319,17 +343,20 @@
       {
         "frage": "In welcher Sprache heißt „Ich liebe dich“ „Ik hou van jou“?",
         "optionen": ["Dänisch", "Schwedisch", "Niederländisch", "Afrikaans"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Wörtlich heißt „Ik hou van jou“ ungefähr „Ich halte von dir“."
       },
       {
         "frage": "In welcher Sprache sagt man „Kocham cię“?",
         "optionen": ["Tschechisch", "Russisch", "Kroatisch", "Polnisch"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Polnischen genügen zwei Wörter, weil „kocham“ schon „ich liebe“ bedeutet."
       },
       {
         "frage": "In welcher Sprache sagt man „Seni seviyorum“?",
         "optionen": ["Türkisch", "Griechisch", "Ungarisch", "Albanisch"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Türkischen steht das Verb am Satzende, „seviyorum“ heißt „ich liebe“."
       }
     ]
   },
@@ -348,17 +375,20 @@
       {
         "frage": "Wer sang 1990 „Verdammt, ich lieb’ dich“?",
         "optionen": ["Wolfgang Petry", "Matthias Reim", "Roland Kaiser", "Andreas Martin"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Verdammt, ich lieb’ dich“ stand 1990 wochenlang auf Platz eins der deutschen Charts."
       },
       {
         "frage": "Wer sang 1970 den Liebesschlager „Du“?",
         "optionen": ["Howard Carpendale", "Chris Roberts", "Peter Maffay", "Bernd Clüver"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Du“ war Peter Maffays erster großer Hit und machte ihn bekannt."
       },
       {
         "frage": "Welche Band sang „Liebe ist alles“?",
         "optionen": ["Silbermond", "Juli", "Wir sind Helden", "Rosenstolz"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Rosenstolz war ein Berliner Duo aus der Sängerin AnNa R. und Peter Plate."
       }
     ]
   },
@@ -411,7 +441,8 @@
           "Ein Date absichtlich versetzen",
           "Sich ohne Erklärung nicht mehr melden"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Begriff spielt darauf an, dass jemand wie ein Geist plötzlich verschwindet."
       },
       {
         "frage": "Was meint „Love Bombing“?",
@@ -421,7 +452,8 @@
           "Mehrere Dates an einem Abend haben",
           "Liebesbriefe ohne Absender verschicken"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Fachleute warnen, dass Love Bombing oft dazu dient, jemanden schnell an sich zu binden."
       },
       {
         "frage": "Was bedeutet „Breadcrumbing“?",
@@ -431,7 +463,8 @@
           "Alte Nachrichten des Ex immer wieder neu lesen",
           "Beim Date heimlich die Rechnung untereinander teilen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name kommt von Brotkrumen, die man jemandem hinwirft, damit er dranbleibt."
       }
     ]
   },
@@ -450,17 +483,20 @@
       {
         "frage": "Mit welcher Tennisspielerin ist Andre Agassi verheiratet?",
         "optionen": ["Martina Hingis", "Monica Seles", "Steffi Graf", "Gabriela Sabatini"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Steffi Graf und Andre Agassi heirateten 2001 und leben in Las Vegas."
       },
       {
         "frage": "Welche Sängerin war über zehn Jahre mit dem Fußballer Gerard Piqué liiert?",
         "optionen": ["Jennifer Lopez", "Rosalía", "Beyoncé", "Shakira"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Shakira und Gerard Piqué haben am selben Tag Geburtstag, am 2. Februar."
       },
       {
         "frage": "Mit wem gewann Aljona Savchenko 2018 Olympia-Gold im Paarlauf?",
         "optionen": ["Bruno Massot", "Robin Szolkowy", "Ingo Steuer", "Daniel Wende"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Aljona Savchenko gewann das Olympia-Gold erst bei ihren fünften Winterspielen."
       }
     ]
   }

@@ -11,7 +11,7 @@
     "quelle": "Cheops-Pyramide (Wikipedia)",
     "ereignis": "In Ägypten wird die Cheops-Pyramide fertiggestellt",
     "jahr": -2560,
-    "zusatz": "Die Datierung ist eine Schätzung."
+    "zusatz": "Sie war rund 3.800 Jahre lang das höchste Bauwerk der Welt, das Baujahr ist geschätzt."
   },
   {
     "id": "zs-000502",
@@ -25,7 +25,7 @@
     "quelle": "Leif Eriksson (Wikipedia)",
     "ereignis": "Wikinger um Leif Eriksson erreichen Nordamerika",
     "jahr": 1000,
-    "zusatz": "Jahr ungefähr, rund 500 Jahre vor Kolumbus."
+    "zusatz": "Sie kamen rund 500 Jahre vor Kolumbus an, das genaue Jahr ist aber nicht bekannt."
   },
   {
     "id": "zs-000503",
@@ -38,7 +38,8 @@
     "version": 1,
     "quelle": "Schwarzer Tod (Wikipedia)",
     "ereignis": "Die Pest breitet sich als „Schwarzer Tod“ in Europa aus",
-    "jahr": 1347
+    "jahr": 1347,
+    "zusatz": "Die Krankheit wurde von Flöhen übertragen, die vor allem auf Ratten lebten."
   },
   {
     "id": "zs-000504",
@@ -52,7 +53,7 @@
     "quelle": "Johannes Gutenberg (Wikipedia)",
     "ereignis": "Johannes Gutenberg erfindet den Buchdruck mit beweglichen Lettern",
     "jahr": 1450,
-    "zusatz": "Jahr ungefähr; um 1450 in Mainz."
+    "zusatz": "In Mainz druckte er damit seine berühmte Bibel, das genaue Jahr ist aber nicht bekannt."
   },
   {
     "id": "zs-000505",
@@ -65,7 +66,8 @@
     "version": 1,
     "quelle": "Mona Lisa (Wikipedia)",
     "ereignis": "Leonardo da Vinci beginnt, die Mona Lisa zu malen",
-    "jahr": 1503
+    "jahr": 1503,
+    "zusatz": "Das Gemälde hängt heute im Louvre in Paris hinter einer Schutzscheibe."
   },
   {
     "id": "zs-000506",
@@ -78,7 +80,8 @@
     "version": 1,
     "quelle": "Thesenanschlag (Wikipedia)",
     "ereignis": "Martin Luther veröffentlicht seine 95 Thesen",
-    "jahr": 1517
+    "jahr": 1517,
+    "zusatz": "Der Überlieferung nach schlug er die Thesen an die Tür der Schlosskirche in Wittenberg."
   },
   {
     "id": "zs-000507",
@@ -91,7 +94,8 @@
     "version": 1,
     "quelle": "Ludwig van Beethoven (Wikipedia)",
     "ereignis": "Ludwig van Beethoven wird in Bonn geboren",
-    "jahr": 1770
+    "jahr": 1770,
+    "zusatz": "Sein Geburtshaus in Bonn ist heute ein Museum, das Besucher aus aller Welt anzieht."
   },
   {
     "id": "zs-000508",
@@ -104,7 +108,8 @@
     "version": 1,
     "quelle": "Erster Weltkrieg (Wikipedia)",
     "ereignis": "Der Erste Weltkrieg beginnt",
-    "jahr": 1914
+    "jahr": 1914,
+    "zusatz": "Auslöser war das Attentat auf den österreichischen Thronfolger in Sarajevo."
   },
   {
     "id": "zs-000509",
@@ -117,7 +122,8 @@
     "version": 1,
     "quelle": "Machtergreifung (Wikipedia)",
     "ereignis": "Adolf Hitler wird Reichskanzler",
-    "jahr": 1933
+    "jahr": 1933,
+    "zusatz": "Er wurde am 30. Januar vom Reichspräsidenten Paul von Hindenburg ernannt."
   },
   {
     "id": "zs-000510",
@@ -130,7 +136,8 @@
     "version": 1,
     "quelle": "Zweiter Weltkrieg (Wikipedia)",
     "ereignis": "Der Zweite Weltkrieg beginnt",
-    "jahr": 1939
+    "jahr": 1939,
+    "zusatz": "Der Krieg begann am 1. September mit dem deutschen Angriff auf Polen."
   },
   {
     "id": "zs-000511",
@@ -143,7 +150,8 @@
     "version": 1,
     "quelle": "Tagebuch der Anne Frank (Wikipedia)",
     "ereignis": "Das Tagebuch der Anne Frank erscheint als Buch",
-    "jahr": 1947
+    "jahr": 1947,
+    "zusatz": "Ihr Vater Otto Frank, der als Einziger der Familie überlebte, gab es heraus."
   },
   {
     "id": "zs-000512",
@@ -156,7 +164,8 @@
     "version": 1,
     "quelle": "Heartbreak Hotel (Wikipedia)",
     "ereignis": "Elvis Presley landet mit „Heartbreak Hotel“ seinen ersten großen Hit",
-    "jahr": 1956
+    "jahr": 1956,
+    "zusatz": "Mit dem Lied stand Elvis zum ersten Mal an der Spitze der US-Popcharts."
   },
   {
     "id": "zs-000513",
@@ -169,7 +178,8 @@
     "version": 1,
     "quelle": "Bild (Zeitung) (Wikipedia)",
     "ereignis": "Die erste Ausgabe der „Bild“-Zeitung erscheint",
-    "jahr": 1952
+    "jahr": 1952,
+    "zusatz": "Die Zeitung kostete am Anfang zehn Pfennig."
   },
   {
     "id": "zs-000514",
@@ -182,7 +192,8 @@
     "version": 1,
     "quelle": "Imagine (Lied) (Wikipedia)",
     "ereignis": "John Lennon veröffentlicht „Imagine“",
-    "jahr": 1971
+    "jahr": 1971,
+    "zusatz": "John Lennon spielt in dem Lied selbst Klavier."
   },
   {
     "id": "zs-000515",
@@ -195,7 +206,8 @@
     "version": 1,
     "quelle": "Kinder Überraschung (Wikipedia)",
     "ereignis": "Das erste Überraschungsei kommt in die Läden",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Die Idee stammt von der Firma Ferrero, das Spielzeug steckt in einer gelben Kapsel."
   },
   {
     "id": "zs-000516",
@@ -208,7 +220,8 @@
     "version": 1,
     "quelle": "Rocky (Wikipedia)",
     "ereignis": "„Rocky“ mit Sylvester Stallone kommt ins Kino",
-    "jahr": 1976
+    "jahr": 1976,
+    "zusatz": "Stallone schrieb das Drehbuch selbst und bestand darauf, Rocky zu spielen."
   },
   {
     "id": "zs-000517",
@@ -221,7 +234,8 @@
     "version": 1,
     "quelle": "Elvis Presley (Wikipedia)",
     "ereignis": "Elvis Presley stirbt in seinem Haus Graceland",
-    "jahr": 1977
+    "jahr": 1977,
+    "zusatz": "Graceland in Memphis ist heute ein Museum, das jedes Jahr viele Fans besuchen."
   },
   {
     "id": "zs-000518",
@@ -234,7 +248,8 @@
     "version": 1,
     "quelle": "Grease (Film) (Wikipedia)",
     "ereignis": "„Grease“ mit John Travolta kommt ins Kino",
-    "jahr": 1978
+    "jahr": 1978,
+    "zusatz": "Olivia Newton-John spielt im Film die Rolle der Sandy."
   },
   {
     "id": "zs-000519",
@@ -247,7 +262,8 @@
     "version": 1,
     "quelle": "Die unendliche Geschichte (Wikipedia)",
     "ereignis": "Michael Endes „Die unendliche Geschichte“ erscheint",
-    "jahr": 1979
+    "jahr": 1979,
+    "zusatz": "Das Buch ist in zwei Farben gedruckt, je nachdem, in welcher Welt es spielt."
   },
   {
     "id": "zs-000520",
@@ -260,7 +276,8 @@
     "version": 1,
     "quelle": "Ghostbusters (Wikipedia)",
     "ereignis": "„Ghostbusters“ kommt ins Kino",
-    "jahr": 1984
+    "jahr": 1984,
+    "zusatz": "Im Titellied von Ray Parker Jr. lautet die berühmte Frage „Who you gonna call?“."
   },
   {
     "id": "zs-000521",
@@ -273,7 +290,8 @@
     "version": 1,
     "quelle": "Last Christmas (Wikipedia)",
     "ereignis": "Wham! veröffentlicht „Last Christmas“",
-    "jahr": 1984
+    "jahr": 1984,
+    "zusatz": "In Großbritannien kam das Lied damals nur auf Platz zwei."
   },
   {
     "id": "zs-000522",
@@ -286,7 +304,8 @@
     "version": 1,
     "quelle": "Top Gun (Wikipedia)",
     "ereignis": "„Top Gun“ mit Tom Cruise kommt ins Kino",
-    "jahr": 1986
+    "jahr": 1986,
+    "zusatz": "Tom Cruise spielt darin einen Kampfpiloten mit dem Spitznamen „Maverick“."
   },
   {
     "id": "zs-000523",
@@ -299,7 +318,8 @@
     "version": 1,
     "quelle": "Nuklearkatastrophe von Tschernobyl (Wikipedia)",
     "ereignis": "Im Kernkraftwerk Tschernobyl explodiert ein Reaktor",
-    "jahr": 1986
+    "jahr": 1986,
+    "zusatz": "Die Gegend rund um das Kraftwerk in der Ukraine ist bis heute gesperrt."
   },
   {
     "id": "zs-000524",
@@ -312,7 +332,8 @@
     "version": 1,
     "quelle": "Never Gonna Give You Up (Wikipedia)",
     "ereignis": "Rick Astley veröffentlicht „Never Gonna Give You Up“",
-    "jahr": 1987
+    "jahr": 1987,
+    "zusatz": "Das Musikvideo wurde später als Internetscherz „Rickrolling“ weltberühmt."
   },
   {
     "id": "zs-000525",
@@ -325,7 +346,8 @@
     "version": 1,
     "quelle": "Auflösung der Sowjetunion (Wikipedia)",
     "ereignis": "Die Sowjetunion zerfällt",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "Aus ihr gingen 15 unabhängige Staaten hervor, darunter Russland und die Ukraine."
   },
   {
     "id": "zs-000526",
@@ -338,7 +360,8 @@
     "version": 1,
     "quelle": "Disneyland Paris (Wikipedia)",
     "ereignis": "Das Disneyland bei Paris öffnet",
-    "jahr": 1992
+    "jahr": 1992,
+    "zusatz": "Anfangs hieß der Freizeitpark noch „Euro Disney“."
   },
   {
     "id": "zs-000527",
@@ -351,7 +374,8 @@
     "version": 1,
     "quelle": "Forrest Gump (Wikipedia)",
     "ereignis": "„Forrest Gump“ kommt ins Kino",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Tom Hanks gewann für die Titelrolle seinen zweiten Oscar in Folge."
   },
   {
     "id": "zs-000528",
@@ -364,7 +388,8 @@
     "version": 1,
     "quelle": "Friends (Wikipedia)",
     "ereignis": "Die Serie „Friends“ läuft zum ersten Mal",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Die Serie lief zehn Staffeln lang, die letzte Folge kam 2004."
   },
   {
     "id": "zs-000529",
@@ -377,7 +402,8 @@
     "version": 1,
     "quelle": "All I Want for Christmas Is You (Wikipedia)",
     "ereignis": "Mariah Carey veröffentlicht „All I Want for Christmas Is You“",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Erst 25 Jahre nach Erscheinen erreichte das Lied zum ersten Mal Platz 1 der US-Charts."
   },
   {
     "id": "zs-000530",
@@ -390,7 +416,8 @@
     "version": 1,
     "quelle": "Windows 95 (Wikipedia)",
     "ereignis": "Microsoft bringt Windows 95 heraus",
-    "jahr": 1995
+    "jahr": 1995,
+    "zusatz": "Die Werbung für Windows 95 lief mit dem Lied „Start Me Up“ von den Rolling Stones."
   },
   {
     "id": "zs-000531",
@@ -403,7 +430,8 @@
     "version": 1,
     "quelle": "Reform der deutschen Rechtschreibung von 1996 (Wikipedia)",
     "ereignis": "Die Reform der deutschen Rechtschreibung wird beschlossen",
-    "jahr": 1996
+    "jahr": 1996,
+    "zusatz": "Durch die Reform wurde zum Beispiel aus „daß“ das heutige „dass“."
   },
   {
     "id": "zs-000532",
@@ -416,7 +444,8 @@
     "version": 1,
     "quelle": "Macarena (Lied) (Wikipedia)",
     "ereignis": "„Macarena“ wird zum weltweiten Sommerhit",
-    "jahr": 1996
+    "jahr": 1996,
+    "zusatz": "Das Lied stammt vom spanischen Duo Los del Río."
   },
   {
     "id": "zs-000533",
@@ -429,7 +458,8 @@
     "version": 1,
     "quelle": "…Baby One More Time (Wikipedia)",
     "ereignis": "Britney Spears veröffentlicht „…Baby One More Time“",
-    "jahr": 1998
+    "jahr": 1998,
+    "zusatz": "Britney Spears war bei der Veröffentlichung erst 16 Jahre alt."
   },
   {
     "id": "zs-000534",
@@ -442,7 +472,8 @@
     "version": 1,
     "quelle": "Furby (Wikipedia)",
     "ereignis": "Das Plüschtier Furby kommt auf den Markt",
-    "jahr": 1998
+    "jahr": 1998,
+    "zusatz": "Ein neuer Furby spricht erst „Furbisch“ und lernt scheinbar nach und nach Deutsch."
   },
   {
     "id": "zs-000535",
@@ -455,7 +486,8 @@
     "version": 1,
     "quelle": "Sonnenfinsternis vom 11. August 1999 (Wikipedia)",
     "ereignis": "In Süddeutschland ist eine totale Sonnenfinsternis zu sehen",
-    "jahr": 1999
+    "jahr": 1999,
+    "zusatz": "Die nächste totale Sonnenfinsternis in Deutschland gibt es erst im Jahr 2081."
   },
   {
     "id": "zs-000536",
@@ -468,7 +500,8 @@
     "version": 1,
     "quelle": "Expo 2000 (Wikipedia)",
     "ereignis": "In Hannover findet die Weltausstellung Expo statt",
-    "jahr": 2000
+    "jahr": 2000,
+    "zusatz": "Es war die erste Weltausstellung, die in Deutschland stattfand."
   },
   {
     "id": "zs-000537",
@@ -482,7 +515,7 @@
     "quelle": "Nokia 3310 (Wikipedia)",
     "ereignis": "Das unverwüstliche Nokia-Handy mit dem Spiel „Snake“ wird zum Kult",
     "jahr": 2000,
-    "zusatz": "Gemeint ist das Nokia 3310, das in diesem Jahr erschien."
+    "zusatz": "Gemeint ist das Nokia 3310, auf dem das Spiel „Snake II“ lief."
   },
   {
     "id": "zs-000538",
@@ -495,7 +528,8 @@
     "version": 1,
     "quelle": "Gladiator (Film) (Wikipedia)",
     "ereignis": "„Gladiator“ mit Russell Crowe kommt ins Kino",
-    "jahr": 2000
+    "jahr": 2000,
+    "zusatz": "Der Film gewann den Oscar als bester Film, Russell Crowe den als bester Hauptdarsteller."
   },
   {
     "id": "zs-000539",
@@ -508,7 +542,8 @@
     "version": 1,
     "quelle": "Jahr-2000-Problem (Wikipedia)",
     "ereignis": "Der gefürchtete Jahrtausend-Computerfehler bleibt fast ganz aus",
-    "jahr": 2000
+    "jahr": 2000,
+    "zusatz": "Befürchtet wurde, dass Computer die Jahreszahl „00“ als 1900 statt als 2000 lesen."
   },
   {
     "id": "zs-000540",
@@ -521,7 +556,8 @@
     "version": 1,
     "quelle": "Terroranschläge am 11. September 2001 (Wikipedia)",
     "ereignis": "Terroranschläge zerstören das World Trade Center in New York",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "An der Stelle der Türme stehen heute ein Gedenkort und das neue One World Trade Center."
   },
   {
     "id": "zs-000541",
@@ -534,7 +570,8 @@
     "version": 1,
     "quelle": "Shrek – Der tollkühne Held (Wikipedia)",
     "ereignis": "„Shrek“ kommt ins Kino",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "„Shrek“ gewann als erster Film den damals neuen Oscar für den besten Animationsfilm."
   },
   {
     "id": "zs-000542",
@@ -547,7 +584,8 @@
     "version": 1,
     "quelle": "Der Schuh des Manitu (Wikipedia)",
     "ereignis": "„Der Schuh des Manitu“ kommt ins Kino",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "Mit über elf Millionen Besuchern gehört er zu den erfolgreichsten deutschen Kinofilmen."
   },
   {
     "id": "zs-000543",
@@ -560,7 +598,8 @@
     "version": 1,
     "quelle": "Der Herr der Ringe: Die Gefährten (Wikipedia)",
     "ereignis": "Peter Jacksons „Die Gefährten“ startet die Ringe-Trilogie im Kino",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "Alle drei Teile wurden in einem Rutsch in Neuseeland gedreht."
   },
   {
     "id": "zs-000544",
@@ -573,7 +612,8 @@
     "version": 1,
     "quelle": "Deutschland sucht den Superstar (Wikipedia)",
     "ereignis": "„Deutschland sucht den Superstar“ startet",
-    "jahr": 2002
+    "jahr": 2002,
+    "zusatz": "Die erste Staffel der Castingshow gewann Alexander Klaws."
   },
   {
     "id": "zs-000545",
@@ -586,7 +626,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 2002 (Wikipedia)",
     "ereignis": "Deutschland verliert das WM-Finale in Yokohama gegen Brasilien",
-    "jahr": 2002
+    "jahr": 2002,
+    "zusatz": "Brasilien gewann das Finale mit 2:0, beide Tore schoss Ronaldo."
   },
   {
     "id": "zs-000546",
@@ -599,7 +640,8 @@
     "version": 1,
     "quelle": "Elbhochwasser 2002 (Wikipedia)",
     "ereignis": "Ein Jahrhunderthochwasser der Elbe überflutet Dresden",
-    "jahr": 2002
+    "jahr": 2002,
+    "zusatz": "In Dresden stieg die Elbe auf 9,40 Meter, normal sind etwa zwei Meter."
   },
   {
     "id": "zs-000547",
@@ -612,7 +654,8 @@
     "version": 1,
     "quelle": "Fluch der Karibik (Wikipedia)",
     "ereignis": "„Fluch der Karibik“ mit Johnny Depp kommt ins Kino",
-    "jahr": 2003
+    "jahr": 2003,
+    "zusatz": "Vorbild für den Film war eine Attraktion in den Disney-Freizeitparks."
   },
   {
     "id": "zs-000548",
@@ -625,7 +668,8 @@
     "version": 1,
     "quelle": "Roger Federer (Wikipedia)",
     "ereignis": "Roger Federer gewinnt zum ersten Mal Wimbledon",
-    "jahr": 2003
+    "jahr": 2003,
+    "zusatz": "Insgesamt gewann Federer das Turnier in Wimbledon achtmal."
   },
   {
     "id": "zs-000549",
@@ -638,7 +682,8 @@
     "version": 1,
     "quelle": "Erdbeben im Indischen Ozean 2004 (Wikipedia)",
     "ereignis": "Ein Tsunami trifft die Küsten rund um den Indischen Ozean",
-    "jahr": 2004
+    "jahr": 2004,
+    "zusatz": "Ausgelöst wurden die Riesenwellen am zweiten Weihnachtstag von einem Seebeben vor Sumatra."
   },
   {
     "id": "zs-000550",
@@ -651,7 +696,8 @@
     "version": 1,
     "quelle": "Ich bin ein Star – Holt mich hier raus! (Wikipedia)",
     "ereignis": "Das „Dschungelcamp“ läuft zum ersten Mal bei RTL",
-    "jahr": 2004
+    "jahr": 2004,
+    "zusatz": "Der erste Dschungelkönig war der Schlagersänger Costa Cordalis."
   },
   {
     "id": "zs-000551",
@@ -664,7 +710,8 @@
     "version": 1,
     "quelle": "EU-Erweiterung 2004 (Wikipedia)",
     "ereignis": "Zehn Länder, darunter Polen und Tschechien, treten der EU bei",
-    "jahr": 2004
+    "jahr": 2004,
+    "zusatz": "Es war die größte Erweiterung in der Geschichte der Europäischen Union."
   },
   {
     "id": "zs-000552",
@@ -677,7 +724,8 @@
     "version": 1,
     "quelle": "Angela Merkel (Wikipedia)",
     "ereignis": "Angela Merkel wird die erste Bundeskanzlerin",
-    "jahr": 2005
+    "jahr": 2005,
+    "zusatz": "Angela Merkel blieb 16 Jahre lang im Amt, bis Ende 2021."
   },
   {
     "id": "zs-000553",
@@ -690,7 +738,8 @@
     "version": 1,
     "quelle": "Frauenkirche (Dresden) (Wikipedia)",
     "ereignis": "Die wiederaufgebaute Frauenkirche in Dresden wird geweiht",
-    "jahr": 2005
+    "jahr": 2005,
+    "zusatz": "Beim Wiederaufbau wurden viele alte, dunkle Steine der Kirche wieder eingesetzt."
   },
   {
     "id": "zs-000554",
@@ -703,7 +752,8 @@
     "version": 1,
     "quelle": "Durch den Monsun (Wikipedia)",
     "ereignis": "Tokio Hotel landen mit „Durch den Monsun“ ihren ersten Hit",
-    "jahr": 2005
+    "jahr": 2005,
+    "zusatz": "Sänger Bill und Gitarrist Tom Kaulitz sind Zwillingsbrüder."
   },
   {
     "id": "zs-000555",
@@ -716,7 +766,8 @@
     "version": 1,
     "quelle": "Hurrikan Katrina (Wikipedia)",
     "ereignis": "Hurrikan Katrina verwüstet New Orleans",
-    "jahr": 2005
+    "jahr": 2005,
+    "zusatz": "Weil Dämme brachen, standen rund vier Fünftel der Stadt unter Wasser."
   },
   {
     "id": "zs-000556",
@@ -729,7 +780,8 @@
     "version": 1,
     "quelle": "Wii (Wikipedia)",
     "ereignis": "Nintendo bringt die Spielkonsole Wii heraus",
-    "jahr": 2006
+    "jahr": 2006,
+    "zusatz": "Die Wii steuerte man vor allem, indem man eine Art Fernbedienung in der Luft bewegte."
   },
   {
     "id": "zs-000557",
@@ -742,7 +794,8 @@
     "version": 1,
     "quelle": "Barack Obama (Wikipedia)",
     "ereignis": "Barack Obama wird zum Präsidenten der USA gewählt",
-    "jahr": 2008
+    "jahr": 2008,
+    "zusatz": "Im Jahr darauf erhielt Obama den Friedensnobelpreis."
   },
   {
     "id": "zs-000558",
@@ -755,7 +808,8 @@
     "version": 1,
     "quelle": "Angry Birds (Wikipedia)",
     "ereignis": "Das Handyspiel „Angry Birds“ erscheint",
-    "jahr": 2009
+    "jahr": 2009,
+    "zusatz": "Das Spiel stammt von der finnischen Firma Rovio."
   },
   {
     "id": "zs-000559",
@@ -768,7 +822,8 @@
     "version": 1,
     "quelle": "Sebastian Vettel (Wikipedia)",
     "ereignis": "Sebastian Vettel wird zum ersten Mal Formel-1-Weltmeister",
-    "jahr": 2010
+    "jahr": 2010,
+    "zusatz": "Mit 23 Jahren war Vettel damals der jüngste Weltmeister in der Geschichte der Formel 1."
   },
   {
     "id": "zs-000560",
@@ -781,7 +836,8 @@
     "version": 1,
     "quelle": "Google Street View (Wikipedia)",
     "ereignis": "Google Street View zeigt die ersten deutschen Städte",
-    "jahr": 2010
+    "jahr": 2010,
+    "zusatz": "Vorher durfte man sein Haus verpixeln lassen, und über 240.000 Haushalte taten das."
   },
   {
     "id": "zs-000561",
@@ -794,7 +850,8 @@
     "version": 1,
     "quelle": "Hochzeit von Prinz William und Catherine Middleton (Wikipedia)",
     "ereignis": "Prinz William und Kate Middleton heiraten in London",
-    "jahr": 2011
+    "jahr": 2011,
+    "zusatz": "Nach der Trauung zeigte sich das Paar auf dem Balkon des Buckingham-Palasts."
   },
   {
     "id": "zs-000562",
@@ -807,7 +864,8 @@
     "version": 1,
     "quelle": "Game of Thrones (Wikipedia)",
     "ereignis": "Die Serie „Game of Thrones“ startet",
-    "jahr": 2011
+    "jahr": 2011,
+    "zusatz": "Die Serie beruht auf den Fantasy-Romanen von George R. R. Martin."
   },
   {
     "id": "zs-000563",
@@ -820,7 +878,8 @@
     "version": 1,
     "quelle": "Dirk Nowitzki (Wikipedia)",
     "ereignis": "Dirk Nowitzki wird mit Dallas NBA-Meister",
-    "jahr": 2011
+    "jahr": 2011,
+    "zusatz": "Nowitzki wurde zum wertvollsten Spieler der Finalserie gewählt."
   },
   {
     "id": "zs-000564",
@@ -833,7 +892,8 @@
     "version": 1,
     "quelle": "Maya-Kalender (Wikipedia)",
     "ereignis": "Der angebliche Weltuntergang nach dem Maya-Kalender bleibt aus",
-    "jahr": 2012
+    "jahr": 2012,
+    "zusatz": "Am 21. Dezember endete nur ein großer Zeitabschnitt im Kalender der Maya, nicht die Welt."
   },
   {
     "id": "zs-000565",
@@ -846,7 +906,8 @@
     "version": 1,
     "quelle": "Tage wie diese (Wikipedia)",
     "ereignis": "Die Toten Hosen veröffentlichen „Tage wie diese“",
-    "jahr": 2012
+    "jahr": 2012,
+    "zusatz": "Das Lied war die erste Single aus dem Album „Ballast der Republik“."
   },
   {
     "id": "zs-000566",
@@ -859,7 +920,8 @@
     "version": 1,
     "quelle": "Atemlos durch die Nacht (Wikipedia)",
     "ereignis": "Helene Fischer veröffentlicht „Atemlos durch die Nacht“",
-    "jahr": 2013
+    "jahr": 2013,
+    "zusatz": "Das Lied stammt von ihrem Album „Farbenspiel“ und wurde zum Dauerbrenner auf Feiern."
   },
   {
     "id": "zs-000567",
@@ -872,7 +934,8 @@
     "version": 1,
     "quelle": "Fack ju Göhte (Wikipedia)",
     "ereignis": "„Fack ju Göhte“ kommt ins Kino",
-    "jahr": 2013
+    "jahr": 2013,
+    "zusatz": "Elyas M’Barek spielt darin einen Ex-Häftling, der als Aushilfslehrer an eine Schule kommt."
   },
   {
     "id": "zs-000568",
@@ -885,7 +948,8 @@
     "version": 1,
     "quelle": "Ice Bucket Challenge (Wikipedia)",
     "ereignis": "Die „Ice Bucket Challenge“ geht um die Welt",
-    "jahr": 2014
+    "jahr": 2014,
+    "zusatz": "Mit der Aktion wurden Spenden für die Erforschung der Nervenkrankheit ALS gesammelt."
   },
   {
     "id": "zs-000569",
@@ -898,7 +962,8 @@
     "version": 1,
     "quelle": "Hello (Adele-Lied) (Wikipedia)",
     "ereignis": "Adele veröffentlicht „Hello“",
-    "jahr": 2015
+    "jahr": 2015,
+    "zusatz": "Das Lied beginnt mit den Worten „Hello, it’s me“."
   },
   {
     "id": "zs-000570",
@@ -911,7 +976,8 @@
     "version": 1,
     "quelle": "Leonardo DiCaprio (Wikipedia)",
     "ereignis": "Leonardo DiCaprio gewinnt endlich seinen ersten Oscar",
-    "jahr": 2016
+    "jahr": 2016,
+    "zusatz": "Den Oscar als bester Hauptdarsteller bekam er für den Film „The Revenant“."
   },
   {
     "id": "zs-000571",
@@ -924,7 +990,8 @@
     "version": 1,
     "quelle": "Fußball-Europameisterschaft 2016 (Wikipedia)",
     "ereignis": "Portugal mit Cristiano Ronaldo wird Fußball-Europameister",
-    "jahr": 2016
+    "jahr": 2016,
+    "zusatz": "Ronaldo musste im Finale gegen Frankreich schon früh verletzt vom Platz."
   },
   {
     "id": "zs-000572",
@@ -937,7 +1004,8 @@
     "version": 1,
     "quelle": "Despacito (Wikipedia)",
     "ereignis": "„Despacito“ wird zum weltweiten Hit",
-    "jahr": 2017
+    "jahr": 2017,
+    "zusatz": "Das Lied stammt von Luis Fonsi und Daddy Yankee aus Puerto Rico."
   },
   {
     "id": "zs-000573",
@@ -950,7 +1018,8 @@
     "version": 1,
     "quelle": "Nintendo Switch (Wikipedia)",
     "ereignis": "Die Spielkonsole Nintendo Switch kommt auf den Markt",
-    "jahr": 2017
+    "jahr": 2017,
+    "zusatz": "Die Switch kann man am Fernseher und unterwegs als Handkonsole spielen."
   },
   {
     "id": "zs-000574",
@@ -963,7 +1032,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 2018 (Wikipedia)",
     "ereignis": "Deutschland scheidet als Weltmeister schon in der WM-Vorrunde aus",
-    "jahr": 2018
+    "jahr": 2018,
+    "zusatz": "Noch nie war eine deutsche Mannschaft bei einer WM in der Gruppenphase ausgeschieden."
   },
   {
     "id": "zs-000575",
@@ -976,7 +1046,8 @@
     "version": 1,
     "quelle": "Greta Thunberg (Wikipedia)",
     "ereignis": "Greta Thunberg beginnt ihren Schulstreik fürs Klima",
-    "jahr": 2018
+    "jahr": 2018,
+    "zusatz": "Weil sie freitags streikte, heißt die Bewegung daraus „Fridays for Future“."
   },
   {
     "id": "zs-000576",
@@ -989,7 +1060,8 @@
     "version": 1,
     "quelle": "Brand von Notre-Dame de Paris (Wikipedia)",
     "ereignis": "Ein Großbrand zerstört das Dach der Kathedrale Notre-Dame in Paris",
-    "jahr": 2019
+    "jahr": 2019,
+    "zusatz": "Nach gut fünf Jahren Bauzeit wurde die Kathedrale im Dezember 2024 wiedereröffnet."
   },
   {
     "id": "zs-000577",
@@ -1002,7 +1074,8 @@
     "version": 1,
     "quelle": "Avengers: Endgame (Wikipedia)",
     "ereignis": "„Avengers: Endgame“ kommt ins Kino",
-    "jahr": 2019
+    "jahr": 2019,
+    "zusatz": "Der Film führt eine Geschichte zu Ende, die sich über mehr als 20 Marvel-Filme zieht."
   },
   {
     "id": "zs-000578",
@@ -1015,7 +1088,8 @@
     "version": 1,
     "quelle": "Bad Guy (Lied) (Wikipedia)",
     "ereignis": "Billie Eilish veröffentlicht „Bad Guy“",
-    "jahr": 2019
+    "jahr": 2019,
+    "zusatz": "Ihr Bruder Finneas hat das Lied mit ihr zusammen geschrieben und produziert."
   },
   {
     "id": "zs-000579",
@@ -1028,7 +1102,8 @@
     "version": 1,
     "quelle": "Brexit (Wikipedia)",
     "ereignis": "Großbritannien tritt aus der Europäischen Union aus",
-    "jahr": 2020
+    "jahr": 2020,
+    "zusatz": "Für den Austritt hatten die Briten schon 2016 in einer Volksabstimmung gestimmt."
   },
   {
     "id": "zs-000580",
@@ -1041,7 +1116,8 @@
     "version": 1,
     "quelle": "Hamsterkauf (Wikipedia)",
     "ereignis": "Hamsterkäufe leeren in Deutschland die Toilettenpapierregale",
-    "jahr": 2020
+    "jahr": 2020,
+    "zusatz": "Auslöser war die Angst vor Engpässen zu Beginn der Corona-Pandemie."
   },
   {
     "id": "zs-000581",
@@ -1054,7 +1130,8 @@
     "version": 1,
     "quelle": "Olympische Sommerspiele 2020 (Wikipedia)",
     "ereignis": "Die um ein Jahr verschobenen Olympischen Spiele in Tokio finden statt",
-    "jahr": 2021
+    "jahr": 2021,
+    "zusatz": "Wegen der Pandemie fanden die Wettkämpfe fast ganz ohne Zuschauer statt."
   },
   {
     "id": "zs-000582",
@@ -1067,7 +1144,8 @@
     "version": 1,
     "quelle": "Elisabeth II. (Wikipedia)",
     "ereignis": "Königin Elizabeth II. stirbt nach 70 Jahren auf dem Thron",
-    "jahr": 2022
+    "jahr": 2022,
+    "zusatz": "Keine britische Königin und kein britischer König regierte länger als sie."
   },
   {
     "id": "zs-000583",
@@ -1080,7 +1158,8 @@
     "version": 1,
     "quelle": "Charles III. (Wikipedia)",
     "ereignis": "Charles III. wird in London gekrönt",
-    "jahr": 2023
+    "jahr": 2023,
+    "zusatz": "Gekrönt wurde er mit der St.-Edwards-Krone, die über 300 Jahre alt ist."
   },
   {
     "id": "zs-000584",
@@ -1093,7 +1172,8 @@
     "version": 1,
     "quelle": "Atomausstieg (Wikipedia)",
     "ereignis": "Die letzten deutschen Atomkraftwerke gehen vom Netz",
-    "jahr": 2023
+    "jahr": 2023,
+    "zusatz": "Die letzten drei hießen Isar 2, Emsland und Neckarwestheim 2."
   },
   {
     "id": "zs-000585",
@@ -1106,7 +1186,8 @@
     "version": 1,
     "quelle": "X (Soziales Netzwerk) (Wikipedia)",
     "ereignis": "Twitter wird in „X“ umbenannt",
-    "jahr": 2023
+    "jahr": 2023,
+    "zusatz": "Damit verschwand auch der kleine blaue Vogel aus dem Logo."
   },
   {
     "id": "zs-000586",
@@ -1119,7 +1200,8 @@
     "version": 1,
     "quelle": "Bayer 04 Leverkusen (Wikipedia)",
     "ereignis": "Bayer Leverkusen wird ungeschlagen Deutscher Meister",
-    "jahr": 2024
+    "jahr": 2024,
+    "zusatz": "Es war der erste Meistertitel in der Geschichte des Vereins."
   },
   {
     "id": "zs-000587",
@@ -1132,7 +1214,8 @@
     "version": 1,
     "quelle": "Olympische Sommerspiele 2024 (Wikipedia)",
     "ereignis": "Paris richtet die Olympischen Sommerspiele aus",
-    "jahr": 2024
+    "jahr": 2024,
+    "zusatz": "Die Eröffnungsfeier fand nicht in einem Stadion statt, sondern auf der Seine."
   },
   {
     "id": "zs-000588",
@@ -1145,7 +1228,8 @@
     "version": 1,
     "quelle": "The Eras Tour (Wikipedia)",
     "ereignis": "Taylor Swift spielt ihre „Eras Tour“ in Deutschland",
-    "jahr": 2024
+    "jahr": 2024,
+    "zusatz": "Sie trat in Gelsenkirchen, Hamburg und München auf."
   },
   {
     "id": "zs-000589",
@@ -1158,7 +1242,8 @@
     "version": 1,
     "quelle": "Dubai-Schokolade (Wikipedia)",
     "ereignis": "Die „Dubai-Schokolade“ mit Pistaziencreme wird zum Hype",
-    "jahr": 2024
+    "jahr": 2024,
+    "zusatz": "Neben Pistaziencreme stecken darin knusprige Teigfäden namens Kadayif."
   },
   {
     "id": "zs-000590",
@@ -1171,7 +1256,8 @@
     "version": 1,
     "quelle": "Vereinte Nationen (Wikipedia)",
     "ereignis": "Die Vereinten Nationen werden gegründet",
-    "jahr": 1945
+    "jahr": 1945,
+    "zusatz": "Unterzeichnet wurde in San Francisco, der Hauptsitz liegt in New York."
   },
   {
     "id": "zs-000591",
@@ -1184,7 +1270,8 @@
     "version": 1,
     "quelle": "Kubakrise (Wikipedia)",
     "ereignis": "Die Kubakrise bringt die Welt an den Rand eines Atomkriegs",
-    "jahr": 1962
+    "jahr": 1962,
+    "zusatz": "Danach richteten die USA und die Sowjetunion einen direkten „heißen Draht“ ein."
   },
   {
     "id": "zs-000592",
@@ -1197,7 +1284,8 @@
     "version": 1,
     "quelle": "Band Aid (Wikipedia)",
     "ereignis": "Band Aid singt „Do They Know It’s Christmas?“",
-    "jahr": 1984
+    "jahr": 1984,
+    "zusatz": "Mit dem Lied sammelten die Musiker Geld gegen die Hungersnot in Äthiopien."
   },
   {
     "id": "zs-000593",
@@ -1210,7 +1298,8 @@
     "version": 1,
     "quelle": "The Final Countdown (Lied) (Wikipedia)",
     "ereignis": "Europe veröffentlichen „The Final Countdown“",
-    "jahr": 1986
+    "jahr": 1986,
+    "zusatz": "Geschrieben hat das Lied Joey Tempest, der Sänger der schwedischen Band."
   },
   {
     "id": "zs-000594",
@@ -1223,7 +1312,8 @@
     "version": 1,
     "quelle": "Stirb langsam (Wikipedia)",
     "ereignis": "„Stirb langsam“ mit Bruce Willis kommt ins Kino",
-    "jahr": 1988
+    "jahr": 1988,
+    "zusatz": "Der Film spielt an Heiligabend in einem Hochhaus in Los Angeles."
   },
   {
     "id": "zs-000595",
@@ -1236,7 +1326,8 @@
     "version": 1,
     "quelle": "Louvre-Pyramide (Wikipedia)",
     "ereignis": "Der Louvre in Paris bekommt seine Glaspyramide",
-    "jahr": 1989
+    "jahr": 1989,
+    "zusatz": "Entworfen hat die Glaspyramide der Architekt Ieoh Ming Pei."
   },
   {
     "id": "zs-000596",
@@ -1249,7 +1340,8 @@
     "version": 1,
     "quelle": "Terminator 2 – Tag der Abrechnung (Wikipedia)",
     "ereignis": "„Terminator 2“ mit Arnold Schwarzenegger kommt ins Kino",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "Anders als im ersten Teil spielt Schwarzenegger hier einen guten Terminator."
   },
   {
     "id": "zs-000597",
@@ -1262,7 +1354,8 @@
     "version": 1,
     "quelle": "I Will Always Love You (Wikipedia)",
     "ereignis": "Whitney Houston singt „I Will Always Love You“",
-    "jahr": 1992
+    "jahr": 1992,
+    "zusatz": "Das Lied stammt ursprünglich von der Country-Sängerin Dolly Parton."
   },
   {
     "id": "zs-000598",
@@ -1275,7 +1368,8 @@
     "version": 1,
     "quelle": "Die Maske (Wikipedia)",
     "ereignis": "„Die Maske“ mit Jim Carrey kommt ins Kino",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "In dem Film spielte Cameron Diaz ihre erste Kinorolle."
   },
   {
     "id": "zs-000599",
@@ -1288,7 +1382,8 @@
     "version": 1,
     "quelle": "Mission: Impossible (Film) (Wikipedia)",
     "ereignis": "Der erste „Mission: Impossible“-Film mit Tom Cruise kommt ins Kino",
-    "jahr": 1996
+    "jahr": 1996,
+    "zusatz": "Der Film beruht auf einer amerikanischen Fernsehserie aus den 1960er-Jahren."
   },
   {
     "id": "zs-000600",
@@ -1301,7 +1396,8 @@
     "version": 1,
     "quelle": "Men in Black (Wikipedia)",
     "ereignis": "„Men in Black“ mit Will Smith kommt ins Kino",
-    "jahr": 1997
+    "jahr": 1997,
+    "zusatz": "Will Smith sang auch den gleichnamigen Titelsong."
   },
   {
     "id": "zs-000601",
@@ -1314,7 +1410,8 @@
     "version": 1,
     "quelle": "Diana, Princess of Wales (Wikipedia)",
     "ereignis": "Prinzessin Diana stirbt bei einem Autounfall in Paris",
-    "jahr": 1997
+    "jahr": 1997,
+    "zusatz": "Bei ihrer Trauerfeier sang Elton John eine neue Fassung von „Candle in the Wind“."
   },
   {
     "id": "zs-000602",
@@ -1327,7 +1424,8 @@
     "version": 1,
     "quelle": "Starbucks (Wikipedia)",
     "ereignis": "Starbucks eröffnet sein erstes Café in Deutschland",
-    "jahr": 2002
+    "jahr": 2002,
+    "zusatz": "Das erste deutsche Café der Kette aus der US-Stadt Seattle stand in Berlin."
   },
   {
     "id": "zs-000603",
@@ -1340,7 +1438,8 @@
     "version": 1,
     "quelle": "Michael Jackson (Wikipedia)",
     "ereignis": "Michael Jackson stirbt in Los Angeles",
-    "jahr": 2009
+    "jahr": 2009,
+    "zusatz": "Sein Album „Thriller“ gilt als eines der meistverkauften Alben aller Zeiten."
   },
   {
     "id": "zs-000604",
@@ -1353,7 +1452,8 @@
     "version": 1,
     "quelle": "Nuklearkatastrophe von Fukushima (Wikipedia)",
     "ereignis": "Ein Erdbeben und ein Tsunami lösen die Atomkatastrophe von Fukushima aus",
-    "jahr": 2011
+    "jahr": 2011,
+    "zusatz": "Nach dem Unglück beschloss Deutschland, schneller aus der Atomkraft auszusteigen."
   },
   {
     "id": "zs-000605",
@@ -1366,7 +1466,8 @@
     "version": 1,
     "quelle": "Olympische Sommerspiele 2012 (Wikipedia)",
     "ereignis": "Bei der Olympia-Eröffnung in London „springt“ die Queen mit James Bond ab",
-    "jahr": 2012
+    "jahr": 2012,
+    "zusatz": "Den Fallschirmsprung über dem Stadion übernahm natürlich ein Stuntman im Kleid der Queen."
   },
   {
     "id": "zs-000606",
@@ -1379,7 +1480,8 @@
     "version": 1,
     "quelle": "Mario Götze (Wikipedia)",
     "ereignis": "Mario Götze schießt Deutschland im Finale zum WM-Titel",
-    "jahr": 2014
+    "jahr": 2014,
+    "zusatz": "Das Siegtor gegen Argentinien fiel erst in der Verlängerung."
   },
   {
     "id": "zs-000607",
@@ -1392,7 +1494,8 @@
     "version": 1,
     "quelle": "The Dress (Wikipedia)",
     "ereignis": "Ein Foto spaltet das Internet: Ist das Kleid blau-schwarz oder weiß-gold?",
-    "jahr": 2015
+    "jahr": 2015,
+    "zusatz": "In Wirklichkeit ist das Kleid blau-schwarz."
   },
   {
     "id": "zs-000608",
@@ -1405,7 +1508,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 2022 (Wikipedia)",
     "ereignis": "In Katar findet die erste Fußball-WM im Winter statt",
-    "jahr": 2022
+    "jahr": 2022,
+    "zusatz": "Das Finale war am 18. Dezember, Argentinien gewann gegen Frankreich im Elfmeterschießen."
   },
   {
     "id": "zs-000609",
@@ -1418,7 +1522,8 @@
     "version": 1,
     "quelle": "Löwin von Kleinmachnow (Wikipedia)",
     "ereignis": "Eine gesuchte „Löwin“ bei Berlin entpuppt sich als Wildschwein",
-    "jahr": 2023
+    "jahr": 2023,
+    "zusatz": "Ein Handyvideo hatte die große Suche in Kleinmachnow ausgelöst."
   },
   {
     "id": "zs-000610",
@@ -1431,7 +1536,8 @@
     "version": 1,
     "quelle": "Basketball-Weltmeisterschaft 2023 (Wikipedia)",
     "ereignis": "Die deutschen Basketballer holen in Manila den WM-Titel",
-    "jahr": 2023
+    "jahr": 2023,
+    "zusatz": "Dennis Schröder wurde zum wertvollsten Spieler des Turniers gewählt."
   },
   {
     "id": "zs-000611",
@@ -1444,7 +1550,8 @@
     "version": 1,
     "quelle": "Sonnensturm im Mai 2024 (Wikipedia)",
     "ereignis": "Der stärkste Sonnensturm seit rund 20 Jahren bringt im Mai Polarlichter bis Süddeutschland",
-    "jahr": 2024
+    "jahr": 2024,
+    "zusatz": "Polarlichter entstehen, wenn Teilchen von der Sonne auf die Lufthülle der Erde treffen."
   },
   {
     "id": "zs-000612",
@@ -1457,7 +1564,8 @@
     "version": 1,
     "quelle": "Das Abendmahl (Leonardo da Vinci) (Wikipedia)",
     "ereignis": "Leonardo da Vinci vollendet „Das Abendmahl“ in Mailand",
-    "jahr": 1498
+    "jahr": 1498,
+    "zusatz": "Leonardo malte das Bild direkt auf die Wand im Speisesaal eines Klosters."
   },
   {
     "id": "zs-000613",
@@ -1471,7 +1579,7 @@
     "quelle": "Hamlet (Wikipedia)",
     "ereignis": "William Shakespeare schreibt „Hamlet“",
     "jahr": 1600,
-    "zusatz": "Jahr ungefähr; das Stück entstand um die Jahrhundertwende."
+    "zusatz": "Aus dem Stück stammt „Sein oder Nichtsein“, das genaue Jahr ist unbekannt."
   },
   {
     "id": "zs-000614",
@@ -1484,7 +1592,8 @@
     "version": 1,
     "quelle": "George Washington (Wikipedia)",
     "ereignis": "George Washington wird der erste Präsident der USA",
-    "jahr": 1789
+    "jahr": 1789,
+    "zusatz": "Die Hauptstadt Washington, die heute seinen Namen trägt, gab es damals noch gar nicht."
   },
   {
     "id": "zs-000615",
@@ -1497,7 +1606,8 @@
     "version": 1,
     "quelle": "Sezessionskrieg (Wikipedia)",
     "ereignis": "In den USA beginnt der Bürgerkrieg zwischen Nord und Süd",
-    "jahr": 1861
+    "jahr": 1861,
+    "zusatz": "Nach dem Sieg des Nordens wurde die Sklaverei in den ganzen USA abgeschafft."
   },
   {
     "id": "zs-000616",
@@ -1510,7 +1620,8 @@
     "version": 1,
     "quelle": "Oktoberrevolution (Wikipedia)",
     "ereignis": "In Russland übernehmen mit der Oktoberrevolution die Bolschewiki die Macht",
-    "jahr": 1917
+    "jahr": 1917,
+    "zusatz": "Nach dem damaligen russischen Kalender war es Oktober, nach unserem schon November."
   },
   {
     "id": "zs-000617",
@@ -1523,7 +1634,8 @@
     "version": 1,
     "quelle": "Steamboat Willie (Wikipedia)",
     "ereignis": "Micky Maus hat in „Steamboat Willie“ ihren ersten großen Auftritt",
-    "jahr": 1928
+    "jahr": 1928,
+    "zusatz": "Seine Stimme bekam Micky Maus anfangs von Walt Disney persönlich."
   },
   {
     "id": "zs-000618",
@@ -1536,7 +1648,8 @@
     "version": 1,
     "quelle": "Angriff auf Pearl Harbor (Wikipedia)",
     "ereignis": "Japan greift den US-Stützpunkt Pearl Harbor an",
-    "jahr": 1941
+    "jahr": 1941,
+    "zusatz": "Gleich am nächsten Tag erklärten die USA Japan den Krieg."
   },
   {
     "id": "zs-000619",
@@ -1563,7 +1676,8 @@
     "version": 1,
     "quelle": "Rock Around the Clock (Wikipedia)",
     "ereignis": "Bill Haley nimmt „Rock Around the Clock“ auf",
-    "jahr": 1954
+    "jahr": 1954,
+    "zusatz": "Berühmt wurde das Lied erst im Jahr darauf durch einen Kinofilm."
   },
   {
     "id": "zs-000621",
@@ -1576,7 +1690,8 @@
     "version": 1,
     "quelle": "Bundeswehr (Wikipedia)",
     "ereignis": "Die Bundeswehr wird gegründet",
-    "jahr": 1955
+    "jahr": 1955,
+    "zusatz": "Die ersten 101 Freiwilligen erhielten am 12. November ihre Ernennungsurkunden."
   },
   {
     "id": "zs-000622",
@@ -1589,7 +1704,8 @@
     "version": 1,
     "quelle": "Bravo (Zeitschrift) (Wikipedia)",
     "ereignis": "Die Jugendzeitschrift „Bravo“ erscheint zum ersten Mal",
-    "jahr": 1956
+    "jahr": 1956,
+    "zusatz": "Auf dem ersten Titelbild war die Schauspielerin Marilyn Monroe zu sehen."
   },
   {
     "id": "zs-000623",
@@ -1602,7 +1718,8 @@
     "version": 1,
     "quelle": "Laika (Wikipedia)",
     "ereignis": "Die Hündin Laika fliegt als erstes Tier in eine Erdumlaufbahn",
-    "jahr": 1957
+    "jahr": 1957,
+    "zusatz": "Laika war vorher eine Straßenhündin in Moskau."
   },
   {
     "id": "zs-000624",
@@ -1615,7 +1732,8 @@
     "version": 1,
     "quelle": "Frühstück bei Tiffany (Film) (Wikipedia)",
     "ereignis": "„Frühstück bei Tiffany“ mit Audrey Hepburn kommt ins Kino",
-    "jahr": 1961
+    "jahr": 1961,
+    "zusatz": "Im Film singt Audrey Hepburn das Lied „Moon River“."
   },
   {
     "id": "zs-000625",
@@ -1628,7 +1746,8 @@
     "version": 1,
     "quelle": "Attentat auf John F. Kennedy (Wikipedia)",
     "ereignis": "John F. Kennedy wird in Dallas erschossen",
-    "jahr": 1963
+    "jahr": 1963,
+    "zusatz": "Kennedy war bei seiner Wahl erst 43 Jahre alt."
   },
   {
     "id": "zs-000626",
@@ -1641,7 +1760,8 @@
     "version": 1,
     "quelle": "Mary Poppins (Film) (Wikipedia)",
     "ereignis": "Disneys „Mary Poppins“ kommt ins Kino",
-    "jahr": 1964
+    "jahr": 1964,
+    "zusatz": "Julie Andrews gewann für die Rolle den Oscar als beste Hauptdarstellerin."
   },
   {
     "id": "zs-000627",
@@ -1654,7 +1774,8 @@
     "version": 1,
     "quelle": "Shinkansen (Wikipedia)",
     "ereignis": "In Japan fährt der erste Shinkansen",
-    "jahr": 1964
+    "jahr": 1964,
+    "zusatz": "Der Schnellzug fuhr wenige Tage vor den Olympischen Spielen in Tokio los."
   },
   {
     "id": "zs-000628",
@@ -1667,7 +1788,8 @@
     "version": 1,
     "quelle": "Sesamstraße (Wikipedia)",
     "ereignis": "Die „Sesamstraße“ läuft zum ersten Mal im US-Fernsehen",
-    "jahr": 1969
+    "jahr": 1969,
+    "zusatz": "In Deutschland läuft die „Sesamstraße“ seit 1973."
   },
   {
     "id": "zs-000629",
@@ -1680,7 +1802,8 @@
     "version": 1,
     "quelle": "Jahrhundertspiel (Wikipedia)",
     "ereignis": "Italien schlägt Deutschland im „Jahrhundertspiel“ der Fußball-WM",
-    "jahr": 1970
+    "jahr": 1970,
+    "zusatz": "Italien gewann das Halbfinale nach Verlängerung mit 4:3."
   },
   {
     "id": "zs-000630",
@@ -1693,7 +1816,8 @@
     "version": 1,
     "quelle": "Vietnamkrieg (Wikipedia)",
     "ereignis": "Mit dem Fall von Saigon endet der Vietnamkrieg",
-    "jahr": 1975
+    "jahr": 1975,
+    "zusatz": "Die Stadt Saigon heißt heute Ho-Chi-Minh-Stadt."
   },
   {
     "id": "zs-000631",
@@ -1706,7 +1830,8 @@
     "version": 1,
     "quelle": "Dancing Queen (Wikipedia)",
     "ereignis": "ABBA veröffentlichen „Dancing Queen“",
-    "jahr": 1976
+    "jahr": 1976,
+    "zusatz": "ABBA sangen das Lied bei einer Gala am Vorabend der Hochzeit des schwedischen Königs."
   },
   {
     "id": "zs-000632",
@@ -1719,7 +1844,8 @@
     "version": 1,
     "quelle": "Stayin’ Alive (Wikipedia)",
     "ereignis": "Die Bee Gees singen „Stayin’ Alive“",
-    "jahr": 1977
+    "jahr": 1977,
+    "zusatz": "Sein Takt passt zur Herzdruckmassage, daher nutzt man es in Erste-Hilfe-Kursen."
   },
   {
     "id": "zs-000633",
@@ -1732,7 +1858,8 @@
     "version": 1,
     "quelle": "Rivers of Babylon (Wikipedia)",
     "ereignis": "Boney M. landen mit „Rivers of Babylon“ einen Hit",
-    "jahr": 1978
+    "jahr": 1978,
+    "zusatz": "Gegründet wurde Boney M. vom deutschen Produzenten Frank Farian."
   },
   {
     "id": "zs-000634",
@@ -1745,7 +1872,8 @@
     "version": 1,
     "quelle": "Another Brick in the Wall (Wikipedia)",
     "ereignis": "Pink Floyd veröffentlichen „Another Brick in the Wall“",
-    "jahr": 1979
+    "jahr": 1979,
+    "zusatz": "Im Lied singt ein Kinderchor einer Londoner Schule mit."
   },
   {
     "id": "zs-000635",
@@ -1758,6 +1886,7 @@
     "version": 1,
     "quelle": "Alien (Film) (Wikipedia)",
     "ereignis": "Der Science-Fiction-Film „Alien“ kommt ins Kino",
-    "jahr": 1979
+    "jahr": 1979,
+    "zusatz": "Der Film machte Sigourney Weaver als Heldin Ripley berühmt."
   }
 ]

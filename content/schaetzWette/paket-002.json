@@ -796,7 +796,8 @@
     "frage": "Wie viele Bahnhöfe und Haltepunkte betreibt die Deutsche Bahn?",
     "antwort": 5400,
     "einheit": "Bahnhöfe",
-    "stand": 2024
+    "stand": 2024,
+    "zusatzfakt": "Am meisten los ist im Hamburger Hauptbahnhof, dem meistgenutzten Bahnhof Deutschlands."
   },
   {
     "id": "sw-000214",
@@ -1374,7 +1375,8 @@
     "frage": "Wie viele Windräder stehen an Land in Deutschland?",
     "antwort": 28700,
     "einheit": "Windräder",
-    "stand": 2024
+    "stand": 2024,
+    "zusatzfakt": "Die meisten Windräder an Land stehen in Niedersachsen."
   },
   {
     "id": "sw-000252",
@@ -1709,7 +1711,8 @@
     "frage": "Wie viele Ehen wurden 2023 in Deutschland geschlossen?",
     "antwort": 361000,
     "einheit": "Ehen",
-    "stand": 2023
+    "stand": 2023,
+    "zusatzfakt": "Bei der ersten Hochzeit sind Männer im Schnitt etwas älter als Frauen."
   },
   {
     "id": "sw-000274",
@@ -1941,7 +1944,8 @@
     "frage": "Nach wie vielen Ehejahren wird eine Ehe in Deutschland im Schnitt geschieden?",
     "antwort": 15,
     "einheit": "Jahre",
-    "stand": 2023
+    "stand": 2023,
+    "zusatzfakt": "Geschieden werden kann in Deutschland in der Regel erst nach einem Trennungsjahr."
   },
   {
     "id": "sw-000289",
@@ -2100,7 +2104,8 @@
     "frage": "Wie viele Euro Diät bekommt ein Bundestagsabgeordneter seit Juli 2025 im Monat?",
     "antwort": 11833,
     "einheit": "Euro",
-    "stand": 2025
+    "stand": 2025,
+    "zusatzfakt": "Die Diät steigt jedes Jahr im Juli ungefähr so stark wie die Löhne in Deutschland."
   },
   {
     "id": "sw-000299",

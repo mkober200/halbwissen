@@ -14,17 +14,20 @@
       {
         "frage": "Wie heißen die Metallstäbchen, die quer über das Griffbrett einer Gitarre laufen?",
         "optionen": ["Bünde", "Stege", "Wirbel", "Sättel"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Jeder Bund verkürzt die schwingende Saite, sodass der Ton um einen Halbton höher wird."
       },
       {
         "frage": "Wie heißt die große Trommel im Schlagzeug, die man mit dem Fuß spielt?",
         "optionen": ["Snare", "Bassdrum", "Hi-Hat", "Standtom"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Bassdrum gibt in vielen Popsongs den tiefen Grundschlag vor."
       },
       {
         "frage": "Wie nennt man das kleine Plättchen, mit dem man Gitarrensaiten anschlägt?",
         "optionen": ["Kapodaster", "Bottleneck", "Plektrum", "Tremolo"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Wort Plektrum kommt aus dem Griechischen und bedeutet etwa „Schlagwerkzeug“."
       }
     ]
   },
@@ -43,12 +46,14 @@
       {
         "frage": "In welchem Land findet das Roskilde Festival statt?",
         "optionen": ["Schweden", "Norwegen", "Niederlande", "Dänemark"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Roskilde Festival wird von einem gemeinnützigen Verein veranstaltet, der seine Überschüsse spendet."
       },
       {
         "frage": "An welcher Rennstrecke findet das Festival Rock am Ring statt?",
         "optionen": ["Nürburgring", "Hockenheimring", "Sachsenring", "Lausitzring"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zeitgleich findet in Nürnberg das Schwesterfestival Rock im Park statt."
       },
       {
         "frage": "In welchem Bundesland liegt Wacken, der Ort des großen Metal-Festivals?",
@@ -58,7 +63,8 @@
           "Mecklenburg-Vorpommern",
           "Brandenburg"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Während des Festivals kommen Zehntausende Fans in das kleine Dorf Wacken."
       }
     ]
   },
@@ -77,17 +83,20 @@
       {
         "frage": "Aus welchem Land stammt der Streamingdienst Spotify?",
         "optionen": ["Norwegen", "Finnland", "Schweden", "USA"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Spotify wurde 2006 in Stockholm gegründet."
       },
       {
         "frage": "Welche Firma brachte 1979 den ersten Walkman auf den Markt?",
         "optionen": ["Panasonic", "Philips", "Grundig", "Sony"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Walkman machte es erstmals beliebt, unterwegs Musik über Kopfhörer zu hören."
       },
       {
         "frage": "Mit welcher Firma zusammen entwickelte Sony die Audio-CD?",
         "optionen": ["Philips", "Toshiba", "Siemens", "Telefunken"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Spieldauer der CD von rund 74 Minuten soll so gewählt worden sein, dass Beethovens Neunte daraufpasst."
       }
     ]
   },
@@ -106,17 +115,20 @@
       {
         "frage": "Welche Sängerin heißt mit bürgerlichem Namen Gabriele Susanne Kerner?",
         "optionen": ["Nicole", "Nena", "Juliane Werding", "Andrea Berg"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nena wurde 1983 mit „99 Luftballons“ auch international bekannt."
       },
       {
         "frage": "Unter welchem Namen wurde Reginald Dwight weltberühmt?",
         "optionen": ["Rod Stewart", "Cliff Richard", "Elton John", "Billy Idol"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Elton John schrieb die meisten seiner Hits zusammen mit dem Texter Bernie Taupin."
       },
       {
         "frage": "Wie heißt Paul David Hewson als Musiker?",
         "optionen": ["Sting", "Slash", "The Edge", "Bono"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bono ist seit Jahrzehnten Sänger der irischen Band U2."
       }
     ]
   },
@@ -135,17 +147,20 @@
       {
         "frage": "Wer sang „Griechischer Wein“?",
         "optionen": ["Udo Jürgens", "Peter Alexander", "Roy Black", "Reinhard Mey"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Udo Jürgens gewann 1966 mit „Merci, Chérie“ für Österreich den Eurovision Song Contest."
       },
       {
         "frage": "Wer sang „I Am from Austria“?",
         "optionen": ["Wolfgang Ambros", "Rainhard Fendrich", "Georg Danzer", "Falco"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„I Am from Austria“ gilt in Österreich als heimliche Nationalhymne."
       },
       {
         "frage": "Wer gewann 2014 für Österreich den Eurovision Song Contest?",
         "optionen": ["Cesár Sampson", "Nathan Trent", "Conchita Wurst", "Zoë"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Conchita Wurst gewann in Kopenhagen mit dem Lied „Rise Like a Phoenix“."
       }
     ]
   },
@@ -169,17 +184,20 @@
           "Im Freien gesungen",
           "Sehr schnell gesungen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„A cappella“ ist Italienisch und heißt „wie in der Kapelle“, also wie im Kirchenchor."
       },
       {
         "frage": "Wie heißt der Teil eines Popsongs, der sich wiederholt und den man am leichtesten mitsingt?",
         "optionen": ["Strophe", "Refrain", "Bridge", "Intro"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Teile zwischen den Refrains nennt man Strophen."
       },
       {
         "frage": "Was gibt ein Metronom an?",
         "optionen": ["Die Tonhöhe", "Die Lautstärke", "Das Tempo", "Die Tonart"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Tempo wird beim Metronom in Schlägen pro Minute eingestellt."
       }
     ]
   },
@@ -198,17 +216,20 @@
       {
         "frage": "Aus welchem Land stammt die Balalaika mit ihrem dreieckigen Korpus?",
         "optionen": ["Polen", "Ungarn", "Griechenland", "Russland"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Balalaika hat meist nur drei Saiten."
       },
       {
         "frage": "Welches Instrument stammt von den Aborigines in Australien?",
         "optionen": ["Didgeridoo", "Ukulele", "Panflöte", "Marimba"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein Didgeridoo besteht traditionell aus einem Ast, den Termiten von innen ausgehöhlt haben."
       },
       {
         "frage": "Aus welchem Land stammt die Sitar, die durch die Beatles im Westen bekannt wurde?",
         "optionen": ["China", "Indien", "Iran", "Türkei"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf einer Beatles-Platte erklang die Sitar von George Harrison erstmals in „Norwegian Wood“."
       }
     ]
   },
@@ -227,17 +248,20 @@
       {
         "frage": "Aus welchem Land stammt der Samba?",
         "optionen": ["Kuba", "Argentinien", "Brasilien", "Mexiko"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Karneval in Rio de Janeiro ziehen große Sambaschulen durch das Sambódromo."
       },
       {
         "frage": "In welchem Takt tanzt man Walzer?",
         "optionen": ["Zweivierteltakt", "Sechsachteltakt", "Viervierteltakt", "Dreivierteltakt"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Beim Wiener Walzer dreht sich das Paar besonders schnell."
       },
       {
         "frage": "Aus welcher spanischen Region stammt der Flamenco?",
         "optionen": ["Andalusien", "Katalonien", "Galicien", "Baskenland"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zum Flamenco gehören Gesang, Gitarre, Tanz und rhythmisches Händeklatschen."
       }
     ]
   },
@@ -261,17 +285,20 @@
           "„Sweet Caroline“",
           "„Hey Jude“"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Lied stammt aus dem Musical „Carousel“ und wurde durch Gerry and the Pacemakers in Liverpool berühmt."
       },
       {
         "frage": "Von welcher Band stammt „Seven Nation Army“, dessen Riff in Stadien gesungen wird?",
         "optionen": ["The Strokes", "The Killers", "The White Stripes", "Arctic Monkeys"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jack White spielte das berühmte Riff auf einer Gitarre, die er mit einem Effektgerät wie einen Bass klingen ließ."
       },
       {
         "frage": "Mit welchem Lied lieferte Herbert Grönemeyer die offizielle Hymne der WM 2006?",
         "optionen": ["„Mensch“", "„Der Weg“", "„Männer“", "„Zeit, dass sich was dreht“"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Grönemeyer nahm das Lied zusammen mit dem Duo Amadou & Mariam aus Mali auf."
       }
     ]
   },
@@ -290,17 +317,20 @@
       {
         "frage": "Wer sang 1965 „Marmor, Stein und Eisen bricht“?",
         "optionen": ["Drafi Deutscher", "Roy Black", "Rex Gildo", "Heino"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bekannt ist vor allem der Refrain „Weine nicht, wenn der Regen fällt, dam dam, dam dam“."
       },
       {
         "frage": "Wer sang „Er gehört zu mir“?",
         "optionen": ["Mary Roos", "Marianne Rosenberg", "Katja Ebstein", "Vicky Leandros"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Er gehört zu mir“ erschien 1975 und wird bis heute auf vielen Feiern mitgesungen."
       },
       {
         "frage": "Wer hatte 1980 mit „Santa Maria“ einen großen Hit?",
         "optionen": ["Howard Carpendale", "Jürgen Drews", "Roland Kaiser", "Bernhard Brink"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Roland Kaiser heißt mit bürgerlichem Namen Ronald Keiler."
       }
     ]
   },
@@ -319,17 +349,20 @@
       {
         "frage": "Wer wurde als „Queen of Disco“ bekannt?",
         "optionen": ["Cher", "Diana Ross", "Tina Turner", "Donna Summer"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Donna Summer nahm ihren Hit „I Feel Love“ in München mit dem Produzenten Giorgio Moroder auf."
       },
       {
         "frage": "Welche Gruppe des Produzenten Frank Farian sang „Daddy Cool“ und „Rivers of Babylon“?",
         "optionen": ["Boney M.", "Dschinghis Khan", "Arabesque", "Silver Convention"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei „Daddy Cool“ sang Frank Farian die tiefe Männerstimme im Studio selbst."
       },
       {
         "frage": "Wer sang „I Will Survive“?",
         "optionen": ["Donna Summer", "Gloria Gaynor", "Grace Jones", "Chaka Khan"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„I Will Survive“ war ursprünglich nur als B-Seite einer Single gedacht."
       }
     ]
   },
@@ -348,17 +381,20 @@
       {
         "frage": "Welche Band sang 2004 „Perfekte Welle“?",
         "optionen": ["Silbermond", "Wir sind Helden", "Juli", "Revolverheld"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Band Juli stammt aus Gießen in Hessen."
       },
       {
         "frage": "Aus welcher Stadt stammt die Band Silbermond?",
         "optionen": ["Dresden", "Leipzig", "Chemnitz", "Bautzen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Silbermond singt auf Deutsch und hatte mit „Symphonie“ einen ihrer größten Hits."
       },
       {
         "frage": "Wie heißt die Sängerin der Band Wir sind Helden?",
         "optionen": ["Judith Holofernes", "Stefanie Kloß", "Eva Briegel", "Jeanette Biedermann"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Judith Holofernes ist ein Künstlername, der auf die biblische Geschichte von Judith und Holofernes anspielt."
       }
     ]
   },
@@ -406,17 +442,20 @@
       {
         "frage": "In welcher Stadt spielt Bizets Oper „Carmen“?",
         "optionen": ["Sevilla", "Madrid", "Barcelona", "Valencia"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Carmen arbeitet in Sevilla in einer Tabakfabrik."
       },
       {
         "frage": "Wer komponierte „Madama Butterfly“?",
         "optionen": ["Giuseppe Verdi", "Giacomo Puccini", "Gaetano Donizetti", "Gioachino Rossini"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Madama Butterfly“ spielt in der japanischen Hafenstadt Nagasaki."
       },
       {
         "frage": "Wer bildete mit Luciano Pavarotti und Plácido Domingo die „Drei Tenöre“?",
         "optionen": ["Andrea Bocelli", "Rolando Villazón", "José Carreras", "Jonas Kaufmann"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Drei Tenöre traten zum ersten Mal 1990 zur Fußball-WM in Rom gemeinsam auf."
       }
     ]
   },

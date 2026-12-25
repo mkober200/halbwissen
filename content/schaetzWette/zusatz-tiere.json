@@ -714,7 +714,7 @@
     "frage": "Wie viele Zentimeter lang kann der Stoßzahn eines männlichen Narwals werden?",
     "antwort": 300,
     "einheit": "Zentimeter",
-    "zusatzfakt": "Der Stoßzahn ist ein Eckzahn, der spiralförmig aus dem Oberkiefer durch die Oberlippe wächst. Er steckt voller Nerven und dient wohl auch als Sinnesorgan."
+    "zusatzfakt": "Der Stoßzahn ist ein Eckzahn, der spiralförmig durch die Oberlippe wächst und voller Nerven steckt."
   },
   {
     "id": "sw-917023",
@@ -865,7 +865,7 @@
     "frage": "Um wie viele Millimeter wird der Atlantik jedes Jahr ungefähr breiter?",
     "antwort": 25,
     "einheit": "Millimeter",
-    "zusatzfakt": "Am Mittelatlantischen Rücken quillt neues Gestein empor und schiebt Amerika und Europa auseinander, etwa so schnell, wie Fingernägel wachsen."
+    "zusatzfakt": "Amerika und Europa entfernen sich damit etwa so schnell voneinander, wie Fingernägel wachsen."
   },
   {
     "id": "sw-917033",
@@ -895,7 +895,7 @@
     "frage": "Wie viele Kilometer pro Stunde schnell flog ein Mauersegler beim schnellsten gemessenen Flug ohne Sturzflug?",
     "antwort": 112,
     "einheit": "km/h",
-    "zusatzfakt": "Schwedische Forscher maßen das mit Hochgeschwindigkeitskameras bei Balzflügen. Im Sturzflug sind andere Vögel wie der Wanderfalke noch viel schneller."
+    "zusatzfakt": "Gemessen wurde das bei Balzflügen, im Sturzflug ist etwa der Wanderfalke noch viel schneller."
   },
   {
     "id": "sw-917035",

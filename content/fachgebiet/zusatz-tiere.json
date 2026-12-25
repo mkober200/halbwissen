@@ -14,17 +14,20 @@
       {
         "frage": "Welcher heimische Baum hat eine weiße Rinde mit schwarzen Stellen?",
         "optionen": ["Birke", "Buche", "Esche", "Erle"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Birken gehören zu den ersten Bäumen, die auf freien Flächen wachsen."
       },
       {
         "frage": "Aus den Blüten welches Baumes kocht man einen bekannten Tee gegen Erkältungen?",
         "optionen": ["Eiche", "Ahorn", "Linde", "Pappel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Lindenblüten duften im Sommer süß und locken viele Bienen an."
       },
       {
         "frage": "Welcher Baum trägt glänzend braune Früchte in stacheligen Schalen, mit denen Kinder im Herbst basteln?",
         "optionen": ["Walnuss", "Eiche", "Buche", "Rosskastanie"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Rosskastanien sind für Menschen nicht essbar, anders als Esskastanien."
       }
     ]
   },
@@ -43,17 +46,20 @@
       {
         "frage": "Welcher Lostag am 27. Juni soll laut Bauernregel das Wetter der nächsten sieben Wochen bestimmen?",
         "optionen": ["Johannistag", "Siebenschläfertag", "Laurentiustag", "Peter und Paul"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name erinnert an die Legende von sieben jungen Männern, die jahrhundertelang in einer Höhle geschlafen haben sollen."
       },
       {
         "frage": "Vor welchen Tagen Mitte Mai warnen Gärtner, weil bis dahin noch Nachtfrost droht?",
         "optionen": ["Schafskälte", "Hundstage", "Altweibersommer", "Eisheiligen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Erst nach der „Kalten Sophie“ am 15. Mai sollen empfindliche Pflanzen wie Tomaten ins Freie."
       },
       {
         "frage": "Nach welchem Stern sind die Hundstage im Hochsommer benannt?",
         "optionen": ["Sirius", "Polarstern", "Wega", "Beteigeuze"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Sirius gehört zum Sternbild Großer Hund und ist der hellste Stern am Nachthimmel."
       }
     ]
   },
@@ -77,12 +83,14 @@
           "Elektrisch geladene Teilchen von der Sonne",
           "Blitze hoch über den Wolken"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Teilchen bringen Sauerstoff und Stickstoff in der Luft zum Leuchten, meist grün, manchmal rot."
       },
       {
         "frage": "Wie heißt eine Luftspiegelung, bei der man über heißem Boden scheinbar Wasser oder ferne Orte sieht?",
         "optionen": ["Elmsfeuer", "Fata Morgana", "Abendrot", "Glorie"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name Fata Morgana geht auf die Fee Morgana aus der Artussage zurück."
       },
       {
         "frage": "Was ist ein Halo am Himmel?",
@@ -92,7 +100,8 @@
           "Ein Leuchtstreifen hinter einem Flugzeug",
           "Ein Lichtring um Sonne oder Mond durch Eiskristalle"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Am häufigsten sieht man einen Ring mit 22 Grad Abstand um die Sonne."
       }
     ]
   },
@@ -179,17 +188,20 @@
       {
         "frage": "Wie heißt ein junges Wildschwein?",
         "optionen": ["Frischling", "Kitz", "Jährling", "Welpe"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Frischlinge haben ein Fell mit hellen Längsstreifen, das sie im Wald gut tarnt."
       },
       {
         "frage": "Wie nennt man das Junge eines Rehs?",
         "optionen": ["Fohlen", "Kitz", "Ferkel", "Lamm"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Rehkitze liegen oft allein im Gras, die Mutter ist aber meist in der Nähe."
       },
       {
         "frage": "Wie heißt das Junge eines Rothirschs?",
         "optionen": ["Fohlen", "Frischling", "Kalb", "Zicklein"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Weibchen des Rothirschs nennt man Hirschkuh oder Alttier."
       }
     ]
   },
@@ -208,17 +220,20 @@
       {
         "frage": "Welcher Gartenvogel hat eine orangerote Kehle und Brust?",
         "optionen": ["Buchfink", "Kohlmeise", "Zaunkönig", "Rotkehlchen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Rotkehlchen singen auch im Winter, oft sogar schon vor Sonnenaufgang."
       },
       {
         "frage": "Welcher Vogel ist als Männchen ganz schwarz und hat einen gelben Schnabel?",
         "optionen": ["Amsel", "Elster", "Dohle", "Rabenkrähe"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Amselweibchen sind nicht schwarz, sondern dunkelbraun."
       },
       {
         "frage": "Welcher Gartenvogel hat einen schwarzen Kopf, weiße Wangen und einen schwarzen Längsstreifen auf dem gelben Bauch?",
         "optionen": ["Blaumeise", "Kohlmeise", "Sumpfmeise", "Haubenmeise"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Kohlmeise ist die größte Meise Europas."
       }
     ]
   },
@@ -247,12 +262,14 @@
           "Milchgebende Wollhenne",
           "Eierlegende Wollmilchsau"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gemeint ist ein Tier, das Eier, Wolle, Milch und Fleisch zugleich liefern würde."
       },
       {
         "frage": "Wer einen dummen Fehler macht, hat einen … geschossen?",
         "optionen": ["Bock", "Hasen", "Vogel", "Fuchs"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Redewendung soll von Schützenfesten stammen, bei denen der schlechteste Schütze einen Bock bekam."
       }
     ]
   },
@@ -271,17 +288,20 @@
       {
         "frage": "Welche weiße Blume blüht oft schon im Februar, manchmal mitten im Schnee?",
         "optionen": ["Margerite", "Schneeglöckchen", "Gänseblümchen", "Maiglöckchen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Schneeglöckchen sind in der Natur geschützt und dürfen dort nicht ausgegraben werden."
       },
       {
         "frage": "Welches Kraut riecht nach Knoblauch und wächst im Frühling in feuchten Laubwäldern?",
         "optionen": ["Schnittlauch", "Petersilie", "Bärlauch", "Liebstöckel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bären sollen nach dem Winterschlaf gern Bärlauch fressen, daher der Name."
       },
       {
         "frage": "Mit welcher giftigen Pflanze wird Bärlauch beim Sammeln am häufigsten verwechselt?",
         "optionen": ["Löwenzahn", "Brennnessel", "Sauerampfer", "Maiglöckchen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Vorsicht: Der Knoblauchgeruch bleibt an den Fingern und ist deshalb kein sicherer Test."
       }
     ]
   },
@@ -300,17 +320,20 @@
       {
         "frage": "Wie heißt die männliche Ente?",
         "optionen": ["Erpel", "Ganter", "Kater", "Hahn"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Erpel sind oft auffälliger gefärbt als die Weibchen, bei Stockenten etwa mit grünem Kopf."
       },
       {
         "frage": "Wie heißt das Weibchen des Rehs?",
         "optionen": ["Bache", "Ricke", "Fähe", "Zibbe"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das männliche Reh heißt Bock, das Junge heißt Kitz."
       },
       {
         "frage": "Wie heißt das Männchen der Gans?",
         "optionen": ["Erpel", "Rammler", "Ganter", "Keiler"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Junge der Gans nennt man Gössel."
       }
     ]
   },
@@ -329,17 +352,20 @@
       {
         "frage": "Wie heißt der schlaue Fuchs in der alten Tierdichtung, die Goethe neu erzählt hat?",
         "optionen": ["Isegrim", "Braun", "Lampe", "Reineke"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Goethe veröffentlichte sein Versepos „Reineke Fuchs“ im Jahr 1794."
       },
       {
         "frage": "Welchen Namen trägt der Wolf in Fabeln?",
         "optionen": ["Isegrim", "Adebar", "Hinze", "Grimbart"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auch einen mürrischen Menschen nennt man manchmal einen Isegrim."
       },
       {
         "frage": "Welches Tier heißt in Fabeln „Meister Lampe“?",
         "optionen": ["Der Dachs", "Der Hase", "Der Kater", "Der Rabe"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Lampe“ ist eine alte Kurzform des Namens Lamprecht."
       }
     ]
   },
@@ -358,17 +384,20 @@
       {
         "frage": "Welche ist die größte Hirschart der Welt?",
         "optionen": ["Rothirsch", "Wapiti", "Elch", "Rentier"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Elche können hervorragend schwimmen und tauchen sogar nach Wasserpflanzen."
       },
       {
         "frage": "Bei welcher Hirschart tragen auch die Weibchen ein Geweih?",
         "optionen": ["Damhirsch", "Sikahirsch", "Reh", "Rentier"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weibliche Rentiere behalten ihr Geweih meist bis ins Frühjahr, die Männchen werfen es früher ab."
       },
       {
         "frage": "Wie nennt man den lauten Ruf des Rothirschs in der Brunftzeit?",
         "optionen": ["Röhren", "Blöken", "Schrecken", "Fiepen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit dem Röhren beeindruckt der Rothirsch die Weibchen und warnt Rivalen."
       }
     ]
   },
@@ -416,12 +445,14 @@
       {
         "frage": "Wie heißt der Gesteinsschutt, den ein Gletscher vor sich herschiebt und an seinen Rändern ablagert?",
         "optionen": ["Moräne", "Geröllhalde", "Kar", "Toteis"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Moränen der Eiszeit haben die hügelige Landschaft des Alpenvorlands geprägt."
       },
       {
         "frage": "Wie heißt die riesige, dauerhafte Eisdecke, die Grönland fast vollständig bedeckt?",
         "optionen": ["Packeis", "Eisschild", "Schelfeis", "Permafrost"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Außer Grönland trägt heute nur noch die Antarktis einen Eisschild."
       },
       {
         "frage": "Welcher Teil eines Eisbergs ragt ungefähr aus dem Wasser?",
@@ -431,7 +462,8 @@
           "Etwa ein Zehntel",
           "Etwa ein Hundertstel"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Weil der größte Teil unsichtbar bleibt, spricht man von der „Spitze des Eisbergs“."
       }
     ]
   },

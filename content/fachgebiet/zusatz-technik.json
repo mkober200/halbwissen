@@ -14,17 +14,20 @@
       {
         "frage": "Welche Firma stellt die Smartphones der Reihe „Galaxy“ her?",
         "optionen": ["Samsung", "Huawei", "Sony", "Xiaomi"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Samsung kommt aus Südkorea, der Name bedeutet „drei Sterne“."
       },
       {
         "frage": "Wie heißt das Betriebssystem von Google, das auf den meisten Smartphones der Welt läuft?",
         "optionen": ["iOS", "Android", "Symbian", "HarmonyOS"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Android-Versionen trugen früher Namen von Süßigkeiten, etwa „Cupcake“ oder „KitKat“."
       },
       {
         "frage": "Welche Funktechnik nutzt das Handy, wenn man an der Kasse kontaktlos damit bezahlt?",
         "optionen": ["Bluetooth", "WLAN", "NFC", "LTE"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "NFC steht für „Near Field Communication“ und funktioniert nur über wenige Zentimeter."
       }
     ]
   },
@@ -48,17 +51,20 @@
           "Leave our lobby",
           "Laughing out loud"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Niederländischen bedeutet das Wort „lol“ übrigens ganz einfach „Spaß“."
       },
       {
         "frage": "Wie nennt man jemanden, der in Foren und Kommentaren absichtlich provoziert, um Streit auszulösen?",
         "optionen": ["Troll", "Bot", "Lurker", "Noob"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein bekannter Rat im Netz lautet, Trolle nicht zu füttern, also nicht auf sie zu antworten."
       },
       {
         "frage": "Wie nennt man ein lustiges Bild oder Video, das im Netz tausendfach abgewandelt und geteilt wird?",
         "optionen": ["Hashtag", "Meme", "Thread", "Story"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Wort Meme prägte der Biologe Richard Dawkins schon 1976 in einem Buch."
       }
     ]
   },
@@ -77,7 +83,8 @@
       {
         "frage": "Wie heißt die sparsamste Klasse auf dem neuen EU-Energielabel für Kühlschränke?",
         "optionen": ["A+++", "A++", "A", "A+"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim neuen Label gibt es kein „A+++“ mehr, die Skala reicht wieder von A bis G."
       },
       {
         "frage": "Wie erhitzt ein Induktionskochfeld den Topf?",
@@ -87,7 +94,8 @@
           "Mit einer Heizspirale unter dem Glas",
           "Mit einem wechselnden Magnetfeld"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei Induktion wird der Topfboden selbst heiß, deshalb braucht man magnetisches Kochgeschirr."
       },
       {
         "frage": "Was transportiert im Kühlschrank die Wärme aus dem Innenraum nach draußen?",
@@ -97,7 +105,8 @@
           "Ein Wassertank mit Salz",
           "Ein kalter Metallblock"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Wärme aus dem Innenraum landet in der Küche, darum ist die Rückseite eines Kühlschranks oft warm."
       }
     ]
   },
@@ -116,17 +125,20 @@
       {
         "frage": "Wie heißt das Raumfahrtunternehmen von Elon Musk?",
         "optionen": ["Blue Origin", "SpaceX", "Rocket Lab", "Virgin Galactic"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "SpaceX lässt die erste Stufe seiner Falcon-9-Raketen landen und benutzt sie mehrfach."
       },
       {
         "frage": "Wie heißt das NASA-Programm, mit dem wieder Menschen auf dem Mond landen sollen?",
         "optionen": ["Gemini", "Mercury", "Artemis", "Apollo"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Artemis ist im Mythos die Zwillingsschwester von Apollo, nach dem das frühere Mondprogramm hieß."
       },
       {
         "frage": "Wie heißt die große europäische Trägerrakete, die 2024 zum ersten Mal vom Weltraumbahnhof Kourou startete?",
         "optionen": ["Vega", "Sojus", "Falcon 9", "Ariane 6"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kourou liegt in Französisch-Guayana nahe am Äquator, was Raketenstarts erleichtert."
       }
     ]
   },
@@ -150,17 +162,20 @@
           "Global Processing Tool",
           "Guided Prediction Training"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Transformer“ heißt eine Bauart künstlicher neuronaler Netze, die Forscher von Google 2017 vorstellten."
       },
       {
         "frage": "Wie heißt der Test, bei dem ein Mensch per Text herausfinden soll, ob er mit einem Menschen oder einer Maschine schreibt?",
         "optionen": ["Lovelace-Test", "Turing-Test", "Asimov-Test", "Neumann-Test"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Alan Turing schlug den Test 1950 vor und nannte ihn „Imitationsspiel“."
       },
       {
         "frage": "Welches Programm von DeepMind besiegte 2016 den Go-Spitzenspieler Lee Sedol?",
         "optionen": ["Deep Blue", "Watson", "AlphaGo", "Stockfish"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "AlphaGo gewann das Duell in Seoul mit 4:1."
       }
     ]
   },
@@ -179,17 +194,20 @@
       {
         "frage": "Was macht die Tastenkombination Strg + C?",
         "optionen": ["Kopieren", "Ausschneiden", "Einfügen", "Speichern"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit Strg + V fügt man das Kopierte an anderer Stelle wieder ein."
       },
       {
         "frage": "Mit welcher Tastenkombination macht man den letzten Schritt meist rückgängig?",
         "optionen": ["Strg + Y", "Strg + Z", "Strg + R", "Strg + U"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Mit Strg + Y lässt sich der rückgängig gemachte Schritt oft wiederherstellen."
       },
       {
         "frage": "Wie heißt die Taste, mit der man dauerhaft in Großbuchstaben schreibt?",
         "optionen": ["Umschalttaste", "Tabulatortaste", "Feststelltaste", "Alt-Taste"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf Englisch heißt die Feststelltaste „Caps Lock“."
       }
     ]
   },
@@ -208,17 +226,20 @@
       {
         "frage": "Welche Firma stellt die Spielkonsole Xbox her?",
         "optionen": ["Sony", "Nintendo", "Sega", "Microsoft"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die erste Xbox kam 2001 in den USA auf den Markt."
       },
       {
         "frage": "Wie heißt der blaue Igel aus den Videospielen von Sega?",
         "optionen": ["Sonic", "Knuckles", "Spyro", "Crash"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Sonic ist für seine enorme Geschwindigkeit bekannt, „sonic“ heißt auf Englisch „Schall-“."
       },
       {
         "frage": "Wie heißt die Nintendo-Konsole von 2017, mit der man am Fernseher und unterwegs spielen kann?",
         "optionen": ["Wii U", "Switch", "GameCube", "Nintendo DS"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die beiden kleinen Controller der Switch heißen Joy-Con und lassen sich abnehmen."
       }
     ]
   },
@@ -237,17 +258,20 @@
       {
         "frage": "Wie heißt der kleine Müllroboter im Pixar-Film von 2008?",
         "optionen": ["EVE", "Baymax", "WALL·E", "Johnny 5"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "WALL·E steht für „Waste Allocation Load Lifter Earth-Class“."
       },
       {
         "frage": "In welcher Filmreihe werden aus Autos und Lastwagen riesige Roboter?",
         "optionen": ["Pacific Rim", "Real Steel", "Robots", "Transformers"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Transformers waren zuerst Spielzeugfiguren, bevor sie Trickfilm- und Kinohelden wurden."
       },
       {
         "frage": "Wie heißt der goldene, sehr förmliche Protokolldroide aus „Star Wars“?",
         "optionen": ["C-3PO", "R2-D2", "BB-8", "K-2SO"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "C-3PO beherrscht nach eigener Aussage über sechs Millionen Kommunikationsformen."
       }
     ]
   },
@@ -271,7 +295,8 @@
           "Public Document Form",
           "Personal Digital File"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das PDF-Format wurde von der Firma Adobe entwickelt."
       },
       {
         "frage": "Wofür steht die Abkürzung LED?",
@@ -281,7 +306,8 @@
           "Light-Emitting Diode",
           "Light Electric Dimmer"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Für die Erfindung der blauen LED gab es 2014 den Nobelpreis für Physik."
       },
       {
         "frage": "Wofür steht HTML, die Sprache, in der Webseiten geschrieben sind?",
@@ -291,7 +317,8 @@
           "Hyperlink Text Media Logic",
           "Hypertext Markup Language"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "HTML erfand Tim Berners-Lee am Forschungszentrum CERN bei Genf."
       }
     ]
   },
@@ -310,17 +337,20 @@
       {
         "frage": "Wie heißt das Satellitennavigationssystem der Europäischen Union?",
         "optionen": ["Galileo", "Copernicus", "Kepler", "Ariane"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Anders als das amerikanische GPS wird Galileo von zivilen Stellen betrieben, nicht vom Militär."
       },
       {
         "frage": "Wie heißt das russische Satellitennavigationssystem?",
         "optionen": ["SPUTNIK", "GLONASS", "MIR-NAV", "SOJUS"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "GLONASS wurde schon zu Zeiten der Sowjetunion aufgebaut."
       },
       {
         "frage": "Welches Land betreibt das Satellitennavigationssystem BeiDou?",
         "optionen": ["Japan", "Indien", "China", "Südkorea"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„BeiDou“ ist der chinesische Name für die Sterngruppe, die wir Großer Wagen nennen."
       }
     ]
   },
@@ -339,17 +369,20 @@
       {
         "frage": "Wie nennt man es, wenn ein Elektroauto beim Bremsen Strom zurückgewinnt?",
         "optionen": ["Induktion", "Kompression", "Konvektion", "Rekuperation"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dank Rekuperation kann man oft fast ohne Bremspedal fahren, das nennt man „One-Pedal-Driving“."
       },
       {
         "frage": "Welcher Stecker ist in Europa an öffentlichen Ladesäulen für Wechselstrom Standard?",
         "optionen": ["Typ 2", "Typ 1", "Schuko", "CHAdeMO"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Typ-2-Stecker wurde von der deutschen Firma Mennekes entwickelt."
       },
       {
         "frage": "In welcher Einheit gibt man an, wie viel Energie in den Akku eines Elektroautos passt?",
         "optionen": ["Kilowatt", "Kilowattstunden", "Volt", "Ampere"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Eine Kilowattstunde ist die Energie, die ein Gerät mit 1.000 Watt in einer Stunde verbraucht."
       }
     ]
   },
@@ -368,12 +401,14 @@
       {
         "frage": "Wie nennt man gefälschte Mails, mit denen Betrüger Passwörter oder Kontodaten abgreifen wollen?",
         "optionen": ["Sniffing", "Trolling", "Phishing", "Spamming"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Phishing“ ist an das englische „fishing“ angelehnt, also das Angeln nach Daten."
       },
       {
         "frage": "Wie heißt Schadsoftware, die Daten verschlüsselt und für die Freigabe Lösegeld verlangt?",
         "optionen": ["Spyware", "Adware", "Firmware", "Ransomware"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Ransom“ ist das englische Wort für Lösegeld."
       },
       {
         "frage": "Was bedeutet Zwei-Faktor-Authentisierung?",
@@ -383,7 +418,8 @@
           "Zwei Personen müssen die Anmeldung erlauben",
           "Man muss das Passwort zweimal eintippen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Typische zweite Nachweise sind ein Code aufs Handy oder ein Fingerabdruck."
       }
     ]
   },
@@ -460,17 +496,20 @@
       {
         "frage": "Wie heißen Datenspeicher ohne bewegliche Teile, die in Laptops die Festplatte abgelöst haben?",
         "optionen": ["HDD", "RAM", "DVD", "SSD"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "SSD steht für „Solid State Drive“, also ein Laufwerk ohne mechanische Teile."
       },
       {
         "frage": "Wofür steht SD bei der Speicherkarte, die in vielen Kameras steckt?",
         "optionen": ["Secure Digital", "Small Disk", "Super Data", "Storage Device"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das „Secure“ bezog sich auf einen Kopierschutz, der in die Karten eingebaut war."
       },
       {
         "frage": "Welche Firma brachte 1963 die Musikkassette heraus?",
         "optionen": ["Sony", "Philips", "Grundig", "BASF"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Philips gab das Format der Kassette für andere Hersteller frei, so setzte sie sich weltweit durch."
       }
     ]
   }

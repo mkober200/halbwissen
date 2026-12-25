@@ -77,17 +77,20 @@
       {
         "frage": "Welcher Staatsmann prägte im 5. Jahrhundert v. Chr. das „Goldene Zeitalter“ Athens?",
         "optionen": ["Solon", "Kleisthenes", "Perikles", "Themistokles"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Unter Perikles wurde auf der Akropolis der Parthenon gebaut."
       },
       {
         "frage": "Wer war der Lehrer Alexanders des Großen?",
         "optionen": ["Aristoteles", "Platon", "Sokrates", "Diogenes"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Aristoteles war selbst Schüler von Platon, der wiederum bei Sokrates gelernt hatte."
       },
       {
         "frage": "In welcher Stadt starb Alexander der Große?",
         "optionen": ["Persepolis", "Alexandria", "Susa", "Babylon"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Alexander starb 323 v. Chr. mit nur 32 Jahren, und die Ursache ist bis heute umstritten."
       }
     ]
   },
@@ -145,7 +148,8 @@
       {
         "frage": "Wer stellte 1869 ein Periodensystem auf und sagte damit noch unbekannte Elemente voraus?",
         "optionen": ["John Dalton", "Antoine Lavoisier", "Dmitri Mendelejew", "Robert Bunsen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Mendelejew ließ in seiner Tabelle Lücken für Elemente wie Gallium und Germanium, die erst später entdeckt wurden."
       },
       {
         "frage": "Nach welchen beiden Deutschen ist das Verfahren benannt, mit dem man Ammoniak für Kunstdünger herstellt?",
@@ -155,12 +159,14 @@
           "Bergius und Pier",
           "Fischer und Tropsch"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Fritz Haber und Carl Bosch erhielten für ihre Arbeiten beide einen Nobelpreis für Chemie."
       },
       {
         "frage": "Welcher Franzose gilt als Vater der modernen Chemie und zeigte, dass bei Verbrennung Sauerstoff verbraucht wird?",
         "optionen": ["Louis Pasteur", "Joseph Gay-Lussac", "Pierre Curie", "Antoine Lavoisier"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Lavoisier wurde während der Französischen Revolution hingerichtet, weil er als Steuerpächter gearbeitet hatte."
       }
     ]
   },
@@ -281,17 +287,20 @@
       {
         "frage": "Welcher Physiker legte 1900 mit seinem Wirkungsquantum den Grundstein der Quantentheorie?",
         "optionen": ["Werner Heisenberg", "Max Born", "Erwin Schrödinger", "Max Planck"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nach Max Planck ist heute die Max-Planck-Gesellschaft benannt, die viele Forschungsinstitute betreibt."
       },
       {
         "frage": "Wie heißt das Prinzip, nach dem man Ort und Impuls eines Teilchens nie zugleich genau kennen kann?",
         "optionen": ["Ausschlussprinzip", "Komplementarität", "Unschärferelation", "Superposition"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Werner Heisenberg formulierte die Unschärferelation 1927 mit nur 25 Jahren."
       },
       {
         "frage": "Nach welcher Stadt ist die bekannteste Deutung der Quantenmechanik benannt?",
         "optionen": ["Kopenhagen", "Göttingen", "München", "Zürich"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Kopenhagener Deutung geht vor allem auf Niels Bohr zurück, der in Kopenhagen ein berühmtes Institut leitete."
       }
     ]
   },
@@ -373,17 +382,20 @@
       {
         "frage": "Welches Säugetier hat bei den Männchen einen Giftsporn an den Hinterbeinen?",
         "optionen": ["Erdferkel", "Gürteltier", "Schnabeltier", "Faultier"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Schnabeltier legt außerdem Eier, obwohl es ein Säugetier ist."
       },
       {
         "frage": "Welche Qualle vor Australien gilt als eines der giftigsten Tiere der Welt?",
         "optionen": ["Portugiesische Galeere", "Seewespe", "Feuerqualle", "Kompassqualle"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Seewespe ist fast durchsichtig und hat bis zu drei Meter lange Nesselfäden."
       },
       {
         "frage": "Welche Schlange hat im Labortest das stärkste Gift aller Landschlangen?",
         "optionen": ["Inlandtaipan", "Schwarze Mamba", "Königskobra", "Östliche Braunschlange"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Trotz seines starken Gifts ist der Inlandtaipan sehr scheu und lebt in abgelegenen Gegenden Australiens."
       }
     ]
   },
@@ -407,17 +419,20 @@
           "Für die Formel E = mc²",
           "Für die Erklärung des photoelektrischen Effekts"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Relativitätstheorie wurde in der Begründung des Nobelpreises bewusst nicht genannt, weil sie damals umstritten war."
       },
       {
         "frage": "In welcher Stadt arbeitete Einstein 1905 im Patentamt, als er seine berühmtesten Aufsätze schrieb?",
         "optionen": ["Zürich", "Basel", "Bern", "Ulm"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Einstein prüfte in Bern als „technischer Experte dritter Klasse“ Patentanmeldungen."
       },
       {
         "frage": "Welches Instrument spielte Einstein sein Leben lang leidenschaftlich?",
         "optionen": ["Geige", "Klavier", "Cello", "Querflöte"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Einstein soll seine Geige liebevoll „Lina“ genannt haben und spielte besonders gern Mozart."
       }
     ]
   },
@@ -436,17 +451,20 @@
       {
         "frage": "Zu welchem Land gehört die Osterinsel?",
         "optionen": ["Peru", "Chile", "Frankreich", "Neuseeland"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Osterinsel ist berühmt für ihre riesigen Steinfiguren, die Moai, und liegt rund 3.500 Kilometer vor dem Festland."
       },
       {
         "frage": "Mit welchem Land teilt sich Papua-Neuguinea die Insel Neuguinea?",
         "optionen": ["Australien", "Malaysia", "Philippinen", "Indonesien"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Neuguinea ist nach Grönland die zweitgrößte Insel der Welt."
       },
       {
         "frage": "Welcher Inselstaat hat Suva als Hauptstadt?",
         "optionen": ["Samoa", "Fidschi", "Tonga", "Vanuatu"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Fidschi besteht aus über 300 Inseln, von denen nur etwa ein Drittel bewohnt ist."
       }
     ]
   },
@@ -470,7 +488,8 @@
           "Schmalkaldischer Krieg",
           "Schlacht am Weißen Berg"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Protestantische Adlige warfen drei kaiserliche Beamte aus einem Fenster der Prager Burg, die alle überlebten."
       },
       {
         "frage": "In welchen beiden Städten wurde der Westfälische Friede ausgehandelt?",
@@ -480,7 +499,8 @@
           "Münster und Osnabrück",
           "Köln und Münster"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die katholische Seite verhandelte in Münster, die protestantische in Osnabrück; der Friede kam 1648 zustande."
       },
       {
         "frage": "Welcher König fiel 1632 in der Schlacht bei Lützen?",
@@ -490,7 +510,8 @@
           "Gustav II. Adolf von Schweden",
           "Friedrich V. von Böhmen"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Schweden gewannen die Schlacht bei Lützen trotzdem, obwohl ihr König darin fiel."
       }
     ]
   },
@@ -548,17 +569,20 @@
       {
         "frage": "Wie heißt der Stern, der der Sonne am nächsten ist?",
         "optionen": ["Sirius", "Proxima Centauri", "Barnards Pfeilstern", "Wega"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Proxima Centauri ist rund 4,2 Lichtjahre entfernt; ihr Licht ist also über vier Jahre zu uns unterwegs."
       },
       {
         "frage": "Wie heißt der rote Riesenstern im Orion, der eines Tages als Supernova explodieren wird?",
         "optionen": ["Rigel", "Aldebaran", "Beteigeuze", "Antares"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Stern ist so groß, dass er an der Stelle der Sonne bis über die Bahn des Mars reichen würde."
       },
       {
         "frage": "Zu welchem Sternbild gehört der Polarstern?",
         "optionen": ["Kleiner Bär", "Großer Bär", "Kassiopeia", "Drache"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Polarstern steht fast genau über dem Nordpol der Erde und zeigt deshalb seit Jahrhunderten die Richtung Norden."
       }
     ]
   },
@@ -577,17 +601,20 @@
       {
         "frage": "Welches ist das größte Binnenland der Welt, also ohne Zugang zum offenen Meer?",
         "optionen": ["Mongolei", "Tschad", "Bolivien", "Kasachstan"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kasachstan ist das neuntgrößte Land der Erde; dort liegt auch der Weltraumbahnhof Baikonur."
       },
       {
         "frage": "Welcher See ist durch die Bewässerung von Baumwollfeldern zum großen Teil ausgetrocknet?",
         "optionen": ["Balchaschsee", "Issyk-Kul", "Kaspisches Meer", "Aralsee"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Aralsee war einmal der viertgrößte See der Erde; heute liegen dort Schiffswracks im Wüstensand."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Usbekistan?",
         "optionen": ["Bischkek", "Taschkent", "Duschanbe", "Aschgabat"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Taschkent wurde 1966 durch ein Erdbeben stark zerstört und danach weitgehend neu aufgebaut."
       }
     ]
   },
@@ -640,12 +667,14 @@
       {
         "frage": "Welche heimische Moorpflanze fängt Insekten mit klebrigen Tropfen an ihren Drüsenhaaren?",
         "optionen": ["Wasserschlauch", "Sonnentau", "Venusfliegenfalle", "Kannenpflanze"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die glitzernden Tropfen des Sonnentaus sehen aus wie Tau, sind aber ein klebriger Leim, der Insekten festhält."
       },
       {
         "frage": "Wo wächst die Venusfliegenfalle von Natur aus?",
         "optionen": ["In Brasilien", "In Indonesien", "Auf Madagaskar", "In den USA"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Venusfliegenfalle wächst wild nur in einem kleinen Gebiet in North und South Carolina."
       },
       {
         "frage": "Warum fangen fleischfressende Pflanzen Tiere?",
@@ -655,7 +684,8 @@
           "Sie wachsen auf stickstoffarmen Böden",
           "Sie haben kaum eigene Wurzeln"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Aus den gefangenen Tieren holen sich die Pflanzen den Stickstoff, den der karge Boden ihnen nicht liefert."
       }
     ]
   },
@@ -709,17 +739,20 @@
       {
         "frage": "Welche kanadische Provinz hat als einzige nur Französisch als Amtssprache?",
         "optionen": ["New Brunswick", "Québec", "Ontario", "Manitoba"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf den Autokennzeichen in Québec steht „Je me souviens“, also „Ich erinnere mich“."
       },
       {
         "frage": "Wo gibt es den größten Tidenhub der Welt, bis zu 16 Meter?",
         "optionen": ["Hudsonbai", "Bucht von Mont-Saint-Michel", "Fundybucht", "Cook Inlet"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei Ebbe kann man in der Fundybucht über den Meeresboden laufen, wo wenige Stunden später Boote schwimmen."
       },
       {
         "frage": "Welche ist die größte Stadt Kanadas?",
         "optionen": ["Montreal", "Toronto", "Vancouver", "Ottawa"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Obwohl Toronto die größte Stadt ist, ist Ottawa die Hauptstadt Kanadas."
       }
     ]
   },
@@ -738,7 +771,8 @@
       {
         "frage": "In welcher Schlacht besiegte Napoleon 1805 Österreich und Russland, der „Dreikaiserschlacht“?",
         "optionen": ["Austerlitz", "Jena und Auerstedt", "Wagram", "Leipzig"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Schlacht fand am 2. Dezember 1805 statt, genau ein Jahr nach Napoleons Kaiserkrönung."
       },
       {
         "frage": "Welches Gesetzbuch ließ Napoleon einführen, das in Frankreich bis heute gilt?",
@@ -748,12 +782,14 @@
           "Corpus Iuris Civilis",
           "Code civil"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Code civil von 1804 diente vielen Ländern in Europa und Lateinamerika als Vorbild für ihr Zivilrecht."
       },
       {
         "frage": "Wie hieß der Bund deutscher Staaten, den Napoleon 1806 gründete?",
         "optionen": ["Rheinbund", "Deutscher Bund", "Norddeutscher Bund", "Fürstenbund"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kurz nach der Gründung dieses Bundes legte Franz II. 1806 die Krone des Heiligen Römischen Reiches nieder."
       }
     ]
   },
@@ -772,7 +808,8 @@
       {
         "frage": "Mit welchen Tieren erforschte Konrad Lorenz vor allem die Prägung?",
         "optionen": ["Stockenten", "Weißstörche", "Kraniche", "Graugänse"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Frisch geschlüpfte Graugänse folgten Konrad Lorenz wie ihrer Mutter, weil er das Erste war, was sie sahen."
       },
       {
         "frage": "Welcher Forscher entschlüsselte die Tanzsprache der Bienen und bekam dafür 1973 den Nobelpreis?",
@@ -782,12 +819,14 @@
           "Irenäus Eibl-Eibesfeldt",
           "Heinz Sielmann"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Mit dem Schwänzeltanz zeigen Bienen anderen Bienen Richtung und Entfernung einer Futterquelle."
       },
       {
         "frage": "Welche Art ist neben dem Schimpansen der nächste lebende Verwandte des Menschen?",
         "optionen": ["Gorilla", "Orang-Utan", "Bonobo", "Gibbon"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bonobos leben wild nur in einem Gebiet südlich des Kongo-Flusses in Zentralafrika."
       }
     ]
   },
@@ -806,7 +845,8 @@
       {
         "frage": "Welche Farbe des sichtbaren Lichts hat die kürzeste Wellenlänge?",
         "optionen": ["Blau", "Grün", "Rot", "Violett"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Jenseits von Violett liegt das unsichtbare Ultraviolett, das Sonnenbrand verursacht."
       },
       {
         "frage": "Welcher Naturforscher zeigte mit einem Prisma, dass weißes Licht aus Spektralfarben besteht?",
@@ -816,12 +856,14 @@
           "Johannes Kepler",
           "Johann Wolfgang von Goethe"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Newton soll die Farbe Indigo nur ergänzt haben, damit es wie bei den Tönen der Tonleiter sieben Farben sind."
       },
       {
         "frage": "Welches Phänomen sorgt dafür, dass Licht in Glasfaserkabeln nicht seitlich austritt?",
         "optionen": ["Lichtbrechung", "Beugung", "Totalreflexion", "Interferenz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Licht trifft so flach auf die Glaswand, dass es vollständig ins Innere zurückgespiegelt wird."
       }
     ]
   },
@@ -874,12 +916,14 @@
           "Philipp Scheidemann",
           "Friedrich Ebert"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Friedrich Ebert war gelernter Sattler und starb 1925 im Amt."
       },
       {
         "frage": "Welche neue Währung beendete im November 1923 die Hyperinflation?",
         "optionen": ["Reichsmark", "Rentenmark", "Goldmark", "Deutsche Mark"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für eine Rentenmark bekam man eine Billion Papiermark."
       },
       {
         "frage": "Welcher deutsche Außenminister bekam 1926 den Friedensnobelpreis?",
@@ -889,7 +933,8 @@
           "Gustav Stresemann",
           "Heinrich Brüning"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Stresemann teilte sich den Preis mit dem Franzosen Aristide Briand für die Aussöhnung beider Länder."
       }
     ]
   },
@@ -942,7 +987,8 @@
           "Etwa 430 Meter pro Sekunde",
           "Etwa 520 Meter pro Sekunde"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Deshalb kann man ein Gewitter schätzen: Drei Sekunden zwischen Blitz und Donner sind etwa ein Kilometer."
       },
       {
         "frage": "Ab welcher Frequenz spricht man von Ultraschall?",
@@ -952,12 +998,14 @@
           "Ab etwa 20.000 Hertz",
           "Ab etwa 200.000 Hertz"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Fledermäuse und Delfine orientieren sich mit Ultraschall, den Menschen nicht hören können."
       },
       {
         "frage": "Nach wem ist die Änderung der Tonhöhe benannt, wenn ein Krankenwagen an dir vorbeifährt?",
         "optionen": ["Christian Doppler", "Ernst Mach", "Heinrich Hertz", "Daniel Bernoulli"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Christian Doppler war Österreicher und beschrieb den Effekt 1842 zuerst für das Licht von Sternen."
       }
     ]
   },
@@ -1039,17 +1087,20 @@
       {
         "frage": "Zu welcher Tiergruppe gehören Zecken?",
         "optionen": ["Insekten", "Spinnentiere", "Krebstiere", "Tausendfüßer"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wie alle Spinnentiere haben ausgewachsene Zecken acht Beine, Insekten dagegen nur sechs."
       },
       {
         "frage": "Woraus besteht Spinnenseide hauptsächlich?",
         "optionen": ["Aus Chitin", "Aus Zellulose", "Aus Kalk", "Aus Eiweißen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Spinnenseide ist im Verhältnis zu ihrem Gewicht reißfester als Stahl."
       },
       {
         "frage": "Welche heimische Spinne lebt fast ihr ganzes Leben unter Wasser in einer selbst gebauten Luftglocke?",
         "optionen": ["Listspinne", "Krabbenspinne", "Wasserspinne", "Gerandete Jagdspinne"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Wasserspinne füllt ihre Glocke mit Luftblasen, die sie an ihrem behaarten Hinterleib von der Oberfläche holt."
       }
     ]
   },
@@ -1073,7 +1124,8 @@
           "Alessandro Volta",
           "Benjamin Franklin"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Nach Alessandro Volta ist die Einheit der elektrischen Spannung benannt, das Volt."
       },
       {
         "frage": "Wer entdeckte 1831 die elektromagnetische Induktion, die Grundlage jedes Generators?",
@@ -1083,7 +1135,8 @@
           "James Clerk Maxwell",
           "Hans Christian Ørsted"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Faraday hatte kaum Schulbildung und begann als Lehrling bei einem Buchbinder."
       },
       {
         "frage": "Wessen Patente für den Wechselstrommotor nutzte Westinghouse im „Stromkrieg“ gegen Edisons Gleichstrom?",
@@ -1093,7 +1146,8 @@
           "Alexander Graham Bell",
           "Guglielmo Marconi"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Nach Nikola Tesla ist die Einheit der magnetischen Flussdichte benannt."
       }
     ]
   },
@@ -1142,17 +1196,20 @@
       {
         "frage": "Welcher Sultan eroberte 1453 Konstantinopel?",
         "optionen": ["Mehmed II.", "Süleyman I.", "Osman I.", "Selim I."],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit der Eroberung endete das Byzantinische Reich, und die Stadt wurde neue Hauptstadt der Osmanen."
       },
       {
         "frage": "Welche Stadt belagerten die Osmanen 1529 und 1683 vergeblich?",
         "optionen": ["Budapest", "Belgrad", "Prag", "Wien"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Legende nach begann mit Kaffee aus dem Lager der Osmanen 1683 die Wiener Kaffeehauskultur."
       },
       {
         "frage": "Welches Bauwerk in Istanbul war fast tausend Jahre lang die größte Kirche der Christenheit?",
         "optionen": ["Hagia Irene", "Hagia Sophia", "Chora-Kirche", "Sergios-und-Bakchos-Kirche"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Hagia Sophia wurde im 6. Jahrhundert unter Kaiser Justinian in nur rund fünf Jahren gebaut."
       }
     ]
   },
@@ -1200,17 +1257,20 @@
       {
         "frage": "Welcher Arzt senkte in Wien die Todesfälle durch Kindbettfieber, indem er Händewaschen mit Chlorkalk einführte?",
         "optionen": ["Joseph Lister", "Rudolf Virchow", "Theodor Billroth", "Ignaz Semmelweis"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Semmelweis wurde zu Lebzeiten kaum anerkannt, weil man Bakterien als Krankheitserreger noch nicht kannte."
       },
       {
         "frage": "Wer entwickelte Ende des 18. Jahrhunderts die erste Impfung gegen Pocken?",
         "optionen": ["Edward Jenner", "Louis Pasteur", "Robert Koch", "Emil von Behring"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Jenner nutzte die harmlosen Kuhpocken, und von der Kuh, lateinisch „vacca“, kommt das Wort Vakzin."
       },
       {
         "frage": "Welcher deutsche Forscher entwickelte das Syphilis-Mittel Salvarsan und sprach von „Zauberkugeln“?",
         "optionen": ["Emil von Behring", "Paul Ehrlich", "Robert Koch", "Gerhard Domagk"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Paul Ehrlich bekam 1908 den Nobelpreis für Medizin, allerdings für seine Forschung zur Immunität."
       }
     ]
   },
@@ -1229,17 +1289,20 @@
       {
         "frage": "Welcher ist der höchste Berg Deutschlands außerhalb der Alpen?",
         "optionen": ["Großer Arber", "Fichtelberg", "Feldberg", "Brocken"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Feldberg im Schwarzwald ist 1.493 Meter hoch."
       },
       {
         "frage": "In welchem Mittelgebirge liegt die Wasserkuppe, ein Zentrum des Segelflugs?",
         "optionen": ["Vogelsberg", "Spessart", "Taunus", "Rhön"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf der Wasserkuppe entspringt die Fulda, und dort gibt es ein Segelflugmuseum."
       },
       {
         "frage": "Welches Mittelgebirge bildet einen großen Teil der Grenze zwischen Sachsen und Tschechien?",
         "optionen": ["Fichtelgebirge", "Erzgebirge", "Riesengebirge", "Bayerischer Wald"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Erzgebirge wurde jahrhundertelang Silber abgebaut, und von dort stammen Nussknacker und Räuchermännchen."
       }
     ]
   },
@@ -1258,12 +1321,14 @@
       {
         "frage": "Wie hieß die Hauptstadt des Mongolenreichs im 13. Jahrhundert?",
         "optionen": ["Karakorum", "Ulaanbaatar", "Samarkand", "Buchara"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Von Karakorum sind heute fast nur Ruinen übrig, nahe dem mongolischen Kloster Erdene Dsuu."
       },
       {
         "frage": "Welcher Enkel Dschingis Khans gründete in China die Yuan-Dynastie?",
         "optionen": ["Ögedei Khan", "Batu Khan", "Kublai Khan", "Timur"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Kublai Khan machte das heutige Peking zu seiner Hauptstadt."
       },
       {
         "frage": "Welcher Reisende aus Venedig diente nach eigenem Bericht am Hof Kublai Khans?",
@@ -1273,7 +1338,8 @@
           "Ibn Battuta",
           "Marco Polo"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Marco Polo soll seine Reiseberichte im Gefängnis in Genua einem Mitgefangenen diktiert haben."
       }
     ]
   },
@@ -1326,17 +1392,20 @@
           "Enrico Fermi und Leó Szilárd",
           "Max Born und James Franck"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Lise Meitner und Otto Frisch lieferten kurz darauf die physikalische Erklärung für die Kernspaltung."
       },
       {
         "frage": "In welcher Stadt ging 1942 der erste Kernreaktor der Welt in Betrieb?",
         "optionen": ["Chicago", "Los Alamos", "Oak Ridge", "New York"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der erste Reaktor wurde unter der Tribüne eines Sportplatzes der Universität gebaut, geleitet von Enrico Fermi."
       },
       {
         "frage": "Welches Kernkraftwerk gehörte zu den letzten drei in Deutschland, die im April 2023 vom Netz gingen?",
         "optionen": ["Grohnde", "Brokdorf", "Neckarwestheim 2", "Gundremmingen C"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die beiden anderen waren Isar 2 in Bayern und Emsland in Niedersachsen."
       }
     ]
   },
@@ -1360,7 +1429,8 @@
           "Dort verdunstet besonders viel Wasser",
           "Viel Flusswasser und kaum Austausch mit dem Ozean"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Ostsee ist nur über die schmalen Meerengen bei Dänemark mit der Nordsee verbunden."
       },
       {
         "frage": "Wie heißt der nördlichste Teil der Ostsee zwischen Schweden und Finnland?",
@@ -1370,12 +1440,14 @@
           "Kattegat",
           "Bottnischer Meerbusen"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Bottnische Meerbusen friert im Winter oft zu, sodass Eisbrecher die Häfen freihalten müssen."
       },
       {
         "frage": "In welcher Stadt mündet der Nord-Ostsee-Kanal in die Ostsee?",
         "optionen": ["Kiel", "Lübeck", "Flensburg", "Rostock"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Kanal beginnt in Brunsbüttel an der Elbe und erspart Schiffen den langen Weg um Dänemark herum."
       }
     ]
   },
@@ -1429,17 +1501,20 @@
           "Mooresches Gesetz",
           "Ohmsches Gesetz"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Gordon Moore, ein Mitgründer von Intel, beschrieb diesen Trend schon 1965."
       },
       {
         "frage": "In welchem Land sitzt TSMC, der weltgrößte Auftragsfertiger von Computerchips?",
         "optionen": ["Taiwan", "Südkorea", "Japan", "Singapur"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "TSMC entwirft selbst keine Chips, sondern stellt sie im Auftrag anderer Firmen wie Apple her."
       },
       {
         "frage": "In welchem Forschungslabor wurde 1947 der Transistor erfunden?",
         "optionen": ["IBM Research", "Xerox PARC", "Siemens-Forschungslabor", "Bell Labs"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die drei Erfinder des Transistors erhielten 1956 gemeinsam den Nobelpreis für Physik."
       }
     ]
   },
@@ -1565,17 +1640,20 @@
       {
         "frage": "Auf welcher Halbinsel im Osten Russlands liegen besonders viele aktive Vulkane?",
         "optionen": ["Tschukotka", "Taimyr", "Jamal", "Kamtschatka"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf Kamtschatka liegt die Kljutschewskaja Sopka, der höchste aktive Vulkan Eurasiens."
       },
       {
         "frage": "In welcher Stadt am Pazifik endet die Transsibirische Eisenbahn?",
         "optionen": ["Chabarowsk", "Wladiwostok", "Magadan", "Irkutsk"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Von Moskau aus ist die Strecke der Transsib über 9.000 Kilometer lang, die Fahrt dauert etwa eine Woche."
       },
       {
         "frage": "Welcher Fluss fließt durch Sankt Petersburg?",
         "optionen": ["Newa", "Wolga", "Moskwa", "Düna"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Newa ist nur rund 74 Kilometer lang, führt aber sehr viel Wasser aus dem Ladogasee."
       }
     ]
   },
@@ -1594,12 +1672,14 @@
       {
         "frage": "Welcher babylonische König ließ eine der ältesten Gesetzessammlungen auf eine Stele schreiben?",
         "optionen": ["Hammurabi", "Nebukadnezar II.", "Sargon von Akkad", "Gilgamesch"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf Hammurabis Stele steht der Grundsatz „Auge um Auge“; das Original ist im Louvre in Paris."
       },
       {
         "frage": "Welches Volk entwickelte die Keilschrift?",
         "optionen": ["Assyrer", "Sumerer", "Phönizier", "Hethiter"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Keilschrift entstand, indem man mit einem Schilfrohr Zeichen in weichen Ton drückte."
       },
       {
         "frage": "Wo steht heute das rekonstruierte Ischtar-Tor aus Babylon?",
@@ -1609,7 +1689,8 @@
           "Im Pergamonmuseum in Berlin",
           "Im Nationalmuseum in Bagdad"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Ischtar-Tor ist mit blau glasierten Ziegeln verkleidet, auf denen Löwen, Stiere und Drachen zu sehen sind."
       }
     ]
   },
@@ -1629,17 +1710,20 @@
       {
         "frage": "Welche Raumsonde ist das am weitesten von der Erde entfernte von Menschen gebaute Objekt?",
         "optionen": ["Voyager 2", "Pioneer 10", "New Horizons", "Voyager 1"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Voyager 1 startete 1977 und trägt eine goldene Schallplatte mit Grüßen und Musik von der Erde."
       },
       {
         "frage": "Welche Sonde flog 2015 als erste am Pluto vorbei?",
         "optionen": ["New Horizons", "Cassini", "Juno", "Dawn"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "An Bord von New Horizons fliegt ein Teil der Asche von Clyde Tombaugh, der Pluto 1930 entdeckt hatte."
       },
       {
         "frage": "Wie hieß die Sonde, die 13 Jahre lang den Saturn erforschte und 2017 gezielt in ihn stürzte?",
         "optionen": ["Galileo", "Cassini", "Juno", "Magellan"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "So sollte verhindert werden, dass Cassini Monde wie Enceladus mit Keimen von der Erde verunreinigt."
       }
     ]
   },
@@ -1659,17 +1743,20 @@
       {
         "frage": "In welchem Land entspringt der Blaue Nil, am Tanasee?",
         "optionen": ["Sudan", "Uganda", "Äthiopien", "Kenia"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Blaue Nil trifft in Khartum im Sudan auf den Weißen Nil."
       },
       {
         "frage": "Welches ist das bevölkerungsreichste Land Afrikas?",
         "optionen": ["Äthiopien", "Ägypten", "DR Kongo", "Nigeria"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nigeria hat mehr als 200 Millionen Einwohner, und Lagos ist eine der größten Städte Afrikas."
       },
       {
         "frage": "Welches afrikanische Land hat drei Hauptstädte?",
         "optionen": ["Südafrika", "Nigeria", "Tansania", "Elfenbeinküste"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Pretoria ist Sitz der Regierung, Kapstadt des Parlaments und Bloemfontein des Obersten Berufungsgerichts."
       }
     ]
   },
@@ -1688,17 +1775,20 @@
       {
         "frage": "In welchem heutigen Land lag Karthago?",
         "optionen": ["Libyen", "Algerien", "Marokko", "Tunesien"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Karthago lag nahe der heutigen Hauptstadt Tunis und wurde von Phöniziern gegründet."
       },
       {
         "frage": "In welcher Schlacht vernichtete Hannibal 216 v. Chr. ein großes römisches Heer?",
         "optionen": ["Zama", "Actium", "Cannae", "Pharsalos"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Hannibal hatte zuvor mit Kriegselefanten die Alpen überquert."
       },
       {
         "frage": "Welcher römische Feldherr besiegte Hannibal bei Zama?",
         "optionen": ["Fabius Maximus", "Scipio", "Cato der Ältere", "Gaius Marius"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für diesen Sieg erhielt Scipio den Beinamen „Africanus“."
       }
     ]
   },
@@ -1756,17 +1846,20 @@
       {
         "frage": "Welches Land in Südamerika hat außer Bolivien keinen Zugang zum Meer?",
         "optionen": ["Uruguay", "Ecuador", "Suriname", "Paraguay"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Paraguay hat trotzdem eine Marine, die auf den großen Flüssen des Landes unterwegs ist."
       },
       {
         "frage": "Wie heißt der höchste Wasserfall der Welt?",
         "optionen": ["Iguazú-Fälle", "Kaieteur-Fall", "Gocta-Fälle", "Salto Ángel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Salto Ángel in Venezuela ist fast 1.000 Meter hoch und nach dem Piloten Jimmie Angel benannt."
       },
       {
         "frage": "Welche Stadt ist der höchstgelegene Regierungssitz der Welt?",
         "optionen": ["Quito", "Bogotá", "La Paz", "Sucre"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "La Paz liegt auf rund 3.600 Metern Höhe, die offizielle Hauptstadt Boliviens ist aber Sucre."
       }
     ]
   },
@@ -1790,7 +1883,8 @@
           "Im Nationaltheater in Weimar",
           "Im Kaisersaal in Aachen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die dort beschlossene Paulskirchenverfassung enthielt erstmals Grundrechte für alle Deutschen."
       },
       {
         "frage": "Welcher König lehnte 1849 die Kaiserkrone der Nationalversammlung ab?",
@@ -1800,12 +1894,14 @@
           "Ludwig I. von Bayern",
           "Franz Joseph I. von Österreich"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In einem privaten Brief hatte Friedrich Wilhelm IV. die Krone schon vorher als „Reif aus Dreck und Letten“ verspottet."
       },
       {
         "frage": "Auf welchem Schloss feierten 1832 Zehntausende ein Fest für Freiheit und Einheit?",
         "optionen": ["Wartburg", "Hambacher Schloss", "Heidelberger Schloss", "Schloss Sanssouci"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Beim Hambacher Fest wehten schwarz-rot-goldene Fahnen, die heute die Farben Deutschlands sind."
       }
     ]
   },
@@ -1869,12 +1965,14 @@
           "Carl Ritter",
           "Alfred Wegener"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Wegeners Idee wurde zu seinen Lebzeiten meist abgelehnt und erst Jahrzehnte später durch die Plattentektonik bestätigt."
       },
       {
         "frage": "Wie hieß der Superkontinent, in dem vor rund 300 Millionen Jahren fast alles Land vereint war?",
         "optionen": ["Gondwana", "Laurasia", "Pangaea", "Rodinia"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Pangaea bedeutet auf Griechisch „ganze Erde“."
       },
       {
         "frage": "Wie alt ist die Erde ungefähr?",
@@ -1884,7 +1982,8 @@
           "Etwa 2,1 Milliarden Jahre",
           "Etwa 460 Millionen Jahre"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die ältesten bekannten Kristalle auf der Erde sind über vier Milliarden Jahre alt."
       }
     ]
   },
@@ -1908,17 +2007,20 @@
           "Lenin hatte sie nach einem Lied benannt",
           "Der Name stammt erst aus den 1930er-Jahren"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Unterschied zwischen beiden Kalendern betrug damals 13 Tage; Russland stellte erst 1918 um."
       },
       {
         "frage": "Von welchem Kreuzer soll der Signalschuss zum Sturm auf den Winterpalast gekommen sein?",
         "optionen": ["Potemkin", "Aurora", "Warjag", "Kirow"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Aurora liegt heute als Museumsschiff in Sankt Petersburg."
       },
       {
         "frage": "In welchem Ort schloss Sowjetrussland 1918 Frieden mit Deutschland?",
         "optionen": ["Rapallo", "Riga", "Brest-Litowsk", "Compiègne"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Durch den Vertrag schied Russland aus dem Ersten Weltkrieg aus und verlor große Gebiete im Westen."
       }
     ]
   },
@@ -1976,12 +2078,14 @@
       {
         "frage": "Wer war der erste Bundespräsident der Bundesrepublik?",
         "optionen": ["Heinrich Lübke", "Konrad Adenauer", "Theodor Heuss", "Walter Scheel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Theodor Heuss war vorher Journalist und hat im Parlamentarischen Rat am Grundgesetz mitgearbeitet."
       },
       {
         "frage": "Welche Affäre von 1962 gilt als Wendepunkt für die Pressefreiheit in der Bundesrepublik?",
         "optionen": ["Spiegel-Affäre", "Flick-Affäre", "Guillaume-Affäre", "Starfighter-Affäre"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei der Spiegel-Affäre saß Herausgeber Rudolf Augstein wegen eines Artikels über die Bundeswehr über 100 Tage in Haft."
       },
       {
         "frage": "Welcher Vertrag besiegelte 1963 die deutsch-französische Freundschaft?",
@@ -1991,7 +2095,8 @@
           "Vertrag von Aachen",
           "Élysée-Vertrag"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Élysée-Vertrag wurde von Konrad Adenauer und Charles de Gaulle in Paris unterzeichnet."
       }
     ]
   },
@@ -2010,17 +2115,20 @@
       {
         "frage": "Wie lauten die ersten fünf Nachkommastellen der Kreiszahl Pi?",
         "optionen": ["3,14169", "3,14159", "3,14195", "3,14156"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Pi hat unendlich viele Nachkommastellen, die sich nie regelmäßig wiederholen."
       },
       {
         "frage": "Welchen Wert hat die Eulersche Zahl e ungefähr?",
         "optionen": ["2,718", "1,618", "1,414", "3,162"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit e berechnet man stetiges Wachstum, etwa beim Zinseszins oder bei sich vermehrenden Bakterien."
       },
       {
         "frage": "In welchem Verhältnis stehen die Seiten eines DIN-A4-Blattes?",
         "optionen": ["1 zu 1,5", "1 zu Goldener Schnitt", "3 zu 4", "1 zu Wurzel aus 2"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Durch dieses Verhältnis ergeben zwei A4-Blätter nebeneinander genau ein A3-Blatt mit derselben Form."
       }
     ]
   },
@@ -2107,17 +2215,20 @@
       {
         "frage": "Welcher Kaiser ließ sich mit der Terrakotta-Armee begraben?",
         "optionen": ["Han Wudi", "Kublai Khan", "Qin Shihuangdi", "Kangxi"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Terrakotta-Armee wurde 1974 von Bauern beim Brunnenbohren entdeckt."
       },
       {
         "frage": "Unter welcher Dynastie entstand der größte Teil der heute sichtbaren Chinesischen Mauer?",
         "optionen": ["Ming", "Qin", "Han", "Tang"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In dieser Zeit baute man die Mauer aus Ziegeln und Stein, ältere Abschnitte bestanden oft aus gestampfter Erde."
       },
       {
         "frage": "Welcher Denker prägte mit seiner Lehre über 2.000 Jahre lang die chinesische Beamtenwelt?",
         "optionen": ["Laozi", "Konfuzius", "Menzius", "Sunzi"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Konfuzius lebte etwa von 551 bis 479 v. Chr., und seine Schüler schrieben seine Gedanken in den „Gesprächen“ auf."
       }
     ]
   },
@@ -2141,17 +2252,20 @@
           "Physik und Medizin",
           "Chemie und Frieden"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Marie Curie entdeckte zusammen mit ihrem Mann Pierre die Elemente Polonium und Radium."
       },
       {
         "frage": "Welche Physikerin erklärte 1939 die Kernspaltung, ging beim Nobelpreis aber leer aus?",
         "optionen": ["Emmy Noether", "Irène Joliot-Curie", "Hertha Sponer", "Lise Meitner"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nach Lise Meitner ist das chemische Element Meitnerium benannt."
       },
       {
         "frage": "Wessen Röntgenaufnahme „Foto 51“ half entscheidend, die Struktur der DNA zu entschlüsseln?",
         "optionen": ["Dorothy Hodgkin", "Barbara McClintock", "Rosalind Franklin", "Gerty Cori"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Rosalind Franklin starb 1958, vier Jahre bevor Watson, Crick und Wilkins den Nobelpreis bekamen."
       }
     ]
   },
@@ -2170,7 +2284,8 @@
       {
         "frage": "Wie hieß die Hauptstadt des Inkareichs?",
         "optionen": ["Cusco", "Lima", "Quito", "Machu Picchu"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Cusco liegt auf über 3.000 Metern Höhe in den Anden, und der Name soll „Nabel der Welt“ bedeuten."
       },
       {
         "frage": "Womit hielten die Inka Zahlen und Abgaben fest?",
@@ -2180,7 +2295,8 @@
           "Mit bemalten Tontafeln",
           "Mit Mustern in Webdecken"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Knotenschnüre heißen Quipu, denn eine Schrift im üblichen Sinn kannten die Inka nicht."
       },
       {
         "frage": "Welcher Spanier eroberte das Inkareich?",
@@ -2190,7 +2306,8 @@
           "Vasco Núñez de Balboa",
           "Francisco Pizarro"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Pizarro nahm 1532 den Inka-Herrscher Atahualpa gefangen, obwohl er weniger als 200 Soldaten hatte."
       }
     ]
   },
@@ -2214,12 +2331,14 @@
           "Zwei Monde des Mars",
           "Den Planeten Uranus"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die vier Monde Io, Europa, Ganymed und Kallisto heißen ihm zu Ehren Galileische Monde."
       },
       {
         "frage": "Wer erkannte, dass sich die Planeten auf Ellipsen um die Sonne bewegen?",
         "optionen": ["Nikolaus Kopernikus", "Tycho Brahe", "Johannes Kepler", "Galileo Galilei"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Kepler nutzte für seine Gesetze die genauen Beobachtungsdaten des dänischen Astronomen Tycho Brahe."
       },
       {
         "frage": "Wer entdeckte 1781 den Planeten Uranus?",
@@ -2229,7 +2348,8 @@
           "Edmond Halley",
           "Clyde Tombaugh"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Herschel war eigentlich Musiker und wollte den neuen Planeten nach König Georg III. benennen."
       }
     ]
   }

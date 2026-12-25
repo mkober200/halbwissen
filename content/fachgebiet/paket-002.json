@@ -14,17 +14,20 @@
       {
         "frage": "Zu welchem Typ gehört Pikachu?",
         "optionen": ["Elektro", "Feuer", "Normal", "Psycho"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Pikachu speichert Strom in seinen roten Backen."
       },
       {
         "frage": "Welches Pokémon steht im Pokédex auf Nummer 1?",
         "optionen": ["Pikachu", "Glumanda", "Bisasam", "Mew"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bisasam ist ein Pokémon vom Typ Pflanze und Gift und einer der ersten drei Starter."
       },
       {
         "frage": "Wie heißt die Entwicklung von Glumanda?",
         "optionen": ["Glutexo", "Glurak", "Schiggy", "Flamara"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Glutexo entwickelt sich später weiter zu Glurak."
       }
     ]
   },
@@ -43,17 +46,20 @@
       {
         "frage": "Aus welchem Land kommt LEGO?",
         "optionen": ["Schweden", "Deutschland", "Niederlande", "Dänemark"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gegründet wurde LEGO im kleinen dänischen Ort Billund."
       },
       {
         "frage": "Was bedeutet der Name LEGO ursprünglich?",
         "optionen": ["Bau mit", "Spiel gut", "Kleiner Stein", "Lass uns gehen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name kommt von den dänischen Wörtern „leg godt“."
       },
       {
         "frage": "In welcher Stadt liegt das Legoland Deutschland?",
         "optionen": ["Soltau", "Brühl", "Rust", "Günzburg"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Günzburg liegt in Bayern zwischen Ulm und Augsburg."
       }
     ]
   },
@@ -72,17 +78,20 @@
       {
         "frage": "Welchen Beruf hatte Mario 1981 in „Donkey Kong“, bevor er Klempner wurde?",
         "optionen": ["Bäcker", "Postbote", "Zimmermann", "Polizist"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In „Donkey Kong“ hieß Mario noch „Jumpman“ und musste eine Frau vor einem großen Affen retten."
       },
       {
         "frage": "Wie heißt Marios Bruder?",
         "optionen": ["Luigi", "Wario", "Toad", "Yoshi"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Luigi trägt Grün statt Rot und bekam 2001 mit „Luigi's Mansion“ ein eigenes großes Spiel."
       },
       {
         "frage": "Wie heißt der große Gegner, der immer wieder Prinzessin Peach entführt?",
         "optionen": ["Donkey Kong", "Waluigi", "Bowser", "König Buu Huu"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bowser ist der feuerspeiende König der Koopas, in Japan nennt man ihn Kuppa."
       }
     ]
   },
@@ -106,17 +115,20 @@
           "Mit Brummtönen",
           "Mit Fühlerklopfen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Beim Schwänzeltanz zeigt die Richtung des Tanzes den Weg zum Futter und die Dauer die Entfernung."
       },
       {
         "frage": "Wie heißen männliche Honigbienen?",
         "optionen": ["Arbeiter", "Wächter", "Pagen", "Drohnen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Drohnen haben keinen Stachel und sammeln keinen Nektar, ihre Aufgabe ist die Paarung mit der Königin."
       },
       {
         "frage": "Welche Form haben die Zellen einer Bienenwabe?",
         "optionen": ["Rund", "Sechseckig", "Viereckig", "Dreieckig"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Sechsecke passen lückenlos aneinander und brauchen dabei besonders wenig Wachs."
       }
     ]
   },
@@ -140,12 +152,14 @@
           "Durch die Haut",
           "Mit Kiemen und Lungen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wale müssen zum Atmen auftauchen, beim Ausatmen entsteht der sichtbare Blas aus Luft und Wassertröpfchen."
       },
       {
         "frage": "Welcher Wal ist eigentlich ein großer Delfin?",
         "optionen": ["Pottwal", "Buckelwal", "Grönlandwal", "Schwertwal"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Schwertwale, auch Orcas genannt, jagen in Familiengruppen und haben eigene Laute, fast wie Dialekte."
       },
       {
         "frage": "Womit orientieren sich Delfine im trüben Wasser?",
@@ -155,7 +169,8 @@
           "Mit dem Geruchssinn",
           "Mit Barthaaren"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Delfine hören das Echo ihrer Klicklaute und erkennen daran Größe und Entfernung von Dingen."
       }
     ]
   },
@@ -174,17 +189,20 @@
       {
         "frage": "Welche Großkatze lebt in Rudeln?",
         "optionen": ["Löwe", "Tiger", "Leopard", "Jaguar"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Löwenrudel gehen meist die Weibchen gemeinsam auf die Jagd."
       },
       {
         "frage": "Welche ist die größte Katzenart der Welt?",
         "optionen": ["Löwe", "Jaguar", "Tiger", "Puma"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jeder Tiger hat ein eigenes Streifenmuster, so einzigartig wie ein Fingerabdruck."
       },
       {
         "frage": "Wie nennt man einen schwarzen Leoparden?",
         "optionen": ["Panther", "Puma", "Ozelot", "Luchs"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei schwarzen Leoparden sieht man die Flecken oft noch, wenn Licht schräg auf das Fell fällt."
       }
     ]
   },
@@ -203,7 +221,8 @@
       {
         "frage": "Woraus besteht das Skelett eines Hais?",
         "optionen": ["Aus Knochen", "Aus Kalk", "Aus Horn", "Aus Knorpel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Knorpel ist leichter als Knochen, auch unsere Ohren und unsere Nasenspitze enthalten ihn."
       },
       {
         "frage": "Was passiert, wenn ein Hai einen Zahn verliert?",
@@ -213,12 +232,14 @@
           "Der Hai hört auf zu fressen",
           "Alle Zähne fallen aus"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Haie haben mehrere Zahnreihen hintereinander und verbrauchen im Laufe ihres Lebens Tausende Zähne."
       },
       {
         "frage": "Welcher Hai hat einen Kopf, der aussieht wie ein Hammer?",
         "optionen": ["Walhai", "Zitronenhai", "Ammenhai", "Hammerhai"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Mit dem breiten Kopf kann der Hammerhai besonders gut Beute aufspüren, die sich im Sand versteckt."
       }
     ]
   },
@@ -237,12 +258,14 @@
       {
         "frage": "Welches Reptil kann seine Farbe wechseln und die Augen getrennt bewegen?",
         "optionen": ["Gecko", "Leguan", "Chamäleon", "Waran"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Chamäleons fangen Insekten, indem sie ihre lange Zunge blitzschnell herausschleudern."
       },
       {
         "frage": "Welche ist die größte Echse der Welt?",
         "optionen": ["Komodowaran", "Grüner Leguan", "Bartagame", "Tejus"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Komodowarane leben auf wenigen Inseln Indonesiens und können etwa drei Meter lang werden."
       },
       {
         "frage": "Warum liegen Eidechsen oft in der Sonne?",
@@ -252,7 +275,8 @@
           "Sie wärmen ihren Körper auf",
           "Sie schlafen nur in der Sonne"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Reptilien können ihre Körperwärme nicht selbst erzeugen und brauchen deshalb Wärme von außen."
       }
     ]
   },
@@ -271,17 +295,20 @@
       {
         "frage": "Wo leben Eisbären?",
         "optionen": ["In der Antarktis", "An beiden Polen", "In der Arktis", "Nur in Grönland"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Eisbären jagen vor allem Robben auf dem Meereis und sind sehr gute Schwimmer."
       },
       {
         "frage": "Wie heißt die Zeit, in der die Sonne am Pol monatelang nicht aufgeht?",
         "optionen": ["Polarnacht", "Mitternachtssonne", "Sonnenwende", "Schattenzeit"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Sommer ist es umgekehrt: Dann geht die Sonne am Pol monatelang nicht unter."
       },
       {
         "frage": "Welcher Kontinent liegt am Südpol?",
         "optionen": ["Arktis", "Grönland", "Antarktika", "Patagonien"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Antarktika ist fast vollständig von Eis bedeckt, das an manchen Stellen mehrere Kilometer dick ist."
       }
     ]
   },
@@ -300,17 +327,20 @@
       {
         "frage": "In welchem Land liegt der größte Teil des Amazonas-Regenwalds?",
         "optionen": ["Peru", "Brasilien", "Kolumbien", "Venezuela"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Durch den Regenwald fließt der Amazonas, der wasserreichste Fluss der Erde."
       },
       {
         "frage": "Welches Tier hängt im Regenwald fast den ganzen Tag kopfüber im Baum?",
         "optionen": ["Ameisenbär", "Tapir", "Gürteltier", "Faultier"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Faultiere bewegen sich so langsam, dass in ihrem Fell sogar winzige Algen wachsen."
       },
       {
         "frage": "Welche Frucht wächst ursprünglich im Regenwald und wird zu Schokolade?",
         "optionen": ["Kaffee", "Kakao", "Vanille", "Kokos"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Kakaobohnen stecken in großen Früchten, die direkt am Stamm des Baumes hängen."
       }
     ]
   },
@@ -329,7 +359,8 @@
       {
         "frage": "Wer betrat 1969 als Erster den Mond?",
         "optionen": ["Neil Armstrong", "Buzz Aldrin", "Michael Collins", "Juri Gagarin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Neil Armstrong landete mit der Mission Apollo 11, Buzz Aldrin stieg kurz nach ihm aus."
       },
       {
         "frage": "Warum sehen wir immer dieselbe Seite des Mondes?",
@@ -339,12 +370,14 @@
           "Er dreht sich so schnell um sich selbst, wie er die Erde umkreist",
           "Die Rückseite ist immer dunkel"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Diese gebundene Rotation hat sich über sehr lange Zeit durch die Anziehungskraft der Erde eingestellt."
       },
       {
         "frage": "Wie viele Menschen sind bisher auf dem Mond gelaufen?",
         "optionen": ["12", "2", "6", "24"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Alle zwölf Mondgänger waren Amerikaner und landeten zwischen 1969 und 1972."
       }
     ]
   },
@@ -368,17 +401,20 @@
           "Wegen der roten Sonne",
           "Wegen Eisenoxid, also Rost, im Staub"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Sonnenuntergänge sehen auf dem Mars dagegen bläulich aus."
       },
       {
         "frage": "Wie viele Monde hat der Mars?",
         "optionen": ["0", "2", "1", "4"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die beiden Marsmonde heißen Phobos und Deimos, also Furcht und Schrecken."
       },
       {
         "frage": "Wie heißt der Hubschrauber, der 2021 als erstes Fluggerät auf einem anderen Planeten flog?",
         "optionen": ["Curiosity", "Perseverance", "Sojourner", "Ingenuity"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ingenuity reiste am Bauch des Rovers Perseverance zum Mars."
       }
     ]
   },
@@ -397,17 +433,20 @@
       {
         "frage": "Wie hieß die berühmte Piratenflagge mit Totenkopf?",
         "optionen": ["Black Pearl", "Skull Jack", "Union Jack", "Jolly Roger"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Piraten hissten die Flagge oft erst kurz vor dem Angriff, um ihre Opfer einzuschüchtern."
       },
       {
         "frage": "Welcher berühmte Pirat hieß mit Spitznamen „Schwarzbart“?",
         "optionen": ["Francis Drake", "Edward Teach", "Henry Morgan", "Klaus Störtebeker"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Überlieferung nach steckte sich Schwarzbart brennende Lunten in den Bart, um furchterregend zu wirken."
       },
       {
         "frage": "Wie hieß der berühmteste Pirat der Nord- und Ostsee?",
         "optionen": ["Edward Teach", "Jack Sparrow", "William Kidd", "Klaus Störtebeker"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Klaus Störtebeker gehörte zu den Vitalienbrüdern, die um 1400 Schiffe der Hanse überfielen."
       }
     ]
   },
@@ -426,17 +465,20 @@
       {
         "frage": "Woher kamen die Wikinger?",
         "optionen": ["Aus Irland", "Aus Russland", "Aus Skandinavien", "Aus Island und Grönland"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Wort „Wikinger“ meinte kein Volk, sondern Männer aus dem Norden, die auf Raubfahrt zur See gingen."
       },
       {
         "frage": "Welcher Wikinger erreichte schon um das Jahr 1000 Nordamerika?",
         "optionen": ["Leif Eriksson", "Erik der Rote", "Harald Blauzahn", "Ragnar Lodbrok"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Leif Eriksson nannte das neue Land der Überlieferung nach „Vinland“."
       },
       {
         "frage": "Welche moderne Technik ist nach dem Wikingerkönig Harald Blauzahn benannt?",
         "optionen": ["WLAN", "USB", "Bluetooth", "GPS"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Bluetooth-Symbol setzt sich aus den Runen für die Anfangsbuchstaben H und B zusammen."
       }
     ]
   },
@@ -455,17 +497,20 @@
       {
         "frage": "Wie heißt der Mann aus dem Eis, der vor über 5.000 Jahren in den Alpen starb?",
         "optionen": ["Lucy", "Ötzi", "Neandertaler", "Homo erectus"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ötzi wurde 1991 von Wanderern in den Ötztaler Alpen gefunden und liegt heute in einem Museum in Bozen."
       },
       {
         "frage": "Woraus machten Steinzeitmenschen scharfe Werkzeuge?",
         "optionen": ["Aus Eisen", "Aus Bronze", "Aus Glas", "Aus Feuerstein"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Feuerstein bricht in scharfe Kanten, und schlägt man ihn gegen bestimmte Steine, entstehen Funken."
       },
       {
         "frage": "In welchem Land liegt die berühmte Höhle von Lascaux mit Tiermalereien?",
         "optionen": ["Spanien", "Frankreich", "Deutschland", "Italien"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Höhle von Lascaux wurde 1940 von Jugendlichen entdeckt, ihre Bilder sind rund 17.000 Jahre alt."
       }
     ]
   },
@@ -484,17 +529,20 @@
       {
         "frage": "Welche heutige Großstadt steht auf den Resten der Azteken-Hauptstadt Tenochtitlan?",
         "optionen": ["Mexiko-Stadt", "Lima", "Cancún", "Guatemala-Stadt"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tenochtitlan lag auf einer Insel in einem See, der später größtenteils trockengelegt wurde."
       },
       {
         "frage": "Welches Getränk tranken die Azteken aus Kakaobohnen?",
         "optionen": ["Süße Milchschokolade", "Kaffee", "Bitteren Kakao", "Mate"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Kakaobohnen waren bei den Azteken so wertvoll, dass man sie auch als Zahlungsmittel nutzte."
       },
       {
         "frage": "Welcher Spanier eroberte das Aztekenreich?",
         "optionen": ["Hernán Cortés", "Francisco Pizarro", "Christoph Kolumbus", "Vasco da Gama"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hernán Cortés landete 1519 mit nur wenigen Hundert Soldaten in Mexiko."
       }
     ]
   },
@@ -518,17 +566,20 @@
           "Der Leuchtturm von Alexandria",
           "Die Hängenden Gärten von Babylon"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Pyramiden sind das älteste der sieben Weltwunder und trotzdem als einziges noch gut erhalten."
       },
       {
         "frage": "Was war der Koloss von Rhodos?",
         "optionen": ["Ein Tempel", "Ein Leuchtturm", "Eine riesige Statue", "Ein Palast"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Koloss zeigte den Sonnengott Helios und wurde schon nach wenigen Jahrzehnten von einem Erdbeben zerstört."
       },
       {
         "frage": "In welcher Stadt stand ein berühmter Leuchtturm, eines der Weltwunder?",
         "optionen": ["Alexandria", "Athen", "Rom", "Karthago"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Leuchtturm stand auf der Insel Pharos, darum heißen Leuchttürme auf Französisch „phare“ und auf Italienisch „faro“."
       }
     ]
   },
@@ -547,17 +598,20 @@
       {
         "frage": "In welchem Jahr startete die Fußball-Bundesliga?",
         "optionen": ["1949", "1954", "1974", "1963"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In der ersten Bundesliga-Saison spielten 16 Mannschaften."
       },
       {
         "frage": "Wie viele Mannschaften spielen in der Bundesliga?",
         "optionen": ["16", "18", "20", "22"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die beiden Letzten steigen direkt ab, der Drittletzte muss in die Relegation."
       },
       {
         "frage": "Welcher Verein wurde 1964 erster Meister der Bundesliga?",
         "optionen": ["FC Bayern München", "Borussia Dortmund", "Hamburger SV", "1. FC Köln"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der 1. FC Köln hat als Maskottchen den Geißbock Hennes."
       }
     ]
   },
@@ -576,17 +630,20 @@
       {
         "frage": "Bei welcher Sportart kombiniert man Skilanglauf und Schießen?",
         "optionen": ["Nordische Kombination", "Curling", "Biathlon", "Skeleton"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Biathlon schießt man liegend und stehend auf Scheiben in 50 Metern Entfernung."
       },
       {
         "frage": "Wie heißt die Sportart, bei der man bäuchlings mit dem Kopf voraus den Eiskanal hinunterrast?",
         "optionen": ["Skeleton", "Rodeln", "Bob", "Buckelpiste"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Beim Rodeln liegt man dagegen auf dem Rücken und fährt mit den Füßen voraus."
       },
       {
         "frage": "Wie heißt der Sprung beim Eiskunstlauf, bei dem man vorwärts abspringt?",
         "optionen": ["Rittberger", "Salchow", "Axel", "Lutz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Axel ist nach dem Norweger Axel Paulsen benannt und hat eine halbe Drehung mehr als andere Sprünge."
       }
     ]
   },
@@ -605,7 +662,8 @@
       {
         "frage": "Wie viele Disziplinen hat der Zehnkampf?",
         "optionen": ["7", "10", "5", "12"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Zehnkampf wird an zwei Tagen ausgetragen, mit je fünf Disziplinen pro Tag."
       },
       {
         "frage": "Womit springt man beim Stabhochsprung?",
@@ -615,12 +673,14 @@
           "Mit Sprungfedern an den Schuhen",
           "Mit einem biegsamen Stab"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Moderne Stäbe bestehen meist aus Glasfaser oder Kohlefaser und biegen sich stark durch."
       },
       {
         "frage": "Wie lang ist eine Runde im Leichtathletik-Stadion auf der Innenbahn?",
         "optionen": ["200 Meter", "400 Meter", "500 Meter", "1.000 Meter"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Weil die äußeren Bahnen länger sind, starten die Läufer bei manchen Rennen versetzt."
       }
     ]
   },
@@ -639,12 +699,14 @@
       {
         "frage": "Welcher Schwimmstil ist der schnellste?",
         "optionen": ["Brust", "Kraul", "Rücken", "Schmetterling"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Weil Kraulen am schnellsten ist, schwimmen beim Freistil fast alle Kraul."
       },
       {
         "frage": "Welcher Schwimmer gewann die meisten olympischen Goldmedaillen?",
         "optionen": ["Mark Spitz", "Ian Thorpe", "Ryan Lochte", "Michael Phelps"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Michael Phelps gewann allein bei den Spielen 2008 in Peking acht Goldmedaillen."
       },
       {
         "frage": "In welcher Reihenfolge schwimmt man beim Lagen-Einzel?",
@@ -654,7 +716,8 @@
           "Rücken, Brust, Schmetterling, Kraul",
           "Brust, Kraul, Schmetterling, Rücken"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bei der Lagenstaffel ist die Reihenfolge anders, weil man beim Rückenschwimmen im Wasser startet."
       }
     ]
   },
@@ -673,17 +736,20 @@
       {
         "frage": "Wer schrieb „Emil und die Detektive“?",
         "optionen": ["Erich Kästner", "Otfried Preußler", "Michael Ende", "James Krüss"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Erich Kästner schrieb auch „Das doppelte Lottchen“ und „Das fliegende Klassenzimmer“."
       },
       {
         "frage": "Wie heißt der Räuber in Otfried Preußlers berühmtem Buch?",
         "optionen": ["Rumpelstilzchen", "Räuber Kneißl", "Hotzenplotz", "Schinderhannes"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Den Räuber Hotzenplotz überlisten am Ende Kasperl und sein Freund Seppel."
       },
       {
         "frage": "Welches Tier ist Pu der Bär eigentlich?",
         "optionen": ["Ein Teddybär", "Ein Waschbär", "Ein Eisbär", "Ein Koala"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Pu gehörte einem echten Jungen namens Christopher Robin, dem Sohn des Autors A. A. Milne."
       }
     ]
   },
@@ -707,17 +773,20 @@
           "In einer Kokosnuss",
           "In einer Ananas unter dem Meer"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "SpongeBob lebt in Bikini Bottom und arbeitet als Koch in der „Krossen Krabbe“."
       },
       {
         "frage": "Wie heißt Majas bester Freund, eine etwas faule Biene?",
         "optionen": ["Max", "Willi", "Benjamin", "Bruno"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Biene Maja stammt aus einem Buch von Waldemar Bonsels, das schon 1912 erschien."
       },
       {
         "frage": "Welcher Zeichentrick-Hase knabbert ständig an einer Karotte?",
         "optionen": ["Roger Rabbit", "Klopfer", "Max", "Bugs Bunny"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bugs Bunny gehört zu den Looney Tunes und überlistet ständig den Jäger Elmer Fudd."
       }
     ]
   },
@@ -736,17 +805,20 @@
       {
         "frage": "In welchem Land bringt eine Hexe namens Befana die Geschenke?",
         "optionen": ["Spanien", "Griechenland", "Italien", "Polen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Befana kommt in der Nacht vor dem 6. Januar, dem Dreikönigstag."
       },
       {
         "frage": "Aus welchem Land stammt der Brauch, einen Weihnachtsbaum aufzustellen?",
         "optionen": ["Deutschland", "England", "USA", "Schweden"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In England machte Prinz Albert, der deutsche Ehemann von Königin Victoria, den Weihnachtsbaum richtig beliebt."
       },
       {
         "frage": "Wie heißt der Weihnachtsmann in Frankreich?",
         "optionen": ["Sinterklaas", "Father Christmas", "Père Noël", "Julenisse"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Für den Père Noël stellen Kinder in Frankreich traditionell ihre Schuhe vor den Kamin."
       }
     ]
   },
@@ -765,17 +837,20 @@
       {
         "frage": "Wie heißt eine Zahl, die nur durch 1 und sich selbst teilbar ist?",
         "optionen": ["Quadratzahl", "Bruchzahl", "Primzahl", "Kubikzahl"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die 2 ist die einzige gerade Primzahl, alle anderen Primzahlen sind ungerade."
       },
       {
         "frage": "Was ist ein Dutzend?",
         "optionen": ["12 Stück", "10 Stück", "20 Stück", "100 Stück"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein Dutzend Dutzend, also 144 Stück, nennt man ein Gros."
       },
       {
         "frage": "Wie schreibt man die Zahl 10 in römischen Zahlen?",
         "optionen": ["V", "L", "X", "C"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Römer kannten keine Null, ihre Zahlzeichen sind I, V, X, L, C, D und M."
       }
     ]
   },
@@ -794,17 +869,20 @@
       {
         "frage": "Wie viele Ecken hat ein Würfel?",
         "optionen": ["6", "8", "12", "4"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf einem Spielwürfel ergeben die Augen gegenüberliegender Seiten zusammen immer sieben."
       },
       {
         "frage": "Wie nennt man ein Achteck mit Fachbegriff?",
         "optionen": ["Hexagon", "Pentagon", "Dodekagon", "Oktogon"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Oktogon kommt aus dem Griechischen: „okto“ heißt acht und „gonia“ heißt Winkel."
       },
       {
         "frage": "Welche Form haben Stoppschilder?",
         "optionen": ["Dreieckig", "Achteckig", "Rund", "Sechseckig"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Achteckform erkennt man sogar von hinten oder unter Schnee, deshalb nutzen sie fast alle Länder."
       }
     ]
   },
@@ -823,17 +901,20 @@
       {
         "frage": "Wie viele Sekunden hat eine Stunde?",
         "optionen": ["3.600", "600", "6.000", "36.000"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Eine Stunde hat 60 Minuten mit je 60 Sekunden, ein ganzer Tag also 86.400 Sekunden."
       },
       {
         "frage": "In welcher Stadt steht die Atomuhr, die in Deutschland die offizielle Zeit angibt?",
         "optionen": ["Berlin", "Frankfurt", "Braunschweig", "München"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Zeit der Physikalisch-Technischen Bundesanstalt wird per Funk an viele Funkuhren gesendet."
       },
       {
         "frage": "Wie heißt der große Glockenturm in London, der oft „Big Ben“ genannt wird, offiziell?",
         "optionen": ["Elizabeth Tower", "Tower of London", "Victoria Tower", "Westminster Clock"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Eigentlich heißt nur die größte Glocke im Turm „Big Ben“."
       }
     ]
   },
@@ -852,7 +933,8 @@
       {
         "frage": "Welche Farbe entsteht, wenn man Blau und Gelb mischt?",
         "optionen": ["Lila", "Orange", "Braun", "Grün"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Beim Malen entsteht Grün aus Blau und Gelb, auf einem Bildschirm ist Grün dagegen selbst eine Grundfarbe."
       },
       {
         "frage": "Was sind beim Malen mit dem Tuschkasten die drei Grundfarben?",
@@ -862,12 +944,14 @@
           "Schwarz, Weiß und Grau",
           "Gelb, Grün und Lila"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Mischt man alle drei Grundfarben im Tuschkasten zusammen, entsteht ein dunkles Braun oder Grau."
       },
       {
         "frage": "Wie heißt die Farbe, die man aus Rot und Weiß mischt?",
         "optionen": ["Lila", "Orange", "Beige", "Rosa"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Wort Rosa kommt vom lateinischen Wort für die Rose."
       }
     ]
   },
@@ -886,17 +970,20 @@
       {
         "frage": "Was passiert, wenn man zwei Nordpole von Magneten zusammenhält?",
         "optionen": ["Sie ziehen sich an", "Nichts", "Sie werden heiß", "Sie stoßen sich ab"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ungleiche Pole, also Nord und Süd, ziehen sich dagegen an."
       },
       {
         "frage": "Welches Metall zieht ein Magnet an?",
         "optionen": ["Kupfer", "Eisen", "Aluminium", "Gold"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auch Nickel und Kobalt werden von Magneten angezogen, Aluminium und Kupfer dagegen nicht."
       },
       {
         "frage": "Wie heißt die Einheit, in der man elektrische Spannung misst?",
         "optionen": ["Watt", "Meter", "Gramm", "Volt"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Einheit ist nach dem italienischen Forscher Alessandro Volta benannt, der die erste Batterie baute."
       }
     ]
   },
@@ -915,17 +1002,20 @@
       {
         "frage": "Bei wie viel Grad Celsius kocht Wasser auf Meereshöhe?",
         "optionen": ["90", "80", "100", "120"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf hohen Bergen kocht Wasser schon unter 100 Grad, weil dort der Luftdruck geringer ist."
       },
       {
         "frage": "Wie viel Prozent des Wassers auf der Erde ist Salzwasser?",
         "optionen": ["Etwa 97 Prozent", "Etwa 50 Prozent", "Etwa 70 Prozent", "Etwa 30 Prozent"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Vom wenigen Süßwasser ist der größte Teil im Eis der Gletscher und Pole gefroren."
       },
       {
         "frage": "Wie heißt die chemische Formel für Wasser?",
         "optionen": ["CO₂", "O₂", "H₂O", "NaCl"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Wassermolekül besteht aus zwei Wasserstoffatomen und einem Sauerstoffatom."
       }
     ]
   },
@@ -944,17 +1034,20 @@
       {
         "frage": "Welches Gemüse ist eigentlich eine Frucht, weil es Kerne hat?",
         "optionen": ["Karotte", "Tomate", "Kartoffel", "Spinat"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Botanisch gesehen sind auch Gurken, Paprika und Kürbisse Früchte."
       },
       {
         "frage": "Welche Frucht hat ihre Samen außen auf der Haut?",
         "optionen": ["Kiwi", "Himbeere", "Weintraube", "Erdbeere"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die kleinen gelben Pünktchen auf der Erdbeere sind die eigentlichen Früchte, sogenannte Nüsschen."
       },
       {
         "frage": "Wie heißt die Frucht, die man auch „Chinesische Stachelbeere“ nannte?",
         "optionen": ["Litschi", "Kiwi", "Physalis", "Granatapfel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Kiwi wurde in Neuseeland bekannt gemacht und nach dem dortigen Vogel benannt."
       }
     ]
   },
@@ -973,7 +1066,8 @@
       {
         "frage": "In welcher Stadt wurden die Gummibärchen erfunden?",
         "optionen": ["Bonn", "Köln", "Aachen", "Berlin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hans Riegel gründete Haribo 1920 in Bonn, der Name steht für Hans Riegel Bonn."
       },
       {
         "frage": "Woraus wird Marzipan hauptsächlich gemacht?",
@@ -983,12 +1077,14 @@
           "Mandeln und Zucker",
           "Erdnüssen und Zucker"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Aus Marzipan formt man gern kleine Figuren, zum Beispiel Glücksschweinchen zu Silvester."
       },
       {
         "frage": "Welche Stadt ist für ihr Marzipan berühmt?",
         "optionen": ["Lübeck", "Nürnberg", "Aachen", "Dresden"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Lübecker Marzipan“ ist geschützt und darf nur so heißen, wenn es aus der Gegend um Lübeck kommt."
       }
     ]
   },
@@ -1012,17 +1108,20 @@
           "Der Zucker allein",
           "Die Butter"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hefe besteht aus winzigen Pilzen, die Zucker fressen und dabei Kohlendioxid bilden."
       },
       {
         "frage": "Welche Stadt gab dem Christstollen seinen berühmtesten Namen?",
         "optionen": ["Leipzig", "Nürnberg", "Dresden", "Aachen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Dresdner Stollenfest wird jedes Jahr ein riesiger Stollen durch die Stadt gefahren."
       },
       {
         "frage": "Woraus wird Baiser gemacht?",
         "optionen": ["Eiweiß und Zucker", "Eigelb und Mehl", "Sahne und Zucker", "Butter und Mehl"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Baiser wird bei niedriger Temperatur eher getrocknet als gebacken und wird so luftig und knusprig."
       }
     ]
   },
@@ -1041,17 +1140,20 @@
       {
         "frage": "Welches ist die größte Insel der Welt?",
         "optionen": ["Australien", "Borneo", "Madagaskar", "Grönland"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Grönland gehört zum Königreich Dänemark und ist größtenteils von einer dicken Eisschicht bedeckt."
       },
       {
         "frage": "Welches ist die größte Insel Deutschlands?",
         "optionen": ["Usedom", "Rügen", "Sylt", "Fehmarn"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf Rügen stehen die berühmten weißen Kreidefelsen, die Caspar David Friedrich gemalt hat."
       },
       {
         "frage": "Auf welcher Insel leben die meisten Lemuren?",
         "optionen": ["Sri Lanka", "Borneo", "Mauritius", "Madagaskar"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Lemuren gibt es in freier Natur nur auf Madagaskar und einigen kleinen Nachbarinseln."
       }
     ]
   },
@@ -1070,12 +1172,14 @@
       {
         "frage": "Welche ist die größte heiße Wüste der Welt?",
         "optionen": ["Gobi", "Kalahari", "Sahara", "Arabische Wüste"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Sahara ist ungefähr so groß wie die USA, besteht aber nur zu einem kleinen Teil aus Sanddünen."
       },
       {
         "frage": "Wie heißt ein Ort in der Wüste mit Wasser und Pflanzen?",
         "optionen": ["Oase", "Düne", "Wadi", "Savanne"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In einer Oase kommt Grundwasser an die Oberfläche, deshalb können dort Dattelpalmen wachsen."
       },
       {
         "frage": "In welchen zwei Ländern liegt die Wüste Gobi?",
@@ -1085,7 +1189,8 @@
           "Mongolei und China",
           "Kasachstan und Russland"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Gobi ist eine kalte Wüste, im Winter fällt die Temperatur dort weit unter null Grad."
       }
     ]
   },
@@ -1104,17 +1209,20 @@
       {
         "frage": "Welches Land hat die Hauptstadt Oslo?",
         "optionen": ["Schweden", "Norwegen", "Dänemark", "Finnland"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Oslo wird jedes Jahr der Friedensnobelpreis verliehen, die anderen Nobelpreise in Stockholm."
       },
       {
         "frage": "Welche Hauptstadt ist für ihre vielen Grachten berühmt?",
         "optionen": ["Kopenhagen", "Brüssel", "Stockholm", "Amsterdam"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Grachten von Amsterdam gehören zum Welterbe der UNESCO."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Irland?",
         "optionen": ["Dublin", "Belfast", "Cork", "Galway"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Dublin liegt an der Mündung des Flusses Liffey in die Irische See."
       }
     ]
   },
@@ -1133,17 +1241,20 @@
       {
         "frage": "Welcher ist der längste Fluss Afrikas?",
         "optionen": ["Kongo", "Nil", "Niger", "Sambesi"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Nil fließt nach Norden und mündet in Ägypten mit einem großen Delta ins Mittelmeer."
       },
       {
         "frage": "Wie heißen die großen Wasserfälle zwischen Sambia und Simbabwe?",
         "optionen": ["Niagarafälle", "Iguazú-Fälle", "Angel Falls", "Victoriafälle"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Einheimischen nennen die Fälle „Mosi-oa-Tunya“, was „donnernder Rauch“ bedeutet."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Kenia?",
         "optionen": ["Daressalam", "Nairobi", "Addis Abeba", "Kampala"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name Nairobi stammt aus der Sprache der Massai und bedeutet etwa „kühles Wasser“."
       }
     ]
   },
@@ -1162,17 +1273,20 @@
       {
         "frage": "Welches ist der höchste Berg der Welt?",
         "optionen": ["Mount Everest", "K2", "Kangchendzönga", "Lhotse"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Mount Everest liegt an der Grenze zwischen Nepal und China und ist knapp 8.850 Meter hoch."
       },
       {
         "frage": "Welches Land besteht aus über 17.000 Inseln?",
         "optionen": ["Japan", "Philippinen", "Indonesien", "Malaysia"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf der indonesischen Insel Java leben mehr Menschen als auf jeder anderen Insel der Welt."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Japan?",
         "optionen": ["Tokio", "Kyoto", "Osaka", "Seoul"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tokio hieß früher Edo und wurde 1868 Hauptstadt, vorher war es Kyoto."
       }
     ]
   },
@@ -1191,17 +1305,20 @@
       {
         "frage": "Welcher Kanal verbindet Atlantik und Pazifik?",
         "optionen": ["Suezkanal", "Nord-Ostsee-Kanal", "Rhein-Main-Donau-Kanal", "Panamakanal"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Panamakanal wurde 1914 eröffnet, Schleusen heben die Schiffe darin auf die Höhe eines Sees."
       },
       {
         "frage": "Wie heißt das längste Gebirge der Welt an Land?",
         "optionen": ["Rocky Mountains", "Anden", "Himalaya", "Appalachen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Anden ziehen sich rund 7.000 Kilometer an der Westküste Südamerikas entlang."
       },
       {
         "frage": "In welchem Land liegt der Grand Canyon?",
         "optionen": ["Kanada", "Mexiko", "Peru", "USA"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Colorado River hat den Grand Canyon über Millionen Jahre ausgegraben, er ist über 1.800 Meter tief."
       }
     ]
   },
@@ -1220,17 +1337,20 @@
       {
         "frage": "Wie heißt der berühmte rote Felsen mitten in Australien?",
         "optionen": ["Tafelberg", "Ayers Peak", "Uluru", "Kata Rock"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Seit 2019 darf man den Uluru nicht mehr besteigen, weil er den Ureinwohnern, den Anangu, heilig ist."
       },
       {
         "frage": "Wie heißt das größte Korallenriff der Welt vor Australien?",
         "optionen": ["Great Barrier Reef", "Ningaloo Reef", "Coral Bay", "Blue Reef"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Riff besteht aus Tausenden einzelnen Riffen und ist über 2.000 Kilometer lang."
       },
       {
         "frage": "Welches Tier ist kein Beuteltier?",
         "optionen": ["Koala", "Wombat", "Dingo", "Känguru"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Dingo ist ein Wildhund, der vermutlich vor einigen Tausend Jahren mit Menschen nach Australien kam."
       }
     ]
   },
@@ -1249,12 +1369,14 @@
       {
         "frage": "Wie hieß der berühmte Entfesselungskünstler, der sich aus Ketten und Wassertanks befreite?",
         "optionen": ["David Copperfield", "Siegfried Fischbacher", "Harry Houdini", "Uri Geller"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Houdini hieß eigentlich Erik Weisz und wurde in Budapest geboren."
       },
       {
         "frage": "Welcher Zauberer ließ 1983 die Freiheitsstatue scheinbar verschwinden?",
         "optionen": ["David Copperfield", "Harry Houdini", "Penn Jillette", "Hans Klok"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Trick lief im Fernsehen, und David Copperfield hat nie verraten, wie er funktioniert."
       },
       {
         "frage": "Wie heißen die zwei berühmten Magier aus Deutschland mit weißen Tigern in Las Vegas?",
@@ -1264,7 +1386,8 @@
           "Siegfried und Roy",
           "Simsalabim Sabine"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Siegfried Fischbacher und Roy Horn lernten sich auf einem Kreuzfahrtschiff kennen, wo beide arbeiteten."
       }
     ]
   },
@@ -1283,17 +1406,20 @@
       {
         "frage": "Welche Notrufnummer wählt man in ganz Europa für Feuerwehr und Rettungsdienst?",
         "optionen": ["110", "112", "911", "999"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die 112 ist kostenlos und funktioniert in allen Ländern der EU, auch vom Handy ohne Guthaben."
       },
       {
         "frage": "Was ist die Nummer 110 in Deutschland?",
         "optionen": ["Feuerwehr", "Giftnotruf", "Pannenhilfe", "Polizei"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die 110 ist kostenlos und auch ohne Guthaben erreichbar, ein Handy braucht dafür aber eine SIM-Karte."
       },
       {
         "frage": "Womit löscht man brennendes Fett in der Pfanne am besten?",
         "optionen": ["Mit Wasser", "Mit einem Deckel", "Mit Mehl", "Mit Durchpusten"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wasser auf brennendem Fett ist gefährlich, weil es schlagartig verdampft und eine Stichflamme entsteht."
       }
     ]
   },
@@ -1312,17 +1438,20 @@
       {
         "frage": "Wie heißt die linke Seite eines Schiffes in Fahrtrichtung?",
         "optionen": ["Backbord", "Steuerbord", "Heck", "Bug"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die rechte Seite heißt Steuerbord, weil das Steuerruder früher rechts am Schiff hing."
       },
       {
         "frage": "Wie heißt der vordere Teil eines Schiffes?",
         "optionen": ["Heck", "Kiel", "Bug", "Kombüse"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Gegenstück zum Bug ist das Heck, der hintere Teil des Schiffes."
       },
       {
         "frage": "Wie heißt die Küche auf einem Schiff?",
         "optionen": ["Kombüse", "Kajüte", "Brücke", "Messe"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Koch auf einem Schiff wird oft „Smutje“ genannt."
       }
     ]
   },
@@ -1341,17 +1470,20 @@
       {
         "frage": "Wie heißt ein junges Pferd?",
         "optionen": ["Kalb", "Lamm", "Ferkel", "Fohlen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Fohlen können schon kurz nach der Geburt aufstehen und laufen."
       },
       {
         "frage": "Was frisst eine Kuh hauptsächlich?",
         "optionen": ["Getreide und Fleisch", "Gras und Heu", "Obst", "Insekten"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Kühe haben einen Magen mit vier Abteilungen und kauen ihr Futter mehrmals wieder."
       },
       {
         "frage": "Wie heißt das männliche Schwein?",
         "optionen": ["Bock", "Hengst", "Stier", "Eber"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das weibliche Schwein heißt Sau, die Jungen nennt man Ferkel."
       }
     ]
   },
@@ -1370,7 +1502,8 @@
       {
         "frage": "Welches ist in Deutschland das häufigste Haustier?",
         "optionen": ["Hund", "Kaninchen", "Wellensittich", "Katze"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Katzen schlafen gern viele Stunden am Tag, oft mehr als zwölf."
       },
       {
         "frage": "Warum schnurren Katzen?",
@@ -1380,12 +1513,14 @@
           "Nur vor dem Einschlafen",
           "Nur wenn sie Angst haben"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Katzen schnurren beim Einatmen und beim Ausatmen, deshalb klingt es so gleichmäßig."
       },
       {
         "frage": "Woher stammen Meerschweinchen ursprünglich?",
         "optionen": ["Aus Afrika", "Aus Asien", "Aus Australien", "Aus Südamerika"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In den Anden werden Meerschweinchen schon seit Jahrtausenden gehalten."
       }
     ]
   },
@@ -1404,7 +1539,8 @@
       {
         "frage": "Wie heißt der Freund und Helfer von Sherlock Holmes?",
         "optionen": ["Hercule Poirot", "Inspektor Lestrade", "Dr. Watson", "Professor Moriarty"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dr. Watson ist Arzt und schreibt in den meisten Geschichten die Fälle von Sherlock Holmes auf."
       },
       {
         "frage": "Wie heißen die drei Detektive aus Rocky Beach?",
@@ -1414,12 +1550,14 @@
           "Emil, Pony und Gustav",
           "Julian, Dick und Anne"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Hausnummer 221b gab es zu Holmes’ Zeit gar nicht, heute trägt sie dort ein Sherlock-Holmes-Museum."
       },
       {
         "frage": "In welcher Straße wohnt Sherlock Holmes?",
         "optionen": ["Downing Street", "Oxford Street", "Baker Street", "Abbey Road"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Adresse 221b Baker Street in London war lange erfunden, heute gibt es dort ein Sherlock-Holmes-Museum."
       }
     ]
   },
@@ -1438,17 +1576,20 @@
       {
         "frage": "Wie heißt Spider-Man mit bürgerlichem Namen?",
         "optionen": ["Bruce Wayne", "Peter Parker", "Clark Kent", "Tony Stark"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Peter Parker bekam seine Kräfte durch den Biss einer besonderen Spinne."
       },
       {
         "frage": "Von welchem Planeten stammt Superman?",
         "optionen": ["Vulkan", "Asgard", "Tatooine", "Krypton"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Superman heißt auf seinem Heimatplaneten Kal-El und wuchs auf der Erde als Clark Kent auf."
       },
       {
         "frage": "Welcher Superheld trägt einen Schild mit Stern?",
         "optionen": ["Iron Man", "Captain America", "Thor", "Hulk"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Captain America heißt eigentlich Steve Rogers und bekam seine Kräfte durch ein Serum."
       }
     ]
   },
@@ -1467,17 +1608,20 @@
       {
         "frage": "Was erfand Melitta Bentz 1908?",
         "optionen": ["Den Kaffeefilter aus Papier", "Den Wasserkocher", "Den Toaster", "Den Mixer"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Melitta Bentz soll den ersten Filter mit Löschpapier aus dem Schulheft ihres Sohnes gebastelt haben."
       },
       {
         "frage": "Wie heißt das Klebeband, das man in Deutschland oft nach einer Marke benennt?",
         "optionen": ["Duct", "Uhu", "Tesafilm", "Isolierband"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name Tesa entstand aus dem Namen der Mitarbeiterin Elsa Tesmer."
       },
       {
         "frage": "Welche Erfindung verdanken wir dem Deutschen Artur Fischer?",
         "optionen": ["Den Spreizdübel", "Den Reißverschluss", "Den Kühlschrank", "Den Staubsauger"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Artur Fischer meldete über 1.000 Patente an, darunter auch ein Blitzgerät für Kameras."
       }
     ]
   },
@@ -1496,12 +1640,14 @@
       {
         "frage": "Wie heißt das Schwert von König Artus?",
         "optionen": ["Excalibur", "Durendal", "Balmung", "Notung"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Einer Sage nach erhielt Artus Excalibur von der Herrin vom See."
       },
       {
         "frage": "Wie heißt der Zauberer am Hof von König Artus?",
         "optionen": ["Gandalf", "Dumbledore", "Merlin", "Morgana"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In manchen Sagen soll Merlin die Steine von Stonehenge nach England gebracht haben."
       },
       {
         "frage": "Nach welchem heiligen Gegenstand suchten die Ritter der Tafelrunde?",
@@ -1511,7 +1657,8 @@
           "Dem goldenen Vlies",
           "Dem Stein der Weisen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Gral gilt in den Sagen als der Kelch, aus dem Jesus beim letzten Abendmahl trank."
       }
     ]
   },
@@ -1530,17 +1677,20 @@
       {
         "frage": "In welchem Bundesland liegt der Europa-Park?",
         "optionen": ["Bayern", "Rheinland-Pfalz", "Hessen", "Baden-Württemberg"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Europa-Park liegt in Rust, seine Themenbereiche sind nach europäischen Ländern gestaltet."
       },
       {
         "frage": "Wie heißt der Freizeitpark in Brühl bei Köln?",
         "optionen": ["Heide Park", "Phantasialand", "Movie Park", "Hansa-Park"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Phantasialand öffnete 1967 und gehört zu den ältesten Freizeitparks in Deutschland."
       },
       {
         "frage": "In welchem Land steht das allererste Disneyland?",
         "optionen": ["Frankreich", "Japan", "Kanada", "USA"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Walt Disney eröffnete das erste Disneyland 1955 in Kalifornien."
       }
     ]
   },
@@ -1559,17 +1709,20 @@
       {
         "frage": "In welcher Stadt leben die Simpsons?",
         "optionen": ["Shelbyville", "Quahog", "Springfield", "South Park"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Springfield ist ein sehr häufiger Ortsname in den USA, deshalb bleibt offen, in welchem Bundesstaat die Familie lebt."
       },
       {
         "frage": "Wo arbeitet Homer Simpson?",
         "optionen": ["Im Atomkraftwerk", "In einer Brauerei", "In der Schule", "Im Supermarkt"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Homer arbeitet dort als Sicherheitsinspektor, obwohl er bei der Arbeit oft einschläft."
       },
       {
         "frage": "Wie heißt der Barkeeper in Homers Stammkneipe?",
         "optionen": ["Barney", "Apu", "Moe", "Lenny"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Moe Szyslak führt die Taverne, in der Homer am liebsten Duff-Bier trinkt."
       }
     ]
   },
@@ -1588,12 +1741,14 @@
       {
         "frage": "Welcher Schauspieler spielte James Bond als Erster im Kino?",
         "optionen": ["Roger Moore", "Sean Connery", "George Lazenby", "David Niven"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Sean Connery spielte Bond ab 1962 in „James Bond jagt Dr. No“."
       },
       {
         "frage": "Wie heißt der Erfinder der Bond-Gadgets?",
         "optionen": ["M", "Moneypenny", "Felix", "Q"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Q steht für „Quartermaster“, also den Mann, der die Ausrüstung verwaltet."
       },
       {
         "frage": "Wie trinkt Bond seinen Martini?",
@@ -1603,7 +1758,8 @@
           "Auf Eis mit Zitrone",
           "Pur ohne Olive"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Wunsch steht schon in den Romanen von Ian Fleming, der die Figur Bond erfunden hat."
       }
     ]
   },
@@ -1622,17 +1778,20 @@
       {
         "frage": "In welchen Berg muss der Eine Ring geworfen werden?",
         "optionen": ["Einsamer Berg", "Schicksalsberg", "Caradhras", "Amon Hen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Schicksalsberg ist ein Vulkan im Land Mordor, wo der Ring einst geschmiedet wurde."
       },
       {
         "frage": "Wie heißt Frodos treuer Begleiter?",
         "optionen": ["Meriadoc Brandybock", "Peregrin Tuk", "Bilbo Beutlin", "Samweis Gamdschie"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Samweis war ursprünglich Frodos Gärtner im Auenland."
       },
       {
         "frage": "In welchem Land wurden die Filme gedreht?",
         "optionen": ["Irland", "Neuseeland", "Schottland", "Kanada"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Regisseur Peter Jackson stammt selbst aus Neuseeland, und die Kulisse von Hobbingen kann man dort besuchen."
       }
     ]
   },
@@ -1651,17 +1810,20 @@
       {
         "frage": "Wie heißt das afrikanische Königreich, aus dem Black Panther stammt?",
         "optionen": ["Wakanda", "Sokovia", "Latveria", "Genosha"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wakanda verdankt seinen Reichtum dem erfundenen Metall Vibranium."
       },
       {
         "frage": "Welcher Schauspieler spielte Iron Man?",
         "optionen": ["Chris Evans", "Chris Hemsworth", "Robert Downey Jr.", "Mark Ruffalo"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Robert Downey Jr. spielte Iron Man erstmals 2008 und startete damit das Marvel-Filmuniversum."
       },
       {
         "frage": "Wie viele Infinity-Steine gibt es?",
         "optionen": ["6", "5", "7", "4"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Thanos sammelt die Steine in einem goldenen Handschuh, dem Infinity-Handschuh."
       }
     ]
   },
@@ -1680,17 +1842,20 @@
       {
         "frage": "Aus welchem Musical stammt „Memory“?",
         "optionen": ["Das Phantom der Oper", "Evita", "Les Misérables", "Cats"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Cats“ beruht auf Gedichten von T. S. Eliot über Katzen."
       },
       {
         "frage": "Wer komponierte „Das Phantom der Oper“?",
         "optionen": ["Stephen Sondheim", "Andrew Lloyd Webber", "Leonard Bernstein", "Elton John"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Musical beruht auf einem Roman von Gaston Leroux und spielt in der Pariser Oper."
       },
       {
         "frage": "Welches Musical erzählt Romeo und Julia in New York neu?",
         "optionen": ["Grease", "Hair", "Chicago", "West Side Story"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Musik zur „West Side Story“ schrieb Leonard Bernstein."
       }
     ]
   },
@@ -1709,17 +1874,20 @@
       {
         "frage": "Welcher Gitarrist zündete 1967 beim Monterey Pop Festival seine Gitarre an?",
         "optionen": ["Eric Clapton", "Jimmy Page", "Jimi Hendrix", "Pete Townshend"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jimi Hendrix spielte als Linkshänder oft eine umgedrehte Gitarre für Rechtshänder."
       },
       {
         "frage": "Wie heißt der Sänger der Rolling Stones?",
         "optionen": ["Mick Jagger", "Keith Richards", "Roger Daltrey", "Robert Plant"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mick Jagger und Keith Richards schrieben die meisten Songs der Rolling Stones."
       },
       {
         "frage": "Welche Band veröffentlichte „Stairway to Heaven“?",
         "optionen": ["Deep Purple", "Black Sabbath", "Led Zeppelin", "The Doors"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Stairway to Heaven“ dauert rund acht Minuten und beginnt leise mit Gitarre und Blockflöten."
       }
     ]
   },
@@ -1738,17 +1906,20 @@
       {
         "frage": "In welchem Stadtteil von New York entstand der Hip-Hop?",
         "optionen": ["Brooklyn", "Queens", "Bronx", "Manhattan"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In der Bronx legten DJs in den 1970er-Jahren bei Blockpartys Platten auf, und dazu wurde gerappt."
       },
       {
         "frage": "Welche deutsche Band hatte 1992 mit „Die da!?!“ einen der ersten großen deutschen Rap-Hits?",
         "optionen": ["Die Fantastischen Vier", "Fettes Brot", "Absolute Beginner", "Freundeskreis"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Band stammt aus Stuttgart und gilt als Wegbereiter für Rap in deutscher Sprache."
       },
       {
         "frage": "Wie heißt der Rapper, der als Slim Shady bekannt ist?",
         "optionen": ["50 Cent", "Dr. Dre", "Eminem", "Snoop Dogg"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Eminem heißt eigentlich Marshall Mathers, aus seinen Initialen M und M wurde sein Name."
       }
     ]
   },
@@ -1767,17 +1938,20 @@
       {
         "frage": "Wer gewann 2010 für Deutschland den Eurovision Song Contest?",
         "optionen": ["Nicole", "Lena", "Michael Schulte", "Roman Lob"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Lena Meyer-Landrut siegte mit dem Lied „Satellite“ in Oslo."
       },
       {
         "frage": "Mit welchem Lied gewann Nicole 1982 für Deutschland?",
         "optionen": ["Satellite", "Dschinghis Khan", "Johnny Blue", "Ein bißchen Frieden"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die englische Fassung „A Little Peace“ wurde sogar in Großbritannien ein Nummer-eins-Hit."
       },
       {
         "frage": "In welcher Stadt fand der Wettbewerb 2011 statt, nachdem Lena gewonnen hatte?",
         "optionen": ["Berlin", "Düsseldorf", "Hamburg", "Köln"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für den Wettbewerb wurde das Fußballstadion der Stadt zu einer riesigen Konzerthalle umgebaut."
       }
     ]
   },
@@ -1796,17 +1970,20 @@
       {
         "frage": "Wer sang „Atemlos durch die Nacht“?",
         "optionen": ["Helene Fischer", "Andrea Berg", "Vanessa Mai", "Beatrice Egli"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Lied erschien 2013 auf dem Album „Farbenspiel“."
       },
       {
         "frage": "Wer sang „99 Luftballons“?",
         "optionen": ["Ina Deter", "Nina Hagen", "Nena", "Annette Humpe"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die englische Fassung „99 Red Balloons“ kam in Großbritannien auf Platz eins."
       },
       {
         "frage": "Welcher Stadt, in der er aufwuchs, widmete Herbert Grönemeyer ein Lied?",
         "optionen": ["Bochum", "Essen", "Dortmund", "Gelsenkirchen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Grönemeyers Lied „Bochum“ von 1984 erklingt traditionell vor den Heimspielen des VfL Bochum."
       }
     ]
   },
@@ -1825,17 +2002,20 @@
       {
         "frage": "In welcher Stadt gilt der Jazz als entstanden?",
         "optionen": ["Chicago", "New York", "Memphis", "New Orleans"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In New Orleans trafen afrikanische, europäische und karibische Musiktraditionen aufeinander."
       },
       {
         "frage": "Welches Instrument spielte Louis Armstrong?",
         "optionen": ["Saxofon", "Trompete", "Klavier", "Posaune"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Louis Armstrong war auch als Sänger berühmt, etwa mit „What a Wonderful World“."
       },
       {
         "frage": "Unter wessen Namen erschien 1959 das Jazzalbum „Kind of Blue“?",
         "optionen": ["Dizzy Gillespie", "Duke Ellington", "Charlie Parker", "Miles Davis"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Kind of Blue“ gilt als eines der meistverkauften Jazzalben überhaupt."
       }
     ]
   },
@@ -1859,17 +2039,20 @@
           "Giacomo Puccini",
           "Wolfgang Amadeus Mozart"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Mozart schrieb „Die Zauberflöte“ in seinem Todesjahr 1791."
       },
       {
         "frage": "Wie heißt das berühmte Opernhaus in Mailand?",
         "optionen": ["La Fenice", "Teatro alla Scala", "Teatro di San Carlo", "Arena di Verona"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name kommt von der Kirche Santa Maria alla Scala, die vorher an dieser Stelle stand."
       },
       {
         "frage": "Welche Oper von Giuseppe Verdi spielt im alten Ägypten?",
         "optionen": ["La Traviata", "Rigoletto", "Nabucco", "Aida"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Aida“ wurde 1871 in Kairo uraufgeführt."
       }
     ]
   },
@@ -1888,17 +2071,20 @@
       {
         "frage": "Welche Kunstschule wurde 1919 in Weimar gegründet?",
         "optionen": ["Werkbund", "Jugendstil-Akademie", "Bauhaus", "Kunstgewerbeschule Dessau"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Bauhaus zog später nach Dessau, wo sein berühmtes Schulgebäude bis heute steht."
       },
       {
         "frage": "In welchem Land wurde der Architekt Le Corbusier geboren?",
         "optionen": ["Frankreich", "Schweiz", "Belgien", "Italien"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Le Corbusier hieß eigentlich Charles-Édouard Jeanneret und wurde später Franzose."
       },
       {
         "frage": "Welcher Baustil hat spitze Bögen und große bunte Kirchenfenster?",
         "optionen": ["Romanik", "Barock", "Gotik", "Renaissance"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die spitzen Bögen leiten das Gewicht so ab, dass Wände dünner und Fenster größer werden können."
       }
     ]
   },
@@ -1917,17 +2103,20 @@
       {
         "frage": "Welche Modeschöpferin erfand das „kleine Schwarze“?",
         "optionen": ["Vivienne Westwood", "Coco Chanel", "Jil Sander", "Donatella Versace"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Coco Chanel stellte das kleine Schwarze 1926 vor, damals galt Schwarz vor allem als Trauerfarbe."
       },
       {
         "frage": "Aus welchem Land kommt das Modehaus Gucci?",
         "optionen": ["Frankreich", "Spanien", "Schweiz", "Italien"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Guccio Gucci gründete das Haus 1921 in Florenz, zunächst mit Lederwaren."
       },
       {
         "frage": "Welcher deutsche Modeschöpfer war Chefdesigner bei Chanel?",
         "optionen": ["Wolfgang Joop", "Karl Lagerfeld", "Hugo Boss", "Harald Glööckler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Karl Lagerfeld leitete die Entwürfe bei Chanel ab 1983 mehr als 35 Jahre lang."
       }
     ]
   },
@@ -1946,17 +2135,20 @@
       {
         "frage": "Wie heißt die Öffnung im Objektiv, durch die Licht fällt und deren Größe man einstellt?",
         "optionen": ["Blende", "Verschluss", "Sucher", "Zoom"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Eine weit geöffnete Blende lässt viel Licht herein und macht den Hintergrund unscharf."
       },
       {
         "frage": "Was bedeutet das Wort „Pixel“?",
         "optionen": ["Bildgröße", "Farbschicht", "Bildpunkt", "Lichtstärke"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Pixel“ ist ein Kunstwort aus den englischen Wörtern „picture“ und „element“."
       },
       {
         "frage": "Welche Firma brachte mit „Sofortbildkameras“ das Foto zum Sofortmitnehmen?",
         "optionen": ["Polaroid", "Kodak", "Leica", "Canon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die erste Sofortbildkamera von Polaroid kam 1948 auf den Markt, erfunden von Edwin Land."
       }
     ]
   },
@@ -1975,17 +2167,20 @@
       {
         "frage": "Welcher Künstler malte Suppendosen der Marke Campbell's?",
         "optionen": ["Andy Warhol", "Roy Lichtenstein", "Keith Haring", "Jackson Pollock"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Andy Warhol zeigte 1962 eine Reihe von 32 Bildern, eines für jede Suppensorte."
       },
       {
         "frage": "Welcher Maler war Mitbegründer des Kubismus?",
         "optionen": ["Henri Matisse", "Joan Miró", "Pablo Picasso", "Marc Chagall"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Den Kubismus entwickelte Picasso zusammen mit dem Franzosen Georges Braque."
       },
       {
         "frage": "Welche Künstlergruppe gründeten Kandinsky und Franz Marc in München?",
         "optionen": ["Der Blaue Reiter", "Die Brücke", "Fluxus", "Dada"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kandinsky erklärte den Namen so: Beide liebten Blau, Marc liebte Pferde und er selbst Reiter."
       }
     ]
   },
@@ -2009,17 +2204,20 @@
           "Gotthold Ephraim Lessing",
           "Johann Wolfgang von Goethe"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nach dem Erscheinen 1774 trugen junge Männer gelbe Westen und blaue Fräcke wie Werther."
       },
       {
         "frage": "Wer schrieb „Die Räuber“?",
         "optionen": ["Goethe", "Friedrich Schiller", "Georg Büchner", "Heinrich von Kleist"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Die Räuber“ war Schillers erstes Drama und wurde 1782 in Mannheim uraufgeführt."
       },
       {
         "frage": "Wer erfand die Figur des „Struwwelpeter“?",
         "optionen": ["Wilhelm Busch", "Jacob Grimm", "E. T. A. Hoffmann", "Heinrich Hoffmann"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Heinrich Hoffmann war Arzt und schrieb den „Struwwelpeter“ als Geschenk für seinen Sohn."
       }
     ]
   },
@@ -2043,12 +2241,14 @@
           "Miguel de Cervantes",
           "Jorge Luis Borges"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Don Quijote kämpft im Roman gegen Windmühlen, die er für Riesen hält."
       },
       {
         "frage": "Wer schrieb „Krieg und Frieden“?",
         "optionen": ["Leo Tolstoi", "Fjodor Dostojewski", "Anton Tschechow", "Alexander Puschkin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Krieg und Frieden“ spielt zur Zeit von Napoleons Feldzug gegen Russland."
       },
       {
         "frage": "Wer erfand den Detektiv Hercule Poirot?",
@@ -2058,7 +2258,8 @@
           "Agatha Christie",
           "Georges Simenon"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Hercule Poirot ist Belgier und stolz auf seine „kleinen grauen Zellen“."
       }
     ]
   },
@@ -2077,17 +2278,20 @@
       {
         "frage": "Welcher Prinz sagt „Sein oder nicht sein“?",
         "optionen": ["Macbeth", "Hamlet", "Othello", "Lear"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Hamlet ist Prinz von Dänemark, das Stück spielt auf dem Schloss von Helsingør."
       },
       {
         "frage": "In welcher Stadt wurde Shakespeare geboren?",
         "optionen": ["London", "Oxford", "Canterbury", "Stratford-upon-Avon"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In Stratford-upon-Avon kann man bis heute Shakespeares Geburtshaus besichtigen."
       },
       {
         "frage": "Wie hieß Shakespeares berühmtes Theater in London?",
         "optionen": ["Old Vic", "Globe Theatre", "Royal Albert Hall", "Covent Garden"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das heutige Globe in London ist ein Nachbau, das Original brannte 1613 ab."
       }
     ]
   },
@@ -2106,17 +2310,20 @@
       {
         "frage": "Welcher ägyptische Gott hat einen Schakalkopf?",
         "optionen": ["Horus", "Anubis", "Thot", "Re"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Anubis galt als Wächter der Toten und als Schutzgott der Einbalsamierung."
       },
       {
         "frage": "Wie hieß der Sonnengott der alten Ägypter?",
         "optionen": ["Osiris", "Seth", "Ptah", "Re"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Sage nach fuhr Re jeden Tag mit einer Sonnenbarke über den Himmel."
       },
       {
         "frage": "Welche Göttin wurde oft als Katze dargestellt?",
         "optionen": ["Isis", "Bastet", "Hathor", "Sachmet"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Katzen waren im alten Ägypten hoch angesehen und wurden manchmal sogar mumifiziert."
       }
     ]
   },
@@ -2135,7 +2342,8 @@
       {
         "frage": "Welches Gefängnis stürmten die Pariser am 14. Juli 1789?",
         "optionen": ["Bastille", "Conciergerie", "Louvre", "Tuilerien"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Sturm auf die Bastille gilt als Beginn der Revolution, der 14. Juli ist heute Nationalfeiertag."
       },
       {
         "frage": "Wie lautete das Motto der Revolution?",
@@ -2145,12 +2353,14 @@
           "Freiheit, Gleichheit, Brüderlichkeit",
           "Brot und Frieden"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Motto steht noch heute auf französischen Münzen und an vielen Rathäusern."
       },
       {
         "frage": "Welcher König wurde 1793 hingerichtet?",
         "optionen": ["Ludwig XVI.", "Ludwig XIV.", "Ludwig XV.", "Karl X."],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ludwig XVI. starb unter der Guillotine, einige Monate später auch seine Frau Marie Antoinette."
       }
     ]
   },
@@ -2174,7 +2384,8 @@
           "Bartolomeu Dias",
           "Vasco da Gama"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Vasco da Gama erreichte 1498 die indische Küste bei Kalikut."
       },
       {
         "frage": "Wer erreichte 1911 als Erster den Südpol?",
@@ -2184,12 +2395,14 @@
           "Ernest Shackleton",
           "Fridtjof Nansen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Amundsen kam rund fünf Wochen vor dem Briten Robert Scott am Südpol an."
       },
       {
         "frage": "Nach welchem Seefahrer ist Amerika benannt?",
         "optionen": ["Christoph Kolumbus", "John Cabot", "Henry Hudson", "Amerigo Vespucci"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Amerigo Vespucci erkannte als einer der Ersten, dass Amerika ein eigener Kontinent ist."
       }
     ]
   },
@@ -2208,17 +2421,20 @@
       {
         "frage": "Wer war der erste Präsident der USA?",
         "optionen": ["Thomas Jefferson", "John Adams", "George Washington", "Benjamin Franklin"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "George Washington ist der einzige Präsident, der nie im Weißen Haus wohnte, denn es war noch nicht fertig."
       },
       {
         "frage": "Welcher Präsident schaffte die Sklaverei ab?",
         "optionen": ["Abraham Lincoln", "Ulysses S. Grant", "Andrew Jackson", "Theodore Roosevelt"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Lincoln wurde 1865 kurz nach dem Ende des Bürgerkriegs in einem Theater erschossen."
       },
       {
         "frage": "Welcher Präsident trat 1974 nach der Watergate-Affäre zurück?",
         "optionen": ["Gerald Ford", "Lyndon B. Johnson", "Richard Nixon", "Jimmy Carter"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Nixon ist bis heute der einzige US-Präsident, der von seinem Amt zurückgetreten ist."
       }
     ]
   },
@@ -2237,17 +2453,20 @@
       {
         "frage": "Welcher Palast in London ist die offizielle Residenz des britischen Monarchen?",
         "optionen": ["Windsor Castle", "Kensington Palace", "Buckingham Palace", "Balmoral"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ist der König im Palast, weht auf dem Dach die königliche Standarte statt der britischen Flagge."
       },
       {
         "frage": "Wie heißt der älteste Sohn von König Charles III.?",
         "optionen": ["William", "Harry", "Andrew", "Edward"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Prinz William trägt seit 2022 den Titel Prinz von Wales."
       },
       {
         "frage": "Welche Königin regierte Großbritannien 63 Jahre lang, bis kurz nach 1900?",
         "optionen": ["Elizabeth I.", "Anne", "Victoria", "Mary"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Victoria hatte neun Kinder, die in viele Königshäuser Europas einheirateten."
       }
     ]
   },
@@ -2266,12 +2485,14 @@
       {
         "frage": "Welcher griechische Mathematiker ist für den Satz a² + b² = c² bekannt?",
         "optionen": ["Euklid", "Pythagoras", "Archimedes", "Thales"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Den Satz kannten die Babylonier schon lange vor Pythagoras."
       },
       {
         "frage": "Welcher Mathematiker rief angeblich „Heureka!“ in der Badewanne?",
         "optionen": ["Pythagoras", "Euklid", "Platon", "Archimedes"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Archimedes soll erkannt haben, dass ein untergetauchter Körper genau sein eigenes Volumen an Wasser verdrängt."
       },
       {
         "frage": "Wer zeigte als Schüler, wie man die Zahlen von 1 bis 100 blitzschnell addiert?",
@@ -2281,7 +2502,8 @@
           "Gottfried Wilhelm Leibniz",
           "Isaac Newton"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Gauß bildete Paare wie 1 plus 100 und 2 plus 99, die jeweils 101 ergeben."
       }
     ]
   },
@@ -2305,12 +2527,14 @@
           "3.000 Kilometer pro Sekunde",
           "3 Millionen Kilometer pro Sekunde"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Licht vom Mond braucht deshalb nur gut eine Sekunde bis zur Erde."
       },
       {
         "frage": "Welcher Physiker entdeckte die nach ihm benannten Röntgenstrahlen?",
         "optionen": ["Max Planck", "Heinrich Hertz", "Wilhelm Conrad Röntgen", "Albert Einstein"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Röntgen erhielt 1901 den allerersten Nobelpreis für Physik."
       },
       {
         "frage": "Was beschreibt die berühmte Formel E = mc²?",
@@ -2320,7 +2544,8 @@
           "Wie Strom fließt",
           "Wie warm ein Körper ist"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Schon wenig Masse steckt voller Energie, weil man sie mit dem Quadrat der Lichtgeschwindigkeit malnimmt."
       }
     ]
   },
@@ -2339,17 +2564,20 @@
       {
         "frage": "Welches Gas sorgt in Sprudelwasser für die Bläschen?",
         "optionen": ["Sauerstoff", "Stickstoff", "Helium", "Kohlendioxid"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Unter Druck löst sich das Kohlendioxid im Wasser, beim Öffnen der Flasche perlt es wieder heraus."
       },
       {
         "frage": "Was ist der chemische Name für Kochsalz?",
         "optionen": ["Kaliumchlorid", "Natriumchlorid", "Natriumcarbonat", "Calciumchlorid"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Natrium ist ein heftig reagierendes Metall und Chlor ein giftiges Gas, zusammen ergeben sie Speisesalz."
       },
       {
         "frage": "Welchen pH-Wert hat reines Wasser?",
         "optionen": ["0", "14", "1", "7"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Werte unter 7 sind sauer wie Zitronensaft, Werte darüber basisch wie Seifenlauge."
       }
     ]
   },
@@ -2368,17 +2596,20 @@
       {
         "frage": "Wie viele Chromosomen hat ein Mensch normalerweise?",
         "optionen": ["23", "44", "48", "46"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die 46 Chromosomen bilden 23 Paare: In jedem Paar kommt eines von der Mutter und eines vom Vater."
       },
       {
         "frage": "Welcher Mönch entdeckte mit Erbsen die Regeln der Vererbung?",
         "optionen": ["Charles Darwin", "Gregor Mendel", "Louis Pasteur", "Robert Koch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Gregor Mendel züchtete im Garten seines Klosters in Brünn Tausende Erbsenpflanzen."
       },
       {
         "frage": "Wie hieß das erste Säugetier, das aus einer Körperzelle eines erwachsenen Tieres geklont wurde, ein Schaf?",
         "optionen": ["Molly", "Polly", "Daisy", "Dolly"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Schaf Dolly kam 1996 in Schottland zur Welt."
       }
     ]
   },
@@ -2397,17 +2628,20 @@
       {
         "frage": "Welcher Teil des Gehirns ist besonders wichtig für Gleichgewicht und Bewegung?",
         "optionen": ["Hirnstamm", "Hypophyse", "Kleinhirn", "Hippocampus"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Kleinhirn sitzt hinten unten im Kopf, unterhalb des Großhirns."
       },
       {
         "frage": "Welche Hirnregion ist besonders wichtig, um neue Erinnerungen zu bilden?",
         "optionen": ["Hippocampus", "Kleinhirn", "Mandelkern", "Balken"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name bedeutet Seepferdchen, weil diese Hirnregion ähnlich geformt ist."
       },
       {
         "frage": "Wie nennt man die Nervenzellen im Gehirn?",
         "optionen": ["Synapsen", "Axone", "Neuronen", "Gliazellen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im menschlichen Gehirn gibt es nach Schätzungen rund 86 Milliarden Neuronen."
       }
     ]
   },
@@ -2426,17 +2660,20 @@
       {
         "frage": "Wofür steht „www“ in Internetadressen?",
         "optionen": ["World Wide Window", "World Wide Web", "Web Wide World", "Wireless Web Work"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das World Wide Web erfand Tim Berners-Lee 1989 am Forschungszentrum CERN bei Genf."
       },
       {
         "frage": "Welche Suchmaschine wurde 1998 gegründet und ist heute die größte der Welt?",
         "optionen": ["Yahoo", "Bing", "AltaVista", "Google"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Google wurde von Larry Page und Sergey Brin gegründet, der Name spielt auf die riesige Zahl Googol an."
       },
       {
         "frage": "Wie heißt die Plattform, auf der man Videos hochlädt und die seit 2006 zu Google gehört?",
         "optionen": ["Vimeo", "YouTube", "TikTok", "Twitch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das erste Video auf YouTube zeigt einen der Gründer im Zoo vor Elefanten."
       }
     ]
   },
@@ -2455,17 +2692,20 @@
       {
         "frage": "Wie hieß eines der ersten Videospiele, ein Tennisspiel mit zwei Strichen, von 1972?",
         "optionen": ["Pong", "Tetris", "Pac-Man", "Asteroids"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Pong stammte von der Firma Atari und stand zuerst als Spielautomat in einer Kneipe."
       },
       {
         "frage": "Welche Firma stellt die PlayStation her?",
         "optionen": ["Nintendo", "Microsoft", "Sony", "Sega"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die erste PlayStation kam 1994 in Japan auf den Markt."
       },
       {
         "frage": "Welche gelbe Spielfigur frisst in einem Labyrinth Punkte und flieht vor Geistern?",
         "optionen": ["Pac-Man", "Kirby", "Sonic", "Yoshi"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Form von Pac-Man soll von einer Pizza mit einem fehlenden Stück inspiriert sein."
       }
     ]
   },
@@ -2484,17 +2724,20 @@
       {
         "frage": "In welcher Stadt steht die Oper mit dem Dach aus weißen Segeln?",
         "optionen": ["Sydney", "Melbourne", "Auckland", "Kapstadt"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Opernhaus von Sydney entwarf der dänische Architekt Jørn Utzon, eröffnet wurde es 1973."
       },
       {
         "frage": "Welche Stadt nennt man „Big Apple“?",
         "optionen": ["Chicago", "Los Angeles", "New York", "Boston"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Spitzname „Big Apple“ wurde in den 1920er-Jahren durch einen Sportreporter bekannt."
       },
       {
         "frage": "In welcher Stadt steht die Christusstatue auf dem Corcovado?",
         "optionen": ["Rio de Janeiro", "São Paulo", "Buenos Aires", "Lissabon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Christusstatue ist rund 30 Meter hoch und gehört zu den neuen sieben Weltwundern."
       }
     ]
   },
@@ -2513,17 +2756,20 @@
       {
         "frage": "Welche Stadt nennt man „Elbflorenz“?",
         "optionen": ["Magdeburg", "Hamburg", "Meißen", "Dresden"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Beinamen verdankt Dresden seiner Lage an der Elbe und seinen vielen Kunstschätzen."
       },
       {
         "frage": "In welcher Stadt steht das Rathaus „Römer“?",
         "optionen": ["Köln", "Frankfurt am Main", "Mainz", "Aachen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Römer wurden früher die Krönungen der Kaiser mit einem Festmahl gefeiert."
       },
       {
         "frage": "In welcher Stadt steht das Holstentor?",
         "optionen": ["Kiel", "Rostock", "Flensburg", "Lübeck"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Holstentor war früher ein Stadttor und zierte jahrzehntelang den 50-Mark-Schein der alten Serie."
       }
     ]
   },
@@ -2542,12 +2788,14 @@
       {
         "frage": "Welcher war 1970 der erste Nationalpark Deutschlands?",
         "optionen": ["Berchtesgaden", "Harz", "Bayerischer Wald", "Wattenmeer"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Nationalpark Bayerischer Wald grenzt an den tschechischen Nationalpark Šumava."
       },
       {
         "frage": "Welcher ist der älteste Nationalpark der Welt?",
         "optionen": ["Yellowstone", "Yosemite", "Grand Canyon", "Serengeti"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Yellowstone wurde 1872 gegründet und ist berühmt für den Geysir Old Faithful."
       },
       {
         "frage": "Welche Landschaft an der Nordsee ist UNESCO-Weltnaturerbe?",
@@ -2557,7 +2805,8 @@
           "Das Wattenmeer",
           "Der Spreewald"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei Ebbe kann man im Wattenmeer zu Fuß über den Meeresboden wandern."
       }
     ]
   },
@@ -2576,17 +2825,20 @@
       {
         "frage": "Wie heißt die bekannte Skala, mit der man die Stärke von Erdbeben lange angab?",
         "optionen": ["Beaufort-Skala", "Mohs-Skala", "Richterskala", "Kelvin-Skala"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Heute nutzt man meist die Momenten-Magnitude, jede Stufe mehr bedeutet etwa 32-mal so viel Energie."
       },
       {
         "frage": "Mit welchem Gerät misst man Erdbeben?",
         "optionen": ["Barometer", "Hygrometer", "Anemometer", "Seismograf"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ein Seismograf zeichnet die Erschütterungen als Zickzacklinie auf, das Bild nennt man Seismogramm."
       },
       {
         "frage": "Welcher isländische Vulkan legte 2010 mit seiner Aschewolke den Flugverkehr in Europa lahm?",
         "optionen": ["Hekla", "Eyjafjallajökull", "Katla", "Askja"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Eyjafjallajökull heißt übersetzt etwa „Inselberg-Gletscher“, denn der Vulkan liegt unter einem Gletscher."
       }
     ]
   },
@@ -2605,12 +2857,14 @@
       {
         "frage": "Welche Farbe hat ein Smaragd?",
         "optionen": ["Rot", "Grün", "Blau", "Gelb"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Smaragd ist eine grüne Form des Minerals Beryll, seine Farbe stammt von Spuren von Chrom oder Vanadium."
       },
       {
         "frage": "Aus welchem Material besteht eine Perle hauptsächlich?",
         "optionen": ["Quarz", "Glas", "Bernstein", "Perlmutt aus Kalk"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine Perle entsteht, wenn eine Muschel einen Fremdkörper Schicht für Schicht mit Perlmutt umhüllt."
       },
       {
         "frage": "Was ist Bernstein eigentlich?",
@@ -2620,7 +2874,8 @@
           "Ein Vulkangestein",
           "Versteinerte Knochen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Bernstein sind manchmal Insekten eingeschlossen, die vor Millionen Jahren im Harz kleben blieben."
       }
     ]
   },
@@ -2639,12 +2894,14 @@
       {
         "frage": "Welcher Pilz mit roter Kappe und weißen Punkten ist giftig?",
         "optionen": ["Fliegenpilz", "Steinpilz", "Pfifferling", "Champignon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Sein Name kommt vermutlich daher, dass man ihn früher in Milch einlegte, um Fliegen zu töten."
       },
       {
         "frage": "Welcher sehr teure Pilz wächst unter der Erde und wird oft mit Hunden gesucht?",
         "optionen": ["Morchel", "Shiitake", "Trüffel", "Austernpilz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Trüffel duften so stark, dass man früher auch Schweine zum Suchen einsetzte."
       },
       {
         "frage": "Welcher Pilz ist für die meisten tödlichen Pilzvergiftungen verantwortlich?",
@@ -2654,7 +2911,8 @@
           "Satansröhrling",
           "Kahler Krempling"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Grüne Knollenblätterpilz kann leicht mit essbaren Champignons verwechselt werden."
       }
     ]
   },
@@ -2673,17 +2931,20 @@
       {
         "frage": "Aus welchem Land stammt der Tee ursprünglich?",
         "optionen": ["Indien", "Japan", "England", "China"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Überlieferung nach entdeckte ein chinesischer Kaiser den Tee, als Blätter in sein heißes Wasser fielen."
       },
       {
         "frage": "Welcher grüne Tee wird in Japan als Pulver aufgeschlagen?",
         "optionen": ["Sencha", "Matcha", "Oolong", "Rooibos"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Matcha wird mit einem Bambusbesen schaumig geschlagen, vor allem bei der japanischen Teezeremonie."
       },
       {
         "frage": "Welche Region in Deutschland ist für ihren starken Tee mit Kluntje bekannt?",
         "optionen": ["Schwarzwald", "Allgäu", "Spreewald", "Ostfriesland"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Zuerst kommt ein Kandisstück, der Kluntje, in die Tasse, dann Tee und zum Schluss ein Löffel Sahne."
       }
     ]
   },
@@ -2731,17 +2992,20 @@
       {
         "frage": "Welche Pizza ist nach einer Königin benannt?",
         "optionen": ["Marinara", "Capricciosa", "Margherita", "Quattro Stagioni"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Überlieferung nach wurde sie 1889 in Neapel für Königin Margherita von Savoyen gebacken."
       },
       {
         "frage": "Was ist Risotto?",
         "optionen": ["Ein cremiges Reisgericht", "Eine Nudelsorte", "Ein Brot", "Eine Fischsuppe"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Für Risotto nimmt man rundkörnigen Reis wie Arborio, der beim Rühren Stärke abgibt und so cremig wird."
       },
       {
         "frage": "Welcher Käse gehört klassisch auf eine Pizza Margherita?",
         "optionen": ["Parmesan", "Gorgonzola", "Mozzarella", "Pecorino"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name Mozzarella kommt vom italienischen „mozzare“ für „abtrennen“, weil der Käse von Hand abgeteilt wird."
       }
     ]
   },
@@ -2760,12 +3024,14 @@
       {
         "frage": "Wie heißt die scharfe grüne Paste, die oft zu Sushi gereicht wird?",
         "optionen": ["Miso", "Wasabi", "Gari", "Sambal"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Echter Wasabi ist teuer, darum besteht die grüne Paste meist aus Meerrettich, Senf und Farbstoff."
       },
       {
         "frage": "Aus welchem Land stammt das Nudelgericht Pad Thai?",
         "optionen": ["Vietnam", "China", "Indonesien", "Thailand"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Pad Thai besteht aus gebratenen Reisnudeln mit Ei, Tamarinde, Erdnüssen und oft Garnelen oder Tofu."
       },
       {
         "frage": "Was ist Kimchi?",
@@ -2775,7 +3041,8 @@
           "Chinesische Nudelsuppe",
           "Vietnamesisches Reisbrot"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für das bekannteste Kimchi wird Chinakohl mit Chili, Knoblauch und Ingwer eingelegt und vergoren."
       }
     ]
   },
@@ -2794,17 +3061,20 @@
       {
         "frage": "Wie viele Feldspieler hat eine Handballmannschaft auf dem Platz, ohne Torwart?",
         "optionen": ["6", "5", "7", "10"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit dem Torwart stehen also sieben Spieler je Mannschaft auf dem Feld."
       },
       {
         "frage": "Wie viele Schritte darf man mit dem Ball in der Hand höchstens machen?",
         "optionen": ["2", "4", "3", "5"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Wer den Ball nach dem Prellen wieder fängt, darf nicht noch einmal prellen."
       },
       {
         "frage": "Wann wurde Deutschland zuletzt Handball-Weltmeister der Männer?",
         "optionen": ["2007", "1978", "2016", "1990"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Finale gewann Deutschland in Köln gegen Polen."
       }
     ]
   },
@@ -2823,17 +3093,20 @@
       {
         "frage": "Welcher Boxer sagte „Ich schwebe wie ein Schmetterling und steche wie eine Biene“?",
         "optionen": ["Mike Tyson", "George Foreman", "Joe Frazier", "Muhammad Ali"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Muhammad Ali hieß bei seiner Geburt Cassius Clay und gewann 1960 olympisches Gold."
       },
       {
         "frage": "Wie heißen die ukrainischen Brüder, die lange die Schwergewichts-Titel hielten?",
         "optionen": ["Usyk", "Klitschko", "Lomachenko", "Glowazki"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Vitali Klitschko wurde nach seiner Boxkarriere Bürgermeister von Kiew."
       },
       {
         "frage": "Wie lange dauert eine Runde im Profiboxen der Männer?",
         "optionen": ["2 Minuten", "5 Minuten", "1 Minute", "3 Minuten"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei Profiboxerinnen dauert eine Runde meist nur zwei Minuten."
       }
     ]
   },
@@ -2852,17 +3125,20 @@
       {
         "frage": "Wie viele Löcher hat ein normaler Golfplatz?",
         "optionen": ["9", "12", "24", "18"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ein Profi-Turnier geht meist über vier Runden mit je 18 Löchern."
       },
       {
         "frage": "Wie heißt ein Schlag, der ein Loch mit einem Schlag weniger als vorgesehen schafft?",
         "optionen": ["Bogey", "Birdie", "Eagle", "Par"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Schafft man ein Loch mit zwei Schlägen weniger als vorgesehen, heißt das Eagle."
       },
       {
         "frage": "Welches Land gilt als Heimat des modernen Golfsports?",
         "optionen": ["England", "Irland", "Niederlande", "Schottland"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf dem berühmten Old Course im schottischen St Andrews wird seit rund 600 Jahren Golf gespielt."
       }
     ]
   },
@@ -2881,17 +3157,20 @@
       {
         "frage": "Wie viele Karten hat ein Pokerspiel mit französischem Blatt ohne Joker?",
         "optionen": ["32", "48", "52", "54"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das französische Blatt hat vier Farben mit je 13 Karten: Kreuz, Pik, Herz und Karo."
       },
       {
         "frage": "Bei welchem Spiel ruft man „Mau“, wenn man nur noch eine Karte hat?",
         "optionen": ["Mau-Mau", "Uno", "Skat", "Rommé"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wer vergisst, rechtzeitig „Mau“ zu sagen, muss meist zur Strafe eine Karte ziehen."
       },
       {
         "frage": "Wie viele Spieler spielen eine Runde Skat?",
         "optionen": ["2", "4", "3", "5"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Skat wurde im thüringischen Altenburg erfunden und wird mit 32 Karten gespielt."
       }
     ]
   },
@@ -2910,17 +3189,20 @@
       {
         "frage": "Ein Schläger und ein Ball kosten zusammen 1,10 Euro. Der Schläger kostet 1 Euro mehr als der Ball. Was kostet der Ball?",
         "optionen": ["10 Cent", "5 Cent", "1 Cent", "15 Cent"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Viele antworten spontan 10 Cent, dann kostet der Schläger aber nur 90 Cent mehr."
       },
       {
         "frage": "Welche Zahl kommt als Nächstes: 1, 1, 2, 3, 5, 8, …?",
         "optionen": ["11", "12", "16", "13"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das ist die Fibonacci-Folge, jede Zahl ist die Summe der beiden davor."
       },
       {
         "frage": "Wie viele Monate haben 28 Tage?",
         "optionen": ["1", "Alle 12", "2", "6"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Februar hat höchstens 29 Tage, die anderen elf Monate haben sogar 30 oder 31."
       }
     ]
   },
@@ -2944,7 +3226,8 @@
           "Reich werden",
           "Sich schmutzig machen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Überlieferung nach stand in Bauernstuben ein Fettnapf für die Stiefel, und wer hineintrat, verschmutzte den Boden."
       },
       {
         "frage": "Was meint man, wenn jemand „auf dem Holzweg“ ist?",
@@ -2954,7 +3237,8 @@
           "Er irrt sich",
           "Er ist pleite"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Holzweg führte früher nur zum Holzfällen in den Wald und endete dort, statt in ein Dorf zu führen."
       },
       {
         "frage": "Was bedeutet „die Katze im Sack kaufen“?",
@@ -2964,7 +3248,8 @@
           "Zu viel bezahlen",
           "Etwas ungeprüft kaufen"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Betrüger sollen auf Märkten statt eines Ferkels eine Katze in den Sack gesteckt haben."
       }
     ]
   },
@@ -2983,12 +3268,14 @@
       {
         "frage": "Wie lange hat man in der Regel Zeit, einen Online-Kauf ohne Grund zu widerrufen?",
         "optionen": ["14 Tage", "7 Tage", "30 Tage", "2 Tage"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Frist beginnt in der Regel erst, wenn die Ware bei einem angekommen ist."
       },
       {
         "frage": "Wie heißt das Dokument, mit dem man festlegt, wer für einen entscheidet, wenn man es selbst nicht mehr kann?",
         "optionen": ["Testament", "Erbschein", "Vorsorgevollmacht", "Patentvollmacht"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ohne Vorsorgevollmacht bestimmt im Ernstfall oft ein Gericht, wer sich als Betreuer um alles kümmert."
       },
       {
         "frage": "Wer erbt in Deutschland, wenn es kein Testament gibt?",
@@ -2998,7 +3285,8 @@
           "Nur die Kinder",
           "Wer zuerst den Antrag stellt"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei der gesetzlichen Erbfolge erben Ehepartner und Kinder zuerst, entferntere Verwandte nur, wenn es keine näheren gibt."
       }
     ]
   },
@@ -3022,17 +3310,20 @@
           "Jeder hat das Recht auf Leben.",
           "Die Würde des Menschen ist unantastbar."
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Diesen Grundsatz darf keine Verfassungsänderung antasten, das legt die sogenannte Ewigkeitsklausel fest."
       },
       {
         "frage": "In welchem Jahr trat das Grundgesetz in Kraft?",
         "optionen": ["1945", "1949", "1955", "1990"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Man nannte es bewusst „Grundgesetz“ statt „Verfassung“, weil es nur bis zur deutschen Einheit gelten sollte."
       },
       {
         "frage": "Welche Mehrheit braucht man im Bundestag, um das Grundgesetz zu ändern?",
         "optionen": ["Einfache Mehrheit", "Drei Viertel", "Alle Stimmen", "Zwei Drittel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auch der Bundesrat muss einer Änderung des Grundgesetzes mit derselben Mehrheit zustimmen."
       }
     ]
   },
@@ -3051,17 +3342,20 @@
       {
         "frage": "Wo tagt das Europäische Parlament zu seinen Plenarsitzungen hauptsächlich?",
         "optionen": ["Brüssel", "Luxemburg", "Straßburg", "Den Haag"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ausschusssitzungen finden dagegen meist in Brüssel statt."
       },
       {
         "frage": "Welche Stadt gab den Verträgen von 1957 ihren Namen, mit denen die EWG gegründet wurde?",
         "optionen": ["Rom", "Paris", "Maastricht", "Lissabon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Römischen Verträge unterzeichneten sechs Staaten, darunter Deutschland und Frankreich."
       },
       {
         "frage": "Wie viele Sterne hat die Flagge der EU?",
         "optionen": ["27", "15", "12", "10"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Zahl der Sterne hängt nicht von der Zahl der Mitglieder ab, zwölf steht für Vollkommenheit."
       }
     ]
   },
@@ -3080,7 +3374,8 @@
       {
         "frage": "Welcher Euro-Schein wird seit 2019 nicht mehr ausgegeben?",
         "optionen": ["200 Euro", "500 Euro", "100 Euro", "5 Euro"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bereits ausgegebene 500-Euro-Scheine bleiben gültiges Zahlungsmittel."
       },
       {
         "frage": "Wofür steht die Abkürzung IBAN?",
@@ -3090,12 +3385,14 @@
           "Interne Bankabrechnungsnummer",
           "International Bank Account Number"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine deutsche IBAN hat 22 Stellen und beginnt mit DE."
       },
       {
         "frage": "Bis zu welcher Summe sind Spareinlagen pro Person und Bank in der EU gesetzlich geschützt?",
         "optionen": ["50.000 Euro", "100.000 Euro", "250.000 Euro", "1 Million Euro"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Diese Einlagensicherung gilt einheitlich in allen Ländern der EU."
       }
     ]
   },
@@ -3114,17 +3411,20 @@
       {
         "frage": "Welches Tier steht an der Börse für fallende Kurse?",
         "optionen": ["Bulle", "Bär", "Wolf", "Adler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Bär schlägt mit seinen Pranken von oben nach unten, der Bulle stößt seine Hörner nach oben."
       },
       {
         "frage": "Wie heißt der bekannte US-Aktienindex, der 30 große amerikanische Unternehmen umfasst?",
         "optionen": ["DAX", "Nikkei", "FTSE", "Dow Jones"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Dow Jones ist nach den Journalisten Charles Dow und Edward Jones benannt."
       },
       {
         "frage": "Wie nennt man den Teil des Gewinns, den eine Firma an ihre Aktionäre auszahlt?",
         "optionen": ["Rendite", "Dividende", "Zins", "Prämie"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Über die Höhe der Dividende stimmt meist die Hauptversammlung der Aktionäre ab."
       }
     ]
   },
@@ -3143,17 +3443,20 @@
       {
         "frage": "Wie hoch ist der normale Mehrwertsteuersatz in Deutschland?",
         "optionen": ["19 Prozent", "16 Prozent", "7 Prozent", "21 Prozent"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Für viele Lebensmittel und Bücher gilt in Deutschland ein ermäßigter Satz von 7 Prozent."
       },
       {
         "frage": "Welche Steuer zahlt man, um ein Auto auf der Straße fahren zu dürfen?",
         "optionen": ["Mineralölsteuer", "Straßennutzungssteuer", "Kfz-Steuer", "Umsatzsteuer"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei neueren Autos richtet sich die Kfz-Steuer vor allem nach dem Kohlendioxid-Ausstoß und dem Hubraum."
       },
       {
         "frage": "Welche Behörde bearbeitet in Deutschland die Einkommensteuererklärung?",
         "optionen": ["Das Finanzamt", "Das Bundeszentralamt", "Das Ordnungsamt", "Die Bundesbank"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Steuererklärung kann man heute auch online über das Programm „ELSTER“ an das Finanzamt schicken."
       }
     ]
   },
@@ -3172,17 +3475,20 @@
       {
         "frage": "Wie viele Tage bezahlten Urlaub gibt es gesetzlich mindestens bei einer Fünftagewoche?",
         "optionen": ["24", "25", "30", "20"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei einer Sechstagewoche sind es gesetzlich mindestens 24 Werktage."
       },
       {
         "frage": "Wie heißt die Vertretung der Beschäftigten in einem Betrieb?",
         "optionen": ["Aufsichtsrat", "Betriebsrat", "Vorstand", "Personalabteilung"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Einen Betriebsrat können Beschäftigte in Betrieben ab fünf ständigen Arbeitnehmern wählen."
       },
       {
         "frage": "Wie lange zahlt der Arbeitgeber bei Krankheit den Lohn in der Regel weiter?",
         "optionen": ["2 Wochen", "3 Monate", "1 Jahr", "6 Wochen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Danach zahlt in der Regel die Krankenkasse Krankengeld."
       }
     ]
   },
@@ -3201,17 +3507,20 @@
       {
         "frage": "Welcher Begründer der Psychoanalyse deutete Träume?",
         "optionen": ["Carl Gustav Jung", "Alfred Adler", "Sigmund Freud", "Wilhelm Wundt"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Sigmund Freuds Buch „Die Traumdeutung“ erschien Ende 1899, trug aber schon die Jahreszahl 1900."
       },
       {
         "frage": "Wie heißt es, wenn Geiseln Sympathie für ihre Entführer entwickeln?",
         "optionen": ["Stockholm-Syndrom", "Helsinki-Effekt", "Lima-Syndrom", "Oslo-Reflex"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name geht auf einen Banküberfall 1973 in Stockholm zurück, bei dem Geiseln zu ihren Geiselnehmern hielten."
       },
       {
         "frage": "Welcher Hund wurde in berühmten Versuchen darauf trainiert, beim Klang einer Glocke Speichel zu bilden?",
         "optionen": ["Skinners Hund", "Freuds Hund", "Pawlows Hund", "Laikas Hund"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der russische Forscher Iwan Pawlow bekam 1904 den Nobelpreis, allerdings für seine Arbeiten zur Verdauung."
       }
     ]
   },
@@ -3230,17 +3539,20 @@
       {
         "frage": "Welcher deutsche Arzt entdeckte 1882 den Erreger der Tuberkulose?",
         "optionen": ["Rudolf Virchow", "Paul Ehrlich", "Robert Koch", "Emil von Behring"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Robert Koch stellte seine Entdeckung am 24. März 1882 vor, darum ist dieser Tag heute Welttuberkulosetag."
       },
       {
         "frage": "Was misst man in „mmHg“?",
         "optionen": ["Den Blutdruck", "Den Blutzucker", "Die Körpertemperatur", "Den Puls"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Einheit bedeutet Millimeter Quecksilbersäule, weil man früher mit Quecksilber-Geräten gemessen hat."
       },
       {
         "frage": "Welches Organ ist bei einer Hepatitis entzündet?",
         "optionen": ["Niere", "Lunge", "Leber", "Herz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Leber ist das größte innere Organ und kann sich nach Verletzungen teilweise neu bilden."
       }
     ]
   },
@@ -3259,17 +3571,20 @@
       {
         "frage": "In welcher Schlafphase träumen wir besonders lebhaft?",
         "optionen": ["Tiefschlaf", "REM-Schlaf", "Einschlafphase", "Leichtschlaf"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "REM steht für „Rapid Eye Movement“, denn in dieser Phase bewegen sich die Augen schnell hin und her."
       },
       {
         "frage": "Welches Hormon macht uns abends müde?",
         "optionen": ["Adrenalin", "Insulin", "Cortisol", "Melatonin"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Melatonin wird bei Dunkelheit gebildet, deshalb kann helles Bildschirmlicht am Abend das Einschlafen stören."
       },
       {
         "frage": "Wie lange dauert ein Schlafzyklus ungefähr?",
         "optionen": ["30 Minuten", "90 Minuten", "3 Stunden", "10 Minuten"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In einer Nacht durchläuft man meist vier bis sechs solcher Zyklen nacheinander."
       }
     ]
   },
@@ -3288,17 +3603,20 @@
       {
         "frage": "Welches Vitamin bildet der Körper mithilfe von Sonnenlicht?",
         "optionen": ["Vitamin D", "Vitamin C", "Vitamin A", "Vitamin B12"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Winter reicht die Sonne in Deutschland oft nicht aus, damit die Haut genug Vitamin D bildet."
       },
       {
         "frage": "Was liefert pro Gramm die meisten Kalorien?",
         "optionen": ["Eiweiß", "Zucker", "Fett", "Ballaststoffe"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Gramm Fett liefert etwa 9 Kilokalorien, also gut doppelt so viel wie Zucker oder Eiweiß."
       },
       {
         "frage": "Welche Krankheit bekamen Seeleute früher durch Mangel an Vitamin C?",
         "optionen": ["Skorbut", "Rachitis", "Beriberi", "Pellagra"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Britische Seeleute bekamen später Zitronen- und Limettensaft, daher ihr Spitzname „Limeys“."
       }
     ]
   },
@@ -3317,12 +3635,14 @@
       {
         "frage": "An welcher Hand trägt man in Deutschland traditionell den Ehering?",
         "optionen": ["Links", "An beiden", "Nur am Daumen", "Rechts"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In vielen anderen Ländern, etwa in Frankreich oder den USA, trägt man den Ehering dagegen links."
       },
       {
         "frage": "Was feiert man am Abend vor der Hochzeit mit zerbrochenem Porzellan?",
         "optionen": ["Junggesellenabschied", "Polterabend", "Brautschau", "Verlobung"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Scherben bringen Glück, heißt es, und das Brautpaar fegt sie danach gemeinsam zusammen."
       },
       {
         "frage": "Wie heißt der Hochzeitstag nach 50 Jahren?",
@@ -3332,7 +3652,8 @@
           "Eiserne Hochzeit",
           "Goldene Hochzeit"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nach 25 Jahren feiert man die Silberne, nach 60 Jahren die Diamantene Hochzeit."
       }
     ]
   },
@@ -3356,17 +3677,20 @@
           "Kaiser Wilhelm II.",
           "Erzherzog Franz Ferdinand"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Franz Ferdinand war der Thronfolger von Österreich-Ungarn und wurde zusammen mit seiner Frau Sophie erschossen."
       },
       {
         "frage": "In welchem Ort bei Paris wurde 1919 der Friedensvertrag mit Deutschland unterzeichnet?",
         "optionen": ["Compiègne", "Versailles", "Locarno", "Saint-Germain"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Vertrag wurde im Spiegelsaal unterzeichnet, wo 1871 das Deutsche Kaiserreich ausgerufen worden war."
       },
       {
         "frage": "Welche Schlacht von 1916 in Frankreich wurde zum Sinnbild für den Stellungskrieg?",
         "optionen": ["Tannenberg", "Marne", "Gallipoli", "Verdun"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Schlacht um Verdun dauerte fast das ganze Jahr 1916, ohne dass sich die Front stark verschob."
       }
     ]
   },
@@ -3385,7 +3709,8 @@
       {
         "frage": "An welchem Tag endete der Zweite Weltkrieg in Europa?",
         "optionen": ["1. September 1945", "30. April 1945", "8. Mai 1945", "6. August 1945"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In Russland feiert man das Kriegsende am 9. Mai, weil die Kapitulation nach Moskauer Zeit erst nach Mitternacht galt."
       },
       {
         "frage": "Wie hieß die Konferenz 1945, auf der die Siegermächte über Deutschland berieten?",
@@ -3395,12 +3720,14 @@
           "Münchner Abkommen",
           "Genfer Konferenz"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Siegermächte trafen sich dafür im Sommer 1945 im Schloss Cecilienhof."
       },
       {
         "frage": "Wer versteckte sich mit ihrer Familie in einem Hinterhaus in Amsterdam und schrieb ein Tagebuch?",
         "optionen": ["Sophie Scholl", "Hannah Arendt", "Anne Frank", "Edith Stein"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Anne Frank schrieb ihr Tagebuch in Briefen an eine ausgedachte Freundin namens „Kitty“."
       }
     ]
   },
@@ -3419,17 +3746,20 @@
       {
         "frage": "Wie hieß das Militärbündnis der Ostblockstaaten?",
         "optionen": ["Comecon", "Warschauer Pakt", "NATO", "Moskauer Vertrag"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Warschauer Pakt wurde 1955 gegründet und 1991 aufgelöst."
       },
       {
         "frage": "Wie hieß die Versorgung West-Berlins aus der Luft 1948 und 1949?",
         "optionen": ["Rosinenbomber-Operation", "Himmelsbrücke", "Berliner Korridor", "Luftbrücke"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Berliner nannten die Flugzeuge „Rosinenbomber“, weil manche Piloten Süßigkeiten für Kinder abwarfen."
       },
       {
         "frage": "Wer sagte 1963 in Berlin „Ich bin ein Berliner“?",
         "optionen": ["Ronald Reagan", "John F. Kennedy", "Richard Nixon", "Willy Brandt"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "John F. Kennedy sprach den Satz vor dem Rathaus Schöneberg vor einer riesigen Menschenmenge."
       }
     ]
   },
@@ -3448,7 +3778,8 @@
       {
         "frage": "Wie hieß das Auto, das in der DDR am häufigsten gebaut wurde?",
         "optionen": ["Trabant", "Wartburg", "Lada", "Skoda"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Außenhaut des Trabant bestand aus Duroplast, einem Kunststoff mit Baumwollfasern."
       },
       {
         "frage": "Wie hieß der Geheimdienst der DDR?",
@@ -3458,12 +3789,14 @@
           "Staatssicherheit, kurz Stasi",
           "Bundesnachrichtendienst"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bürgerinnen und Bürger besetzten 1989 und 1990 Stasi-Dienststellen, um die Vernichtung der Akten zu stoppen."
       },
       {
         "frage": "Welche Partei regierte die DDR?",
         "optionen": ["SED", "SPD", "KPD", "PDS"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "SED steht für Sozialistische Einheitspartei Deutschlands."
       }
     ]
   },
@@ -3482,17 +3815,20 @@
       {
         "frage": "Welcher Politiker verkündete am 9. November 1989 versehentlich die sofortige Reisefreiheit?",
         "optionen": ["Günter Schabowski", "Egon Krenz", "Erich Honecker", "Hans Modrow"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf die Frage nach dem Beginn antwortete Schabowski stockend, das gelte „sofort, unverzüglich“."
       },
       {
         "frage": "An welchem Tag wurde Deutschland wiedervereinigt?",
         "optionen": ["9. November 1989", "1. Juli 1990", "3. Oktober 1990", "18. März 1990"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Seit 1990 ist der 3. Oktober als Tag der Deutschen Einheit gesetzlicher Feiertag."
       },
       {
         "frage": "In welcher Stadt begannen 1989 die großen Montagsdemonstrationen?",
         "optionen": ["Leipzig", "Dresden", "Ost-Berlin", "Rostock"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach Friedensgebeten in der Nikolaikirche zogen die Menschen mit dem Ruf „Wir sind das Volk“ durch die Stadt."
       }
     ]
   },
@@ -3511,17 +3847,20 @@
       {
         "frage": "Welcher griechische Philosoph wurde zum Tod durch einen Schierlingsbecher verurteilt?",
         "optionen": ["Platon", "Aristoteles", "Diogenes", "Sokrates"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Sokrates schrieb selbst nichts auf, wir kennen seine Gedanken vor allem durch Platon."
       },
       {
         "frage": "Welcher Philosoph lebte angeblich in einer Tonne?",
         "optionen": ["Sokrates", "Diogenes", "Epikur", "Heraklit"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Überlieferung nach bat Diogenes Alexander den Großen nur, ihm aus der Sonne zu gehen."
       },
       {
         "frage": "In welcher Stadt lebte und lehrte Immanuel Kant fast sein ganzes Leben?",
         "optionen": ["Berlin", "Jena", "Heidelberg", "Königsberg"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Königsberg heißt heute Kaliningrad und gehört zu Russland."
       }
     ]
   },
@@ -3540,17 +3879,20 @@
       {
         "frage": "In welcher Stadt steht das Hauptquartier der Vereinten Nationen?",
         "optionen": ["Genf", "Wien", "New York", "Paris"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Hauptquartier der Vereinten Nationen steht in Manhattan direkt am East River."
       },
       {
         "frage": "Wie viele ständige Mitglieder hat der UN-Sicherheitsrat?",
         "optionen": ["5", "7", "10", "15"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die fünf ständigen Mitglieder sind die USA, Russland, China, Frankreich und Großbritannien, und jedes hat ein Vetorecht."
       },
       {
         "frage": "Wie heißt das Kinderhilfswerk der Vereinten Nationen?",
         "optionen": ["UNESCO", "UNHCR", "UNICEF", "WHO"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "UNICEF bekam 1965 den Friedensnobelpreis für seine Hilfe für Kinder."
       }
     ]
   },
@@ -3569,17 +3911,20 @@
       {
         "frage": "Wie hieß die Verschlüsselungsmaschine der Wehrmacht, deren Code in Bletchley Park geknackt wurde?",
         "optionen": ["Sigaba", "Enigma", "Colossus", "Kryptos"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Enigma verschlüsselte jeden Buchstaben mit drehenden Walzen immer wieder anders."
       },
       {
         "frage": "Welcher Mathematiker half maßgeblich, den Enigma-Code zu knacken?",
         "optionen": ["John von Neumann", "Kurt Gödel", "Claude Shannon", "Alan Turing"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Alan Turing gilt außerdem als einer der Väter der Informatik."
       },
       {
         "frage": "Wie hieß der DDR-Spion, dessen Enttarnung 1974 Willy Brandt zum Rücktritt brachte?",
         "optionen": ["Markus Wolf", "Günter Guillaume", "Heinz Felfe", "Klaus Fuchs"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Günter Guillaume arbeitete als persönlicher Referent direkt im Umfeld des Kanzlers."
       }
     ]
   },
@@ -3603,17 +3948,20 @@
           "Raymond Chandler",
           "Friedrich Dürrenmatt"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Georges Simenon war Belgier und schrieb über 70 Romane mit Maigret."
       },
       {
         "frage": "Wie heißt der schwedische Kommissar aus den Romanen von Henning Mankell?",
         "optionen": ["Martin Beck", "Harry Hole", "Carl Mørck", "Kurt Wallander"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kurt Wallander ermittelt in der südschwedischen Kleinstadt Ystad."
       },
       {
         "frage": "Wer schrieb „Der Richter und sein Henker“?",
         "optionen": ["Max Frisch", "Friedrich Dürrenmatt", "Bertolt Brecht", "Heinrich Böll"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Friedrich Dürrenmatt war Schweizer und schrieb auch „Der Besuch der alten Dame“."
       }
     ]
   },
@@ -3632,17 +3980,20 @@
       {
         "frage": "In welchem Jahr lief der erste Tatort?",
         "optionen": ["1970", "1965", "1978", "1985"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der erste Tatort hieß „Taxi nach Leipzig“."
       },
       {
         "frage": "In welcher Stadt ermitteln Thiel und Boerne?",
         "optionen": ["Köln", "Bremen", "Münster", "Kiel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Thiel und Boerne werden von Axel Prahl und Jan Josef Liefers gespielt."
       },
       {
         "frage": "Welcher Schauspieler spielte den Duisburger Kommissar Schimanski?",
         "optionen": ["Götz George", "Manfred Krug", "Til Schweiger", "Horst Tappert"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Götz George spielte Schimanski ab 1981 und bekam später eine eigene Reihe."
       }
     ]
   },
@@ -3661,17 +4012,20 @@
       {
         "frage": "Wie heißt der Inspektor mit Trenchcoat und Zigarre, der immer „Nur noch eine Frage“ hat?",
         "optionen": ["Kojak", "Derrick", "Magnum", "Columbo"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Columbo wurde von Peter Falk gespielt, und der Täter ist meist schon zu Beginn bekannt."
       },
       {
         "frage": "Welcher Kommissar ermittelte in der ZDF-Serie mit Horst Tappert?",
         "optionen": ["Der Alte", "Derrick", "Schimanski", "Siska"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Derrick“ lief in über 100 Ländern und war ein großer deutscher Fernseherfolg."
       },
       {
         "frage": "In welcher Stadt spielt die Serie „The Wire“?",
         "optionen": ["Chicago", "Detroit", "Philadelphia", "Baltimore"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„The Wire“ zeigt neben der Polizei auch Hafen, Schulen, Politik und Presse der Stadt."
       }
     ]
   },
@@ -3690,12 +4044,14 @@
       {
         "frage": "In welchem Hitchcock-Film wird eine Frau unter der Dusche ermordet?",
         "optionen": ["Die Vögel", "Vertigo", "Psycho", "Das Fenster zum Hof"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Für das Blut in der Duschszene soll Schokoladensirup verwendet worden sein, weil der Film schwarz-weiß ist."
       },
       {
         "frage": "Wie heißt das Motel in „Psycho“?",
         "optionen": ["Bates Motel", "Overlook Motel", "Norman Inn", "Crane Motel"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In den Universal Studios in Hollywood kann man noch heute eine Kulisse des Bates Motel sehen."
       },
       {
         "frage": "Was tat Hitchcock in fast allen seinen Filmen?",
@@ -3705,7 +4061,8 @@
           "Er hatte einen kurzen Auftritt",
           "Er sprach den Erzähler"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In „Die Vögel“ verlässt Hitchcock zu Beginn eine Tierhandlung mit zwei kleinen Hunden."
       }
     ]
   },
@@ -3724,17 +4081,20 @@
       {
         "frage": "Wie heißt der Bordcomputer in „2001: Odyssee im Weltraum“?",
         "optionen": ["Skynet", "MU-TH-UR", "HAL 9000", "Deep Thought"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Verschiebt man jeden Buchstaben von HAL um eins, ergibt sich IBM, laut den Machern ein Zufall."
       },
       {
         "frage": "Welcher Kubrick-Film spielt im verschneiten Overlook Hotel?",
         "optionen": ["Shining", "Uhrwerk Orange", "Eyes Wide Shut", "Barry Lyndon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Shining“ beruht auf einem Roman von Stephen King, dem der Film nicht gefiel."
       },
       {
         "frage": "Welcher Kubrick-Film handelt von Rekruten im Vietnamkrieg?",
         "optionen": ["Apocalypse Now", "Platoon", "Full Metal Jacket", "Wege zum Ruhm"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Titel bezieht sich auf Vollmantelgeschosse, also Patronen mit Metallmantel."
       }
     ]
   },
@@ -3753,17 +4113,20 @@
       {
         "frage": "Wie viele Oscars gewann „Der Herr der Ringe: Die Rückkehr des Königs“?",
         "optionen": ["9", "11", "12", "7"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Damit teilt sich der Film den Rekord mit „Ben Hur“ und „Titanic“."
       },
       {
         "frage": "Welcher Schauspieler bekam als einziger Mann drei Oscars als bester Hauptdarsteller?",
         "optionen": ["Jack Nicholson", "Tom Hanks", "Leonardo DiCaprio", "Daniel Day-Lewis"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Daniel Day-Lewis gewann für „Mein linker Fuß“, „There Will Be Blood“ und „Lincoln“."
       },
       {
         "frage": "Welcher deutsche Film gewann 2007 den Oscar als bester fremdsprachiger Film?",
         "optionen": ["Good Bye, Lenin!", "Das Leben der Anderen", "Der Untergang", "Lola rennt"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Film erzählt von einem Stasi-Offizier, der ein Künstlerpaar in Ost-Berlin überwacht."
       }
     ]
   },
@@ -3782,12 +4145,14 @@
       {
         "frage": "In welchem Jahr fand das Woodstock-Festival statt?",
         "optionen": ["1969", "1967", "1971", "1965"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zum Festival kamen rund 400.000 Menschen, viel mehr als erwartet."
       },
       {
         "frage": "Welcher Musiker spielte in Woodstock die US-Nationalhymne auf der E-Gitarre?",
         "optionen": ["Carlos Santana", "Neil Young", "Jimi Hendrix", "Eric Clapton"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jimi Hendrix trat erst am Montagmorgen auf, als viele Besucher schon abgereist waren."
       },
       {
         "frage": "Welches Lied von Bob Dylan wurde zur Hymne der Bürgerrechtsbewegung?",
@@ -3797,7 +4162,8 @@
           "Mr. Tambourine Man",
           "Knockin' on Heaven's Door"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bob Dylan bekam 2016 den Nobelpreis für Literatur."
       }
     ]
   },
@@ -3816,17 +4182,20 @@
       {
         "frage": "Wer sang „Like a Virgin“?",
         "optionen": ["Cyndi Lauper", "Kim Wilde", "Whitney Houston", "Madonna"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Madonna heißt mit vollem Namen Madonna Louise Ciccone und stammt aus dem US-Bundesstaat Michigan."
       },
       {
         "frage": "Welches deutschsprachige Lied des Österreichers Falco wurde 1986 in den USA die Nummer 1?",
         "optionen": ["Der Kommissar", "Rock Me Amadeus", "Jeanny", "Vienna Calling"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Lied erzählt von Wolfgang Amadeus Mozart, der zu seiner Zeit ein echter Star war."
       },
       {
         "frage": "Welche Band sang „Take On Me“?",
         "optionen": ["Duran Duran", "Depeche Mode", "Alphaville", "a-ha"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Musikvideo zu „Take On Me“ mischt gezeichnete Bleistiftbilder mit echten Filmaufnahmen."
       }
     ]
   },
@@ -3845,17 +4214,20 @@
       {
         "frage": "Welche Girlgroup sang „Wannabe“?",
         "optionen": ["All Saints", "No Angels", "TLC", "Spice Girls"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Jedes Mitglied der Spice Girls hatte einen Spitznamen, etwa Baby, Sporty oder Posh Spice."
       },
       {
         "frage": "Welche Band aus Manchester sang „Wonderwall“?",
         "optionen": ["Blur", "Oasis", "Pulp", "The Verve"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Oasis wurde von den Brüdern Liam und Noel Gallagher geprägt, die sich oft heftig stritten."
       },
       {
         "frage": "Wer sang den Titanic-Song „My Heart Will Go On“?",
         "optionen": ["Whitney Houston", "Mariah Carey", "Toni Braxton", "Céline Dion"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Céline Dion stammt aus Québec in Kanada und singt auf Englisch und Französisch."
       }
     ]
   },
@@ -3874,7 +4246,8 @@
       {
         "frage": "Wie heißt der Schlagzeuger der Band Die Ärzte, der auch singt?",
         "optionen": ["Farin Urlaub", "Campino", "Bela B.", "Rodrigo González"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Ärzte stammen aus Berlin und nennen sich selbst „die beste Band der Welt“."
       },
       {
         "frage": "Welcher Sänger nennt sich „Panikrocker“?",
@@ -3884,12 +4257,14 @@
           "Marius Müller-Westernhagen",
           "Wolfgang Niedecken"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Udo Lindenberg wohnt seit Jahrzehnten im Hamburger Hotel Atlantic."
       },
       {
         "frage": "Aus welcher Stadt kommt die Band BAP?",
         "optionen": ["Düsseldorf", "Bonn", "Köln", "Aachen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "BAP singt auf Kölsch, dem Dialekt der Stadt."
       }
     ]
   },
@@ -3913,7 +4288,8 @@
           "Nummer 5 von Pollock",
           "Wasserrosen von Monet"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Bild wurde 2017 für rund 450 Millionen Dollar versteigert."
       },
       {
         "frage": "Welches Bild von Banksy zerschredderte sich 2018 direkt nach der Versteigerung teilweise selbst?",
@@ -3923,12 +4299,14 @@
           "Ratte mit Schirm",
           "Mädchen mit Ballon"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das teilweise zerstörte Werk heißt seitdem „Love is in the Bin“."
       },
       {
         "frage": "Wie heißt das berühmte Auktionshaus, das 1744 in London gegründet wurde?",
         "optionen": ["Christie's", "Sotheby's", "Dorotheum", "Bonhams"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der große Konkurrent von Sotheby's ist das Auktionshaus Christie's."
       }
     ]
   },
@@ -3947,17 +4325,20 @@
       {
         "frage": "Welcher Erfindung verdankte Alfred Nobel sein Vermögen?",
         "optionen": ["Dynamit", "Glühbirne", "Telegraf", "Kugellager"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nobel bestimmte in seinem Testament, dass sein Vermögen die Preise finanziert."
       },
       {
         "frage": "In welcher Stadt wird der Friedensnobelpreis verliehen?",
         "optionen": ["Stockholm", "Genf", "Oslo", "Kopenhagen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Alle anderen Nobelpreise werden in Stockholm verliehen."
       },
       {
         "frage": "Wer bekam als Jüngste überhaupt einen Nobelpreis?",
         "optionen": ["Malala Yousafzai", "Greta Thunberg", "Marie Curie", "Mutter Teresa"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Malala Yousafzai war 17 Jahre alt, als sie 2014 den Friedensnobelpreis erhielt."
       }
     ]
   },
@@ -3976,12 +4357,14 @@
       {
         "frage": "Welche Firma wirbt mit „Just do it“?",
         "optionen": ["Nike", "Adidas", "Puma", "Reebok"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Firma Nike ist nach der griechischen Göttin des Sieges benannt."
       },
       {
         "frage": "Welche Farbe hat die Milka-Kuh?",
         "optionen": ["Braun", "Blau", "Lila", "Rosa"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name Milka setzt sich aus den Wörtern „Milch“ und „Kakao“ zusammen."
       },
       {
         "frage": "Woher hat die Firma Adidas ihren Namen?",
@@ -3991,7 +4374,8 @@
           "Von einer griechischen Göttin",
           "Von der Stadt Adis"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Adolf Dasslers Bruder Rudolf gründete in derselben Stadt Herzogenaurach die Firma Puma."
       }
     ]
   },
@@ -4010,17 +4394,20 @@
       {
         "frage": "Wer meldete 1886 das erste Automobil zum Patent an?",
         "optionen": ["Gottlieb Daimler", "Henry Ford", "Rudolf Diesel", "Carl Benz"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Seine Frau Bertha Benz wagte 1888 die erste lange Autofahrt, von Mannheim nach Pforzheim."
       },
       {
         "frage": "Welche italienische Automarke hat ein schwarzes springendes Pferd im Logo?",
         "optionen": ["Lamborghini", "Ferrari", "Maserati", "Alfa Romeo"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das springende Pferd stammt der Überlieferung nach vom Flugzeug eines italienischen Kampfpiloten im Ersten Weltkrieg."
       },
       {
         "frage": "Wofür steht die Abkürzung „VW“?",
         "optionen": ["Verkehrswagen", "Vereinigte Werke", "Volkswagen", "Viertaktwagen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der bekannteste Volkswagen, der Käfer, wurde über 21 Millionen Mal gebaut."
       }
     ]
   },
@@ -4039,17 +4426,20 @@
       {
         "frage": "Welcher Deutsche gilt mit seinen Gleitflügen als „Vater der Fliegerei“?",
         "optionen": ["Ferdinand von Zeppelin", "Hugo Junkers", "Otto Lilienthal", "Claude Dornier"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Otto Lilienthal ließ sich in Berlin-Lichterfelde extra einen Hügel für seine Flugversuche aufschütten."
       },
       {
         "frage": "Wie hieß das Überschall-Passagierflugzeug, das bis 2003 flog?",
         "optionen": ["Concorde", "Tupolew Tu-144", "Boeing 2707", "Airbus A380"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Concorde flog in etwa dreieinhalb Stunden über den Atlantik, rund halb so lange wie normale Flugzeuge."
       },
       {
         "frage": "Wie hieß das Luftschiff, das 1937 in Lakehurst verbrannte?",
         "optionen": ["Graf Zeppelin", "Bodensee", "Hindenburg", "Schwaben"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die „Hindenburg“ war mit leicht brennbarem Wasserstoff gefüllt statt mit Helium."
       }
     ]
   },
@@ -4068,17 +4458,20 @@
       {
         "frage": "Wie hieß der erste künstliche Satellit, den die Sowjetunion 1957 startete?",
         "optionen": ["Wostok", "Sputnik", "Explorer", "Mir"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das russische Wort Sputnik bedeutet „Weggefährte“ oder „Begleiter“."
       },
       {
         "frage": "Welcher Deutsche flog 1978 als erster Deutscher ins All?",
         "optionen": ["Ulf Merbold", "Alexander Gerst", "Thomas Reiter", "Sigmund Jähn"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Sigmund Jähn flog mit einem sowjetischen Sojus-Raumschiff zur Raumstation Saljut 6."
       },
       {
         "frage": "Welche Apollo-Mission musste nach einer Explosion umkehren, ohne auf dem Mond zu landen?",
         "optionen": ["Apollo 11", "Apollo 13", "Apollo 1", "Apollo 17"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Trotz der Panne kehrten alle drei Astronauten von Apollo 13 sicher zur Erde zurück."
       }
     ]
   },
@@ -4102,17 +4495,20 @@
           "Das Floß der Medusa",
           "Die Spitzenklöpplerin"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Täter Vincenzo Peruggia hatte im Louvre gearbeitet und versteckte das Bild in seiner Wohnung."
       },
       {
         "frage": "Wie hieß der falsche Hauptmann, der 1906 das Rathaus von Köpenick besetzte?",
         "optionen": ["Karl May", "Felix Krull", "Gert Postel", "Wilhelm Voigt"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Wilhelm Voigt war Schuster und hatte sich eine gebrauchte Uniform besorgt."
       },
       {
         "frage": "Welche Mafiagröße wurde am Ende wegen Steuerhinterziehung verurteilt?",
         "optionen": ["Lucky Luciano", "Al Capone", "John Gotti", "Bugsy Siegel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Al Capone saß später unter anderem im Gefängnis Alcatraz."
       }
     ]
   },
@@ -4131,17 +4527,20 @@
       {
         "frage": "Wie heißt die schwere Wirtschaftskrise in den USA in den 1930er Jahren?",
         "optionen": ["Große Depression", "Großer Crash", "Ölkrise", "Dotcom-Blase"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ausgelöst wurde die Krise vom Börsenkrach im Oktober 1929, dem „Schwarzen Donnerstag“."
       },
       {
         "frage": "In welchem Jahr erreichte die Hyperinflation in Deutschland ihren Höhepunkt?",
         "optionen": ["1919", "1929", "1923", "1933"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im November 1923 kostete ein Brot in Deutschland Milliarden Mark."
       },
       {
         "frage": "Welche US-Bank ging 2008 pleite und löste die Finanzkrise mit aus?",
         "optionen": ["Lehman Brothers", "Goldman Sachs", "JPMorgan", "Citigroup"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Lehman Brothers war eine der größten Investmentbanken der USA und brach im September 2008 zusammen."
       }
     ]
   },
@@ -4165,17 +4564,20 @@
           "In einer Uni-Garage in Stanford",
           "In der Garage von Jobs' Eltern"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Steve Wozniak sagte später, in der Garage sei viel weniger gearbeitet worden, als die Legende erzählt."
       },
       {
         "frage": "Welches Netzwerk gründete Mark Zuckerberg 2004 an der Universität Harvard?",
         "optionen": ["MySpace", "Facebook", "Twitter", "LinkedIn"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Anfangs durften nur Studierende von Harvard mitmachen, später auch andere Universitäten."
       },
       {
         "frage": "Was verkaufte Amazon ganz am Anfang?",
         "optionen": ["Elektronik", "Kleidung", "Lebensmittel", "Bücher"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Jeff Bezos gründete Amazon 1994 in seiner Garage in der Nähe von Seattle."
       }
     ]
   },
@@ -4187,24 +4589,27 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Kult-Sitcoms",
     "fragen": [
       {
         "frage": "Wie heißt das Café, in dem sich die Freunde in „Friends“ treffen?",
         "optionen": ["MacLaren's", "Monk's Café", "Central Perk", "Cheers"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name „Central Perk“ ist ein Wortspiel mit dem Central Park in New York."
       },
       {
         "frage": "Welcher Physiker sitzt in „The Big Bang Theory“ immer auf seinem festen Platz auf dem Sofa?",
         "optionen": ["Sheldon Cooper", "Leonard Hofstadter", "Howard Wolowitz", "Raj Koothrappali"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Sheldon klopft immer dreimal an eine Tür und ruft dabei jedes Mal den Namen der Person."
       },
       {
-        "frage": "Welche deutsche Serie spielt in der Abteilung einer Versicherung mit Chef Bernd Stromberg?",
+        "frage": "Welche deutsche Serie spielt in der Schadensabteilung einer Versicherung mit einem peinlichen Chef?",
         "optionen": ["Pastewka", "Der Tatortreiniger", "Stromberg", "Ladykracher"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Serie spielt bei der erfundenen Capitol-Versicherung, die Hauptrolle hat Christoph Maria Herbst."
       }
     ]
   },
@@ -4223,17 +4628,20 @@
       {
         "frage": "Wie viele Stimmen hat man bei der Bundestagswahl?",
         "optionen": ["1", "3", "2", "4"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Wählen dürfen bei der Bundestagswahl alle deutschen Staatsbürger ab 18 Jahren."
       },
       {
         "frage": "Welche Stimme ist für die Sitzverteilung der Parteien im Bundestag entscheidend?",
         "optionen": ["Die Zweitstimme", "Die Erststimme", "Beide gleich", "Die Briefwahlstimme"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit der Zweitstimme wählt man die Liste einer Partei, nicht eine einzelne Person."
       },
       {
         "frage": "Wie viel Prozent der Zweitstimmen braucht eine Partei normalerweise, um in den Bundestag zu kommen?",
         "optionen": ["3 Prozent", "7 Prozent", "5 Prozent", "10 Prozent"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Hürde soll verhindern, dass sehr viele kleine Parteien im Parlament sitzen und das Regieren schwer wird."
       }
     ]
   },
@@ -4252,7 +4660,8 @@
       {
         "frage": "Welcher Schauspieler spielte Tony Montana in „Scarface“?",
         "optionen": ["Robert De Niro", "Al Pacino", "Joe Pesci", "Ray Liotta"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Scarface“ von 1983 ist die Neuverfilmung eines Gangsterfilms von 1932."
       },
       {
         "frage": "Wer führte Regie bei „GoodFellas“?",
@@ -4262,12 +4671,14 @@
           "Quentin Tarantino",
           "Martin Scorsese"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„GoodFellas“ beruht auf dem Leben des echten Mafia-Aussteigers Henry Hill."
       },
       {
         "frage": "Wie heißt Tony Sopranos Stripclub in „Die Sopranos“?",
         "optionen": ["Copacabana", "Bada Bing!", "Satriale’s", "Vesuvio"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Szenen im Bada Bing wurden in einem echten Club in New Jersey gedreht."
       }
     ]
   },
@@ -4291,17 +4702,20 @@
           "Orpheus und Eurydike",
           "Lancelot und Guinevere"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Richard Wagner machte aus der Sage die Oper „Tristan und Isolde“."
       },
       {
         "frage": "Wen holte Orpheus aus der Unterwelt und verlor sie wieder, weil er sich umdrehte?",
         "optionen": ["Persephone", "Helena", "Eurydike", "Penelope"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Orpheus konnte der Sage nach mit seinem Gesang sogar wilde Tiere und Steine bewegen."
       },
       {
         "frage": "In wen ist Scarlett O'Hara in „Vom Winde verweht“ jahrelang vergeblich verliebt?",
         "optionen": ["Ashley Wilkes", "Rhett Butler", "Mr. Darcy", "Heathcliff"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Am Ende merkt Scarlett zu spät, dass sie eigentlich Rhett Butler liebt."
       }
     ]
   },
@@ -4325,7 +4739,8 @@
           "Ohne Wenn und Aber",
           "Dies für das, eine Gegenleistung"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Deutschen meint „Quidproquo“ manchmal auch eine Verwechslung, im Englischen eher ein Tauschgeschäft."
       },
       {
         "frage": "Was bedeutet „ad hoc“?",
@@ -4335,7 +4750,8 @@
           "Gegen alle Regeln",
           "Nach langer Planung"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein Ad-hoc-Ausschuss zum Beispiel wird nur für eine bestimmte, dringende Aufgabe gebildet."
       },
       {
         "frage": "Was bedeutet „Status quo“?",
@@ -4345,7 +4761,8 @@
           "Das gute Recht",
           "Der bisherige Zustand"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der „Status quo ante“ ist dagegen der Zustand, wie er vor einem bestimmten Ereignis war."
       }
     ]
   },
@@ -4364,17 +4781,20 @@
       {
         "frage": "Welcher Flughafen hat das Kürzel „LHR“?",
         "optionen": ["Los Angeles", "Lahore", "Lyon", "London Heathrow"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Kürzel aus drei Buchstaben vergibt der Luftfahrtverband IATA."
       },
       {
         "frage": "Mit welcher Währung bezahlt man in Thailand?",
         "optionen": ["Ringgit", "Baht", "Dong", "Rupiah"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein Baht ist in 100 Satang unterteilt."
       },
       {
         "frage": "In welchem Land liegt die Stadt Marrakesch?",
         "optionen": ["Tunesien", "Algerien", "Marokko", "Ägypten"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Marrakesch ist berühmt für den großen Platz Djemaa el Fna mit Gauklern und Garküchen."
       }
     ]
   },
@@ -4393,17 +4813,20 @@
       {
         "frage": "Wer hielt 1963 die Rede „I Have a Dream“?",
         "optionen": ["Malcolm X", "John F. Kennedy", "Martin Luther King", "Barack Obama"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Martin Luther King hielt die Rede vor rund 250.000 Menschen beim Marsch auf Washington."
       },
       {
         "frage": "Welcher britische Premier versprach 1940 „Blut, Mühe, Tränen und Schweiß“?",
         "optionen": ["Winston Churchill", "Neville Chamberlain", "Clement Attlee", "Anthony Eden"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Churchill hielt diese Rede kurz nach seinem Amtsantritt als Premierminister im Mai 1940."
       },
       {
         "frage": "Welcher US-Präsident forderte 1987 in Berlin: „Mr. Gorbachev, tear down this wall!“?",
         "optionen": ["George Bush", "Jimmy Carter", "Ronald Reagan", "Bill Clinton"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Reagan sprach vor dem Brandenburger Tor, zwei Jahre bevor die Mauer tatsächlich fiel."
       }
     ]
   },
@@ -4422,17 +4845,20 @@
       {
         "frage": "Welche App ist für kurze Videos bekannt und stammt aus China?",
         "optionen": ["Snapchat", "TikTok", "Instagram", "Pinterest"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In China selbst gibt es eine eigene Version der App, die Douyin heißt."
       },
       {
         "frage": "Wie hieß der Kurznachrichtendienst X früher?",
         "optionen": ["Tumblr", "Threads", "Vine", "Twitter"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Twitter heißt auf Deutsch „Gezwitscher“, darum war das Logo ein kleiner blauer Vogel."
       },
       {
         "frage": "Welche Firma kaufte 2012 Instagram?",
         "optionen": ["Google", "Facebook", "Apple", "Microsoft"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Instagram war beim Kauf noch keine zwei Jahre alt und hatte nur wenige Mitarbeiter."
       }
     ]
   }

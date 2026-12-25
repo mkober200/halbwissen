@@ -13,33 +13,21 @@
     "fragen": [
       {
         "frage": "Welcher Planet dreht sich rückwärts um die eigene Achse, also andersherum als die Erde?",
-        "optionen": [
-          "Venus",
-          "Mars",
-          "Jupiter",
-          "Merkur"
-        ],
-        "richtig": 0
+        "optionen": ["Venus", "Mars", "Jupiter", "Merkur"],
+        "richtig": 0,
+        "zusatz": "Auf der Venus geht die Sonne deshalb im Westen auf und im Osten unter."
       },
       {
         "frage": "Wie heißt der höchste bekannte Vulkan im Sonnensystem?",
-        "optionen": [
-          "Mauna Loa",
-          "Maxwell Montes",
-          "Olympus Mons",
-          "Valles Marineris"
-        ],
-        "richtig": 2
+        "optionen": ["Mauna Loa", "Maxwell Montes", "Olympus Mons", "Valles Marineris"],
+        "richtig": 2,
+        "zusatz": "Der Riesenvulkan auf dem Mars ist mehr als doppelt so hoch wie der Mount Everest."
       },
       {
         "frage": "Wie lange braucht das Licht der Sonne ungefähr bis zur Erde?",
-        "optionen": [
-          "Etwa 8 Minuten",
-          "Etwa 8 Sekunden",
-          "Etwa 8 Stunden",
-          "Etwa 80 Minuten"
-        ],
-        "richtig": 0
+        "optionen": ["Etwa 8 Minuten", "Etwa 8 Sekunden", "Etwa 8 Stunden", "Etwa 80 Minuten"],
+        "richtig": 0,
+        "zusatz": "Wir sehen die Sonne also immer so, wie sie vor acht Minuten aussah."
       }
     ]
   },
@@ -57,33 +45,21 @@
     "fragen": [
       {
         "frage": "In welchem Land fand die allererste Fußball-WM statt?",
-        "optionen": [
-          "Brasilien",
-          "Italien",
-          "England",
-          "Uruguay"
-        ],
-        "richtig": 3
+        "optionen": ["Brasilien", "Italien", "England", "Uruguay"],
+        "richtig": 3,
+        "zusatz": "Uruguay richtete die erste WM 1930 aus und wurde im eigenen Land auch gleich Weltmeister."
       },
       {
         "frage": "Gegen welches Land gewann Deutschland das WM-Finale 1954, das „Wunder von Bern“?",
-        "optionen": [
-          "Brasilien",
-          "Ungarn",
-          "Österreich",
-          "Niederlande"
-        ],
-        "richtig": 1
+        "optionen": ["Brasilien", "Ungarn", "Österreich", "Niederlande"],
+        "richtig": 1,
+        "zusatz": "Ungarn galt damals als beste Mannschaft der Welt und hatte Deutschland in der Vorrunde noch 8:3 geschlagen."
       },
       {
         "frage": "Wer schoss im WM-Finale 2014 das Siegtor für Deutschland?",
-        "optionen": [
-          "Thomas Müller",
-          "Miroslav Klose",
-          "André Schürrle",
-          "Mario Götze"
-        ],
-        "richtig": 3
+        "optionen": ["Thomas Müller", "Miroslav Klose", "André Schürrle", "Mario Götze"],
+        "richtig": 3,
+        "zusatz": "Götze traf in der Verlängerung gegen Argentinien zum 1:0, nachdem er erst spät eingewechselt worden war."
       }
     ]
   },
@@ -101,13 +77,9 @@
     "fragen": [
       {
         "frage": "Wie viele Weltmeistertitel holte Michael Schumacher?",
-        "optionen": [
-          "5",
-          "6",
-          "7",
-          "8"
-        ],
-        "richtig": 2
+        "optionen": ["5", "6", "7", "8"],
+        "richtig": 2,
+        "zusatz": "Seine ersten beiden Titel gewann Schumacher 1994 und 1995 mit dem Team Benetton."
       },
       {
         "frage": "Was bedeutet die blaue Flagge für einen Fahrer?",
@@ -117,17 +89,14 @@
           "Öl auf der Strecke",
           "Letzte Runde"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wer die blaue Flagge mehrmals missachtet, kann von den Rennkommissaren bestraft werden."
       },
       {
         "frage": "Welcher Rennstall hat seinen Sitz in Maranello?",
-        "optionen": [
-          "Maserati",
-          "Lamborghini",
-          "Ferrari",
-          "Alfa Romeo"
-        ],
-        "richtig": 2
+        "optionen": ["Maserati", "Lamborghini", "Ferrari", "Alfa Romeo"],
+        "richtig": 2,
+        "zusatz": "Maranello liegt bei Modena in Norditalien, dort werden auch die Straßensportwagen der Marke gebaut."
       }
     ]
   },
@@ -145,33 +114,21 @@
     "fragen": [
       {
         "frage": "Wie heißt die Bank der Zauberer?",
-        "optionen": [
-          "Gringold",
-          "Gringotts",
-          "Galleonen-Haus",
-          "Knockturn-Bank"
-        ],
-        "richtig": 1
+        "optionen": ["Gringold", "Gringotts", "Galleonen-Haus", "Knockturn-Bank"],
+        "richtig": 1,
+        "zusatz": "In Gringotts arbeiten Kobolde, und die Verliese liegen tief unter London."
       },
       {
         "frage": "Welches Haus von Hogwarts hat einen Dachs als Wappentier?",
-        "optionen": [
-          "Ravenclaw",
-          "Gryffindor",
-          "Slytherin",
-          "Hufflepuff"
-        ],
-        "richtig": 3
+        "optionen": ["Ravenclaw", "Gryffindor", "Slytherin", "Hufflepuff"],
+        "richtig": 3,
+        "zusatz": "Gründerin des Hauses war Helga Hufflepuff, die Fleiß, Treue und Fairness besonders schätzte."
       },
       {
         "frage": "Wie heißt Harrys Eule?",
-        "optionen": [
-          "Errol",
-          "Hedwig",
-          "Pig",
-          "Fawkes"
-        ],
-        "richtig": 1
+        "optionen": ["Errol", "Hedwig", "Pig", "Fawkes"],
+        "richtig": 1,
+        "zusatz": "Hedwig ist eine Schneeeule, die Hagrid Harry zum elften Geburtstag schenkte."
       }
     ]
   },
@@ -189,13 +146,9 @@
     "fragen": [
       {
         "frage": "Wie viele Sinfonien hat Ludwig van Beethoven vollendet?",
-        "optionen": [
-          "5",
-          "9",
-          "7",
-          "12"
-        ],
-        "richtig": 1
+        "optionen": ["5", "9", "7", "12"],
+        "richtig": 1,
+        "zusatz": "Die Melodie aus Beethovens 9. Sinfonie ist heute die Hymne Europas."
       },
       {
         "frage": "Wer komponierte „Die vier Jahreszeiten“?",
@@ -205,17 +158,14 @@
           "Georg Friedrich Händel",
           "Antonio Vivaldi"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Vivaldi beschreibt in den vier Violinkonzerten Vogelgesang, Gewitter und klirrende Kälte mit Musik."
       },
       {
         "frage": "In welcher Stadt wurde Wolfgang Amadeus Mozart geboren?",
-        "optionen": [
-          "Wien",
-          "Salzburg",
-          "Prag",
-          "München"
-        ],
-        "richtig": 1
+        "optionen": ["Wien", "Salzburg", "Prag", "München"],
+        "richtig": 1,
+        "zusatz": "Mozarts Geburtshaus in der Getreidegasse ist heute ein Museum."
       }
     ]
   },
@@ -233,33 +183,21 @@
     "fragen": [
       {
         "frage": "Aus welcher Stadt stammten die Beatles?",
-        "optionen": [
-          "Liverpool",
-          "London",
-          "Manchester",
-          "Birmingham"
-        ],
-        "richtig": 0
+        "optionen": ["Liverpool", "London", "Manchester", "Birmingham"],
+        "richtig": 0,
+        "zusatz": "Liverpool ist eine Hafenstadt im Nordwesten Englands, ihr Flughafen ist heute nach John Lennon benannt."
       },
       {
         "frage": "Wer ersetzte 1962 Pete Best am Schlagzeug der Beatles?",
-        "optionen": [
-          "Keith Moon",
-          "Stuart Sutcliffe",
-          "Ringo Starr",
-          "Charlie Watts"
-        ],
-        "richtig": 2
+        "optionen": ["Keith Moon", "Stuart Sutcliffe", "Ringo Starr", "Charlie Watts"],
+        "richtig": 2,
+        "zusatz": "Ringo Starr heißt eigentlich Richard Starkey und bekam seinen Künstlernamen wegen seiner vielen Ringe."
       },
       {
         "frage": "In welcher deutschen Stadt spielten die Beatles vor ihrem Durchbruch oft wochenlang?",
-        "optionen": [
-          "Hamburg",
-          "Berlin",
-          "Köln",
-          "München"
-        ],
-        "richtig": 0
+        "optionen": ["Hamburg", "Berlin", "Köln", "München"],
+        "richtig": 0,
+        "zusatz": "Die Band trat dort in Clubs auf St. Pauli auf, etwa im Kaiserkeller und im Star-Club."
       }
     ]
   },
@@ -277,33 +215,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der Zug, bei dem König und Turm zugleich ziehen?",
-        "optionen": [
-          "Gambit",
-          "En passant",
-          "Fianchetto",
-          "Rochade"
-        ],
-        "richtig": 3
+        "optionen": ["Gambit", "En passant", "Fianchetto", "Rochade"],
+        "richtig": 3,
+        "zusatz": "Bei der Rochade dürfen weder der König noch der Turm vorher gezogen haben."
       },
       {
         "frage": "Wie heißt es, wenn der König nicht im Schach steht, sein Spieler aber keinen erlaubten Zug mehr hat?",
-        "optionen": [
-          "Matt",
-          "Patt",
-          "Remis durch Wiederholung",
-          "Zugzwang"
-        ],
-        "richtig": 1
+        "optionen": ["Matt", "Patt", "Remis durch Wiederholung", "Zugzwang"],
+        "richtig": 1,
+        "zusatz": "Ein Patt zählt als Unentschieden, auch wenn eine Seite viel mehr Figuren hat."
       },
       {
         "frage": "Auf welchem Feld steht die weiße Dame zu Beginn?",
-        "optionen": [
-          "e1",
-          "d8",
-          "c1",
-          "d1"
-        ],
-        "richtig": 3
+        "optionen": ["e1", "d8", "c1", "d1"],
+        "richtig": 3,
+        "zusatz": "Merkhilfe: Die Dame steht zu Beginn immer auf einem Feld ihrer eigenen Farbe."
       }
     ]
   },
@@ -327,17 +253,14 @@
           "Kurz in kochendem Wasser garen und dann abschrecken",
           "In Alkohol flambieren"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Durch das Abschrecken in Eiswasser bleibt Gemüse knackig und behält seine schöne Farbe."
       },
       {
         "frage": "Welche Grundsoße entsteht aus Mehlschwitze und Milch?",
-        "optionen": [
-          "Béchamel",
-          "Hollandaise",
-          "Velouté",
-          "Espagnole"
-        ],
-        "richtig": 0
+        "optionen": ["Béchamel", "Hollandaise", "Velouté", "Espagnole"],
+        "richtig": 0,
+        "zusatz": "Die Béchamelsoße ist zum Beispiel die helle Soße in einer klassischen Lasagne."
       },
       {
         "frage": "Was ist ein „Mirepoix“?",
@@ -347,7 +270,8 @@
           "Gewürfeltes Röstgemüse aus Zwiebel, Möhre und Sellerie",
           "Ein Messer zum Filetieren"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Mirepoix wird meist angeröstet und gibt Soßen und Brühen ihren kräftigen Grundgeschmack."
       }
     ]
   },
@@ -365,33 +289,21 @@
     "fragen": [
       {
         "frage": "Welche Rebsorte ist für Champagner nicht zugelassen?",
-        "optionen": [
-          "Chardonnay",
-          "Pinot Noir",
-          "Riesling",
-          "Pinot Meunier"
-        ],
-        "richtig": 2
+        "optionen": ["Chardonnay", "Pinot Noir", "Riesling", "Pinot Meunier"],
+        "richtig": 2,
+        "zusatz": "Für Champagner werden vor allem Chardonnay, Pinot Noir und Pinot Meunier verwendet."
       },
       {
         "frage": "Welches ist das größte Weinanbaugebiet Deutschlands?",
-        "optionen": [
-          "Rheinhessen",
-          "Mosel",
-          "Pfalz",
-          "Franken"
-        ],
-        "richtig": 0
+        "optionen": ["Rheinhessen", "Mosel", "Pfalz", "Franken"],
+        "richtig": 0,
+        "zusatz": "Rheinhessen liegt im Dreieck zwischen Mainz, Worms und Bingen."
       },
       {
         "frage": "Aus welcher Region Italiens kommt der Chianti?",
-        "optionen": [
-          "Piemont",
-          "Venetien",
-          "Toskana",
-          "Sizilien"
-        ],
-        "richtig": 2
+        "optionen": ["Piemont", "Venetien", "Toskana", "Sizilien"],
+        "richtig": 2,
+        "zusatz": "Chianti wird vor allem aus der roten Rebsorte Sangiovese gekeltert."
       }
     ]
   },
@@ -409,33 +321,21 @@
     "fragen": [
       {
         "frage": "Welche Zutat gehört nicht zu den klassischen vier nach dem Reinheitsgebot?",
-        "optionen": [
-          "Hopfen",
-          "Zucker",
-          "Malz",
-          "Hefe"
-        ],
-        "richtig": 1
+        "optionen": ["Hopfen", "Zucker", "Malz", "Hefe"],
+        "richtig": 1,
+        "zusatz": "Im Text von 1516 stehen nur Gerste, Hopfen und Wasser, die Hefe wurde damals noch gar nicht genannt."
       },
       {
         "frage": "In welcher Stadt ist Altbier zu Hause?",
-        "optionen": [
-          "Köln",
-          "Dortmund",
-          "Bamberg",
-          "Düsseldorf"
-        ],
-        "richtig": 3
+        "optionen": ["Köln", "Dortmund", "Bamberg", "Düsseldorf"],
+        "richtig": 3,
+        "zusatz": "Der Name „Alt“ bezieht sich auf die alte, traditionelle Brauweise, nicht auf das Alter des Biers."
       },
       {
         "frage": "Welches dieser Biere ist untergärig?",
-        "optionen": [
-          "Weizen",
-          "Pils",
-          "Kölsch",
-          "Alt"
-        ],
-        "richtig": 1
+        "optionen": ["Weizen", "Pils", "Kölsch", "Alt"],
+        "richtig": 1,
+        "zusatz": "Das Pils ist nach der tschechischen Stadt Pilsen benannt, wo es 1842 erstmals gebraut wurde."
       }
     ]
   },
@@ -453,33 +353,21 @@
     "fragen": [
       {
         "frage": "Welcher Vogel kann rückwärts fliegen?",
-        "optionen": [
-          "Kolibri",
-          "Schwalbe",
-          "Mauersegler",
-          "Specht"
-        ],
-        "richtig": 0
+        "optionen": ["Kolibri", "Schwalbe", "Mauersegler", "Specht"],
+        "richtig": 0,
+        "zusatz": "Kolibris schlagen so schnell mit den Flügeln, dass sie wie ein Hubschrauber in der Luft stehen bleiben können."
       },
       {
         "frage": "Welcher ist der größte lebende Vogel?",
-        "optionen": [
-          "Emu",
-          "Kondor",
-          "Strauß",
-          "Albatros"
-        ],
-        "richtig": 2
+        "optionen": ["Emu", "Kondor", "Strauß", "Albatros"],
+        "richtig": 2,
+        "zusatz": "Der Strauß kann nicht fliegen, rennt dafür aber schneller als jeder andere Vogel."
       },
       {
         "frage": "Welcher Vogel legt seine Eier in fremde Nester?",
-        "optionen": [
-          "Kuckuck",
-          "Elster",
-          "Amsel",
-          "Star"
-        ],
-        "richtig": 0
+        "optionen": ["Kuckuck", "Elster", "Amsel", "Star"],
+        "richtig": 0,
+        "zusatz": "Das Kuckucksküken wirft oft die anderen Eier aus dem Nest und bekommt dann das ganze Futter für sich."
       }
     ]
   },
@@ -497,23 +385,15 @@
     "fragen": [
       {
         "frage": "Wie viele Herzen hat ein Oktopus?",
-        "optionen": [
-          "1",
-          "2",
-          "8",
-          "3"
-        ],
-        "richtig": 3
+        "optionen": ["1", "2", "8", "3"],
+        "richtig": 3,
+        "zusatz": "Zwei Herzen pumpen Blut durch die Kiemen, das dritte versorgt den restlichen Körper."
       },
       {
         "frage": "Zu welcher Tiergruppe gehören Seepferdchen?",
-        "optionen": [
-          "Weichtiere",
-          "Fische",
-          "Krebstiere",
-          "Säugetiere"
-        ],
-        "richtig": 1
+        "optionen": ["Weichtiere", "Fische", "Krebstiere", "Säugetiere"],
+        "richtig": 1,
+        "zusatz": "Seepferdchen atmen mit Kiemen und haben eine Schwimmblase wie andere Fische."
       },
       {
         "frage": "Wer trägt bei Seepferdchen die Jungen aus?",
@@ -523,7 +403,8 @@
           "Niemand, die Eier treiben frei",
           "Das Männchen"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Weibchen legt die Eier in eine Bruttasche am Bauch des Männchens."
       }
     ]
   },
@@ -541,33 +422,21 @@
     "fragen": [
       {
         "frage": "Welcher Dinosaurier hatte große Knochenplatten auf dem Rücken?",
-        "optionen": [
-          "Triceratops",
-          "Brachiosaurus",
-          "Velociraptor",
-          "Stegosaurus"
-        ],
-        "richtig": 3
+        "optionen": ["Triceratops", "Brachiosaurus", "Velociraptor", "Stegosaurus"],
+        "richtig": 3,
+        "zusatz": "Am Schwanzende trug der Stegosaurus lange Stacheln, mit denen er sich verteidigen konnte."
       },
       {
         "frage": "Am Ende welches Erdzeitalters starben die meisten Dinosaurier aus?",
-        "optionen": [
-          "Jura",
-          "Kreidezeit",
-          "Trias",
-          "Perm"
-        ],
-        "richtig": 1
+        "optionen": ["Jura", "Kreidezeit", "Trias", "Perm"],
+        "richtig": 1,
+        "zusatz": "Vor etwa 66 Millionen Jahren schlug ein riesiger Asteroid auf der heutigen Halbinsel Yucatán ein."
       },
       {
         "frage": "Welche heute lebende Tiergruppe stammt von Dinosauriern ab?",
-        "optionen": [
-          "Krokodile",
-          "Eidechsen",
-          "Schildkröten",
-          "Vögel"
-        ],
-        "richtig": 3
+        "optionen": ["Krokodile", "Eidechsen", "Schildkröten", "Vögel"],
+        "richtig": 3,
+        "zusatz": "Forscher zählen Vögel deshalb heute selbst zu den Dinosauriern."
       }
     ]
   },
@@ -585,33 +454,21 @@
     "fragen": [
       {
         "frage": "Welches chemische Zeichen hat Gold?",
-        "optionen": [
-          "Go",
-          "Ag",
-          "Au",
-          "Gd"
-        ],
-        "richtig": 2
+        "optionen": ["Go", "Ag", "Au", "Gd"],
+        "richtig": 2,
+        "zusatz": "Das Zeichen Au kommt vom lateinischen Wort „aurum“ für Gold."
       },
       {
         "frage": "Welches Metall ist bei Zimmertemperatur flüssig?",
-        "optionen": [
-          "Quecksilber",
-          "Blei",
-          "Zinn",
-          "Natrium"
-        ],
-        "richtig": 0
+        "optionen": ["Quecksilber", "Blei", "Zinn", "Natrium"],
+        "richtig": 0,
+        "zusatz": "Quecksilber wird erst bei etwa minus 39 Grad Celsius fest."
       },
       {
         "frage": "Für welches Element steht das Zeichen W?",
-        "optionen": [
-          "Wasserstoff",
-          "Wismut",
-          "Wolfram",
-          "Vanadium"
-        ],
-        "richtig": 2
+        "optionen": ["Wasserstoff", "Wismut", "Wolfram", "Vanadium"],
+        "richtig": 2,
+        "zusatz": "Wolfram hat den höchsten Schmelzpunkt aller Metalle und steckte früher in Glühbirnen."
       }
     ]
   },
@@ -629,33 +486,21 @@
     "fragen": [
       {
         "frage": "Wie viele Knochen hat ein erwachsener Mensch ungefähr?",
-        "optionen": [
-          "156",
-          "206",
-          "256",
-          "306"
-        ],
-        "richtig": 1
+        "optionen": ["156", "206", "256", "306"],
+        "richtig": 1,
+        "zusatz": "Babys kommen mit deutlich mehr Knochen auf die Welt, die im Lauf der Kindheit teilweise zusammenwachsen."
       },
       {
         "frage": "Welches ist das größte Organ des Menschen?",
-        "optionen": [
-          "Die Leber",
-          "Die Lunge",
-          "Das Herz",
-          "Die Haut"
-        ],
-        "richtig": 3
+        "optionen": ["Die Leber", "Die Lunge", "Das Herz", "Die Haut"],
+        "richtig": 3,
+        "zusatz": "Die Haut eines Erwachsenen ist bis zu zwei Quadratmeter groß und schützt den Körper vor Keimen und Austrocknung."
       },
       {
         "frage": "Wo liegt der kleinste Knochen des Menschen?",
-        "optionen": [
-          "Im kleinen Zeh",
-          "Im Ohr",
-          "In der Nase",
-          "Im Finger"
-        ],
-        "richtig": 1
+        "optionen": ["Im kleinen Zeh", "Im Ohr", "In der Nase", "Im Finger"],
+        "richtig": 1,
+        "zusatz": "Der Steigbügel im Mittelohr ist nur etwa drei Millimeter groß und hilft uns beim Hören."
       }
     ]
   },
@@ -673,33 +518,21 @@
     "fragen": [
       {
         "frage": "Welcher Fluss fließt durch Dresden?",
-        "optionen": [
-          "Elbe",
-          "Oder",
-          "Saale",
-          "Spree"
-        ],
-        "richtig": 0
+        "optionen": ["Elbe", "Oder", "Saale", "Spree"],
+        "richtig": 0,
+        "zusatz": "Die Elbe entspringt in Tschechien und mündet bei Cuxhaven in die Nordsee."
       },
       {
         "frage": "In welches Meer mündet die Donau?",
-        "optionen": [
-          "Mittelmeer",
-          "Adria",
-          "Schwarzes Meer",
-          "Ostsee"
-        ],
-        "richtig": 2
+        "optionen": ["Mittelmeer", "Adria", "Schwarzes Meer", "Ostsee"],
+        "richtig": 2,
+        "zusatz": "Die Donau fließt durch zehn Länder, so viele wie kein anderer Fluss der Erde."
       },
       {
         "frage": "An welchem Fluss liegt Frankfurt in Hessen?",
-        "optionen": [
-          "Main",
-          "Rhein",
-          "Neckar",
-          "Mosel"
-        ],
-        "richtig": 0
+        "optionen": ["Main", "Rhein", "Neckar", "Mosel"],
+        "richtig": 0,
+        "zusatz": "Darum heißt die Stadt Frankfurt am Main, denn es gibt auch ein Frankfurt an der Oder."
       }
     ]
   },
@@ -717,33 +550,21 @@
     "fragen": [
       {
         "frage": "Wie heißt die Hauptstadt von Australien?",
-        "optionen": [
-          "Canberra",
-          "Sydney",
-          "Melbourne",
-          "Perth"
-        ],
-        "richtig": 0
+        "optionen": ["Canberra", "Sydney", "Melbourne", "Perth"],
+        "richtig": 0,
+        "zusatz": "Canberra wurde als Kompromiss gebaut, weil sich Sydney und Melbourne nicht einigen konnten."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Kanada?",
-        "optionen": [
-          "Toronto",
-          "Montreal",
-          "Ottawa",
-          "Vancouver"
-        ],
-        "richtig": 2
+        "optionen": ["Toronto", "Montreal", "Ottawa", "Vancouver"],
+        "richtig": 2,
+        "zusatz": "Ottawa liegt an der Grenze zwischen dem englischsprachigen Ontario und dem französischsprachigen Québec."
       },
       {
         "frage": "Wie heißt die Hauptstadt der Türkei?",
-        "optionen": [
-          "Ankara",
-          "Istanbul",
-          "Izmir",
-          "Antalya"
-        ],
-        "richtig": 0
+        "optionen": ["Ankara", "Istanbul", "Izmir", "Antalya"],
+        "richtig": 0,
+        "zusatz": "Die größte Stadt der Türkei ist nicht Ankara, sondern Istanbul."
       }
     ]
   },
@@ -761,33 +582,21 @@
     "fragen": [
       {
         "frage": "Wie heißt die Landeshauptstadt von Niedersachsen?",
-        "optionen": [
-          "Braunschweig",
-          "Oldenburg",
-          "Osnabrück",
-          "Hannover"
-        ],
-        "richtig": 3
+        "optionen": ["Braunschweig", "Oldenburg", "Osnabrück", "Hannover"],
+        "richtig": 3,
+        "zusatz": "Hannover liegt an der Leine und ist mit über 500.000 Einwohnern die größte Stadt Niedersachsens."
       },
       {
         "frage": "Welches Bundesland hat die größte Fläche?",
-        "optionen": [
-          "Niedersachsen",
-          "Bayern",
-          "Baden-Württemberg",
-          "Nordrhein-Westfalen"
-        ],
-        "richtig": 1
+        "optionen": ["Niedersachsen", "Bayern", "Baden-Württemberg", "Nordrhein-Westfalen"],
+        "richtig": 1,
+        "zusatz": "Bayern ist rund 70.000 Quadratkilometer groß und macht damit fast ein Fünftel von Deutschland aus."
       },
       {
         "frage": "Wie heißt die Landeshauptstadt von Schleswig-Holstein?",
-        "optionen": [
-          "Lübeck",
-          "Flensburg",
-          "Neumünster",
-          "Kiel"
-        ],
-        "richtig": 3
+        "optionen": ["Lübeck", "Flensburg", "Neumünster", "Kiel"],
+        "richtig": 3,
+        "zusatz": "Kiel liegt an der Ostsee und ist bekannt für die Kieler Woche, ein großes Segelfest im Juni."
       }
     ]
   },
@@ -805,33 +614,21 @@
     "fragen": [
       {
         "frage": "Wer war der erste römische Kaiser?",
-        "optionen": [
-          "Julius Caesar",
-          "Nero",
-          "Augustus",
-          "Trajan"
-        ],
-        "richtig": 2
+        "optionen": ["Julius Caesar", "Nero", "Augustus", "Trajan"],
+        "richtig": 2,
+        "zusatz": "Der Monat August ist nach Kaiser Augustus benannt."
       },
       {
         "frage": "Welcher Vulkan begrub die Stadt Pompeji?",
-        "optionen": [
-          "Vesuv",
-          "Ätna",
-          "Stromboli",
-          "Vulcano"
-        ],
-        "richtig": 0
+        "optionen": ["Vesuv", "Ätna", "Stromboli", "Vulcano"],
+        "richtig": 0,
+        "zusatz": "Beim Ausbruch im Jahr 79 n. Chr. wurde Pompeji unter Asche begraben und blieb so erhalten."
       },
       {
         "frage": "Wie heißt der Grenzwall der Römer in Deutschland?",
-        "optionen": [
-          "Hadrianswall",
-          "Rubikon",
-          "Limes",
-          "Forum"
-        ],
-        "richtig": 2
+        "optionen": ["Hadrianswall", "Rubikon", "Limes", "Forum"],
+        "richtig": 2,
+        "zusatz": "Der Obergermanisch-Raetische Limes war rund 550 Kilometer lang und ist heute UNESCO-Welterbe."
       }
     ]
   },
@@ -849,33 +646,21 @@
     "fragen": [
       {
         "frage": "Welcher Pharao wurde durch sein fast unberührtes Grab berühmt?",
-        "optionen": [
-          "Ramses II.",
-          "Tutanchamun",
-          "Cheops",
-          "Echnaton"
-        ],
-        "richtig": 1
+        "optionen": ["Ramses II.", "Tutanchamun", "Cheops", "Echnaton"],
+        "richtig": 1,
+        "zusatz": "Howard Carter entdeckte das Grab 1922 im Tal der Könige, darin lag auch die berühmte goldene Totenmaske."
       },
       {
         "frage": "Mit welchem Fundstück wurden die Hieroglyphen entziffert?",
-        "optionen": [
-          "Totenbuch",
-          "Papyrus Ebers",
-          "Narmer-Palette",
-          "Stein von Rosette"
-        ],
-        "richtig": 3
+        "optionen": ["Totenbuch", "Papyrus Ebers", "Narmer-Palette", "Stein von Rosette"],
+        "richtig": 3,
+        "zusatz": "Auf dem Stein steht derselbe Text in drei Schriften, darunter Altgriechisch, was die Entzifferung ermöglichte."
       },
       {
         "frage": "Wo stehen die drei großen Pyramiden?",
-        "optionen": [
-          "Luxor",
-          "Gizeh",
-          "Assuan",
-          "Alexandria"
-        ],
-        "richtig": 1
+        "optionen": ["Luxor", "Gizeh", "Assuan", "Alexandria"],
+        "richtig": 1,
+        "zusatz": "Die größte, die Cheops-Pyramide, wurde vor über 4.500 Jahren gebaut und war ursprünglich etwa 146 Meter hoch."
       }
     ]
   },
@@ -893,32 +678,17 @@
     "fragen": [
       {
         "frage": "Wie heißt der Zweikampf zu Pferd mit Lanzen?",
-        "optionen": [
-          "Buhurt",
-          "Tjost",
-          "Turnei",
-          "Quintana"
-        ],
+        "optionen": ["Buhurt", "Tjost", "Turnei", "Quintana"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt der hohe Hauptturm einer Burg?",
-        "optionen": [
-          "Zwinger",
-          "Palas",
-          "Kemenate",
-          "Bergfried"
-        ],
+        "optionen": ["Zwinger", "Palas", "Kemenate", "Bergfried"],
         "richtig": 3
       },
       {
         "frage": "Wie hieß ein Junge in der Ausbildung zum Ritter, bevor er Knappe wurde?",
-        "optionen": [
-          "Herold",
-          "Page",
-          "Vasall",
-          "Junker"
-        ],
+        "optionen": ["Herold", "Page", "Vasall", "Junker"],
         "richtig": 1
       }
     ]
@@ -937,23 +707,15 @@
     "fragen": [
       {
         "frage": "Wo fanden die Olympischen Spiele der Antike statt?",
-        "optionen": [
-          "Olympia",
-          "Athen",
-          "Sparta",
-          "Delphi"
-        ],
-        "richtig": 0
+        "optionen": ["Olympia", "Athen", "Sparta", "Delphi"],
+        "richtig": 0,
+        "zusatz": "Die Spiele in Olympia waren dem Gott Zeus geweiht, dort stand auch eine riesige Zeus-Statue."
       },
       {
         "frage": "Welche Disziplin gehört nicht zum Zehnkampf?",
-        "optionen": [
-          "Stabhochsprung",
-          "Speerwurf",
-          "Hammerwurf",
-          "1500-Meter-Lauf"
-        ],
-        "richtig": 2
+        "optionen": ["Stabhochsprung", "Speerwurf", "Hammerwurf", "1500-Meter-Lauf"],
+        "richtig": 2,
+        "zusatz": "Im Zehnkampf wirft man Kugel, Diskus und Speer, den schweren Hammer aber nicht."
       },
       {
         "frage": "Wofür stehen die fünf olympischen Ringe?",
@@ -963,7 +725,8 @@
           "Die ersten fünf Gastgeber",
           "Fünf Sportarten"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Ringe sind blau, gelb, schwarz, grün und rot und waren 1920 in Antwerpen erstmals bei Spielen zu sehen."
       }
     ]
   },
@@ -981,33 +744,21 @@
     "fragen": [
       {
         "frage": "Auf welchem Belag wird in Wimbledon gespielt?",
-        "optionen": [
-          "Sand",
-          "Hartplatz",
-          "Teppich",
-          "Rasen"
-        ],
-        "richtig": 3
+        "optionen": ["Sand", "Hartplatz", "Teppich", "Rasen"],
+        "richtig": 3,
+        "zusatz": "Wimbledon ist das älteste Tennisturnier der Welt und wird seit 1877 ausgetragen."
       },
       {
         "frage": "Welches Grand-Slam-Turnier wird auf Sand gespielt?",
-        "optionen": [
-          "US Open",
-          "French Open",
-          "Australian Open",
-          "Wimbledon"
-        ],
-        "richtig": 1
+        "optionen": ["US Open", "French Open", "Australian Open", "Wimbledon"],
+        "richtig": 1,
+        "zusatz": "Die French Open finden im Stadion Roland Garros in Paris statt, benannt nach einem französischen Flugpionier."
       },
       {
         "frage": "Wie viele Sätze muss ein Spieler im Herren-Einzel eines Grand-Slam-Turniers gewinnen?",
-        "optionen": [
-          "2",
-          "4",
-          "5",
-          "3"
-        ],
-        "richtig": 3
+        "optionen": ["2", "4", "5", "3"],
+        "richtig": 3,
+        "zusatz": "Bei den Damen reichen dagegen zwei gewonnene Sätze, deshalb dauern Herrenspiele oft viel länger."
       }
     ]
   },
@@ -1025,33 +776,21 @@
     "fragen": [
       {
         "frage": "Wie hoch hängt der Korb beim Basketball?",
-        "optionen": [
-          "2,75 Meter",
-          "3,35 Meter",
-          "3,05 Meter",
-          "3,50 Meter"
-        ],
-        "richtig": 2
+        "optionen": ["2,75 Meter", "3,35 Meter", "3,05 Meter", "3,50 Meter"],
+        "richtig": 2,
+        "zusatz": "Die krumme Zahl kommt von 10 Fuß, so hoch hängte Erfinder James Naismith die ersten Körbe."
       },
       {
         "frage": "Wie viele Spieler hat ein Team gleichzeitig auf dem Feld?",
-        "optionen": [
-          "5",
-          "4",
-          "6",
-          "7"
-        ],
-        "richtig": 0
+        "optionen": ["5", "4", "6", "7"],
+        "richtig": 0,
+        "zusatz": "Beim Basketball darf man beliebig oft ein- und auswechseln."
       },
       {
         "frage": "Welcher Deutsche wurde mit Dallas NBA-Meister?",
-        "optionen": [
-          "Dennis Schröder",
-          "Detlef Schrempf",
-          "Dirk Nowitzki",
-          "Franz Wagner"
-        ],
-        "richtig": 2
+        "optionen": ["Dennis Schröder", "Detlef Schrempf", "Dirk Nowitzki", "Franz Wagner"],
+        "richtig": 2,
+        "zusatz": "Dirk Nowitzki kommt aus Würzburg und spielte seine ganze NBA-Karriere für Dallas."
       }
     ]
   },
@@ -1069,33 +808,21 @@
     "fragen": [
       {
         "frage": "Wie heißt die teuerste Straße im klassischen deutschen Monopoly?",
-        "optionen": [
-          "Parkstraße",
-          "Opernplatz",
-          "Schlossallee",
-          "Badstraße"
-        ],
-        "richtig": 2
+        "optionen": ["Parkstraße", "Opernplatz", "Schlossallee", "Badstraße"],
+        "richtig": 2,
+        "zusatz": "Im amerikanischen Original heißt das teuerste Feld „Boardwalk“."
       },
       {
         "frage": "Mit wie vielen Steinen beginnt jeder Spieler bei Mühle?",
-        "optionen": [
-          "9",
-          "7",
-          "10",
-          "12"
-        ],
-        "richtig": 0
+        "optionen": ["9", "7", "10", "12"],
+        "richtig": 0,
+        "zusatz": "Wer bei Mühle nur noch zwei Steine hat, verliert das Spiel."
       },
       {
         "frage": "Aus welchem Land stammt das Brettspiel Go?",
-        "optionen": [
-          "Japan",
-          "Korea",
-          "China",
-          "Indien"
-        ],
-        "richtig": 2
+        "optionen": ["Japan", "Korea", "China", "Indien"],
+        "richtig": 2,
+        "zusatz": "Go wird auf einem Brett mit 19 mal 19 Linien gespielt."
       }
     ]
   },
@@ -1113,33 +840,21 @@
     "fragen": [
       {
         "frage": "Was verspricht die Müllerstochter Rumpelstilzchen in der dritten Nacht?",
-        "optionen": [
-          "Ihre Krone",
-          "Ihr erstes Kind",
-          "Ihren Ring",
-          "Ihre Halskette"
-        ],
-        "richtig": 1
+        "optionen": ["Ihre Krone", "Ihr erstes Kind", "Ihren Ring", "Ihre Halskette"],
+        "richtig": 1,
+        "zusatz": "Als Königin darf sie ihr Kind am Ende behalten, weil sie den Namen des kleinen Männchens errät."
       },
       {
         "frage": "Was streut Hänsel beim zweiten Mal auf den Weg in den Wald?",
-        "optionen": [
-          "Kieselsteine",
-          "Erbsen",
-          "Federn",
-          "Brotkrumen"
-        ],
-        "richtig": 3
+        "optionen": ["Kieselsteine", "Erbsen", "Federn", "Brotkrumen"],
+        "richtig": 3,
+        "zusatz": "Die Vögel picken die Krumen auf, und so finden die Kinder den Weg nach Hause nicht mehr."
       },
       {
         "frage": "Welches Tier steht bei den Bremer Stadtmusikanten ganz oben?",
-        "optionen": [
-          "Die Katze",
-          "Der Hahn",
-          "Der Hund",
-          "Der Esel"
-        ],
-        "richtig": 1
+        "optionen": ["Die Katze", "Der Hahn", "Der Hund", "Der Esel"],
+        "richtig": 1,
+        "zusatz": "Unter dem Hahn stehen Katze, Hund und ganz unten der Esel, so erschrecken sie gemeinsam die Räuber."
       }
     ]
   },
@@ -1157,33 +872,21 @@
     "fragen": [
       {
         "frage": "Wer ist der Götterbote der Griechen?",
-        "optionen": [
-          "Hermes",
-          "Apollon",
-          "Ares",
-          "Hephaistos"
-        ],
-        "richtig": 0
+        "optionen": ["Hermes", "Apollon", "Ares", "Hephaistos"],
+        "richtig": 0,
+        "zusatz": "Hermes trägt Flügel an den Sandalen und war auch der Gott der Händler und Reisenden."
       },
       {
         "frage": "Wer ist der griechische Gott des Meeres?",
-        "optionen": [
-          "Hades",
-          "Kronos",
-          "Poseidon",
-          "Dionysos"
-        ],
-        "richtig": 2
+        "optionen": ["Hades", "Kronos", "Poseidon", "Dionysos"],
+        "richtig": 2,
+        "zusatz": "Poseidons Zeichen ist der Dreizack, mit dem er der Sage nach Erdbeben auslöste."
       },
       {
         "frage": "Welcher Held schlug der Medusa den Kopf ab?",
-        "optionen": [
-          "Perseus",
-          "Herakles",
-          "Theseus",
-          "Achilles"
-        ],
-        "richtig": 0
+        "optionen": ["Perseus", "Herakles", "Theseus", "Achilles"],
+        "richtig": 0,
+        "zusatz": "Perseus sah Medusa nur im Spiegel seines Schildes an, denn ihr Blick ließ jeden zu Stein werden."
       }
     ]
   },
@@ -1201,33 +904,21 @@
     "fragen": [
       {
         "frage": "Wie heißt Thors Hammer?",
-        "optionen": [
-          "Gungnir",
-          "Gram",
-          "Draupnir",
-          "Mjölnir"
-        ],
-        "richtig": 3
+        "optionen": ["Gungnir", "Gram", "Draupnir", "Mjölnir"],
+        "richtig": 3,
+        "zusatz": "Der Sage nach kehrt Mjölnir nach jedem Wurf von selbst in Thors Hand zurück."
       },
       {
         "frage": "Wer ist der Göttervater der nordischen Sagen?",
-        "optionen": [
-          "Thor",
-          "Odin",
-          "Loki",
-          "Freyr"
-        ],
-        "richtig": 1
+        "optionen": ["Thor", "Odin", "Loki", "Freyr"],
+        "richtig": 1,
+        "zusatz": "Odin hatte der Sage nach zwei Raben, die ihm jeden Tag Neuigkeiten aus der Welt brachten."
       },
       {
         "frage": "Wie heißt der Weltenbaum?",
-        "optionen": [
-          "Asgard",
-          "Bifröst",
-          "Midgard",
-          "Yggdrasil"
-        ],
-        "richtig": 3
+        "optionen": ["Asgard", "Bifröst", "Midgard", "Yggdrasil"],
+        "richtig": 3,
+        "zusatz": "Yggdrasil ist eine riesige Esche, die der Sage nach alle neun Welten verbindet."
       }
     ]
   },
@@ -1245,33 +936,21 @@
     "fragen": [
       {
         "frage": "Wer malte „Die Sternennacht“?",
-        "optionen": [
-          "Claude Monet",
-          "Paul Cézanne",
-          "Edvard Munch",
-          "Vincent van Gogh"
-        ],
-        "richtig": 3
+        "optionen": ["Claude Monet", "Paul Cézanne", "Edvard Munch", "Vincent van Gogh"],
+        "richtig": 3,
+        "zusatz": "„Die Sternennacht“ hängt heute im Museum of Modern Art in New York."
       },
       {
         "frage": "In welchem Museum hängt die Mona Lisa?",
-        "optionen": [
-          "Uffizien",
-          "Louvre",
-          "Prado",
-          "Rijksmuseum"
-        ],
-        "richtig": 1
+        "optionen": ["Uffizien", "Louvre", "Prado", "Rijksmuseum"],
+        "richtig": 1,
+        "zusatz": "Die Mona Lisa ist nur etwa 77 mal 53 Zentimeter groß und hängt hinter Panzerglas."
       },
       {
         "frage": "Wer malte die Decke der Sixtinischen Kapelle?",
-        "optionen": [
-          "Raffael",
-          "Leonardo da Vinci",
-          "Botticelli",
-          "Michelangelo"
-        ],
-        "richtig": 3
+        "optionen": ["Raffael", "Leonardo da Vinci", "Botticelli", "Michelangelo"],
+        "richtig": 3,
+        "zusatz": "Michelangelo arbeitete etwa vier Jahre lang an der Decke, meist auf einem hohen Gerüst stehend."
       }
     ]
   },
@@ -1289,33 +968,21 @@
     "fragen": [
       {
         "frage": "Wer entwarf die Sagrada Família in Barcelona?",
-        "optionen": [
-          "Le Corbusier",
-          "Oscar Niemeyer",
-          "Antoni Gaudí",
-          "Santiago Calatrava"
-        ],
-        "richtig": 2
+        "optionen": ["Le Corbusier", "Oscar Niemeyer", "Antoni Gaudí", "Santiago Calatrava"],
+        "richtig": 2,
+        "zusatz": "Gaudí arbeitete über 40 Jahre an der Kirche und ist in ihrer Krypta begraben."
       },
       {
         "frage": "Woraus besteht der Eiffelturm hauptsächlich?",
-        "optionen": [
-          "Eisen",
-          "Stahlbeton",
-          "Aluminium",
-          "Kupfer"
-        ],
-        "richtig": 0
+        "optionen": ["Eisen", "Stahlbeton", "Aluminium", "Kupfer"],
+        "richtig": 0,
+        "zusatz": "Der Eiffelturm wurde für die Weltausstellung 1889 gebaut und sollte eigentlich wieder abgerissen werden."
       },
       {
         "frage": "In welchem Land steht die Felsenstadt Petra?",
-        "optionen": [
-          "Ägypten",
-          "Syrien",
-          "Jordanien",
-          "Saudi-Arabien"
-        ],
-        "richtig": 2
+        "optionen": ["Ägypten", "Syrien", "Jordanien", "Saudi-Arabien"],
+        "richtig": 2,
+        "zusatz": "Die Gebäude von Petra wurden direkt in den rötlichen Sandstein gehauen."
       }
     ]
   },
@@ -1339,27 +1006,20 @@
           "Central Program Utility",
           "Core Processing Usage"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die CPU ist der Hauptprozessor, der die Befehle eines Programms ausführt."
       },
       {
         "frage": "Wie viele Bit sind ein Byte?",
-        "optionen": [
-          "4",
-          "10",
-          "16",
-          "8"
-        ],
-        "richtig": 3
+        "optionen": ["4", "10", "16", "8"],
+        "richtig": 3,
+        "zusatz": "Mit einem Byte lassen sich 256 verschiedene Werte darstellen, zum Beispiel ein Buchstabe."
       },
       {
         "frage": "Welcher Dezimalzahl entspricht die Binärzahl 101?",
-        "optionen": [
-          "3",
-          "5",
-          "6",
-          "10"
-        ],
-        "richtig": 1
+        "optionen": ["3", "5", "6", "10"],
+        "richtig": 1,
+        "zusatz": "Von rechts gelesen zählen die Stellen 1, 2 und 4, also ergibt 101 genau 4 plus 1."
       }
     ]
   },
@@ -1377,33 +1037,21 @@
     "fragen": [
       {
         "frage": "Wer erfand in Europa den Buchdruck mit beweglichen Buchstaben?",
-        "optionen": [
-          "Johannes Gutenberg",
-          "Martin Luther",
-          "Albrecht Dürer",
-          "Gottlieb Daimler"
-        ],
-        "richtig": 0
+        "optionen": ["Johannes Gutenberg", "Martin Luther", "Albrecht Dürer", "Gottlieb Daimler"],
+        "richtig": 0,
+        "zusatz": "Gutenberg druckte in Mainz eine berühmte Bibel, von der heute noch Exemplare erhalten sind."
       },
       {
         "frage": "Wer meldete das Patent für den ersten Motorwagen an?",
-        "optionen": [
-          "Gottlieb Daimler",
-          "Rudolf Diesel",
-          "Carl Benz",
-          "Nikolaus Otto"
-        ],
-        "richtig": 2
+        "optionen": ["Gottlieb Daimler", "Rudolf Diesel", "Carl Benz", "Nikolaus Otto"],
+        "richtig": 2,
+        "zusatz": "Bertha Benz wagte 1888 mit dem Motorwagen von Mannheim nach Pforzheim die erste längere Autofahrt."
       },
       {
         "frage": "Wer baute mit der Z3 den ersten funktionsfähigen programmgesteuerten Rechner?",
-        "optionen": [
-          "Konrad Zuse",
-          "Alan Turing",
-          "Heinz Nixdorf",
-          "John von Neumann"
-        ],
-        "richtig": 0
+        "optionen": ["Konrad Zuse", "Alan Turing", "Heinz Nixdorf", "John von Neumann"],
+        "richtig": 0,
+        "zusatz": "Konrad Zuse stellte die Z3 im Jahr 1941 in Berlin vor."
       }
     ]
   },
@@ -1427,7 +1075,8 @@
           "Jemanden fest umarmen",
           "Jemanden verpetzen"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf Englisch heißt jemanden veräppeln „to pull someone's leg“, also jemandem am Bein ziehen."
       },
       {
         "frage": "Was heißt „Tomaten auf den Augen haben“?",
@@ -1437,17 +1086,14 @@
           "Etwas Offensichtliches nicht sehen",
           "Geweint haben"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Man sagt es etwa, wenn jemand seine Brille sucht, während sie auf seiner Nase sitzt."
       },
       {
         "frage": "Was heißt „ins Gras beißen“?",
-        "optionen": [
-          "Sterben",
-          "Hart arbeiten",
-          "Hinfallen",
-          "Aufgeben"
-        ],
-        "richtig": 0
+        "optionen": ["Sterben", "Hart arbeiten", "Hinfallen", "Aufgeben"],
+        "richtig": 0,
+        "zusatz": "Vermutlich kommt die Redewendung vom Bild eines Kriegers, der im Kampf tödlich getroffen zu Boden stürzt."
       }
     ]
   },
@@ -1465,13 +1111,9 @@
     "fragen": [
       {
         "frage": "Was bedeutet „obsolet“?",
-        "optionen": [
-          "Unbedingt nötig",
-          "Sehr teuer",
-          "Streng geheim",
-          "Veraltet, überflüssig"
-        ],
-        "richtig": 3
+        "optionen": ["Unbedingt nötig", "Sehr teuer", "Streng geheim", "Veraltet, überflüssig"],
+        "richtig": 3,
+        "zusatz": "Das Wort stammt vom lateinischen „obsoletus“, was „abgenutzt“ bedeutet."
       },
       {
         "frage": "Was ist ein Palindrom?",
@@ -1481,17 +1123,14 @@
           "Ein Wort aus einer toten Sprache",
           "Ein Wort, das sich reimt"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bekannte Palindrome sind „Otto“, „Rentner“ und „Reliefpfeiler“."
       },
       {
         "frage": "Was bedeutet „lakonisch“?",
-        "optionen": [
-          "Weinerlich",
-          "Übertrieben höflich",
-          "Langatmig",
-          "Knapp und trocken"
-        ],
-        "richtig": 3
+        "optionen": ["Weinerlich", "Übertrieben höflich", "Langatmig", "Knapp und trocken"],
+        "richtig": 3,
+        "zusatz": "Das Wort kommt von Lakonien, der Heimat der Spartaner, die für ihre knappen Antworten bekannt waren."
       }
     ]
   },
@@ -1509,13 +1148,9 @@
     "fragen": [
       {
         "frage": "Welche Kaffeeart enthält meist mehr Koffein?",
-        "optionen": [
-          "Arabica",
-          "Beide gleich viel",
-          "Robusta",
-          "Hängt nur von der Röstung ab"
-        ],
-        "richtig": 2
+        "optionen": ["Arabica", "Beide gleich viel", "Robusta", "Hängt nur von der Röstung ab"],
+        "richtig": 2,
+        "zusatz": "Robusta hat etwa doppelt so viel Koffein wie Arabica und schmeckt meist herber."
       },
       {
         "frage": "Was ist ein Ristretto?",
@@ -1525,17 +1160,14 @@
           "Kalter Kaffee mit Eis",
           "Espresso mit Schnaps"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Ristretto“ ist Italienisch für „eingeschränkt“, gemeint ist die geringe Wassermenge."
       },
       {
         "frage": "Aus welchem Land stammt die Kaffeepflanze ursprünglich?",
-        "optionen": [
-          "Brasilien",
-          "Kolumbien",
-          "Äthiopien",
-          "Jemen"
-        ],
-        "richtig": 2
+        "optionen": ["Brasilien", "Kolumbien", "Äthiopien", "Jemen"],
+        "richtig": 2,
+        "zusatz": "Der Überlieferung nach entdeckte ein Hirte die Wirkung, weil seine Ziegen nach Kaffeekirschen munter wurden."
       }
     ]
   },
@@ -1553,33 +1185,21 @@
     "fragen": [
       {
         "frage": "Aus welchem Land kommt der Gouda?",
-        "optionen": [
-          "Belgien",
-          "Niederlande",
-          "Dänemark",
-          "Frankreich"
-        ],
-        "richtig": 1
+        "optionen": ["Belgien", "Niederlande", "Dänemark", "Frankreich"],
+        "richtig": 1,
+        "zusatz": "Gouda ist eine Stadt in Südholland, auf deren Markt der Käse seit Jahrhunderten gehandelt wird."
       },
       {
         "frage": "Aus welcher Milch wird echter Roquefort gemacht?",
-        "optionen": [
-          "Kuhmilch",
-          "Ziegenmilch",
-          "Büffelmilch",
-          "Schafsmilch"
-        ],
-        "richtig": 3
+        "optionen": ["Kuhmilch", "Ziegenmilch", "Büffelmilch", "Schafsmilch"],
+        "richtig": 3,
+        "zusatz": "Roquefort reift in Felsenhöhlen in Südfrankreich, wo ein Edelschimmel ihm seine blauen Adern gibt."
       },
       {
         "frage": "Welcher Käse ist für seine großen Löcher bekannt?",
-        "optionen": [
-          "Gouda",
-          "Emmentaler",
-          "Brie",
-          "Parmesan"
-        ],
-        "richtig": 1
+        "optionen": ["Gouda", "Emmentaler", "Brie", "Parmesan"],
+        "richtig": 1,
+        "zusatz": "Die Löcher entstehen durch Gas, das Bakterien beim Reifen des Käses bilden."
       }
     ]
   },
@@ -1597,33 +1217,21 @@
     "fragen": [
       {
         "frage": "Welches Gewürz ist nach Gewicht das teuerste der Welt?",
-        "optionen": [
-          "Vanille",
-          "Safran",
-          "Kardamom",
-          "Zimt"
-        ],
-        "richtig": 1
+        "optionen": ["Vanille", "Safran", "Kardamom", "Zimt"],
+        "richtig": 1,
+        "zusatz": "Safran sind die getrockneten Blütenfäden einer Krokusart, die von Hand gepflückt werden."
       },
       {
         "frage": "Aus welchem Teil der Pflanze wird Zimt gewonnen?",
-        "optionen": [
-          "Samen",
-          "Wurzel",
-          "Blüte",
-          "Rinde"
-        ],
-        "richtig": 3
+        "optionen": ["Samen", "Wurzel", "Blüte", "Rinde"],
+        "richtig": 3,
+        "zusatz": "Die Rinde rollt sich beim Trocknen von selbst zu den bekannten Zimtstangen zusammen."
       },
       {
         "frage": "Welches Gewürz macht Currypulver gelb?",
-        "optionen": [
-          "Safran",
-          "Kurkuma",
-          "Paprika",
-          "Kreuzkümmel"
-        ],
-        "richtig": 1
+        "optionen": ["Safran", "Kurkuma", "Paprika", "Kreuzkümmel"],
+        "richtig": 1,
+        "zusatz": "Kurkuma ist eine Wurzel aus der Familie des Ingwers und färbt auch Senf gelb."
       }
     ]
   },
@@ -1641,33 +1249,21 @@
     "fragen": [
       {
         "frage": "Wer führte Regie bei „Der weiße Hai“?",
-        "optionen": [
-          "Steven Spielberg",
-          "George Lucas",
-          "James Cameron",
-          "Ridley Scott"
-        ],
-        "richtig": 0
+        "optionen": ["Steven Spielberg", "George Lucas", "James Cameron", "Ridley Scott"],
+        "richtig": 0,
+        "zusatz": "Weil der künstliche Hai oft kaputt war, zeigte Spielberg ihn selten, was den Film noch spannender machte."
       },
       {
         "frage": "In welcher Filmreihe spielt Arnold Schwarzenegger eine Maschine aus der Zukunft?",
-        "optionen": [
-          "Predator",
-          "Total Recall",
-          "Terminator",
-          "Running Man"
-        ],
-        "richtig": 2
+        "optionen": ["Predator", "Total Recall", "Terminator", "Running Man"],
+        "richtig": 2,
+        "zusatz": "Der berühmte Satz „I'll be back“ stammt aus dem ersten Teil von 1984."
       },
       {
         "frage": "In welcher Stadt kämpft Batman gegen das Verbrechen?",
-        "optionen": [
-          "Gotham City",
-          "Metropolis",
-          "Central City",
-          "Star City"
-        ],
-        "richtig": 0
+        "optionen": ["Gotham City", "Metropolis", "Central City", "Star City"],
+        "richtig": 0,
+        "zusatz": "Gotham City ist eine erfundene Stadt, die oft als düsteres Spiegelbild von New York gilt."
       }
     ]
   },
@@ -1685,33 +1281,21 @@
     "fragen": [
       {
         "frage": "Wie heißt das Raumschiff von Han Solo?",
-        "optionen": [
-          "Sternenzerstörer",
-          "X-Flügler",
-          "Todesstern",
-          "Millennium Falke"
-        ],
-        "richtig": 3
+        "optionen": ["Sternenzerstörer", "X-Flügler", "Todesstern", "Millennium Falke"],
+        "richtig": 3,
+        "zusatz": "Han Solo prahlt, sein Schiff habe den Kessel-Flug in weniger als zwölf Parsec geschafft."
       },
       {
         "frage": "Auf welchem Planeten wuchs Luke Skywalker auf?",
-        "optionen": [
-          "Hoth",
-          "Tatooine",
-          "Naboo",
-          "Endor"
-        ],
-        "richtig": 1
+        "optionen": ["Hoth", "Tatooine", "Naboo", "Endor"],
+        "richtig": 1,
+        "zusatz": "Tatooine hat zwei Sonnen, die Wüstenszenen wurden in Tunesien gedreht."
       },
       {
         "frage": "Wie heißt der kleine grüne Jedi-Meister?",
-        "optionen": [
-          "Obi-Wan",
-          "Mace Windu",
-          "Qui-Gon",
-          "Yoda"
-        ],
-        "richtig": 3
+        "optionen": ["Obi-Wan", "Mace Windu", "Qui-Gon", "Yoda"],
+        "richtig": 3,
+        "zusatz": "Yoda spricht mit vertauschter Satzstellung und ist in den Filmen über 900 Jahre alt."
       }
     ]
   },
@@ -1729,33 +1313,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der Schneemann in „Die Eiskönigin“?",
-        "optionen": [
-          "Sven",
-          "Kristoff",
-          "Olaf",
-          "Hans"
-        ],
-        "richtig": 2
+        "optionen": ["Sven", "Kristoff", "Olaf", "Hans"],
+        "richtig": 2,
+        "zusatz": "Olaf liebt warme Umarmungen und träumt davon, einmal den Sommer zu erleben."
       },
       {
         "frage": "Wie heißt der vergessliche Fisch in „Findet Nemo“?",
-        "optionen": [
-          "Dorie",
-          "Marlin",
-          "Gill",
-          "Bruce"
-        ],
-        "richtig": 0
+        "optionen": ["Dorie", "Marlin", "Gill", "Bruce"],
+        "richtig": 0,
+        "zusatz": "Dorie ist ein Paletten-Doktorfisch und bekam 2016 mit „Findet Dorie“ einen eigenen Film."
       },
       {
         "frage": "Wie heißt Simbas böser Onkel in „Der König der Löwen“?",
-        "optionen": [
-          "Mufasa",
-          "Rafiki",
-          "Scar",
-          "Zazu"
-        ],
-        "richtig": 2
+        "optionen": ["Mufasa", "Rafiki", "Scar", "Zazu"],
+        "richtig": 2,
+        "zusatz": "Scar bedeutet auf Englisch „Narbe“, passend zu der Narbe über seinem Auge."
       }
     ]
   },
@@ -1773,33 +1345,21 @@
     "fragen": [
       {
         "frage": "Wie heißt die Krimireihe, die sonntags um 20:15 Uhr im Ersten läuft?",
-        "optionen": [
-          "Der Alte",
-          "Derrick",
-          "Tatort",
-          "SOKO"
-        ],
-        "richtig": 2
+        "optionen": ["Der Alte", "Derrick", "Tatort", "SOKO"],
+        "richtig": 2,
+        "zusatz": "Den Tatort gibt es seit 1970, die Ermittlerteams wechseln sich in vielen verschiedenen Städten ab."
       },
       {
         "frage": "Welche Farbe hat die Maus aus „Die Sendung mit der Maus“?",
-        "optionen": [
-          "Orange",
-          "Grau",
-          "Blau",
-          "Gelb"
-        ],
-        "richtig": 0
+        "optionen": ["Orange", "Grau", "Blau", "Gelb"],
+        "richtig": 0,
+        "zusatz": "Die Maus hat einen blauen Elefanten und eine kleine gelbe Ente als Freunde."
       },
       {
         "frage": "Wer moderierte die meisten Ausgaben von „Wetten, dass..?“?",
-        "optionen": [
-          "Frank Elstner",
-          "Markus Lanz",
-          "Thomas Gottschalk",
-          "Wolfgang Lippert"
-        ],
-        "richtig": 2
+        "optionen": ["Frank Elstner", "Markus Lanz", "Thomas Gottschalk", "Wolfgang Lippert"],
+        "richtig": 2,
+        "zusatz": "Die erste Ausgabe von „Wetten, dass..?“ im Jahr 1981 moderierte noch Frank Elstner."
       }
     ]
   },
@@ -1817,23 +1377,15 @@
     "fragen": [
       {
         "frage": "Wie heißt der Druide des Dorfes?",
-        "optionen": [
-          "Majestix",
-          "Miraculix",
-          "Troubadix",
-          "Methusalix"
-        ],
-        "richtig": 1
+        "optionen": ["Majestix", "Miraculix", "Troubadix", "Methusalix"],
+        "richtig": 1,
+        "zusatz": "Miraculix schneidet die Misteln für den Zaubertrank mit einer goldenen Sichel."
       },
       {
         "frage": "Wie heißt der kleine Hund von Obelix?",
-        "optionen": [
-          "Grautvornix",
-          "Automatix",
-          "Verleihnix",
-          "Idefix"
-        ],
-        "richtig": 3
+        "optionen": ["Grautvornix", "Automatix", "Verleihnix", "Idefix"],
+        "richtig": 3,
+        "zusatz": "Idefix ist ein großer Naturfreund und jault, wenn jemand einen Baum fällt."
       },
       {
         "frage": "Warum braucht Obelix keinen Zaubertrank?",
@@ -1843,7 +1395,8 @@
           "Er isst so viele Wildschweine",
           "Miraculix hat es verboten"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Deshalb wirkt der Trank bei Obelix für immer, und der Druide will ihm meist keinen Schluck mehr geben."
       }
     ]
   },
@@ -1861,13 +1414,9 @@
     "fragen": [
       {
         "frage": "Wie viele Saiten hat eine klassische Gitarre?",
-        "optionen": [
-          "6",
-          "4",
-          "5",
-          "7"
-        ],
-        "richtig": 0
+        "optionen": ["6", "4", "5", "7"],
+        "richtig": 0,
+        "zusatz": "Klassische Gitarren haben Nylonsaiten, die tiefen sind zusätzlich mit feinem Metalldraht umwickelt."
       },
       {
         "frage": "Zu welcher Gruppe gehört das Saxofon, obwohl es aus Metall ist?",
@@ -1877,17 +1426,14 @@
           "Holzblasinstrumente",
           "Tasteninstrumente"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Den Ton erzeugt ein Blatt aus Schilfrohr am Mundstück, genau wie bei der Klarinette."
       },
       {
         "frage": "Wie viele Tasten hat ein normales Klavier?",
-        "optionen": [
-          "88",
-          "76",
-          "84",
-          "96"
-        ],
-        "richtig": 0
+        "optionen": ["88", "76", "84", "96"],
+        "richtig": 0,
+        "zusatz": "Ein Klavier hat 52 weiße und 36 schwarze Tasten."
       }
     ]
   },
@@ -1905,23 +1451,15 @@
     "fragen": [
       {
         "frage": "Wie viele Halbtonschritte hat eine Oktave?",
-        "optionen": [
-          "7",
-          "8",
-          "10",
-          "12"
-        ],
-        "richtig": 3
+        "optionen": ["7", "8", "10", "12"],
+        "richtig": 3,
+        "zusatz": "Am Klavier zählt man dafür jede weiße und schwarze Taste bis zum nächsten gleichnamigen Ton."
       },
       {
         "frage": "Was bedeutet „forte“ in den Noten?",
-        "optionen": [
-          "Leise",
-          "Laut",
-          "Schnell",
-          "Langsam"
-        ],
-        "richtig": 1
+        "optionen": ["Leise", "Laut", "Schnell", "Langsam"],
+        "richtig": 1,
+        "zusatz": "Das Klavier heißt auch Pianoforte, weil man darauf leise (piano) und laut (forte) spielen kann."
       },
       {
         "frage": "Welche Note dauert so lang wie zwei Viertelnoten?",
@@ -1931,7 +1469,8 @@
           "Eine punktierte Viertelnote",
           "Eine halbe Note"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine halbe Note hat einen leeren Notenkopf mit Hals, bei der Viertelnote ist er ausgefüllt."
       }
     ]
   },
@@ -1949,23 +1488,15 @@
     "fragen": [
       {
         "frage": "Welcher heimische Nadelbaum ist im Winter kahl?",
-        "optionen": [
-          "Fichte",
-          "Kiefer",
-          "Tanne",
-          "Lärche"
-        ],
-        "richtig": 3
+        "optionen": ["Fichte", "Kiefer", "Tanne", "Lärche"],
+        "richtig": 3,
+        "zusatz": "Die Lärche färbt ihre Nadeln im Herbst goldgelb, bevor sie sie abwirft."
       },
       {
         "frage": "Welches Gas nehmen Pflanzen bei der Fotosynthese auf?",
-        "optionen": [
-          "Sauerstoff",
-          "Kohlendioxid",
-          "Stickstoff",
-          "Wasserstoff"
-        ],
-        "richtig": 1
+        "optionen": ["Sauerstoff", "Kohlendioxid", "Stickstoff", "Wasserstoff"],
+        "richtig": 1,
+        "zusatz": "Dabei geben Pflanzen Sauerstoff ab, den Menschen und Tiere zum Atmen brauchen."
       },
       {
         "frage": "Was ist die Erdbeere botanisch gesehen?",
@@ -1975,7 +1506,8 @@
           "Eine Kapselfrucht",
           "Eine Sammelnussfrucht"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die eigentlichen Früchte sind die kleinen Nüsschen außen auf der Erdbeere."
       }
     ]
   },
@@ -1993,33 +1525,21 @@
     "fragen": [
       {
         "frage": "Nach wem ist die Skala für Windstärken benannt?",
-        "optionen": [
-          "Celsius",
-          "Richter",
-          "Beaufort",
-          "Fahrenheit"
-        ],
-        "richtig": 2
+        "optionen": ["Celsius", "Richter", "Beaufort", "Fahrenheit"],
+        "richtig": 2,
+        "zusatz": "Die Beaufortskala reicht von 0 für Windstille bis 12 für Orkan."
       },
       {
         "frage": "Welche Wolke ist die typische Gewitterwolke?",
-        "optionen": [
-          "Cumulonimbus",
-          "Cirrus",
-          "Stratus",
-          "Altocumulus"
-        ],
-        "richtig": 0
+        "optionen": ["Cumulonimbus", "Cirrus", "Stratus", "Altocumulus"],
+        "richtig": 0,
+        "zusatz": "Eine Cumulonimbus kann über zehn Kilometer hoch in den Himmel wachsen."
       },
       {
         "frage": "Wie heißt ein tropischer Wirbelsturm im Nordwestpazifik?",
-        "optionen": [
-          "Hurrikan",
-          "Tornado",
-          "Taifun",
-          "Monsun"
-        ],
-        "richtig": 2
+        "optionen": ["Hurrikan", "Tornado", "Taifun", "Monsun"],
+        "richtig": 2,
+        "zusatz": "Im Atlantik heißt ein solcher Wirbelsturm Hurrikan."
       }
     ]
   },
@@ -2037,23 +1557,15 @@
     "fragen": [
       {
         "frage": "Wie heißt geschmolzenes Gestein, sobald es an die Oberfläche tritt?",
-        "optionen": [
-          "Magma",
-          "Lava",
-          "Basalt",
-          "Bims"
-        ],
-        "richtig": 1
+        "optionen": ["Magma", "Lava", "Basalt", "Bims"],
+        "richtig": 1,
+        "zusatz": "Unter der Erde nennt man das geschmolzene Gestein Magma, erst an der Oberfläche heißt es Lava."
       },
       {
         "frage": "Welcher ist der höchste aktive Vulkan Europas außerhalb des Kaukasus?",
-        "optionen": [
-          "Vesuv",
-          "Stromboli",
-          "Hekla",
-          "Ätna"
-        ],
-        "richtig": 3
+        "optionen": ["Vesuv", "Stromboli", "Hekla", "Ätna"],
+        "richtig": 3,
+        "zusatz": "Der Ätna liegt auf Sizilien und ist über 3.300 Meter hoch, seine Höhe ändert sich durch Ausbrüche."
       },
       {
         "frage": "Wie heißt der Gürtel aus Vulkanen rund um den Pazifik?",
@@ -2063,7 +1575,8 @@
           "Atlantischer Rücken",
           "Ring von Hawaii"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Rund um den Pazifik stoßen viele Erdplatten aneinander, deshalb gibt es dort viele Vulkane und Erdbeben."
       }
     ]
   },
@@ -2081,33 +1594,21 @@
     "fragen": [
       {
         "frage": "Welcher ist der größte Ozean?",
-        "optionen": [
-          "Pazifik",
-          "Atlantik",
-          "Indischer Ozean",
-          "Arktischer Ozean"
-        ],
-        "richtig": 0
+        "optionen": ["Pazifik", "Atlantik", "Indischer Ozean", "Arktischer Ozean"],
+        "richtig": 0,
+        "zusatz": "Der Pazifik ist größer als alle Landflächen der Erde zusammen."
       },
       {
         "frage": "Wo liegt der tiefste Punkt der Weltmeere?",
-        "optionen": [
-          "Puerto-Rico-Graben",
-          "Tongagraben",
-          "Marianengraben",
-          "Japangraben"
-        ],
-        "richtig": 2
+        "optionen": ["Puerto-Rico-Graben", "Tongagraben", "Marianengraben", "Japangraben"],
+        "richtig": 2,
+        "zusatz": "Der Marianengraben ist fast 11.000 Meter tief, der Mount Everest würde darin komplett verschwinden."
       },
       {
         "frage": "In welchem Gewässer geht man wegen des Salzes kaum unter?",
-        "optionen": [
-          "Totes Meer",
-          "Rotes Meer",
-          "Kaspisches Meer",
-          "Schwarzes Meer"
-        ],
-        "richtig": 0
+        "optionen": ["Totes Meer", "Rotes Meer", "Kaspisches Meer", "Schwarzes Meer"],
+        "richtig": 0,
+        "zusatz": "Das Ufer des Toten Meeres liegt über 400 Meter unter dem Meeresspiegel, tiefer als jeder andere Ort an Land."
       }
     ]
   },
@@ -2125,33 +1626,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der höchste Berg Deutschlands?",
-        "optionen": [
-          "Zugspitze",
-          "Watzmann",
-          "Feldberg",
-          "Brocken"
-        ],
-        "richtig": 0
+        "optionen": ["Zugspitze", "Watzmann", "Feldberg", "Brocken"],
+        "richtig": 0,
+        "zusatz": "Die Zugspitze ist knapp 3.000 Meter hoch, und über ihren Gipfel verläuft die Grenze zu Österreich."
       },
       {
         "frage": "Wie heißt der höchste Berg der Alpen?",
-        "optionen": [
-          "Matterhorn",
-          "Großglockner",
-          "Mont Blanc",
-          "Monte Rosa"
-        ],
-        "richtig": 2
+        "optionen": ["Matterhorn", "Großglockner", "Mont Blanc", "Monte Rosa"],
+        "richtig": 2,
+        "zusatz": "Der Mont Blanc liegt an der Grenze zwischen Frankreich und Italien und ist über 4.800 Meter hoch."
       },
       {
         "frage": "Wie heißt der höchste Berg Afrikas?",
-        "optionen": [
-          "Kilimandscharo",
-          "Mount Kenya",
-          "Atlas",
-          "Ruwenzori"
-        ],
-        "richtig": 0
+        "optionen": ["Kilimandscharo", "Mount Kenya", "Atlas", "Ruwenzori"],
+        "richtig": 0,
+        "zusatz": "Der Kilimandscharo steht in Tansania und trägt trotz der Nähe zum Äquator Eis auf dem Gipfel."
       }
     ]
   },
@@ -2169,33 +1658,21 @@
     "fragen": [
       {
         "frage": "Aus welchem Land stammt die Marke Volvo?",
-        "optionen": [
-          "Norwegen",
-          "Finnland",
-          "Dänemark",
-          "Schweden"
-        ],
-        "richtig": 3
+        "optionen": ["Norwegen", "Finnland", "Dänemark", "Schweden"],
+        "richtig": 3,
+        "zusatz": "Der Name Volvo kommt aus dem Lateinischen und bedeutet „ich rolle“."
       },
       {
         "frage": "In welcher Stadt hat Porsche seinen Sitz?",
-        "optionen": [
-          "München",
-          "Stuttgart",
-          "Wolfsburg",
-          "Ingolstadt"
-        ],
-        "richtig": 1
+        "optionen": ["München", "Stuttgart", "Wolfsburg", "Ingolstadt"],
+        "richtig": 1,
+        "zusatz": "Das Porsche-Logo zeigt ein schwarzes Pferd aus dem Wappen der Stadt Stuttgart."
       },
       {
         "frage": "Welches Tier ist im Logo von Lamborghini?",
-        "optionen": [
-          "Ein Pferd",
-          "Ein Löwe",
-          "Ein Adler",
-          "Ein Stier"
-        ],
-        "richtig": 3
+        "optionen": ["Ein Pferd", "Ein Löwe", "Ein Adler", "Ein Stier"],
+        "richtig": 3,
+        "zusatz": "Ferruccio Lamborghini war im Sternzeichen Stier geboren, und viele Modelle tragen Namen berühmter Kampfstiere."
       }
     ]
   },
@@ -2213,13 +1690,9 @@
     "fragen": [
       {
         "frage": "Wie heißt der Hochgeschwindigkeitszug in Japan?",
-        "optionen": [
-          "TGV",
-          "Transrapid",
-          "Shinkansen",
-          "Thalys"
-        ],
-        "richtig": 2
+        "optionen": ["TGV", "Transrapid", "Shinkansen", "Thalys"],
+        "richtig": 2,
+        "zusatz": "Der Shinkansen fährt seit 1964 und ist für seine große Pünktlichkeit bekannt."
       },
       {
         "frage": "Wofür steht ICE?",
@@ -2229,17 +1702,14 @@
           "Intercity-Eilzug",
           "Inter-Country-Express"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der ICE fährt seit 1991 im Linienverkehr der Deutschen Bahn."
       },
       {
         "frage": "Wie breit ist die Normalspur zwischen den Schienen?",
-        "optionen": [
-          "1000 Millimeter",
-          "1520 Millimeter",
-          "1435 Millimeter",
-          "1668 Millimeter"
-        ],
-        "richtig": 2
+        "optionen": ["1000 Millimeter", "1520 Millimeter", "1435 Millimeter", "1668 Millimeter"],
+        "richtig": 2,
+        "zusatz": "Das sind 4 Fuß und 8,5 Zoll, ein Maß aus der englischen Eisenbahngeschichte."
       }
     ]
   },
@@ -2257,13 +1727,9 @@
     "fragen": [
       {
         "frage": "Wie hießen die Brüder, die den ersten Motorflug schafften?",
-        "optionen": [
-          "Lilienthal",
-          "Wright",
-          "Montgolfier",
-          "Zeppelin"
-        ],
-        "richtig": 1
+        "optionen": ["Lilienthal", "Wright", "Montgolfier", "Zeppelin"],
+        "richtig": 1,
+        "zusatz": "Orville und Wilbur Wright flogen 1903 in den USA, der erste Flug dauerte nur etwa zwölf Sekunden."
       },
       {
         "frage": "Was misst der Höhenmesser im Flugzeug eigentlich?",
@@ -2273,17 +1739,14 @@
           "Die Geschwindigkeit",
           "Den Luftdruck"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weil die Luft nach oben dünner wird, sinkt der Druck, und daraus berechnet das Gerät die Höhe."
       },
       {
         "frage": "Wie hieß das Überschall-Passagierflugzeug aus Frankreich und Großbritannien?",
-        "optionen": [
-          "Caravelle",
-          "Concorde",
-          "Comet",
-          "Mirage"
-        ],
-        "richtig": 1
+        "optionen": ["Caravelle", "Concorde", "Comet", "Mirage"],
+        "richtig": 1,
+        "zusatz": "Die Concorde flog in etwa dreieinhalb Stunden von Paris oder London nach New York."
       }
     ]
   },
@@ -2301,33 +1764,21 @@
     "fragen": [
       {
         "frage": "Welche Sprache hat weltweit die meisten Muttersprachler?",
-        "optionen": [
-          "Englisch",
-          "Chinesisch (Mandarin)",
-          "Spanisch",
-          "Hindi"
-        ],
-        "richtig": 1
+        "optionen": ["Englisch", "Chinesisch (Mandarin)", "Spanisch", "Hindi"],
+        "richtig": 1,
+        "zusatz": "Mandarin ist eine Tonsprache, in der dieselbe Silbe je nach Tonhöhe ganz Verschiedenes bedeuten kann."
       },
       {
         "frage": "In welchem Land Südamerikas spricht man Portugiesisch?",
-        "optionen": [
-          "Argentinien",
-          "Peru",
-          "Chile",
-          "Brasilien"
-        ],
-        "richtig": 3
+        "optionen": ["Argentinien", "Peru", "Chile", "Brasilien"],
+        "richtig": 3,
+        "zusatz": "Brasilien war lange eine Kolonie Portugals und ist heute das Land mit den meisten Portugiesischsprechern."
       },
       {
         "frage": "Wie viele Landessprachen hat die Schweiz?",
-        "optionen": [
-          "2",
-          "4",
-          "3",
-          "5"
-        ],
-        "richtig": 1
+        "optionen": ["2", "4", "3", "5"],
+        "richtig": 1,
+        "zusatz": "Neben Deutsch, Französisch und Italienisch ist auch Rätoromanisch eine Landessprache der Schweiz."
       }
     ]
   },
@@ -2345,33 +1796,21 @@
     "fragen": [
       {
         "frage": "Welches Land hat ein Ahornblatt auf der Flagge?",
-        "optionen": [
-          "Kanada",
-          "Schweiz",
-          "Japan",
-          "Libanon"
-        ],
-        "richtig": 0
+        "optionen": ["Kanada", "Schweiz", "Japan", "Libanon"],
+        "richtig": 0,
+        "zusatz": "Die Flagge mit dem Ahornblatt ist erst seit 1965 die Nationalflagge Kanadas."
       },
       {
         "frage": "Welches Land hat als einziges keine viereckige Nationalflagge?",
-        "optionen": [
-          "Schweiz",
-          "Bhutan",
-          "Nepal",
-          "Vatikanstadt"
-        ],
-        "richtig": 2
+        "optionen": ["Schweiz", "Bhutan", "Nepal", "Vatikanstadt"],
+        "richtig": 2,
+        "zusatz": "Die Flagge Nepals besteht aus zwei übereinanderliegenden Dreiecken."
       },
       {
         "frage": "Welche Farben hat die Flagge Italiens von links nach rechts?",
-        "optionen": [
-          "Grün, Weiß, Rot",
-          "Rot, Weiß, Grün",
-          "Grün, Rot, Weiß",
-          "Blau, Weiß, Rot"
-        ],
-        "richtig": 0
+        "optionen": ["Grün, Weiß, Rot", "Rot, Weiß, Grün", "Grün, Rot, Weiß", "Blau, Weiß, Rot"],
+        "richtig": 0,
+        "zusatz": "Die Flagge Mexikos hat dieselben Farben, trägt aber ein Wappen in der Mitte."
       }
     ]
   },
@@ -2389,33 +1828,21 @@
     "fragen": [
       {
         "frage": "Wie nennt man einen kastrierten Hengst?",
-        "optionen": [
-          "Fohlen",
-          "Stute",
-          "Pony",
-          "Wallach"
-        ],
-        "richtig": 3
+        "optionen": ["Fohlen", "Stute", "Pony", "Wallach"],
+        "richtig": 3,
+        "zusatz": "Wallache gelten oft als ruhiger und ausgeglichener als Hengste."
       },
       {
         "frage": "Welches ist die schnellste Gangart des Pferdes?",
-        "optionen": [
-          "Trab",
-          "Galopp",
-          "Schritt",
-          "Tölt"
-        ],
-        "richtig": 1
+        "optionen": ["Trab", "Galopp", "Schritt", "Tölt"],
+        "richtig": 1,
+        "zusatz": "Im Galopp hat das Pferd für einen kurzen Moment alle vier Hufe gleichzeitig in der Luft."
       },
       {
         "frage": "Wie nennt man ein weibliches Pferd?",
-        "optionen": [
-          "Hengst",
-          "Wallach",
-          "Füllen",
-          "Stute"
-        ],
-        "richtig": 3
+        "optionen": ["Hengst", "Wallach", "Füllen", "Stute"],
+        "richtig": 3,
+        "zusatz": "Eine Stute trägt ihr Fohlen etwa elf Monate lang im Bauch."
       }
     ]
   },
@@ -2439,27 +1866,20 @@
           "Dalmatien in Kroatien",
           "Dallas in den USA"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dalmatien ist eine Küstenregion an der Adria, und Dalmatinerwelpen kommen fast ganz weiß zur Welt."
       },
       {
         "frage": "Welche Rasse ist ein klassischer Schlittenhund?",
-        "optionen": [
-          "Husky",
-          "Boxer",
-          "Dackel",
-          "Pudel"
-        ],
-        "richtig": 0
+        "optionen": ["Husky", "Boxer", "Dackel", "Pudel"],
+        "richtig": 0,
+        "zusatz": "Huskys stammen ursprünglich aus Sibirien und vertragen dank ihres dichten Fells große Kälte."
       },
       {
         "frage": "Welche Hunderasse gilt als die kleinste der Welt?",
-        "optionen": [
-          "Yorkshire Terrier",
-          "Mops",
-          "Chihuahua",
-          "Malteser"
-        ],
-        "richtig": 2
+        "optionen": ["Yorkshire Terrier", "Mops", "Chihuahua", "Malteser"],
+        "richtig": 2,
+        "zusatz": "Der Chihuahua ist nach einem Bundesstaat in Mexiko benannt."
       }
     ]
   },
@@ -2477,33 +1897,21 @@
     "fragen": [
       {
         "frage": "Wie viele Beine hat ein Insekt?",
-        "optionen": [
-          "4",
-          "8",
-          "6",
-          "10"
-        ],
-        "richtig": 2
+        "optionen": ["4", "8", "6", "10"],
+        "richtig": 2,
+        "zusatz": "Insekten haben drei Körperteile: Kopf, Brust und Hinterleib, die Beine sitzen alle an der Brust."
       },
       {
         "frage": "Welches dieser Tiere ist kein Insekt?",
-        "optionen": [
-          "Spinne",
-          "Ameise",
-          "Marienkäfer",
-          "Libelle"
-        ],
-        "richtig": 0
+        "optionen": ["Spinne", "Ameise", "Marienkäfer", "Libelle"],
+        "richtig": 0,
+        "zusatz": "Spinnen haben acht Beine und gehören zu den Spinnentieren, genau wie Zecken und Skorpione."
       },
       {
         "frage": "Wie heißt die Larve eines Schmetterlings?",
-        "optionen": [
-          "Made",
-          "Puppe",
-          "Raupe",
-          "Engerling"
-        ],
-        "richtig": 2
+        "optionen": ["Made", "Puppe", "Raupe", "Engerling"],
+        "richtig": 2,
+        "zusatz": "Die Raupe verpuppt sich und verwandelt sich in der Puppe zum Schmetterling."
       }
     ]
   }

@@ -58,7 +58,7 @@
     "frage": "Wie viele Buchstaben hat das Wort „Kraftfahrzeug-Haftpflichtversicherung“, ohne Bindestrich gezählt?",
     "antwort": 36,
     "einheit": "Buchstaben",
-    "zusatzfakt": "Es gehört zu den längsten Wörtern im Rechtschreibduden. „Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz“ stand dagegen nie darin."
+    "zusatzfakt": "Es gehört zu den längsten Wörtern im Rechtschreibduden."
   },
   {
     "id": "sw-900905",
@@ -464,7 +464,7 @@
     "frage": "Wie viele Wörter hat der Text der deutschen Nationalhymne, also die dritte Strophe des „Lieds der Deutschen“?",
     "antwort": 36,
     "einheit": "Wörter",
-    "zusatzfakt": "„Einigkeit und Recht und Freiheit“ kommt darin zweimal vor. Gedichtet hat das Lied August Heinrich Hoffmann von Fallersleben 1841 auf Helgoland."
+    "zusatzfakt": "Gedichtet hat das Lied August Heinrich Hoffmann von Fallersleben 1841 auf Helgoland."
   },
   {
     "id": "sw-918008",
@@ -584,7 +584,7 @@
     "frage": "Wie oft wird Erik Saties kurzes Klavierstück „Vexations“ bei einer vollständigen Aufführung gespielt?",
     "antwort": 840,
     "einheit": "Mal",
-    "zusatzfakt": "So deutet man seit den 1960er-Jahren Saties rätselhafte Notiz auf dem Notenblatt. Bei der ersten solchen Aufführung 1963 in New York wechselten sich mehrere Pianisten über 18 Stunden lang ab."
+    "zusatzfakt": "Bei der ersten vollständigen Aufführung 1963 in New York wechselten sich mehrere Pianisten ab."
   },
   {
     "id": "sw-918016",
@@ -599,7 +599,7 @@
     "frage": "Wie viele Minuten dauert Andy Warhols Film „Empire“, der nur das Empire State Building zeigt?",
     "antwort": 485,
     "einheit": "Minuten",
-    "zusatzfakt": "Gut acht Stunden, gedreht in einer einzigen Nacht 1964. Es passiert fast nichts, außer dass die Beleuchtung des Gebäudes an- und wieder ausgeht."
+    "zusatzfakt": "Gedreht wurde in einer einzigen Nacht, und es passiert fast nichts außer dem Licht am Gebäude."
   },
   {
     "id": "sw-918017",
@@ -1034,6 +1034,6 @@
     "frage": "Wie viele Tage waren Bertrand Piccard und Brian Jones 1999 bei der ersten Nonstop-Weltumrundung im Ballon insgesamt vom Start bis zur Landung in der Luft?",
     "antwort": 20,
     "einheit": "Tage",
-    "zusatzfakt": "Genauer waren es 19 Tage und knapp 22 Stunden. Die Gondel ihres Ballons „Breitling Orbiter 3“ gehört heute zum Smithsonian-Luftfahrtmuseum der USA."
+    "zusatzfakt": "Die Gondel ihres Ballons „Breitling Orbiter 3“ steht heute im Smithsonian-Museum in den USA."
   }
 ]

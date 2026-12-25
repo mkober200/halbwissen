@@ -14,12 +14,14 @@
       {
         "frage": "Welche Organisation vergibt die dreibuchstabigen Flughafen-Codes wie FRA oder MUC?",
         "optionen": ["IATA", "ICAO", "EASA", "FAA"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Flughafen Berlin Brandenburg zum Beispiel hat den Code BER."
       },
       {
         "frage": "Wie groß darf ein Behälter mit Flüssigkeit im Handgepäck nach der bekannten Standardregel an EU-Flughäfen höchstens sein?",
         "optionen": ["50 Milliliter", "100 Milliliter", "200 Milliliter", "250 Milliliter"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Alle Behälter müssen zusammen in einen durchsichtigen Beutel mit etwa einem Liter Inhalt passen."
       },
       {
         "frage": "Was bedeutet „Duty-free“ im Flughafen-Laden?",
@@ -29,7 +31,8 @@
           "Einkaufen ohne Zoll und Steuern",
           "Einkaufen ohne Bordkarte"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Seit 1999 gibt es zollfreies Einkaufen nur noch auf Reisen in Länder außerhalb der EU."
       }
     ]
   },
@@ -48,17 +51,20 @@
       {
         "frage": "In welcher Stadt steht das Atomium?",
         "optionen": ["Antwerpen", "Amsterdam", "Luxemburg", "Brüssel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die neun Kugeln des Atomiums stellen einen riesig vergrößerten Eisenkristall dar."
       },
       {
         "frage": "In welcher Stadt sitzt die Kleine Meerjungfrau auf einem Stein am Wasser?",
         "optionen": ["Kopenhagen", "Oslo", "Stockholm", "Helsinki"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Figur erinnert an das Märchen „Die kleine Meerjungfrau“ von Hans Christian Andersen."
       },
       {
         "frage": "In welcher Stadt steht der Torre de Belém am Ufer des Tejo?",
         "optionen": ["Porto", "Lissabon", "Sevilla", "Madrid"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Turm wurde im 16. Jahrhundert zum Schutz der Hafeneinfahrt gebaut."
       }
     ]
   },
@@ -77,17 +83,20 @@
       {
         "frage": "Was bedeutet eine rote Flagge am bewachten Strand?",
         "optionen": ["Quallen gesichtet", "Hunde erlaubt", "Baden verboten", "Wassersport frei"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Rot-gelbe Flaggen zeigen dagegen an, dass der Strand von Rettungsschwimmern bewacht wird."
       },
       {
         "frage": "Wie heißt das Umweltzeichen für besonders saubere Badestrände und Sportboothäfen?",
         "optionen": ["Grüner Anker", "Goldene Muschel", "Weiße Welle", "Blaue Flagge"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Blaue Flagge wird jedes Jahr neu vergeben, die Strände werden dafür regelmäßig geprüft."
       },
       {
         "frage": "Welche Qualle sorgt an Nord- und Ostsee besonders oft für brennende Haut?",
         "optionen": ["Feuerqualle", "Ohrenqualle", "Wurzelmundqualle", "Glasqualle"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auch tote, angespülte Feuerquallen können beim Anfassen noch brennen."
       }
     ]
   },
@@ -106,17 +115,20 @@
       {
         "frage": "Wie heißt der Zug, der London durch den Kanaltunnel mit Paris verbindet?",
         "optionen": ["Thalys", "Eurostar", "TGV Lyria", "Railjet"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Kanaltunnel ist rund 50 Kilometer lang und führt unter dem Ärmelkanal hindurch."
       },
       {
         "frage": "Welcher berühmte Luxuszug brachte ab 1883 Reisende von Paris in Richtung Konstantinopel?",
         "optionen": ["Rheingold", "Glacier Express", "Orient-Express", "Transsib"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Agatha Christie machte den Zug mit ihrem Krimi „Mord im Orient-Express“ weltberühmt."
       },
       {
         "frage": "Wie heißt der Pass, mit dem junge Leute seit 1972 quer durch Europa Zug fahren?",
         "optionen": ["Bahncard", "Eurocity", "Europass", "Interrail"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Interrail-Pässe gibt es heute für jedes Alter, nicht nur für junge Leute."
       }
     ]
   },
@@ -169,17 +181,20 @@
       {
         "frage": "Wie nennt man jemanden, der jahrelang denselben Stellplatz auf dem Campingplatz gemietet hat?",
         "optionen": ["Dauercamper", "Langzeitzelter", "Platzwart", "Standcamper"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Viele Dauercamper bauen sich am Wohnwagen ein festes Vorzelt mit kleinem Garten."
       },
       {
         "frage": "Wie heißen die Metallstifte, mit denen man ein Zelt im Boden verankert?",
         "optionen": ["Krampen", "Heringe", "Dübel", "Splinte"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Heringe halten am besten schräg im Boden, wobei der Kopf vom Zelt weg zeigt."
       },
       {
         "frage": "Welche Führerscheinklasse reicht in Deutschland für ein Wohnmobil bis 3,5 Tonnen?",
         "optionen": ["A", "C1", "B", "T"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Für schwerere Wohnmobile über 3,5 Tonnen braucht man in Deutschland meist die Klasse C1."
       }
     ]
   },
@@ -198,7 +213,8 @@
       {
         "frage": "Welches Schiff der Reederei Cunard überquert regelmäßig im Liniendienst den Atlantik zwischen Southampton und New York?",
         "optionen": ["Queen Victoria", "Titanic", "Mein Schiff 1", "Queen Mary 2"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine Atlantiküberquerung mit der Queen Mary 2 dauert etwa eine Woche."
       },
       {
         "frage": "Was bedeutet „Tendern“ bei einer Kreuzfahrt?",
@@ -208,12 +224,14 @@
           "Die Kabinen täglich neu reinigen",
           "Bei Sturm vor Anker abwarten"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tendern ist nötig, wenn ein Hafen zu klein oder zu flach für das große Schiff ist."
       },
       {
         "frage": "Welche Reederei erkennt man am Kussmund am Bug ihrer Schiffe?",
         "optionen": ["TUI Cruises", "AIDA Cruises", "Costa Crociere", "MSC Cruises"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Den Kussmund am Bug der AIDA-Schiffe entwarf der Künstler Feliks Büttner."
       }
     ]
   },
@@ -237,7 +255,8 @@
           "Johann Wolfgang von Goethe",
           "Theodor Fontane"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Goethe reiste unter falschem Namen, als Maler Johann Philipp Möller."
       },
       {
         "frage": "Wie heißt Theodor Fontanes mehrbändiges Werk über Reisen durch seine Heimat?",
@@ -247,12 +266,14 @@
           "Briefe aus der Lausitz",
           "Wanderungen durch die Mark Brandenburg"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Fontane beschreibt darin Schlösser, Dörfer, Seen und Geschichten rund um Berlin."
       },
       {
         "frage": "Wie hieß der Verleger aus Koblenz, dessen Name bis heute manchmal einfach für „Reiseführer“ steht?",
         "optionen": ["Karl Baedeker", "Friedrich Brockhaus", "Joseph Meyer", "Ernst Klett"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die roten Baedeker-Reiseführer vergaben Sternchen für besonders sehenswerte Orte."
       }
     ]
   },
@@ -271,17 +292,20 @@
       {
         "frage": "In welchem dieser Urlaubsländer herrscht Linksverkehr?",
         "optionen": ["Kroatien", "Zypern", "Griechenland", "Portugal"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Zypern fährt man links, weil die Insel lange eine britische Kolonie war."
       },
       {
         "frage": "Wie heißt die Autobahngebühr in Frankreich, die man an Zahlstellen entrichtet?",
         "optionen": ["Octroi", "Douane", "Péage", "Vignette"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Péage richtet sich in Frankreich nach der gefahrenen Strecke."
       },
       {
         "frage": "Welche Farbe haben die Wegweiser auf Autobahnen in der Schweiz?",
         "optionen": ["Blau", "Gelb", "Weiß", "Grün"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Blau sind in der Schweiz die Schilder der Hauptstraßen, in Deutschland dagegen die der Autobahnen."
       }
     ]
   },
@@ -358,17 +382,20 @@
       {
         "frage": "Welche Stadt nennt man „die Ewige Stadt“?",
         "optionen": ["Athen", "Jerusalem", "Rom", "Istanbul"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Beiname stammt schon aus der Antike, als römische Dichter ihre Stadt für unvergänglich hielten."
       },
       {
         "frage": "Welche Stadt wird „die Goldene Stadt“ genannt?",
         "optionen": ["Budapest", "Krakau", "Salzburg", "Prag"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Beinamen soll Prag seinen vielen goldenen Turmspitzen verdanken."
       },
       {
         "frage": "Welche US-Stadt trägt den Spitznamen „Windy City“?",
         "optionen": ["Chicago", "Boston", "Seattle", "Denver"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Chicago liegt am Michigansee, von dem oft ein kräftiger Wind über die Stadt weht."
       }
     ]
   },
@@ -387,17 +414,20 @@
       {
         "frage": "Wie heißt die ehemalige Zeche in Essen, die zum UNESCO-Welterbe gehört?",
         "optionen": ["Zollern", "Zollverein", "Prosper-Haniel", "Ewald"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Förderturm von Schacht XII der Zeche Zollverein gilt als Wahrzeichen des Ruhrgebiets."
       },
       {
         "frage": "In welchem Bundesland steht die Völklinger Hütte, ein Eisenwerk, das zum Welterbe gehört?",
         "optionen": ["Nordrhein-Westfalen", "Rheinland-Pfalz", "Saarland", "Hessen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In der stillgelegten Völklinger Hütte finden heute Ausstellungen und Konzerte statt."
       },
       {
         "frage": "Welche Hansestadt bildet mit ihrer Altstadt zusammen mit Stralsund eine gemeinsame Welterbestätte?",
         "optionen": ["Rostock", "Greifswald", "Lübeck", "Wismar"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Altstädte von Wismar und Stralsund sind von norddeutscher Backsteingotik geprägt."
       }
     ]
   },
@@ -416,17 +446,20 @@
       {
         "frage": "Wie sagt man auf Griechisch „Danke“?",
         "optionen": ["Efcharistó", "Kiitos", "Dziękuję", "Köszönöm"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Vom griechischen Wort für Danke kommt auch der Begriff „Eucharistie“."
       },
       {
         "frage": "In welchem Land sagt man „Kiitos“, wenn man sich bedankt?",
         "optionen": ["Estland", "Finnland", "Ungarn", "Lettland"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Finnisch ist nicht mit Schwedisch verwandt, sondern mit Estnisch und entfernt mit Ungarisch."
       },
       {
         "frage": "Wie bedankt man sich auf Kroatisch?",
         "optionen": ["Děkuji", "Tak", "Hvala", "Merci"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auch auf Serbisch und Slowenisch sagt man „Hvala“."
       }
     ]
   },

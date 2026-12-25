@@ -11,7 +11,7 @@
     "quelle": "Uranus (Planet) (Wikipedia)",
     "ereignis": "Wilhelm Herschel entdeckt den Planeten Uranus",
     "jahr": 1781,
-    "zusatz": "Er wollte ihn zuerst nach dem englischen König benennen."
+    "zusatz": "Herschel wollte den Planeten nach dem britischen König Georg III. benennen."
   },
   {
     "id": "zs-000202",
@@ -52,7 +52,8 @@
     "version": 1,
     "quelle": "Notre-Dame de Paris (Wikipedia)",
     "ereignis": "Der Bau der Kathedrale Notre-Dame in Paris beginnt",
-    "jahr": 1163
+    "jahr": 1163,
+    "zusatz": "Der berühmte Glöckner von Notre-Dame stammt aus einem Roman von Victor Hugo."
   },
   {
     "id": "zs-000205",
@@ -79,7 +80,8 @@
     "version": 1,
     "quelle": "Die vier Jahreszeiten (Vivaldi) (Wikipedia)",
     "ereignis": "Vivaldis „Die vier Jahreszeiten“ erscheinen im Druck",
-    "jahr": 1725
+    "jahr": 1725,
+    "zusatz": "Jedem der vier Konzerte ist ein kurzes Gedicht beigefügt."
   },
   {
     "id": "zs-000207",
@@ -106,7 +108,8 @@
     "version": 1,
     "quelle": "FIFA (Wikipedia)",
     "ereignis": "Der Weltfußballverband FIFA wird in Paris gegründet",
-    "jahr": 1904
+    "jahr": 1904,
+    "zusatz": "FIFA ist die Abkürzung eines französischen Namens."
   },
   {
     "id": "zs-000209",
@@ -148,7 +151,7 @@
     "quelle": "Reichstagsgebäude (Wikipedia)",
     "ereignis": "Der Bundestag zieht in das umgebaute Reichstagsgebäude in Berlin",
     "jahr": 1999,
-    "zusatz": "Die Glaskuppel darf man besuchen."
+    "zusatz": "Die neue Glaskuppel stammt vom britischen Architekten Norman Foster."
   },
   {
     "id": "zs-000212",
@@ -161,7 +164,8 @@
     "version": 1,
     "quelle": "Tim Berners-Lee (Wikipedia)",
     "ereignis": "Die erste Website der Welt wird für alle freigeschaltet",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "Tim Berners-Lee entwickelte das World Wide Web am Forschungszentrum CERN bei Genf."
   },
   {
     "id": "zs-000213",
@@ -174,7 +178,8 @@
     "version": 1,
     "quelle": "Berliner Mauer (Wikipedia)",
     "ereignis": "Die Berliner Mauer wird gebaut",
-    "jahr": 1961
+    "jahr": 1961,
+    "zusatz": "Der Bau begann in der Nacht zum 13. August, einem Sonntag."
   },
   {
     "id": "zs-000214",
@@ -187,7 +192,8 @@
     "version": 1,
     "quelle": "Bob Dylan (Wikipedia)",
     "ereignis": "Bob Dylan bekommt den Literaturnobelpreis",
-    "jahr": 2016
+    "jahr": 2016,
+    "zusatz": "Dylan kam nicht zur Verleihung, dort sang Patti Smith eines seiner Lieder."
   },
   {
     "id": "zs-000215",
@@ -211,10 +217,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Humangenomprojekt (Wikipedia)",
-    "ereignis": "Das menschliche Erbgut ist vollständig entschlüsselt",
-    "jahr": 2003
+    "ereignis": "Das Humangenomprojekt zum menschlichen Erbgut wird abgeschlossen",
+    "jahr": 2003,
+    "zusatz": "Ein Mensch hat rund 20.000 Gene, weniger als lange vermutet."
   },
   {
     "id": "zs-000217",
@@ -241,7 +248,8 @@
     "version": 1,
     "quelle": "Wetten, dass..? (Wikipedia)",
     "ereignis": "„Wetten, dass..?“ wird zum ersten Mal gesendet",
-    "jahr": 1981
+    "jahr": 1981,
+    "zusatz": "Erster Moderator war Frank Elstner, der die Show auch erfunden hat."
   },
   {
     "id": "zs-000219",
@@ -254,7 +262,8 @@
     "version": 1,
     "quelle": "Nikolaus Kopernikus (Wikipedia)",
     "ereignis": "Kopernikus veröffentlicht sein Werk über die Sonne im Mittelpunkt",
-    "jahr": 1543
+    "jahr": 1543,
+    "zusatz": "Kopernikus soll das gedruckte Buch erst auf dem Sterbebett gesehen haben."
   },
   {
     "id": "zs-000220",
@@ -281,7 +290,8 @@
     "version": 1,
     "quelle": "Jesse Owens (Wikipedia)",
     "ereignis": "Jesse Owens gewinnt vier Goldmedaillen in Berlin",
-    "jahr": 1936
+    "jahr": 1936,
+    "zusatz": "Er siegte im 100- und 200-Meter-Lauf, im Weitsprung und mit der Staffel."
   },
   {
     "id": "zs-000222",
@@ -295,7 +305,7 @@
     "quelle": "Flughafen Berlin Brandenburg (Wikipedia)",
     "ereignis": "Der Berliner Flughafen BER eröffnet nach langer Verspätung",
     "jahr": 2020,
-    "zusatz": "Geplant war die Eröffnung ursprünglich neun Jahre früher."
+    "zusatz": "Beim Baubeginn 2006 war die Eröffnung noch für 2011 geplant."
   },
   {
     "id": "zs-000223",
@@ -336,7 +346,8 @@
     "version": 1,
     "quelle": "Fußball-Europameisterschaft 1996 (Wikipedia)",
     "ereignis": "Deutschland wird durch ein Golden Goal Europameister",
-    "jahr": 1996
+    "jahr": 1996,
+    "zusatz": "Oliver Bierhoff schoss im Finale gegen Tschechien das entscheidende Tor."
   },
   {
     "id": "zs-000226",
@@ -349,7 +360,8 @@
     "version": 1,
     "quelle": "Wikipedia (Wikipedia)",
     "ereignis": "Die Online-Enzyklopädie Wikipedia startet",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "Der Name verbindet das hawaiische Wort „wiki“ für „schnell“ mit dem Wort „Enzyklopädie“."
   },
   {
     "id": "zs-000227",
@@ -362,7 +374,8 @@
     "version": 1,
     "quelle": "iPhone (1. Generation) (Wikipedia)",
     "ereignis": "Das erste iPhone wird vorgestellt",
-    "jahr": 2007
+    "jahr": 2007,
+    "zusatz": "Steve Jobs stellte es als iPod, Telefon und Internetgerät in einem vor."
   },
   {
     "id": "zs-000228",
@@ -375,7 +388,8 @@
     "version": 1,
     "quelle": "James-Webb-Weltraumteleskop (Wikipedia)",
     "ereignis": "Das James-Webb-Weltraumteleskop startet ins All",
-    "jahr": 2021
+    "jahr": 2021,
+    "zusatz": "Das Teleskop startete am ersten Weihnachtstag mit einer Rakete aus Französisch-Guayana."
   },
   {
     "id": "zs-000229",
@@ -388,7 +402,8 @@
     "version": 1,
     "quelle": "Max und Moritz (Wikipedia)",
     "ereignis": "Wilhelm Buschs „Max und Moritz“ erscheint",
-    "jahr": 1865
+    "jahr": 1865,
+    "zusatz": "Die Bildergeschichte gilt als ein Urahn des Comics."
   },
   {
     "id": "zs-000230",
@@ -401,7 +416,8 @@
     "version": 1,
     "quelle": "The Beatles (Wikipedia)",
     "ereignis": "Die Beatles trennen sich",
-    "jahr": 1970
+    "jahr": 1970,
+    "zusatz": "Ihr letzter gemeinsamer Live-Auftritt war ein Konzert auf dem Dach ihrer Firma in London."
   },
   {
     "id": "zs-000231",
@@ -428,7 +444,8 @@
     "version": 1,
     "quelle": "iPod (Wikipedia)",
     "ereignis": "Apple stellt den ersten iPod vor",
-    "jahr": 2001
+    "jahr": 2001,
+    "zusatz": "Apple warb damit, dass man „1.000 Songs in der Hosentasche“ tragen könne."
   },
   {
     "id": "zs-000233",
@@ -441,7 +458,8 @@
     "version": 1,
     "quelle": "Weihnachtskarte (Wikipedia)",
     "ereignis": "Die erste gedruckte Weihnachtskarte wird verschickt",
-    "jahr": 1843
+    "jahr": 1843,
+    "zusatz": "Henry Cole gab die Karte in Auftrag, gemalt hat sie John Callcott Horsley."
   },
   {
     "id": "zs-000234",
@@ -454,7 +472,8 @@
     "version": 1,
     "quelle": "Bikini (Wikipedia)",
     "ereignis": "Der Bikini wird in Paris vorgestellt",
-    "jahr": 1946
+    "jahr": 1946,
+    "zusatz": "Benannt ist der Bikini nach dem Bikini-Atoll im Pazifik."
   },
   {
     "id": "zs-000235",
@@ -481,7 +500,8 @@
     "version": 1,
     "quelle": "Alexander Gerst (Wikipedia)",
     "ereignis": "Alexander Gerst wird als erster Deutscher Kommandant der ISS",
-    "jahr": 2018
+    "jahr": 2018,
+    "zusatz": "Seine Mission hieß „Horizons“, und von der Raumstation schickte er viele Fotos der Erde."
   },
   {
     "id": "zs-000237",
@@ -494,7 +514,8 @@
     "version": 1,
     "quelle": "Olympische Sommerspiele 1972 (Wikipedia)",
     "ereignis": "Die Olympischen Sommerspiele finden in München statt",
-    "jahr": 1972
+    "jahr": 1972,
+    "zusatz": "Das Maskottchen der Spiele war der bunt gestreifte Dackel Waldi."
   },
   {
     "id": "zs-000238",
@@ -507,7 +528,8 @@
     "version": 1,
     "quelle": "Nevermind (Wikipedia)",
     "ereignis": "Nirvana veröffentlicht das Album „Nevermind“",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "Auf dem Cover schwimmt ein Baby einem Geldschein an einem Angelhaken hinterher."
   },
   {
     "id": "zs-000239",
@@ -520,7 +542,8 @@
     "version": 1,
     "quelle": "Der König der Löwen (Wikipedia)",
     "ereignis": "„Der König der Löwen“ kommt ins Kino",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Elton John schrieb die Lieder, die Filmmusik stammt von Hans Zimmer."
   },
   {
     "id": "zs-000240",
@@ -533,7 +556,8 @@
     "version": 1,
     "quelle": "99 Luftballons (Wikipedia)",
     "ereignis": "Nena veröffentlicht „99 Luftballons“",
-    "jahr": 1983
+    "jahr": 1983,
+    "zusatz": "Das Lied wurde mit dem deutschen Text sogar in den USA ein großer Hit."
   },
   {
     "id": "zs-000241",
@@ -546,7 +570,8 @@
     "version": 1,
     "quelle": "Robinson Crusoe (Wikipedia)",
     "ereignis": "Der Roman „Robinson Crusoe“ erscheint",
-    "jahr": 1719
+    "jahr": 1719,
+    "zusatz": "Vorbild war ein Seemann, der jahrelang allein auf einer Insel lebte."
   },
   {
     "id": "zs-000242",
@@ -587,7 +612,8 @@
     "version": 1,
     "quelle": "Sankt Petersburg (Wikipedia)",
     "ereignis": "Zar Peter der Große gründet Sankt Petersburg",
-    "jahr": 1703
+    "jahr": 1703,
+    "zusatz": "Später hieß die Stadt lange Zeit Leningrad."
   },
   {
     "id": "zs-000245",
@@ -614,7 +640,8 @@
     "version": 1,
     "quelle": "Deutsche Mark (Wikipedia)",
     "ereignis": "In Westdeutschland wird die D-Mark eingeführt",
-    "jahr": 1948
+    "jahr": 1948,
+    "zusatz": "Jeder Bürger bekam zum Start ein „Kopfgeld“ von zunächst 40 D-Mark."
   },
   {
     "id": "zs-000247",
@@ -627,7 +654,8 @@
     "version": 1,
     "quelle": "Louvre (Wikipedia)",
     "ereignis": "Der Louvre in Paris öffnet als öffentliches Museum",
-    "jahr": 1793
+    "jahr": 1793,
+    "zusatz": "Vorher war der Louvre ein Königsschloss."
   },
   {
     "id": "zs-000248",
@@ -640,7 +668,8 @@
     "version": 1,
     "quelle": "Sputnik 1 (Wikipedia)",
     "ereignis": "Mit Sputnik kreist der erste Satellit um die Erde",
-    "jahr": 1957
+    "jahr": 1957,
+    "zusatz": "Sputnik funkte nur ein einfaches Piepsignal zur Erde."
   },
   {
     "id": "zs-000249",
@@ -653,7 +682,8 @@
     "version": 1,
     "quelle": "Instagram (Wikipedia)",
     "ereignis": "Die App Instagram startet",
-    "jahr": 2010
+    "jahr": 2010,
+    "zusatz": "Fotos konnte man anfangs nur im quadratischen Format hochladen."
   },
   {
     "id": "zs-000250",
@@ -666,7 +696,8 @@
     "version": 1,
     "quelle": "Coenraad Johannes van Houten (Wikipedia)",
     "ereignis": "Van Houten erfindet ein Verfahren für Kakaopulver",
-    "jahr": 1828
+    "jahr": 1828,
+    "zusatz": "Das Verfahren presste einen Großteil der Kakaobutter aus den gemahlenen Bohnen."
   },
   {
     "id": "zs-000251",
@@ -680,7 +711,7 @@
     "quelle": "Fußball-Weltmeisterschaft 1954 (Wikipedia)",
     "ereignis": "Deutschland wird zum ersten Mal Fußball-Weltmeister",
     "jahr": 1954,
-    "zusatz": "Man nennt es das „Wunder von Bern“."
+    "zusatz": "Der Sieg im Finale ging als „Wunder von Bern“ in die Geschichte ein."
   },
   {
     "id": "zs-000252",
@@ -693,7 +724,8 @@
     "version": 1,
     "quelle": "Bambi (Film) (Wikipedia)",
     "ereignis": "Disneys „Bambi“ kommt ins Kino",
-    "jahr": 1942
+    "jahr": 1942,
+    "zusatz": "Bambis bester Freund ist das Kaninchen Klopfer."
   },
   {
     "id": "zs-000253",
@@ -734,7 +766,8 @@
     "version": 1,
     "quelle": "Panamakanal (Wikipedia)",
     "ereignis": "Der Panamakanal wird eröffnet",
-    "jahr": 1914
+    "jahr": 1914,
+    "zusatz": "Seitdem müssen Schiffe nicht mehr um ganz Südamerika fahren."
   },
   {
     "id": "zs-000256",
@@ -761,7 +794,8 @@
     "version": 1,
     "quelle": "Genfer Konventionen (Wikipedia)",
     "ereignis": "Die erste Genfer Konvention zum Schutz Verwundeter wird unterzeichnet",
-    "jahr": 1864
+    "jahr": 1864,
+    "zusatz": "Treibende Kraft war Henri Dunant, der Gründer des Roten Kreuzes."
   },
   {
     "id": "zs-000258",
@@ -774,7 +808,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 1974 (Wikipedia)",
     "ereignis": "Deutschland wird im eigenen Land Fußball-Weltmeister",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Im Finale in München besiegte Deutschland die Niederlande mit 2:1."
   },
   {
     "id": "zs-000259",
@@ -801,7 +836,8 @@
     "version": 1,
     "quelle": "PlayStation (Konsole) (Wikipedia)",
     "ereignis": "Sony bringt die erste PlayStation in Japan heraus",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Ursprünglich sollte Sony nur ein CD-Laufwerk für eine Konsole von Nintendo bauen."
   },
   {
     "id": "zs-000261",
@@ -814,7 +850,8 @@
     "version": 1,
     "quelle": "Daguerreotypie (Wikipedia)",
     "ereignis": "Das Fotografieverfahren von Daguerre wird öffentlich vorgestellt",
-    "jahr": 1839
+    "jahr": 1839,
+    "zusatz": "Die Bilder hießen nach ihrem Erfinder Daguerreotypien."
   },
   {
     "id": "zs-000262",
@@ -827,7 +864,8 @@
     "version": 1,
     "quelle": "Event Horizon Telescope (Wikipedia)",
     "ereignis": "Das erste Foto eines Schwarzen Lochs wird veröffentlicht",
-    "jahr": 2019
+    "jahr": 2019,
+    "zusatz": "Es zeigt das Schwarze Loch der Galaxie M87, aufgenommen mit Teleskopen weltweit."
   },
   {
     "id": "zs-000263",
@@ -840,7 +878,8 @@
     "version": 1,
     "quelle": "Gotthard-Basistunnel (Wikipedia)",
     "ereignis": "Der Gotthard-Basistunnel, der längste Eisenbahntunnel der Welt, öffnet",
-    "jahr": 2016
+    "jahr": 2016,
+    "zusatz": "Der Tunnel ist rund 57 Kilometer lang und führt tief unter den Schweizer Alpen hindurch."
   },
   {
     "id": "zs-000264",
@@ -853,7 +892,8 @@
     "version": 1,
     "quelle": "Zoologischer Garten Berlin (Wikipedia)",
     "ereignis": "Der Berliner Zoo öffnet als erster Zoo Deutschlands",
-    "jahr": 1844
+    "jahr": 1844,
+    "zusatz": "Die ersten Tiere kamen aus der Sammlung des Königs auf der Pfaueninsel."
   },
   {
     "id": "zs-000265",
@@ -866,7 +906,8 @@
     "version": 1,
     "quelle": "Gute Zeiten, schlechte Zeiten (Wikipedia)",
     "ereignis": "„Gute Zeiten, schlechte Zeiten“ läuft zum ersten Mal",
-    "jahr": 1992
+    "jahr": 1992,
+    "zusatz": "Die ersten Folgen beruhten auf Drehbüchern der australischen Serie „The Restless Years“."
   },
   {
     "id": "zs-000266",
@@ -879,7 +920,8 @@
     "version": 1,
     "quelle": "The Dark Side of the Moon (Wikipedia)",
     "ereignis": "Pink Floyd veröffentlicht „The Dark Side of the Moon“",
-    "jahr": 1973
+    "jahr": 1973,
+    "zusatz": "Das Cover zeigt ein Prisma, das Licht in seine Farben zerlegt."
   },
   {
     "id": "zs-000267",
@@ -920,7 +962,8 @@
     "version": 1,
     "quelle": "Kreuzworträtsel (Wikipedia)",
     "ereignis": "In einer Zeitung in New York erscheint das erste Kreuzworträtsel",
-    "jahr": 1913
+    "jahr": 1913,
+    "zusatz": "Das erste Kreuzworträtsel von Arthur Wynne hatte noch die Form einer Raute."
   },
   {
     "id": "zs-000270",
@@ -933,7 +976,8 @@
     "version": 1,
     "quelle": "Geschichte Berlins (Wikipedia)",
     "ereignis": "Cölln, der Ursprung Berlins, wird zum ersten Mal erwähnt",
-    "jahr": 1237
+    "jahr": 1237,
+    "zusatz": "Cölln lag auf der Spreeinsel, Berlin wurde erst einige Jahre später erwähnt."
   },
   {
     "id": "zs-000271",
@@ -988,7 +1032,8 @@
     "version": 1,
     "quelle": "Titanic (1997) (Wikipedia)",
     "ereignis": "Der Film „Titanic“ mit Leonardo DiCaprio kommt ins Kino",
-    "jahr": 1997
+    "jahr": 1997,
+    "zusatz": "Der Film gewann elf Oscars, so viele wie zuvor nur „Ben Hur“."
   },
   {
     "id": "zs-000275",
@@ -1001,7 +1046,8 @@
     "version": 1,
     "quelle": "Iron Man (Film) (Wikipedia)",
     "ereignis": "„Iron Man“ kommt ins Kino und startet das Marvel-Filmuniversum",
-    "jahr": 2008
+    "jahr": 2008,
+    "zusatz": "Robert Downey Jr. spielte darin den Erfinder Tony Stark."
   },
   {
     "id": "zs-000276",
@@ -1028,7 +1074,8 @@
     "version": 1,
     "quelle": "Mont Blanc (Wikipedia)",
     "ereignis": "Der Mont Blanc wird zum ersten Mal bestiegen",
-    "jahr": 1786
+    "jahr": 1786,
+    "zusatz": "Jacques Balmat und der Arzt Michel-Gabriel Paccard standen als Erste auf dem Gipfel."
   },
   {
     "id": "zs-000278",
@@ -1069,7 +1116,8 @@
     "version": 1,
     "quelle": "Encyclopædia Britannica (Wikipedia)",
     "ereignis": "Die erste Ausgabe der Encyclopædia Britannica erscheint",
-    "jahr": 1768
+    "jahr": 1768,
+    "zusatz": "Das Nachschlagewerk erschien zuerst in Edinburgh, und zwar in einzelnen Lieferungen."
   },
   {
     "id": "zs-000281",
@@ -1082,7 +1130,8 @@
     "version": 1,
     "quelle": "Sydney Harbour Bridge (Wikipedia)",
     "ereignis": "Die Harbour Bridge in Sydney wird eröffnet",
-    "jahr": 1932
+    "jahr": 1932,
+    "zusatz": "Die Menschen in Sydney nennen die Brücke wegen ihrer Form „Kleiderbügel“."
   },
   {
     "id": "zs-000282",
@@ -1109,7 +1158,8 @@
     "version": 1,
     "quelle": "Donald Duck (Wikipedia)",
     "ereignis": "Donald Duck hat seinen ersten Auftritt im Zeichentrickfilm",
-    "jahr": 1934
+    "jahr": 1934,
+    "zusatz": "Sein erster Film hieß „Die kluge kleine Henne“."
   },
   {
     "id": "zs-000284",
@@ -1136,7 +1186,8 @@
     "version": 1,
     "quelle": "Matrix (Film) (Wikipedia)",
     "ereignis": "„Matrix“ kommt ins Kino",
-    "jahr": 1999
+    "jahr": 1999,
+    "zusatz": "Berühmt wurde der Film durch den „Bullet Time“-Effekt, bei dem Kugeln in Zeitlupe fliegen."
   },
   {
     "id": "zs-000286",
@@ -1149,7 +1200,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 2014 (Wikipedia)",
     "ereignis": "Deutschland schlägt Brasilien bei der WM mit sieben zu eins",
-    "jahr": 2014
+    "jahr": 2014,
+    "zusatz": "Im Halbfinale führte Deutschland schon nach einer knappen halben Stunde 5:0."
   },
   {
     "id": "zs-000287",
@@ -1162,7 +1214,8 @@
     "version": 1,
     "quelle": "Funk-Stunde Berlin (Wikipedia)",
     "ereignis": "In Deutschland startet der Rundfunk mit regelmäßigen Sendungen",
-    "jahr": 1923
+    "jahr": 1923,
+    "zusatz": "Die erste Sendung kam aus dem Berliner Vox-Haus."
   },
   {
     "id": "zs-000288",
@@ -1175,7 +1228,8 @@
     "version": 1,
     "quelle": "Privatfernsehen (Wikipedia)",
     "ereignis": "In Deutschland startet das Privatfernsehen",
-    "jahr": 1984
+    "jahr": 1984,
+    "zusatz": "Den Anfang machte ein Kabelpilotprojekt in Ludwigshafen."
   },
   {
     "id": "zs-000289",
@@ -1188,7 +1242,8 @@
     "version": 1,
     "quelle": "Alfred Wegener (Wikipedia)",
     "ereignis": "Alfred Wegener stellt seine Theorie der wandernden Kontinente vor",
-    "jahr": 1912
+    "jahr": 1912,
+    "zusatz": "Lange Zeit glaubten die meisten Forscher Wegener nicht."
   },
   {
     "id": "zs-000290",
@@ -1215,7 +1270,8 @@
     "version": 1,
     "quelle": "Das Dschungelbuch (Wikipedia)",
     "ereignis": "Rudyard Kiplings „Das Dschungelbuch“ erscheint",
-    "jahr": 1894
+    "jahr": 1894,
+    "zusatz": "Der Junge Mogli wächst darin bei Wölfen auf."
   },
   {
     "id": "zs-000292",
@@ -1228,7 +1284,8 @@
     "version": 1,
     "quelle": "Philae (Sonde) (Wikipedia)",
     "ereignis": "Die Sonde Philae landet als erste auf einem Kometen",
-    "jahr": 2014
+    "jahr": 2014,
+    "zusatz": "Die Muttersonde Rosetta war über zehn Jahre bis zum Kometen unterwegs."
   },
   {
     "id": "zs-000293",
@@ -1241,7 +1298,8 @@
     "version": 1,
     "quelle": "Jean-François Champollion (Wikipedia)",
     "ereignis": "Champollion entschlüsselt die ägyptischen Hieroglyphen",
-    "jahr": 1822
+    "jahr": 1822,
+    "zusatz": "Der Schlüssel war der Stein von Rosette mit drei Schriften."
   },
   {
     "id": "zs-000294",
@@ -1268,7 +1326,8 @@
     "version": 1,
     "quelle": "Harry Potter und der Stein der Weisen (Wikipedia)",
     "ereignis": "Der erste Harry-Potter-Band erscheint",
-    "jahr": 1997
+    "jahr": 1997,
+    "zusatz": "Bevor der Verlag Bloomsbury zusagte, hatten mehrere Verlage das Buch abgelehnt."
   },
   {
     "id": "zs-000296",
@@ -1281,7 +1340,8 @@
     "version": 1,
     "quelle": "Louisiana Purchase (Wikipedia)",
     "ereignis": "Die USA kaufen Frankreich das riesige Louisiana-Gebiet ab",
-    "jahr": 1803
+    "jahr": 1803,
+    "zusatz": "Durch den Kauf wurden die USA fast doppelt so groß."
   },
   {
     "id": "zs-000297",
@@ -1294,7 +1354,8 @@
     "version": 1,
     "quelle": "Space Shuttle (Wikipedia)",
     "ereignis": "Das erste Spaceshuttle startet ins All",
-    "jahr": 1981
+    "jahr": 1981,
+    "zusatz": "Das erste Spaceshuttle hieß „Columbia“."
   },
   {
     "id": "zs-000298",
@@ -1321,7 +1382,8 @@
     "version": 1,
     "quelle": "Michael Schumacher (Wikipedia)",
     "ereignis": "Michael Schumacher wird zum ersten Mal Formel-1-Weltmeister",
-    "jahr": 1994
+    "jahr": 1994,
+    "zusatz": "Er gewann den Titel damals für das Team Benetton."
   },
   {
     "id": "zs-000300",
@@ -1334,7 +1396,8 @@
     "version": 1,
     "quelle": "Esperanto (Wikipedia)",
     "ereignis": "Die Kunstsprache Esperanto wird veröffentlicht",
-    "jahr": 1887
+    "jahr": 1887,
+    "zusatz": "Esperanto bedeutet „einer, der hofft“."
   },
   {
     "id": "zs-000301",
@@ -1375,7 +1438,8 @@
     "version": 1,
     "quelle": "Big Brother (Fernsehshow) (Wikipedia)",
     "ereignis": "„Big Brother“ startet im deutschen Fernsehen",
-    "jahr": 2000
+    "jahr": 2000,
+    "zusatz": "Die Bewohner lebten in einem Wohncontainer bei Köln und wurden rund um die Uhr gefilmt."
   },
   {
     "id": "zs-000304",
@@ -1402,7 +1466,8 @@
     "version": 1,
     "quelle": "Post-it (Wikipedia)",
     "ereignis": "Die gelben Post-it-Zettel kommen in den Handel",
-    "jahr": 1980
+    "jahr": 1980,
+    "zusatz": "Der Klebstoff sollte eigentlich besonders stark werden."
   },
   {
     "id": "zs-000306",
@@ -1415,7 +1480,8 @@
     "version": 1,
     "quelle": "FC Bayern München (Wikipedia)",
     "ereignis": "Der FC Bayern München wird gegründet",
-    "jahr": 1900
+    "jahr": 1900,
+    "zusatz": "Gegründet wurde der Verein im Münchner Café Gisela."
   },
   {
     "id": "zs-000307",
@@ -1428,7 +1494,8 @@
     "version": 1,
     "quelle": "Galileische Monde (Wikipedia)",
     "ereignis": "Galileo Galilei entdeckt vier Monde des Jupiter",
-    "jahr": 1610
+    "jahr": 1610,
+    "zusatz": "Diese vier heißen bis heute die Galileischen Monde."
   },
   {
     "id": "zs-000308",
@@ -1441,7 +1508,8 @@
     "version": 1,
     "quelle": "Laser (Wikipedia)",
     "ereignis": "Der erste Laser wird gebaut",
-    "jahr": 1960
+    "jahr": 1960,
+    "zusatz": "„LA“ in Laser steht für „light amplification“, also Lichtverstärkung."
   },
   {
     "id": "zs-000309",
@@ -1482,7 +1550,8 @@
     "version": 1,
     "quelle": "Charles Lindbergh (Wikipedia)",
     "ereignis": "Charles Lindbergh fliegt allein und ohne Pause über den Atlantik",
-    "jahr": 1927
+    "jahr": 1927,
+    "zusatz": "Sein Flugzeug hieß „Spirit of St. Louis“."
   },
   {
     "id": "zs-000312",
@@ -1495,7 +1564,8 @@
     "version": 1,
     "quelle": "Die Schlümpfe (Wikipedia)",
     "ereignis": "Die Schlümpfe erscheinen zum ersten Mal in einem Comic",
-    "jahr": 1958
+    "jahr": 1958,
+    "zusatz": "Erfunden hat die Schlümpfe der belgische Zeichner Peyo."
   },
   {
     "id": "zs-000313",
@@ -1508,7 +1578,8 @@
     "version": 1,
     "quelle": "München (Wikipedia)",
     "ereignis": "München wird zum ersten Mal urkundlich erwähnt",
-    "jahr": 1158
+    "jahr": 1158,
+    "zusatz": "Der Name geht auf Mönche zurück, darum trägt das Stadtwappen einen Mönch."
   },
   {
     "id": "zs-000314",
@@ -1521,7 +1592,8 @@
     "version": 1,
     "quelle": "Bayreuther Festspiele (Wikipedia)",
     "ereignis": "Die ersten Bayreuther Festspiele finden statt",
-    "jahr": 1876
+    "jahr": 1876,
+    "zusatz": "Gespielt wurde Wagners „Der Ring des Nibelungen“."
   },
   {
     "id": "zs-000315",
@@ -1534,7 +1606,8 @@
     "version": 1,
     "quelle": "Pu der Bär (Wikipedia)",
     "ereignis": "Das Kinderbuch „Pu der Bär“ erscheint",
-    "jahr": 1926
+    "jahr": 1926,
+    "zusatz": "Vorbild für Christopher Robin war der gleichnamige Sohn des Autors A. A. Milne."
   },
   {
     "id": "zs-000316",
@@ -1547,7 +1620,8 @@
     "version": 1,
     "quelle": "Elbphilharmonie (Wikipedia)",
     "ereignis": "Die Elbphilharmonie in Hamburg wird eröffnet",
-    "jahr": 2017
+    "jahr": 2017,
+    "zusatz": "Der Konzertsaal steht auf einem alten Kaispeicher im Hamburger Hafen."
   },
   {
     "id": "zs-000317",
@@ -1574,7 +1648,8 @@
     "version": 1,
     "quelle": "Live Aid (Wikipedia)",
     "ereignis": "Das Benefizkonzert „Live Aid“ findet in London und Philadelphia statt",
-    "jahr": 1985
+    "jahr": 1985,
+    "zusatz": "Das Konzert sammelte Geld gegen eine Hungersnot in Äthiopien."
   },
   {
     "id": "zs-000319",
@@ -1588,7 +1663,7 @@
     "quelle": "Royal Observatory Greenwich (Wikipedia)",
     "ereignis": "Die Sternwarte von Greenwich wird gegründet",
     "jahr": 1675,
-    "zusatz": "Durch sie verläuft heute der Nullmeridian."
+    "zusatz": "1884 wurde der Meridian durch diese Sternwarte zum Nullmeridian der Welt gewählt."
   },
   {
     "id": "zs-000320",
@@ -1629,7 +1704,8 @@
     "version": 1,
     "quelle": "Der weiße Hai (Wikipedia)",
     "ereignis": "„Der weiße Hai“ kommt ins Kino",
-    "jahr": 1975
+    "jahr": 1975,
+    "zusatz": "Die Filmcrew nannte den mechanischen Hai „Bruce“."
   },
   {
     "id": "zs-000323",
@@ -1642,7 +1718,8 @@
     "version": 1,
     "quelle": "Arpanet (Wikipedia)",
     "ereignis": "Das Arpanet stellt auf TCP/IP um, die Geburtsstunde des Internets",
-    "jahr": 1983
+    "jahr": 1983,
+    "zusatz": "Die Umstellung geschah an einem festen Stichtag, dem 1. Januar."
   },
   {
     "id": "zs-000324",
@@ -1655,7 +1732,8 @@
     "version": 1,
     "quelle": "Samuel F. B. Morse (Wikipedia)",
     "ereignis": "Samuel Morse sendet sein erstes Telegramm über eine lange Strecke",
-    "jahr": 1844
+    "jahr": 1844,
+    "zusatz": "Die Strecke führte von Washington nach Baltimore."
   },
   {
     "id": "zs-000325",
@@ -1668,7 +1746,8 @@
     "version": 1,
     "quelle": "Pac-Man (Wikipedia)",
     "ereignis": "Das Videospiel „Pac-Man“ kommt in die Spielhallen",
-    "jahr": 1980
+    "jahr": 1980,
+    "zusatz": "Die Form der Spielfigur soll von einer Pizza mit einem fehlenden Stück inspiriert sein."
   },
   {
     "id": "zs-000326",
@@ -1681,7 +1760,8 @@
     "version": 1,
     "quelle": "Brand Roms (Wikipedia)",
     "ereignis": "Ein Großbrand verwüstet Rom unter Kaiser Nero",
-    "jahr": 64
+    "jahr": 64,
+    "zusatz": "Dass Nero dabei Leier spielte, ist wohl nur eine Legende."
   },
   {
     "id": "zs-000327",
@@ -1694,7 +1774,8 @@
     "version": 1,
     "quelle": "UEFA Champions League 2012/13 (Wikipedia)",
     "ereignis": "Bayern und Dortmund spielen im Champions-League-Finale in Wembley",
-    "jahr": 2013
+    "jahr": 2013,
+    "zusatz": "Bayern gewann das erste rein deutsche Finale der Champions League mit 2:1."
   },
   {
     "id": "zs-000328",
@@ -1707,7 +1788,8 @@
     "version": 1,
     "quelle": "WhatsApp (Wikipedia)",
     "ereignis": "Der Messenger WhatsApp wird gegründet",
-    "jahr": 2009
+    "jahr": 2009,
+    "zusatz": "Gegründet wurde er von Jan Koum und Brian Acton, die zuvor bei Yahoo gearbeitet hatten."
   },
   {
     "id": "zs-000329",
@@ -1734,7 +1816,8 @@
     "version": 1,
     "quelle": "Heinz (Unternehmen) (Wikipedia)",
     "ereignis": "Heinz bringt sein Tomatenketchup auf den Markt",
-    "jahr": 1876
+    "jahr": 1876,
+    "zusatz": "Ab 1896 warb Heinz mit „57 Sorten“, obwohl die Firma damals schon mehr Produkte hatte."
   },
   {
     "id": "zs-000331",
@@ -1747,7 +1830,8 @@
     "version": 1,
     "quelle": "Hubble-Weltraumteleskop (Wikipedia)",
     "ereignis": "Das Weltraumteleskop Hubble startet ins All",
-    "jahr": 1990
+    "jahr": 1990,
+    "zusatz": "Anfangs lieferte Hubble wegen eines Spiegelfehlers unscharfe Bilder."
   },
   {
     "id": "zs-000332",
@@ -1760,7 +1844,8 @@
     "version": 1,
     "quelle": "Der Zauberer von Oz (1939) (Wikipedia)",
     "ereignis": "„Der Zauberer von Oz“ kommt ins Kino",
-    "jahr": 1939
+    "jahr": 1939,
+    "zusatz": "Im Buch sind Dorothys Zauberschuhe silbern, im Film rubinrot."
   },
   {
     "id": "zs-000333",
@@ -1773,7 +1858,8 @@
     "version": 1,
     "quelle": "Acetylsalicylsäure (Wikipedia)",
     "ereignis": "Bayer lässt den Namen Aspirin als Marke eintragen",
-    "jahr": 1899
+    "jahr": 1899,
+    "zusatz": "Der Wirkstoff heißt Acetylsalicylsäure."
   },
   {
     "id": "zs-000334",
@@ -1814,7 +1900,8 @@
     "version": 1,
     "quelle": "Levi Strauss (Wikipedia)",
     "ereignis": "Levi Strauss bekommt das Patent auf Jeans mit Nieten",
-    "jahr": 1873
+    "jahr": 1873,
+    "zusatz": "Die Nieten sollten die Hosentaschen von Arbeitern stabiler machen."
   },
   {
     "id": "zs-000338",
@@ -1827,7 +1914,8 @@
     "version": 1,
     "quelle": "Walkman (Wikipedia)",
     "ereignis": "Sony bringt den Walkman heraus",
-    "jahr": 1979
+    "jahr": 1979,
+    "zusatz": "Das erste Modell hatte zwei Kopfhörerbuchsen, für zwei Zuhörer zugleich."
   },
   {
     "id": "zs-000340",
@@ -1840,7 +1928,8 @@
     "version": 1,
     "quelle": "Schallplatte (Wikipedia)",
     "ereignis": "Die Langspielplatte aus Vinyl kommt auf den Markt",
-    "jahr": 1948
+    "jahr": 1948,
+    "zusatz": "Die Langspielplatte dreht sich mit 33⅓ Umdrehungen pro Minute."
   },
   {
     "id": "zs-000341",
@@ -1853,7 +1942,8 @@
     "version": 1,
     "quelle": "Zuse Z3 (Wikipedia)",
     "ereignis": "Konrad Zuse baut den ersten funktionierenden Computer, die Z3",
-    "jahr": 1941
+    "jahr": 1941,
+    "zusatz": "Die Z3 wurde im Krieg zerstört, ein Nachbau steht in München."
   },
   {
     "id": "zs-000342",
@@ -1866,7 +1956,8 @@
     "version": 1,
     "quelle": "Der Herr der Ringe (Wikipedia)",
     "ereignis": "Der erste Band von „Der Herr der Ringe“ erscheint",
-    "jahr": 1954
+    "jahr": 1954,
+    "zusatz": "Tolkien hatte vorher schon „Der kleine Hobbit“ geschrieben."
   },
   {
     "id": "zs-000343",
@@ -1879,7 +1970,8 @@
     "version": 1,
     "quelle": "Daniel Gabriel Fahrenheit (Wikipedia)",
     "ereignis": "Fahrenheit baut das erste Quecksilberthermometer",
-    "jahr": 1714
+    "jahr": 1714,
+    "zusatz": "Fahrenheit wurde in Danzig geboren, nach ihm ist eine Temperaturskala benannt."
   },
   {
     "id": "zs-000344",
@@ -1893,7 +1985,7 @@
     "quelle": "Steffi Graf (Wikipedia)",
     "ereignis": "Steffi Graf gewinnt den „Golden Slam“",
     "jahr": 1988,
-    "zusatz": "Alle vier großen Turniere und Olympia-Gold in einem Jahr."
+    "zusatz": "Sie gewann alle vier großen Tennisturniere und Olympia-Gold in einem Jahr."
   },
   {
     "id": "zs-000345",
@@ -1906,7 +1998,8 @@
     "version": 1,
     "quelle": "Napoleon Bonaparte (Wikipedia)",
     "ereignis": "Napoleon krönt sich selbst zum Kaiser der Franzosen",
-    "jahr": 1804
+    "jahr": 1804,
+    "zusatz": "Das berühmte Gemälde der Krönung malte Jacques-Louis David."
   },
   {
     "id": "zs-000346",
@@ -1933,7 +2026,8 @@
     "version": 1,
     "quelle": "Otto I. (HRR) (Wikipedia)",
     "ereignis": "Otto der Große wird zum Kaiser gekrönt",
-    "jahr": 962
+    "jahr": 962,
+    "zusatz": "Gekrönt wurde Otto in Rom vom Papst."
   },
   {
     "id": "zs-000348",
@@ -1960,7 +2054,8 @@
     "version": 1,
     "quelle": "Olympische Winterspiele 1924 (Wikipedia)",
     "ereignis": "In Chamonix finden die ersten Olympischen Winterspiele statt",
-    "jahr": 1924
+    "jahr": 1924,
+    "zusatz": "Chamonix liegt am Fuß des Mont Blanc."
   },
   {
     "id": "zs-000350",
@@ -1987,7 +2082,8 @@
     "version": 1,
     "quelle": "Tatort (Fernsehreihe) (Wikipedia)",
     "ereignis": "Der erste „Tatort“ wird gesendet",
-    "jahr": 1970
+    "jahr": 1970,
+    "zusatz": "Der erste Fall hieß „Taxi nach Leipzig“."
   },
   {
     "id": "zs-000352",
@@ -2000,7 +2096,8 @@
     "version": 1,
     "quelle": "Krieg der Sterne (Wikipedia)",
     "ereignis": "Der erste „Star Wars“-Film kommt ins Kino",
-    "jahr": 1977
+    "jahr": 1977,
+    "zusatz": "Der Untertitel „Eine neue Hoffnung“ kam erst einige Jahre später dazu."
   },
   {
     "id": "zs-000353",
@@ -2013,7 +2110,8 @@
     "version": 1,
     "quelle": "James Watt (Wikipedia)",
     "ereignis": "James Watt lässt seine verbesserte Dampfmaschine patentieren",
-    "jahr": 1769
+    "jahr": 1769,
+    "zusatz": "Die Einheit Watt für Leistung ist nach ihm benannt."
   },
   {
     "id": "zs-000354",
@@ -2026,7 +2124,8 @@
     "version": 1,
     "quelle": "Berliner Mauer (Wikipedia)",
     "ereignis": "Die Berliner Mauer fällt",
-    "jahr": 1989
+    "jahr": 1989,
+    "zusatz": "Auslöser war eine missverständliche Pressekonferenz von Günter Schabowski."
   },
   {
     "id": "zs-000355",
@@ -2039,7 +2138,8 @@
     "version": 1,
     "quelle": "Disneyland (Wikipedia)",
     "ereignis": "In Kalifornien eröffnet das erste Disneyland",
-    "jahr": 1955
+    "jahr": 1955,
+    "zusatz": "Das Schloss im Park soll von Neuschwanstein inspiriert sein."
   },
   {
     "id": "zs-000356",
@@ -2066,7 +2166,8 @@
     "version": 1,
     "quelle": "Wembley-Tor (Wikipedia)",
     "ereignis": "Das Wembley-Tor im WM-Finale gegen England",
-    "jahr": 1966
+    "jahr": 1966,
+    "zusatz": "Bis heute wird diskutiert, ob der Ball von Geoff Hurst wirklich hinter der Linie war."
   },
   {
     "id": "zs-000358",
@@ -2107,7 +2208,8 @@
     "version": 1,
     "quelle": "Fosbury-Flop (Wikipedia)",
     "ereignis": "Dick Fosbury springt erstmals bei Olympia rückwärts über die Latte",
-    "jahr": 1968
+    "jahr": 1968,
+    "zusatz": "Mit diesem Sprung gewann Fosbury in Mexiko-Stadt Gold."
   },
   {
     "id": "zs-000362",
@@ -2120,7 +2222,8 @@
     "version": 1,
     "quelle": "Scott Fahlman (Wikipedia)",
     "ereignis": "Ein Informatiker tippt zum ersten Mal den Smiley :-)",
-    "jahr": 1982
+    "jahr": 1982,
+    "zusatz": "Damit wollte er Witze in einem Online-Forum kennzeichnen."
   },
   {
     "id": "zs-000364",
@@ -2161,7 +2264,8 @@
     "version": 1,
     "quelle": "Empire State Building (Wikipedia)",
     "ereignis": "Das Empire State Building wird eröffnet",
-    "jahr": 1931
+    "jahr": 1931,
+    "zusatz": "Gebaut wurde das Hochhaus in nur gut einem Jahr."
   },
   {
     "id": "zs-000367",
@@ -2174,7 +2278,8 @@
     "version": 1,
     "quelle": "Zurück in die Zukunft (Wikipedia)",
     "ereignis": "„Zurück in die Zukunft“ kommt ins Kino",
-    "jahr": 1985
+    "jahr": 1985,
+    "zusatz": "Die Zeitmaschine im Film ist ein umgebautes Auto vom Typ DeLorean."
   },
   {
     "id": "zs-000368",
@@ -2215,7 +2320,8 @@
     "version": 1,
     "quelle": "Avatar – Aufbruch nach Pandora (Wikipedia)",
     "ereignis": "„Avatar“ kommt ins Kino",
-    "jahr": 2009
+    "jahr": 2009,
+    "zusatz": "Die blauen Bewohner des Mondes Pandora heißen im Film Na’vi."
   },
   {
     "id": "zs-000371",
@@ -2228,7 +2334,8 @@
     "version": 1,
     "quelle": "Oreo (Wikipedia)",
     "ereignis": "Der erste Oreo-Keks wird gebacken",
-    "jahr": 1912
+    "jahr": 1912,
+    "zusatz": "Die alte Oreo-Fabrik in New York ist heute die bekannte Markthalle „Chelsea Market“."
   },
   {
     "id": "zs-000372",
@@ -2241,7 +2348,8 @@
     "version": 1,
     "quelle": "Kevin – Allein zu Haus (Wikipedia)",
     "ereignis": "„Kevin – Allein zu Haus“ kommt ins Kino",
-    "jahr": 1990
+    "jahr": 1990,
+    "zusatz": "Hauptdarsteller Macaulay Culkin war beim Filmstart erst zehn Jahre alt."
   },
   {
     "id": "zs-000373",
@@ -2254,7 +2362,8 @@
     "version": 1,
     "quelle": "Quastenflosser (Wikipedia)",
     "ereignis": "Ein Quastenflosser wird gefangen, ein Fisch, den man für ausgestorben hielt",
-    "jahr": 1938
+    "jahr": 1938,
+    "zusatz": "Der Fisch wurde vor Südafrika gefangen, bis dahin kannte man ihn nur als Fossil."
   },
   {
     "id": "zs-000374",
@@ -2267,7 +2376,8 @@
     "version": 1,
     "quelle": "Jäger des verlorenen Schatzes (Wikipedia)",
     "ereignis": "Der erste „Indiana Jones“-Film kommt ins Kino",
-    "jahr": 1981
+    "jahr": 1981,
+    "zusatz": "Harrison Ford spielt den Archäologen, der im ersten Film die Bundeslade sucht."
   },
   {
     "id": "zs-000375",
@@ -2280,7 +2390,8 @@
     "version": 1,
     "quelle": "Glühlampe (Wikipedia)",
     "ereignis": "Thomas Edison stellt seine Glühbirne vor",
-    "jahr": 1879
+    "jahr": 1879,
+    "zusatz": "Edison hat die Glühbirne nicht erfunden, aber stark verbessert."
   },
   {
     "id": "zs-000376",
@@ -2293,7 +2404,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft 1990 (Wikipedia)",
     "ereignis": "Deutschland wird in Italien Fußball-Weltmeister",
-    "jahr": 1990
+    "jahr": 1990,
+    "zusatz": "Andreas Brehme verwandelte im Finale gegen Argentinien einen Elfmeter zum 1:0."
   },
   {
     "id": "zs-000377",
@@ -2320,7 +2432,8 @@
     "version": 1,
     "quelle": "Bohemian Rhapsody (Wikipedia)",
     "ereignis": "Queen veröffentlicht „Bohemian Rhapsody“",
-    "jahr": 1975
+    "jahr": 1975,
+    "zusatz": "Das Lied ist fast sechs Minuten lang und hat keinen wiederkehrenden Refrain."
   },
   {
     "id": "zs-000379",
@@ -2333,7 +2446,8 @@
     "version": 1,
     "quelle": "Frauenwahlrecht (Wikipedia)",
     "ereignis": "Neuseeland führt als erstes Land das Frauenwahlrecht ein",
-    "jahr": 1893
+    "jahr": 1893,
+    "zusatz": "Vorkämpferin Kate Sheppard ist heute auf dem neuseeländischen Zehn-Dollar-Schein."
   },
   {
     "id": "zs-000380",
@@ -2388,7 +2502,8 @@
     "version": 1,
     "quelle": "Universität Heidelberg (Wikipedia)",
     "ereignis": "Heidelberg bekommt die älteste Universität im heutigen Deutschland",
-    "jahr": 1386
+    "jahr": 1386,
+    "zusatz": "Gegründet wurde die Universität von Kurfürst Ruprecht I."
   },
   {
     "id": "zs-000384",
@@ -2415,7 +2530,8 @@
     "version": 1,
     "quelle": "Wehrpflicht in Deutschland (Wikipedia)",
     "ereignis": "In Deutschland wird die Wehrpflicht ausgesetzt",
-    "jahr": 2011
+    "jahr": 2011,
+    "zusatz": "Abgeschafft ist sie nicht, im Verteidigungsfall kann sie wieder gelten."
   },
   {
     "id": "zs-000386",
@@ -2429,7 +2545,7 @@
     "quelle": "Game Boy (Wikipedia)",
     "ereignis": "Nintendo bringt den Game Boy heraus",
     "jahr": 1989,
-    "zusatz": "Das beliebteste Spiel dazu war Tetris."
+    "zusatz": "In Europa und den USA lag oft das Spiel Tetris gleich mit in der Packung."
   },
   {
     "id": "zs-000387",
@@ -2442,7 +2558,8 @@
     "version": 1,
     "quelle": "Systema Naturae (Wikipedia)",
     "ereignis": "Carl von Linné veröffentlicht sein System zur Ordnung der Natur",
-    "jahr": 1735
+    "jahr": 1735,
+    "zusatz": "Von ihm stammen zweiteilige lateinische Artnamen wie „Homo sapiens“."
   },
   {
     "id": "zs-000388",
@@ -2455,7 +2572,8 @@
     "version": 1,
     "quelle": "Spider-Man (Wikipedia)",
     "ereignis": "Spider-Man taucht zum ersten Mal in einem Comic auf",
-    "jahr": 1962
+    "jahr": 1962,
+    "zusatz": "Spider-Man bekam seine Kräfte durch den Biss einer Spinne."
   },
   {
     "id": "zs-000389",
@@ -2468,7 +2586,8 @@
     "version": 1,
     "quelle": "Peter Pan (Wikipedia)",
     "ereignis": "„Peter Pan“ wird in London als Theaterstück uraufgeführt",
-    "jahr": 1904
+    "jahr": 1904,
+    "zusatz": "Peter Pan wohnt im Nimmerland und wird nie erwachsen."
   },
   {
     "id": "zs-000390",
@@ -2481,7 +2600,8 @@
     "version": 1,
     "quelle": "Pluto (Zwergplanet) (Wikipedia)",
     "ereignis": "Pluto verliert seinen Status als Planet",
-    "jahr": 2006
+    "jahr": 2006,
+    "zusatz": "Pluto zählt seitdem zu den Zwergplaneten, so wie auch Ceres und Eris."
   },
   {
     "id": "zs-000391",
@@ -2494,7 +2614,8 @@
     "version": 1,
     "quelle": "Die Leiden des jungen Werthers (Wikipedia)",
     "ereignis": "Goethes „Die Leiden des jungen Werthers“ erscheint",
-    "jahr": 1774
+    "jahr": 1774,
+    "zusatz": "Junge Männer kleideten sich danach wie Werther in Blau und Gelb."
   },
   {
     "id": "zs-000392",
@@ -2535,7 +2656,8 @@
     "version": 1,
     "quelle": "Rudolf Diesel (Wikipedia)",
     "ereignis": "Rudolf Diesels Motor läuft zum ersten Mal erfolgreich",
-    "jahr": 1897
+    "jahr": 1897,
+    "zusatz": "Die ersten Versuche liefen in Augsburg, bei der späteren MAN."
   },
   {
     "id": "zs-000395",
@@ -2548,7 +2670,8 @@
     "version": 1,
     "quelle": "Borussia Dortmund (Wikipedia)",
     "ereignis": "Borussia Dortmund wird gegründet",
-    "jahr": 1909
+    "jahr": 1909,
+    "zusatz": "Der Name Borussia soll von einer Brauerei stammen."
   },
   {
     "id": "zs-000396",
@@ -2575,7 +2698,8 @@
     "version": 1,
     "quelle": "Teddybär (Wikipedia)",
     "ereignis": "Der Teddybär bekommt seinen Namen nach US-Präsident Roosevelt",
-    "jahr": 1902
+    "jahr": 1902,
+    "zusatz": "Roosevelt weigerte sich auf der Jagd, einen angebundenen Bären zu erschießen."
   },
   {
     "id": "zs-000398",
@@ -2616,6 +2740,7 @@
     "version": 1,
     "quelle": "László Bíró (Wikipedia)",
     "ereignis": "László Bíró meldet seinen Kugelschreiber zum Patent an",
-    "jahr": 1938
+    "jahr": 1938,
+    "zusatz": "In vielen Ländern heißt der Kuli nach ihm einfach „Biro“."
   }
 ]

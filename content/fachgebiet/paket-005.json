@@ -13,22 +13,12 @@
     "fragen": [
       {
         "frage": "In welcher Stadt lebte und arbeitete Johannes Vermeer fast sein ganzes Leben?",
-        "optionen": [
-          "Delft",
-          "Haarlem",
-          "Leiden",
-          "Utrecht"
-        ],
+        "optionen": ["Delft", "Haarlem", "Leiden", "Utrecht"],
         "richtig": 0
       },
       {
         "frage": "Welcher italienische Maler, berühmt für sein extremes Hell-Dunkel, musste nach einem Totschlag aus Rom fliehen?",
-        "optionen": [
-          "Tintoretto",
-          "Caravaggio",
-          "Tizian",
-          "Guido Reni"
-        ],
+        "optionen": ["Tintoretto", "Caravaggio", "Tizian", "Guido Reni"],
         "richtig": 1
       },
       {
@@ -57,32 +47,17 @@
     "fragen": [
       {
         "frage": "Welcher Maler zog 1891 nach Tahiti und malte dort seine bekanntesten Bilder?",
-        "optionen": [
-          "Henri Rousseau",
-          "Paul Cézanne",
-          "Henri Matisse",
-          "Paul Gauguin"
-        ],
+        "optionen": ["Henri Rousseau", "Paul Cézanne", "Henri Matisse", "Paul Gauguin"],
         "richtig": 3
       },
       {
         "frage": "Wer malte „Ein Sonntagnachmittag auf der Insel La Grande Jatte“ ganz aus winzigen Farbpunkten?",
-        "optionen": [
-          "Georges Seurat",
-          "Paul Signac",
-          "Camille Pissarro",
-          "Henri-Edmond Cross"
-        ],
+        "optionen": ["Georges Seurat", "Paul Signac", "Camille Pissarro", "Henri-Edmond Cross"],
         "richtig": 0
       },
       {
         "frage": "Welchen Berg in der Provence malte Paul Cézanne immer wieder?",
-        "optionen": [
-          "Mont Ventoux",
-          "Montagne Sainte-Victoire",
-          "Montagne Noire",
-          "Mont Aiguille"
-        ],
+        "optionen": ["Mont Ventoux", "Montagne Sainte-Victoire", "Montagne Noire", "Mont Aiguille"],
         "richtig": 1
       }
     ]
@@ -101,32 +76,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt gründeten Kirchner, Heckel und Schmidt-Rottluff 1905 die Künstlergruppe „Die Brücke“?",
-        "optionen": [
-          "München",
-          "Berlin",
-          "Dresden",
-          "Weimar"
-        ],
+        "optionen": ["München", "Berlin", "Dresden", "Weimar"],
         "richtig": 2
       },
       {
         "frage": "Welcher Maler der „Brücke“ malte Straßenszenen am Potsdamer Platz in Berlin?",
-        "optionen": [
-          "Emil Nolde",
-          "Max Pechstein",
-          "Otto Mueller",
-          "Ernst Ludwig Kirchner"
-        ],
+        "optionen": ["Emil Nolde", "Max Pechstein", "Otto Mueller", "Ernst Ludwig Kirchner"],
         "richtig": 3
       },
       {
         "frage": "Welcher Expressionist malte leuchtende Blumen- und Meerbilder und lebte in Seebüll an der dänischen Grenze?",
-        "optionen": [
-          "Emil Nolde",
-          "August Macke",
-          "Lyonel Feininger",
-          "Paula Modersohn-Becker"
-        ],
+        "optionen": ["Emil Nolde", "August Macke", "Lyonel Feininger", "Paula Modersohn-Becker"],
         "richtig": 0
       }
     ]
@@ -165,12 +125,7 @@
       },
       {
         "frage": "Welcher Schweizer Bildhauer wurde für extrem dünne, langgestreckte Figuren berühmt?",
-        "optionen": [
-          "Jean Tinguely",
-          "Hans Arp",
-          "Constantin Brâncuși",
-          "Alberto Giacometti"
-        ],
+        "optionen": ["Jean Tinguely", "Hans Arp", "Constantin Brâncuși", "Alberto Giacometti"],
         "richtig": 3
       }
     ]
@@ -195,27 +150,20 @@
           "Die brennende Giraffe",
           "Der Schlaf"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zu den weichen Uhren soll Dalí ein in der Sonne zerlaufender Camembert inspiriert haben."
       },
       {
         "frage": "Welcher Maler schrieb „Ceci n’est pas une pipe“ unter das Bild einer Pfeife?",
-        "optionen": [
-          "Max Ernst",
-          "René Magritte",
-          "Paul Delvaux",
-          "Yves Tanguy"
-        ],
-        "richtig": 1
+        "optionen": ["Max Ernst", "René Magritte", "Paul Delvaux", "Yves Tanguy"],
+        "richtig": 1,
+        "zusatz": "Magritte wollte zeigen, dass das Bild nur eine gemalte Pfeife ist, mit der man nicht rauchen kann."
       },
       {
         "frage": "Wer verfasste 1924 das „Manifest des Surrealismus“?",
-        "optionen": [
-          "Tristan Tzara",
-          "Guillaume Apollinaire",
-          "André Breton",
-          "Jean Cocteau"
-        ],
-        "richtig": 2
+        "optionen": ["Tristan Tzara", "Guillaume Apollinaire", "André Breton", "Jean Cocteau"],
+        "richtig": 2,
+        "zusatz": "André Breton hatte Medizin studiert und beschäftigte sich viel mit Sigmund Freud und Träumen."
       }
     ]
   },
@@ -233,32 +181,17 @@
     "fragen": [
       {
         "frage": "Wie heißt Caspar David Friedrichs Bild eines Schiffswracks zwischen aufgetürmten Eisschollen?",
-        "optionen": [
-          "Der Mönch am Meer",
-          "Das große Gehege",
-          "Abtei im Eichwald",
-          "Das Eismeer"
-        ],
+        "optionen": ["Der Mönch am Meer", "Das große Gehege", "Abtei im Eichwald", "Das Eismeer"],
         "richtig": 3
       },
       {
         "frage": "In welcher Stadt lebte und malte Caspar David Friedrich den größten Teil seines Lebens?",
-        "optionen": [
-          "Dresden",
-          "Greifswald",
-          "Berlin",
-          "Kopenhagen"
-        ],
+        "optionen": ["Dresden", "Greifswald", "Berlin", "Kopenhagen"],
         "richtig": 0
       },
       {
         "frage": "Welcher Maler schuf „Der arme Poet“ und „Der Bücherwurm“?",
-        "optionen": [
-          "Moritz von Schwind",
-          "Carl Spitzweg",
-          "Ludwig Richter",
-          "Wilhelm Leibl"
-        ],
+        "optionen": ["Moritz von Schwind", "Carl Spitzweg", "Ludwig Richter", "Wilhelm Leibl"],
         "richtig": 1
       }
     ]
@@ -277,22 +210,12 @@
     "fragen": [
       {
         "frage": "Wer komponierte die Musik zu Brechts „Dreigroschenoper“?",
-        "optionen": [
-          "Hanns Eisler",
-          "Paul Dessau",
-          "Kurt Weill",
-          "Paul Hindemith"
-        ],
+        "optionen": ["Hanns Eisler", "Paul Dessau", "Kurt Weill", "Paul Hindemith"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt das Theater, das Brecht 1949 mit Helene Weigel gründete?",
-        "optionen": [
-          "Deutsches Theater",
-          "Volksbühne",
-          "Schaubühne",
-          "Berliner Ensemble"
-        ],
+        "optionen": ["Deutsches Theater", "Volksbühne", "Schaubühne", "Berliner Ensemble"],
         "richtig": 3
       },
       {
@@ -321,12 +244,7 @@
     "fragen": [
       {
         "frage": "Wer bekam 1902 als erster Deutscher den Literaturnobelpreis, und zwar für ein Geschichtswerk?",
-        "optionen": [
-          "Paul Heyse",
-          "Theodor Mommsen",
-          "Gerhart Hauptmann",
-          "Rudolf Eucken"
-        ],
+        "optionen": ["Paul Heyse", "Theodor Mommsen", "Gerhart Hauptmann", "Rudolf Eucken"],
         "richtig": 1
       },
       {
@@ -341,12 +259,7 @@
       },
       {
         "frage": "Welchen Roman nennt die Nobelpreis-Begründung für Thomas Mann von 1929 ausdrücklich?",
-        "optionen": [
-          "Der Zauberberg",
-          "Der Tod in Venedig",
-          "Doktor Faustus",
-          "Buddenbrooks"
-        ],
+        "optionen": ["Der Zauberberg", "Der Tod in Venedig", "Doktor Faustus", "Buddenbrooks"],
         "richtig": 3
       }
     ]
@@ -375,22 +288,12 @@
       },
       {
         "frage": "Wie heißt die Hauptfigur in Kafkas Roman „Der Process“?",
-        "optionen": [
-          "Karl Roßmann",
-          "Josef K.",
-          "Georg Bendemann",
-          "Gregor Samsa"
-        ],
+        "optionen": ["Karl Roßmann", "Josef K.", "Georg Bendemann", "Gregor Samsa"],
         "richtig": 1
       },
       {
         "frage": "Wen bat Kafka, seine unveröffentlichten Schriften nach seinem Tod zu verbrennen?",
-        "optionen": [
-          "Franz Werfel",
-          "Felice Bauer",
-          "Max Brod",
-          "Milena Jesenská"
-        ],
+        "optionen": ["Franz Werfel", "Felice Bauer", "Max Brod", "Milena Jesenská"],
         "richtig": 2
       }
     ]
@@ -409,33 +312,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der Student, der in Dostojewskis „Schuld und Sühne“ eine Pfandleiherin ermordet?",
-        "optionen": [
-          "Myschkin",
-          "Oblomow",
-          "Wronski",
-          "Raskolnikow"
-        ],
-        "richtig": 3
+        "optionen": ["Myschkin", "Oblomow", "Wronski", "Raskolnikow"],
+        "richtig": 3,
+        "zusatz": "Der Roman heißt in neueren deutschen Übersetzungen „Verbrechen und Strafe“."
       },
       {
         "frage": "Wer schrieb den Roman „Der Meister und Margarita“?",
-        "optionen": [
-          "Michail Bulgakow",
-          "Boris Pasternak",
-          "Iwan Turgenjew",
-          "Maxim Gorki"
-        ],
-        "richtig": 0
+        "optionen": ["Michail Bulgakow", "Boris Pasternak", "Iwan Turgenjew", "Maxim Gorki"],
+        "richtig": 0,
+        "zusatz": "Bulgakows Roman konnte erst lange nach seinem Tod erscheinen, zuerst in den 1960er-Jahren und gekürzt."
       },
       {
         "frage": "Wer schrieb den Roman „Die toten Seelen“?",
-        "optionen": [
-          "Anton Tschechow",
-          "Nikolai Gogol",
-          "Alexander Puschkin",
-          "Michail Lermontow"
-        ],
-        "richtig": 1
+        "optionen": ["Anton Tschechow", "Nikolai Gogol", "Alexander Puschkin", "Michail Lermontow"],
+        "richtig": 1,
+        "zusatz": "Gogol verbrannte kurz vor seinem Tod große Teile der Fortsetzung von „Die toten Seelen“."
       }
     ]
   },
@@ -453,23 +344,15 @@
     "fragen": [
       {
         "frage": "Wie heißt der stolze Gutsherr in Jane Austens „Stolz und Vorurteil“?",
-        "optionen": [
-          "Mr. Rochester",
-          "Mr. Knightley",
-          "Mr. Darcy",
-          "Mr. Bingley"
-        ],
-        "richtig": 2
+        "optionen": ["Mr. Rochester", "Mr. Knightley", "Mr. Darcy", "Mr. Bingley"],
+        "richtig": 2,
+        "zusatz": "Mr. Darcys Vorname ist Fitzwilliam, und anfangs hält Elizabeth Bennet ihn für hochmütig."
       },
       {
         "frage": "Wer schrieb den Roman „Sturmhöhe“ (Wuthering Heights)?",
-        "optionen": [
-          "Charlotte Brontë",
-          "Anne Brontë",
-          "Mary Shelley",
-          "Emily Brontë"
-        ],
-        "richtig": 3
+        "optionen": ["Charlotte Brontë", "Anne Brontë", "Mary Shelley", "Emily Brontë"],
+        "richtig": 3,
+        "zusatz": "Emily Brontë veröffentlichte „Sturmhöhe“ unter dem Männernamen Ellis Bell."
       },
       {
         "frage": "Welcher Roman von Charles Dickens beginnt mit „Es war die beste und die schlimmste aller Zeiten“?",
@@ -479,7 +362,8 @@
           "David Copperfield",
           "Bleak House"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Roman spielt in London und Paris zur Zeit der Französischen Revolution."
       }
     ]
   },
@@ -497,23 +381,15 @@
     "fragen": [
       {
         "frage": "Wie heißt die verarmte Kunstsprache des Staates in George Orwells „1984“?",
-        "optionen": [
-          "Doppeldenk",
-          "Neusprech",
-          "Ingsoc",
-          "Altsprech"
-        ],
-        "richtig": 1
+        "optionen": ["Doppeldenk", "Neusprech", "Ingsoc", "Altsprech"],
+        "richtig": 1,
+        "zusatz": "In „1984“ soll Neusprech den Wortschatz so verkleinern, dass verbotene Gedanken gar nicht mehr ausdrückbar sind."
       },
       {
         "frage": "Wer schrieb den Roman „Schöne neue Welt“?",
-        "optionen": [
-          "H. G. Wells",
-          "Ray Bradbury",
-          "Aldous Huxley",
-          "Anthony Burgess"
-        ],
-        "richtig": 2
+        "optionen": ["H. G. Wells", "Ray Bradbury", "Aldous Huxley", "Anthony Burgess"],
+        "richtig": 2,
+        "zusatz": "Aldous Huxley veröffentlichte „Schöne neue Welt“ schon 1932, also lange vor „1984“."
       },
       {
         "frage": "Wofür steht die Zahl im Titel „Fahrenheit 451“?",
@@ -523,7 +399,8 @@
           "Jahr, in dem der Roman spielt",
           "Temperatur, bei der Papier brennt"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gemeint sind 451 Grad Fahrenheit, umgerechnet etwa 233 Grad Celsius."
       }
     ]
   },
@@ -541,12 +418,7 @@
     "fragen": [
       {
         "frage": "Wer schrieb das Gedicht „Der Panther“?",
-        "optionen": [
-          "Rainer Maria Rilke",
-          "Stefan George",
-          "Hugo von Hofmannsthal",
-          "Georg Trakl"
-        ],
+        "optionen": ["Rainer Maria Rilke", "Stefan George", "Hugo von Hofmannsthal", "Georg Trakl"],
         "richtig": 0
       },
       {
@@ -561,12 +433,7 @@
       },
       {
         "frage": "Wer schrieb „Es war, als hätt’ der Himmel die Erde still geküsst“ (Mondnacht)?",
-        "optionen": [
-          "Novalis",
-          "Friedrich Hölderlin",
-          "Joseph von Eichendorff",
-          "Theodor Storm"
-        ],
+        "optionen": ["Novalis", "Friedrich Hölderlin", "Joseph von Eichendorff", "Theodor Storm"],
         "richtig": 2
       }
     ]
@@ -585,33 +452,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der einäugige Riese, den Odysseus in seiner Höhle blendet?",
-        "optionen": [
-          "Argos",
-          "Antaios",
-          "Talos",
-          "Polyphem"
-        ],
-        "richtig": 3
+        "optionen": ["Argos", "Antaios", "Talos", "Polyphem"],
+        "richtig": 3,
+        "zusatz": "Odysseus nennt sich gegenüber dem Zyklopen „Niemand“, sodass dieser rufen muss, Niemand habe ihn verletzt."
       },
       {
         "frage": "Welcher römische Dichter schrieb die „Aeneis“?",
-        "optionen": [
-          "Vergil",
-          "Ovid",
-          "Horaz",
-          "Lukrez"
-        ],
-        "richtig": 0
+        "optionen": ["Vergil", "Ovid", "Horaz", "Lukrez"],
+        "richtig": 0,
+        "zusatz": "Vergil wollte die „Aeneis“ vor seinem Tod verbrennen lassen, doch Kaiser Augustus verhinderte das."
       },
       {
         "frage": "Welches Werk von Ovid erzählt rund 250 Sagen von Verwandlungen?",
-        "optionen": [
-          "Ars amatoria",
-          "Metamorphosen",
-          "Fasti",
-          "Heroides"
-        ],
-        "richtig": 1
+        "optionen": ["Ars amatoria", "Metamorphosen", "Fasti", "Heroides"],
+        "richtig": 1,
+        "zusatz": "Ovid wurde von Kaiser Augustus ans Schwarze Meer verbannt, wo er bis zu seinem Tod lebte."
       }
     ]
   },
@@ -629,22 +484,12 @@
     "fragen": [
       {
         "frage": "Wer führt Dante in der „Göttlichen Komödie“ durch Hölle und Läuterungsberg?",
-        "optionen": [
-          "Homer",
-          "Beatrice",
-          "Vergil",
-          "Aristoteles"
-        ],
+        "optionen": ["Homer", "Beatrice", "Vergil", "Aristoteles"],
         "richtig": 2
       },
       {
         "frage": "Wie viele Novellen erzählen sich die zehn jungen Leute in Boccaccios „Decamerone“?",
-        "optionen": [
-          "70",
-          "40",
-          "120",
-          "100"
-        ],
+        "optionen": ["70", "40", "120", "100"],
         "richtig": 3
       },
       {
@@ -673,33 +518,21 @@
     "fragen": [
       {
         "frage": "Welches Gebäck löst in Prousts „Auf der Suche nach der verlorenen Zeit“ die berühmte Erinnerung aus?",
-        "optionen": [
-          "Ein Croissant",
-          "Eine Madeleine",
-          "Ein Macaron",
-          "Ein Éclair"
-        ],
-        "richtig": 1
+        "optionen": ["Ein Croissant", "Eine Madeleine", "Ein Macaron", "Ein Éclair"],
+        "richtig": 1,
+        "zusatz": "Der Erzähler tunkt die Madeleine in Lindenblütentee, und plötzlich kehrt seine Kindheit zurück."
       },
       {
         "frage": "Wie heißt der entlassene Sträfling in Victor Hugos „Die Elenden“?",
-        "optionen": [
-          "Javert",
-          "Quasimodo",
-          "Jean Valjean",
-          "Edmond Dantès"
-        ],
-        "richtig": 2
+        "optionen": ["Javert", "Quasimodo", "Jean Valjean", "Edmond Dantès"],
+        "richtig": 2,
+        "zusatz": "Jean Valjean kam ins Gefängnis, weil er ein Brot für die hungernden Kinder seiner Schwester gestohlen hatte."
       },
       {
         "frage": "Wer schrieb den Roman „Der Fremde“?",
-        "optionen": [
-          "Jean-Paul Sartre",
-          "André Gide",
-          "Boris Vian",
-          "Albert Camus"
-        ],
-        "richtig": 3
+        "optionen": ["Jean-Paul Sartre", "André Gide", "Boris Vian", "Albert Camus"],
+        "richtig": 3,
+        "zusatz": "Albert Camus wurde in Algerien geboren und erhielt 1957 den Nobelpreis für Literatur."
       }
     ]
   },
@@ -717,13 +550,9 @@
     "fragen": [
       {
         "frage": "Wie heißt die gedachte Wand zwischen Bühne und Zuschauerraum, die Schauspieler meist nicht durchbrechen?",
-        "optionen": [
-          "Vierte Wand",
-          "Rampe",
-          "Eiserner Vorhang",
-          "Proszenium"
-        ],
-        "richtig": 0
+        "optionen": ["Vierte Wand", "Rampe", "Eiserner Vorhang", "Proszenium"],
+        "richtig": 0,
+        "zusatz": "Wenn eine Figur das Publikum direkt anspricht, sagt man, sie durchbricht die vierte Wand."
       },
       {
         "frage": "Was ist ein „Deus ex machina“?",
@@ -733,7 +562,8 @@
           "Ein Theaterstück im Theaterstück",
           "Ein Chor, der die Handlung deutet"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wörtlich heißt es „Gott aus der Maschine“, denn im antiken Theater schwebte ein Gott per Kran auf die Bühne."
       },
       {
         "frage": "Welcher russische Regisseur entwickelte die berühmteste Methode des einfühlenden Schauspiels?",
@@ -743,7 +573,8 @@
           "Konstantin Stanislawski",
           "Sergej Eisenstein"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Stanislawski gründete 1898 das Moskauer Künstlertheater mit, das durch die Stücke von Tschechow berühmt wurde."
       }
     ]
   },
@@ -761,32 +592,17 @@
     "fragen": [
       {
         "frage": "Aus wie vielen Opern besteht „Der Ring des Nibelungen“?",
-        "optionen": [
-          "3",
-          "5",
-          "6",
-          "4"
-        ],
+        "optionen": ["3", "5", "6", "4"],
         "richtig": 3
       },
       {
         "frage": "Wie heißt die Anhöhe in Bayreuth, auf der das Festspielhaus steht?",
-        "optionen": [
-          "Grüner Hügel",
-          "Festspielberg",
-          "Wagnerhöhe",
-          "Siegfriedhügel"
-        ],
+        "optionen": ["Grüner Hügel", "Festspielberg", "Wagnerhöhe", "Siegfriedhügel"],
         "richtig": 0
       },
       {
         "frage": "Nach welcher Oper ist der berühmte Akkord benannt, der als Wendepunkt der Harmonik gilt?",
-        "optionen": [
-          "Lohengrin",
-          "Tristan und Isolde",
-          "Parsifal",
-          "Tannhäuser"
-        ],
+        "optionen": ["Lohengrin", "Tristan und Isolde", "Parsifal", "Tannhäuser"],
         "richtig": 1
       }
     ]
@@ -805,32 +621,17 @@
     "fragen": [
       {
         "frage": "In welcher Stadt war Johann Sebastian Bach ab 1723 Thomaskantor?",
-        "optionen": [
-          "Weimar",
-          "Köthen",
-          "Leipzig",
-          "Eisenach"
-        ],
+        "optionen": ["Weimar", "Köthen", "Leipzig", "Eisenach"],
         "richtig": 2
       },
       {
         "frage": "Wie viele „Brandenburgische Konzerte“ schrieb Bach?",
-        "optionen": [
-          "4",
-          "8",
-          "12",
-          "6"
-        ],
+        "optionen": ["4", "8", "12", "6"],
         "richtig": 3
       },
       {
         "frage": "In welcher Stadt wurde Händels Oratorium „Messiah“ 1742 uraufgeführt?",
-        "optionen": [
-          "Dublin",
-          "London",
-          "Halle",
-          "Hamburg"
-        ],
+        "optionen": ["Dublin", "London", "Halle", "Hamburg"],
         "richtig": 0
       }
     ]
@@ -859,22 +660,12 @@
       },
       {
         "frage": "In welcher Stadt wurde Johannes Brahms geboren?",
-        "optionen": [
-          "Wien",
-          "Bonn",
-          "Hamburg",
-          "Leipzig"
-        ],
+        "optionen": ["Wien", "Bonn", "Hamburg", "Leipzig"],
         "richtig": 2
       },
       {
         "frage": "Wie hieß die Pianistin Clara Schumann vor ihrer Heirat?",
-        "optionen": [
-          "Clara Hensel",
-          "Clara Weber",
-          "Clara Brentano",
-          "Clara Wieck"
-        ],
+        "optionen": ["Clara Hensel", "Clara Weber", "Clara Brentano", "Clara Wieck"],
         "richtig": 3
       }
     ]
@@ -893,32 +684,17 @@
     "fragen": [
       {
         "frage": "Wer komponierte die Musik zu Hitchcocks „Psycho“ mit den kreischenden Geigen?",
-        "optionen": [
-          "Bernard Herrmann",
-          "Dimitri Tiomkin",
-          "Franz Waxman",
-          "Miklós Rózsa"
-        ],
+        "optionen": ["Bernard Herrmann", "Dimitri Tiomkin", "Franz Waxman", "Miklós Rózsa"],
         "richtig": 0
       },
       {
         "frage": "Wer komponierte die Musik zu „Der Pate“ von 1972?",
-        "optionen": [
-          "John Barry",
-          "Nino Rota",
-          "Maurice Jarre",
-          "Elmer Bernstein"
-        ],
+        "optionen": ["John Barry", "Nino Rota", "Maurice Jarre", "Elmer Bernstein"],
         "richtig": 1
       },
       {
         "frage": "Wer schrieb die Musik zu den „Herr der Ringe“-Filmen von Peter Jackson?",
-        "optionen": [
-          "James Horner",
-          "Alan Silvestri",
-          "Howard Shore",
-          "James Newton Howard"
-        ],
+        "optionen": ["James Horner", "Alan Silvestri", "Howard Shore", "James Newton Howard"],
         "richtig": 2
       }
     ]
@@ -943,27 +719,20 @@
           "Atom Heart Mother",
           "The Dark Side of the Moon"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„The Dark Side of the Moon“ stand über 900 Wochen in den US-Albumcharts."
       },
       {
         "frage": "Welches Gründungsmitglied verließ die Band 1968 und wurde durch David Gilmour ersetzt?",
-        "optionen": [
-          "Syd Barrett",
-          "Roger Waters",
-          "Nick Mason",
-          "Richard Wright"
-        ],
-        "richtig": 0
+        "optionen": ["Syd Barrett", "Roger Waters", "Nick Mason", "Richard Wright"],
+        "richtig": 0,
+        "zusatz": "Syd Barrett gab der Band ihren Namen, nach den Bluesmusikern Pink Anderson und Floyd Council."
       },
       {
         "frage": "Welches Tier schwebt auf dem Cover von „Animals“ über einem Londoner Kraftwerk?",
-        "optionen": [
-          "Ein Schaf",
-          "Ein Schwein",
-          "Ein Hund",
-          "Ein Rabe"
-        ],
-        "richtig": 1
+        "optionen": ["Ein Schaf", "Ein Schwein", "Ein Hund", "Ein Rabe"],
+        "richtig": 1,
+        "zusatz": "Beim Fotoshooting riss sich das aufblasbare Schwein los und flog über London davon."
       }
     ]
   },
@@ -981,32 +750,17 @@
     "fragen": [
       {
         "frage": "Wie hieß das eigene Studio der Band Kraftwerk in Düsseldorf?",
-        "optionen": [
-          "Hansa",
-          "Klangwerk",
-          "Kling Klang",
-          "Elektrohaus"
-        ],
+        "optionen": ["Hansa", "Klangwerk", "Kling Klang", "Elektrohaus"],
         "richtig": 2
       },
       {
         "frage": "Welche Kölner Band um Holger Czukay und Irmin Schmidt gilt als Pionier des Krautrock?",
-        "optionen": [
-          "Neu!",
-          "Faust",
-          "Amon Düül",
-          "Can"
-        ],
+        "optionen": ["Neu!", "Faust", "Amon Düül", "Can"],
         "richtig": 3
       },
       {
         "frage": "Wer gründete 1967 in Berlin die Elektronik-Band Tangerine Dream?",
-        "optionen": [
-          "Edgar Froese",
-          "Manuel Göttsching",
-          "Conny Plank",
-          "Michael Rother"
-        ],
+        "optionen": ["Edgar Froese", "Manuel Göttsching", "Conny Plank", "Michael Rother"],
         "richtig": 0
       }
     ]
@@ -1025,33 +779,21 @@
     "fragen": [
       {
         "frage": "Wer sang „Über den Wolken muss die Freiheit wohl grenzenlos sein“?",
-        "optionen": [
-          "Hannes Wader",
-          "Reinhard Mey",
-          "Klaus Hoffmann",
-          "Franz Josef Degenhardt"
-        ],
-        "richtig": 1
+        "optionen": ["Hannes Wader", "Reinhard Mey", "Klaus Hoffmann", "Franz Josef Degenhardt"],
+        "richtig": 1,
+        "zusatz": "Reinhard Mey ist selbst Hobbypilot, und das Lied erschien 1974."
       },
       {
         "frage": "Welcher Liedermacher wurde 1976 nach einem Konzert in Köln aus der DDR ausgebürgert?",
-        "optionen": [
-          "Bettina Wegner",
-          "Stephan Krawczyk",
-          "Wolf Biermann",
-          "Gerhard Gundermann"
-        ],
-        "richtig": 2
+        "optionen": ["Bettina Wegner", "Stephan Krawczyk", "Wolf Biermann", "Gerhard Gundermann"],
+        "richtig": 2,
+        "zusatz": "Nach Biermanns Ausbürgerung protestierten viele bekannte Künstler der DDR, und einige mussten später selbst gehen."
       },
       {
         "frage": "Wer sang die Lieder „Willy“ und „Genug ist nicht genug“?",
-        "optionen": [
-          "Reinhard Mey",
-          "Hannes Wader",
-          "Franz Josef Degenhardt",
-          "Konstantin Wecker"
-        ],
-        "richtig": 3
+        "optionen": ["Reinhard Mey", "Hannes Wader", "Franz Josef Degenhardt", "Konstantin Wecker"],
+        "richtig": 3,
+        "zusatz": "Konstantin Wecker stammt aus München und begleitet sich meist selbst am Klavier."
       }
     ]
   },
@@ -1079,22 +821,12 @@
       },
       {
         "frage": "Auf welcher Insel schrieb Hoffmann von Fallersleben 1841 das „Lied der Deutschen“?",
-        "optionen": [
-          "Rügen",
-          "Helgoland",
-          "Sylt",
-          "Norderney"
-        ],
+        "optionen": ["Rügen", "Helgoland", "Sylt", "Norderney"],
         "richtig": 1
       },
       {
         "frage": "In welcher Stadt entstand 1792 die französische Nationalhymne, die Marseillaise?",
-        "optionen": [
-          "Marseille",
-          "Paris",
-          "Straßburg",
-          "Lyon"
-        ],
+        "optionen": ["Marseille", "Paris", "Straßburg", "Lyon"],
         "richtig": 2
       }
     ]
@@ -1113,33 +845,21 @@
     "fragen": [
       {
         "frage": "In welcher Stadt wurde das Plattenlabel Motown gegründet?",
-        "optionen": [
-          "Memphis",
-          "Chicago",
-          "Philadelphia",
-          "Detroit"
-        ],
-        "richtig": 3
+        "optionen": ["Memphis", "Chicago", "Philadelphia", "Detroit"],
+        "richtig": 3,
+        "zusatz": "Detroit war die Stadt der Autoindustrie, deshalb nannte man sie „Motor Town“, kurz Motown."
       },
       {
         "frage": "Wer schrieb und sang „Respect“, bevor Aretha Franklin es berühmt machte?",
-        "optionen": [
-          "Otis Redding",
-          "Sam Cooke",
-          "Wilson Pickett",
-          "Ray Charles"
-        ],
-        "richtig": 0
+        "optionen": ["Otis Redding", "Sam Cooke", "Wilson Pickett", "Ray Charles"],
+        "richtig": 0,
+        "zusatz": "Aretha Franklin fügte dem Lied das berühmte Buchstabieren „R-E-S-P-E-C-T“ hinzu."
       },
       {
         "frage": "Wer wurde „Godfather of Soul“ genannt?",
-        "optionen": [
-          "Marvin Gaye",
-          "James Brown",
-          "Ray Charles",
-          "Stevie Wonder"
-        ],
-        "richtig": 1
+        "optionen": ["Marvin Gaye", "James Brown", "Ray Charles", "Stevie Wonder"],
+        "richtig": 1,
+        "zusatz": "James Brown wurde auch „der am härtesten arbeitende Mann im Showgeschäft“ genannt."
       }
     ]
   },
@@ -1157,22 +877,12 @@
     "fragen": [
       {
         "frage": "Wer führte Regie bei „Metropolis“ von 1927?",
-        "optionen": [
-          "F. W. Murnau",
-          "G. W. Pabst",
-          "Fritz Lang",
-          "Ernst Lubitsch"
-        ],
+        "optionen": ["F. W. Murnau", "G. W. Pabst", "Fritz Lang", "Ernst Lubitsch"],
         "richtig": 2
       },
       {
         "frage": "Wie heißt der Vampir in Murnaus „Nosferatu“?",
-        "optionen": [
-          "Graf Dracula",
-          "Graf Mabuse",
-          "Graf Zaroff",
-          "Graf Orlok"
-        ],
+        "optionen": ["Graf Dracula", "Graf Mabuse", "Graf Zaroff", "Graf Orlok"],
         "richtig": 3
       },
       {
@@ -1201,22 +911,12 @@
     "fragen": [
       {
         "frage": "Wie heißt der Hauptpreis der Filmfestspiele von Venedig?",
-        "optionen": [
-          "Goldene Palme",
-          "Goldener Löwe",
-          "Goldener Bär",
-          "Goldene Muschel"
-        ],
+        "optionen": ["Goldene Palme", "Goldener Löwe", "Goldener Bär", "Goldene Muschel"],
         "richtig": 1
       },
       {
         "frage": "Welches ist das älteste noch bestehende Filmfestival der Welt?",
-        "optionen": [
-          "Cannes",
-          "Berlin",
-          "Venedig",
-          "Karlsbad"
-        ],
+        "optionen": ["Cannes", "Berlin", "Venedig", "Karlsbad"],
         "richtig": 2
       },
       {
@@ -1245,22 +945,12 @@
     "fragen": [
       {
         "frage": "Wer drehte „Außer Atem“ mit Jean-Paul Belmondo?",
-        "optionen": [
-          "Jean-Luc Godard",
-          "François Truffaut",
-          "Claude Chabrol",
-          "Éric Rohmer"
-        ],
+        "optionen": ["Jean-Luc Godard", "François Truffaut", "Claude Chabrol", "Éric Rohmer"],
         "richtig": 0
       },
       {
         "frage": "Wer drehte „Sie küssten und sie schlugen ihn“?",
-        "optionen": [
-          "Jean-Luc Godard",
-          "François Truffaut",
-          "Louis Malle",
-          "Jacques Demy"
-        ],
+        "optionen": ["Jean-Luc Godard", "François Truffaut", "Louis Malle", "Jacques Demy"],
         "richtig": 1
       },
       {
@@ -1289,13 +979,9 @@
     "fragen": [
       {
         "frage": "Wie heißt Tarantinos erster Kinofilm von 1992 über einen missglückten Juwelenraub?",
-        "optionen": [
-          "Jackie Brown",
-          "True Romance",
-          "From Dusk Till Dawn",
-          "Reservoir Dogs"
-        ],
-        "richtig": 3
+        "optionen": ["Jackie Brown", "True Romance", "From Dusk Till Dawn", "Reservoir Dogs"],
+        "richtig": 3,
+        "zusatz": "In „Reservoir Dogs“ tragen die Gangster schwarze Anzüge und Decknamen nach Farben, etwa Mr. Pink."
       },
       {
         "frage": "In welchem Tarantino-Film spielt Leonardo DiCaprio einen abgehalfterten Westernstar?",
@@ -1305,7 +991,8 @@
           "The Hateful Eight",
           "Jackie Brown"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In „Once Upon a Time in Hollywood“ spielt Brad Pitt das Stunt-Double und bekam dafür einen Oscar."
       },
       {
         "frage": "Was ist in dem leuchtenden Koffer in „Pulp Fiction“?",
@@ -1315,7 +1002,8 @@
           "Ein Goldbarren",
           "Gefälschte Dollarnoten"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein geheimnisvoller Gegenstand, der nur die Handlung antreibt, heißt im Film „MacGuffin“."
       }
     ]
   },
@@ -1333,23 +1021,15 @@
     "fragen": [
       {
         "frage": "Was bedeutet der Künstlername „Loriot“ auf Französisch?",
-        "optionen": [
-          "Rabe",
-          "Specht",
-          "Pirol",
-          "Eichelhäher"
-        ],
-        "richtig": 2
+        "optionen": ["Rabe", "Specht", "Pirol", "Eichelhäher"],
+        "richtig": 2,
+        "zusatz": "Der Pirol ist das Wappentier der Familie von Bülow, aus der Loriot stammte."
       },
       {
         "frage": "Welches erfundene Tier von Loriot steht als Scherzeintrag im medizinischen Wörterbuch Pschyrembel?",
-        "optionen": [
-          "Der Wolpertinger",
-          "Das Nasobem",
-          "Der Rasselbock",
-          "Die Steinlaus"
-        ],
-        "richtig": 3
+        "optionen": ["Der Wolpertinger", "Das Nasobem", "Der Rasselbock", "Die Steinlaus"],
+        "richtig": 3,
+        "zusatz": "Die Steinlaus trägt den lateinischen Namen „Petrophaga lorioti“, also Steinfresser des Loriot."
       },
       {
         "frage": "In welchem Loriot-Film geht ein Einkaufsdirektor vorzeitig in Rente und bringt zu Hause alles durcheinander?",
@@ -1359,7 +1039,8 @@
           "Die Ente bleibt draußen",
           "Szenen einer Ehe"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In „Pappa ante portas“ spielt Loriot selbst die Hauptrolle, an seiner Seite Evelyn Hamann."
       }
     ]
   },
@@ -1387,12 +1068,7 @@
       },
       {
         "frage": "Wie heißt im ersten „Alien“-Film von 1979 der Androide, der sich gegen die Crew wendet?",
-        "optionen": [
-          "Bishop",
-          "David",
-          "Ash",
-          "Data"
-        ],
+        "optionen": ["Bishop", "David", "Ash", "Data"],
         "richtig": 2
       },
       {
@@ -1421,13 +1097,9 @@
     "fragen": [
       {
         "frage": "Wie heißt der bekannteste Regisseur und Mitgründer von Studio Ghibli?",
-        "optionen": [
-          "Hayao Miyazaki",
-          "Katsuhiro Otomo",
-          "Satoshi Kon",
-          "Mamoru Hosoda"
-        ],
-        "richtig": 0
+        "optionen": ["Hayao Miyazaki", "Katsuhiro Otomo", "Satoshi Kon", "Mamoru Hosoda"],
+        "richtig": 0,
+        "zusatz": "Hayao Miyazaki gründete Studio Ghibli 1985 unter anderem zusammen mit dem Regisseur Isao Takahata."
       },
       {
         "frage": "Welcher Ghibli-Film gewann als bisher einziger Animationsfilm den Goldenen Bären?",
@@ -1437,17 +1109,14 @@
           "Mein Nachbar Totoro",
           "Das wandelnde Schloss"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Chihiros Reise ins Zauberland“ gewann 2002 den Goldenen Bären und später auch einen Oscar."
       },
       {
         "frage": "Wie heißt das flauschige Waldwesen, das mit einem Katzenbus unterwegs ist?",
-        "optionen": [
-          "Kodama",
-          "No-Gesicht",
-          "Totoro",
-          "Ponyo"
-        ],
-        "richtig": 2
+        "optionen": ["Kodama", "No-Gesicht", "Totoro", "Ponyo"],
+        "richtig": 2,
+        "zusatz": "Totoro ist so beliebt, dass er das Logo von Studio Ghibli ziert."
       }
     ],
     "stand": 2026
@@ -1466,12 +1135,7 @@
     "fragen": [
       {
         "frage": "Wessen in Plastik gewickelte Leiche wird zu Beginn von „Twin Peaks“ gefunden?",
-        "optionen": [
-          "Audrey Horne",
-          "Donna Hayward",
-          "Shelly Johnson",
-          "Laura Palmer"
-        ],
+        "optionen": ["Audrey Horne", "Donna Hayward", "Shelly Johnson", "Laura Palmer"],
         "richtig": 3
       },
       {
@@ -1486,12 +1150,7 @@
       },
       {
         "frage": "Welcher Lynch-Film dreht sich um eine Frau, die nach einem Autounfall in Hollywood ihr Gedächtnis verliert?",
-        "optionen": [
-          "Lost Highway",
-          "Mulholland Drive",
-          "Blue Velvet",
-          "Inland Empire"
-        ],
+        "optionen": ["Lost Highway", "Mulholland Drive", "Blue Velvet", "Inland Empire"],
         "richtig": 1
       }
     ]
@@ -1560,7 +1219,8 @@
           "Wim Wenders",
           "Volker Schlöndorff"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für „Fitzcarraldo“ wurde ein echtes Schiff über einen Berg im Urwald gezogen, ganz ohne Trickaufnahmen."
       },
       {
         "frage": "Welcher Film gewann 1980 als erster bundesdeutscher Film den Oscar für den besten fremdsprachigen Film?",
@@ -1570,17 +1230,14 @@
           "Die Blechtrommel",
           "Die Ehe der Maria Braun"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Die Blechtrommel“ beruht auf dem Roman von Günter Grass und gewann auch die Goldene Palme in Cannes."
       },
       {
         "frage": "Wer führte Regie bei „Das Boot“?",
-        "optionen": [
-          "Volker Schlöndorff",
-          "Roland Emmerich",
-          "Wim Wenders",
-          "Wolfgang Petersen"
-        ],
-        "richtig": 3
+        "optionen": ["Volker Schlöndorff", "Roland Emmerich", "Wim Wenders", "Wolfgang Petersen"],
+        "richtig": 3,
+        "zusatz": "Wolfgang Petersen ging später nach Hollywood und drehte dort Filme wie „Troja“ und „Air Force One“."
       }
     ]
   },
@@ -1604,7 +1261,8 @@
           "„Einfach klasse!“",
           "„Na, wer sagt’s denn!“"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei „Das war Spitze!“ sprang Hans Rosenthal hoch, und das Bild wurde im Sprung angehalten."
       },
       {
         "frage": "Welcher Moderator fragte in „Was bin ich?“: „Welches Schweinderl hätten S’ denn gern?“",
@@ -1614,7 +1272,8 @@
           "Hans-Joachim Kulenkampff",
           "Wim Thoelke"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bei „Was bin ich?“ musste ein Rateteam den Beruf der Gäste erraten."
       },
       {
         "frage": "Wie hieß die Show von Rudi Carrell, an deren Ende Preise auf einem Fließband vorbeizogen?",
@@ -1624,7 +1283,8 @@
           "Am laufenden Band",
           "Rudis Tagesshow"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Was man sich von den Preisen auf dem Fließband merken konnte, durfte man behalten."
       }
     ]
   },
@@ -1642,32 +1302,17 @@
     "fragen": [
       {
         "frage": "Welches Trikot trägt bei der Tour de France der beste junge Fahrer?",
-        "optionen": [
-          "Hellblau",
-          "Orange",
-          "Rosa",
-          "Weiß"
-        ],
+        "optionen": ["Hellblau", "Orange", "Rosa", "Weiß"],
         "richtig": 3
       },
       {
         "frage": "Welcher dieser Radprofis hat die Tour de France NICHT fünfmal gewonnen?",
-        "optionen": [
-          "Laurent Fignon",
-          "Eddy Merckx",
-          "Bernard Hinault",
-          "Miguel Induráin"
-        ],
+        "optionen": ["Laurent Fignon", "Eddy Merckx", "Bernard Hinault", "Miguel Induráin"],
         "richtig": 0
       },
       {
         "frage": "Welcher Tour-Anstieg ist für seine 21 nummerierten Kehren berühmt?",
-        "optionen": [
-          "Mont Ventoux",
-          "Alpe d’Huez",
-          "Col du Tourmalet",
-          "Col du Galibier"
-        ],
+        "optionen": ["Mont Ventoux", "Alpe d’Huez", "Col du Tourmalet", "Col du Galibier"],
         "richtig": 1
       }
     ]
@@ -1686,33 +1331,21 @@
     "fragen": [
       {
         "frage": "Wie hoch ist ein Fußballtor bis zur Unterkante der Latte?",
-        "optionen": [
-          "2,32 m",
-          "2,50 m",
-          "2,44 m",
-          "2,60 m"
-        ],
-        "richtig": 2
+        "optionen": ["2,32 m", "2,50 m", "2,44 m", "2,60 m"],
+        "richtig": 2,
+        "zusatz": "Das krumme Maß stammt aus England: 2,44 Meter entsprechen acht Fuß."
       },
       {
         "frage": "Wie breit ist ein Fußballtor zwischen den Innenkanten der Pfosten?",
-        "optionen": [
-          "7,00 m",
-          "7,50 m",
-          "8,00 m",
-          "7,32 m"
-        ],
-        "richtig": 3
+        "optionen": ["7,00 m", "7,50 m", "8,00 m", "7,32 m"],
+        "richtig": 3,
+        "zusatz": "7,32 Meter entsprechen acht Yards, denn die Regeln wurden in England festgelegt."
       },
       {
         "frage": "Wie weit müssen Gegenspieler bei einem Freistoß mindestens vom Ball entfernt sein?",
-        "optionen": [
-          "9,15 m",
-          "9,00 m",
-          "10,00 m",
-          "11,00 m"
-        ],
-        "richtig": 0
+        "optionen": ["9,15 m", "9,00 m", "10,00 m", "11,00 m"],
+        "richtig": 0,
+        "zusatz": "9,15 Meter entsprechen zehn Yards; der Schiedsrichter markiert den Abstand oft mit Freistoßspray."
       }
     ]
   },
@@ -1730,32 +1363,17 @@
     "fragen": [
       {
         "frage": "Wie weit sprang Bob Beamon 1968 in Mexiko-Stadt im Weitsprung?",
-        "optionen": [
-          "8,95 m",
-          "8,90 m",
-          "8,79 m",
-          "9,02 m"
-        ],
+        "optionen": ["8,95 m", "8,90 m", "8,79 m", "9,02 m"],
         "richtig": 1
       },
       {
         "frage": "Wie viele Goldmedaillen gewann Jesse Owens 1936 in Berlin?",
-        "optionen": [
-          "3",
-          "5",
-          "4",
-          "6"
-        ],
+        "optionen": ["3", "5", "4", "6"],
         "richtig": 2
       },
       {
         "frage": "Welche Turnerin bekam 1976 als Erste bei Olympia die Traumnote 10,0?",
-        "optionen": [
-          "Olga Korbut",
-          "Věra Čáslavská",
-          "Ljudmila Turischtschewa",
-          "Nadia Comăneci"
-        ],
+        "optionen": ["Olga Korbut", "Věra Čáslavská", "Ljudmila Turischtschewa", "Nadia Comăneci"],
         "richtig": 3
       }
     ]
@@ -1774,23 +1392,15 @@
     "fragen": [
       {
         "frage": "Wie heißt der Bote, der der Legende nach von Marathon nach Athen lief?",
-        "optionen": [
-          "Pheidippides",
-          "Leonidas",
-          "Miltiades",
-          "Perikles"
-        ],
-        "richtig": 0
+        "optionen": ["Pheidippides", "Leonidas", "Miltiades", "Perikles"],
+        "richtig": 0,
+        "zusatz": "Pheidippides soll nach seiner Siegesmeldung in Athen tot zusammengebrochen sein."
       },
       {
         "frage": "Wer lief 2019 in Wien als erster Mensch einen Marathon unter zwei Stunden?",
-        "optionen": [
-          "Kenenisa Bekele",
-          "Eliud Kipchoge",
-          "Haile Gebrselassie",
-          "Kelvin Kiptum"
-        ],
-        "richtig": 1
+        "optionen": ["Kenenisa Bekele", "Eliud Kipchoge", "Haile Gebrselassie", "Kelvin Kiptum"],
+        "richtig": 1,
+        "zusatz": "Der Lauf in Wien galt nicht als offizieller Weltrekord, weil Tempomacher wechselten und Getränke gereicht wurden."
       },
       {
         "frage": "Warum ist ein Marathon genau 42,195 km lang?",
@@ -1800,7 +1410,8 @@
           "So lang war die Strecke 1908 in London",
           "So beschloss es Olympia 1896 in Athen"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Strecke soll so gewählt worden sein, dass der Start am Schloss Windsor und das Ziel vor der königlichen Loge lag."
       }
     ]
   },
@@ -1818,13 +1429,9 @@
     "fragen": [
       {
         "frage": "In welchem Ort liegt die berühmte Abfahrtspiste „Streif“?",
-        "optionen": [
-          "Wengen",
-          "Garmisch-Partenkirchen",
-          "Gröden",
-          "Kitzbühel"
-        ],
-        "richtig": 3
+        "optionen": ["Wengen", "Garmisch-Partenkirchen", "Gröden", "Kitzbühel"],
+        "richtig": 3,
+        "zusatz": "Die Streif ist Teil des Hahnenkamm-Rennens und an der steilsten Stelle 85 Prozent steil."
       },
       {
         "frage": "Was bekommt der Gesamtsieger des alpinen Ski-Weltcups als Trophäe?",
@@ -1834,17 +1441,14 @@
           "Eine goldene Glocke",
           "Eine silberne Gämse"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Neben der großen Kugel gibt es kleine Kristallkugeln für die Besten der einzelnen Disziplinen."
       },
       {
         "frage": "Welche Deutsche gewann 1976 in Innsbruck zweimal Gold und wurde „Gold-Rosi“ genannt?",
-        "optionen": [
-          "Maria Höfl-Riesch",
-          "Rosi Mittermaier",
-          "Katja Seizinger",
-          "Hilde Gerg"
-        ],
-        "richtig": 1
+        "optionen": ["Maria Höfl-Riesch", "Rosi Mittermaier", "Katja Seizinger", "Hilde Gerg"],
+        "richtig": 1,
+        "zusatz": "Rosi Mittermaier gewann 1976 außerdem Silber im Riesenslalom."
       }
     ]
   },
@@ -1862,33 +1466,21 @@
     "fragen": [
       {
         "frage": "Gegen welchen Computer verlor Garri Kasparow 1997 einen Wettkampf?",
-        "optionen": [
-          "Deep Thought",
-          "AlphaZero",
-          "Deep Blue",
-          "Fritz"
-        ],
-        "richtig": 2
+        "optionen": ["Deep Thought", "AlphaZero", "Deep Blue", "Fritz"],
+        "richtig": 2,
+        "zusatz": "Deep Blue war ein Supercomputer von IBM; ein Jahr zuvor hatte Kasparow noch gegen ihn gewonnen."
       },
       {
         "frage": "In welcher Stadt spielten Bobby Fischer und Boris Spasski 1972 um die WM?",
-        "optionen": [
-          "Helsinki",
-          "Wien",
-          "Moskau",
-          "Reykjavík"
-        ],
-        "richtig": 3
+        "optionen": ["Helsinki", "Wien", "Moskau", "Reykjavík"],
+        "richtig": 3,
+        "zusatz": "Bobby Fischer gewann und wurde der erste in den USA geborene offizielle Schachweltmeister."
       },
       {
         "frage": "Wer wurde 1886 erster offizieller Schachweltmeister?",
-        "optionen": [
-          "Wilhelm Steinitz",
-          "Emanuel Lasker",
-          "José Raúl Capablanca",
-          "Paul Morphy"
-        ],
-        "richtig": 0
+        "optionen": ["Wilhelm Steinitz", "Emanuel Lasker", "José Raúl Capablanca", "Paul Morphy"],
+        "richtig": 0,
+        "zusatz": "Wilhelm Steinitz stammte aus Prag und gilt als Begründer des modernen Positionsspiels."
       }
     ]
   },
@@ -1906,32 +1498,17 @@
     "fragen": [
       {
         "frage": "Welcher Verein gewann 1974 als erster deutscher Klub den Europapokal der Landesmeister?",
-        "optionen": [
-          "Borussia Mönchengladbach",
-          "FC Bayern München",
-          "Hamburger SV",
-          "1. FC Köln"
-        ],
+        "optionen": ["Borussia Mönchengladbach", "FC Bayern München", "Hamburger SV", "1. FC Köln"],
         "richtig": 1
       },
       {
         "frage": "Gegen welchen Verein gewann Borussia Dortmund 1997 das Champions-League-Finale?",
-        "optionen": [
-          "AC Mailand",
-          "Ajax Amsterdam",
-          "Juventus Turin",
-          "Real Madrid"
-        ],
+        "optionen": ["AC Mailand", "Ajax Amsterdam", "Juventus Turin", "Real Madrid"],
         "richtig": 2
       },
       {
         "frage": "Welcher Verein holte 1966 als erster deutscher Klub überhaupt einen Europapokal?",
-        "optionen": [
-          "FC Bayern München",
-          "1. FC Köln",
-          "Werder Bremen",
-          "Borussia Dortmund"
-        ],
+        "optionen": ["FC Bayern München", "1. FC Köln", "Werder Bremen", "Borussia Dortmund"],
         "richtig": 3
       }
     ]
@@ -1950,33 +1527,21 @@
     "fragen": [
       {
         "frage": "Wer gründete das Judo?",
-        "optionen": [
-          "Kanō Jigorō",
-          "Funakoshi Gichin",
-          "Ueshiba Morihei",
-          "Miyamoto Musashi"
-        ],
-        "richtig": 0
+        "optionen": ["Kanō Jigorō", "Funakoshi Gichin", "Ueshiba Morihei", "Miyamoto Musashi"],
+        "richtig": 0,
+        "zusatz": "Judo bedeutet „sanfter Weg“ und wurde 1964 in Tokio olympisch."
       },
       {
         "frage": "Was bedeutet „Karate“ wörtlich?",
-        "optionen": [
-          "Sanfter Weg",
-          "Leere Hand",
-          "Weg des Schwertes",
-          "Harte Faust"
-        ],
-        "richtig": 1
+        "optionen": ["Sanfter Weg", "Leere Hand", "Weg des Schwertes", "Harte Faust"],
+        "richtig": 1,
+        "zusatz": "Karate entwickelte sich auf der Insel Okinawa und kam erst im 20. Jahrhundert auf die japanischen Hauptinseln."
       },
       {
         "frage": "Wie heißt der höchste Rang im Sumo?",
-        "optionen": [
-          "Ōzeki",
-          "Sekiwake",
-          "Yokozuna",
-          "Komusubi"
-        ],
-        "richtig": 2
+        "optionen": ["Ōzeki", "Sekiwake", "Yokozuna", "Komusubi"],
+        "richtig": 2,
+        "zusatz": "Ein Yokozuna kann nicht absteigen; wenn er nicht mehr gewinnt, wird sein Rücktritt erwartet."
       }
     ]
   },
@@ -1994,33 +1559,21 @@
     "fragen": [
       {
         "frage": "Welche Zahl steht ganz oben auf der Dartscheibe?",
-        "optionen": [
-          "1",
-          "5",
-          "12",
-          "20"
-        ],
-        "richtig": 3
+        "optionen": ["1", "5", "12", "20"],
+        "richtig": 3,
+        "zusatz": "Links neben der 20 liegt die 5 und rechts die 1, deshalb sind knappe Fehlwürfe dort teuer."
       },
       {
         "frage": "Wie hoch ist das höchste Finish, das man mit drei Darts auf einem Doppel beenden kann?",
-        "optionen": [
-          "170",
-          "180",
-          "167",
-          "160"
-        ],
-        "richtig": 0
+        "optionen": ["170", "180", "167", "160"],
+        "richtig": 0,
+        "zusatz": "Das Finish 170 nennt man im Darts auch „Big Fish“."
       },
       {
         "frage": "Wie viele Punkte zählt das innere Bullseye?",
-        "optionen": [
-          "25",
-          "50",
-          "60",
-          "100"
-        ],
-        "richtig": 1
+        "optionen": ["25", "50", "60", "100"],
+        "richtig": 1,
+        "zusatz": "Der grüne Ring um das innere Bullseye zählt nur 25 Punkte."
       }
     ]
   },
@@ -2038,33 +1591,21 @@
     "fragen": [
       {
         "frage": "Aus welcher Sprache stammt das Wort „Tollpatsch“?",
-        "optionen": [
-          "Polnisch",
-          "Tschechisch",
-          "Ungarisch",
-          "Jiddisch"
-        ],
-        "richtig": 2
+        "optionen": ["Polnisch", "Tschechisch", "Ungarisch", "Jiddisch"],
+        "richtig": 2,
+        "zusatz": "„Tollpatsch“ kommt vom ungarischen „talpas“, einem Spottnamen für Fußsoldaten."
       },
       {
         "frage": "Aus welcher Sprache stammt das Wort „Roboter“?",
-        "optionen": [
-          "Russisch",
-          "Englisch",
-          "Griechisch",
-          "Tschechisch"
-        ],
-        "richtig": 3
+        "optionen": ["Russisch", "Englisch", "Griechisch", "Tschechisch"],
+        "richtig": 3,
+        "zusatz": "Das Wort prägte Karel Čapek 1920 in einem Theaterstück, nach tschechisch „robota“ für Fronarbeit."
       },
       {
         "frage": "Aus welcher Sprache stammt das Wort „Schlamassel“?",
-        "optionen": [
-          "Jiddisch",
-          "Italienisch",
-          "Ungarisch",
-          "Spanisch"
-        ],
-        "richtig": 0
+        "optionen": ["Jiddisch", "Italienisch", "Ungarisch", "Spanisch"],
+        "richtig": 0,
+        "zusatz": "„Schlamassel“ setzt sich aus deutsch „schlimm“ und hebräisch „mazal“ für Glück zusammen."
       }
     ]
   },
@@ -2082,13 +1623,9 @@
     "fragen": [
       {
         "frage": "Wie heißt ein Stilmittel, das Gegensätze verbindet, etwa „bittersüß“?",
-        "optionen": [
-          "Paradoxon",
-          "Oxymoron",
-          "Hyperbel",
-          "Pleonasmus"
-        ],
-        "richtig": 1
+        "optionen": ["Paradoxon", "Oxymoron", "Hyperbel", "Pleonasmus"],
+        "richtig": 1,
+        "zusatz": "Oxymoron ist griechisch und bedeutet etwa „scharfsinnig dumm“, ist also selbst eines."
       },
       {
         "frage": "Was ist eine Litotes?",
@@ -2098,17 +1635,14 @@
           "Betonung durch Verneinung des Gegenteils",
           "Doppelte Aussage desselben Sinns"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Beispiel für eine Litotes ist „nicht schlecht“, wenn man eigentlich „sehr gut“ meint."
       },
       {
         "frage": "Wie heißt die Wiederholung desselben Wortes am Anfang aufeinanderfolgender Sätze?",
-        "optionen": [
-          "Epipher",
-          "Alliteration",
-          "Chiasmus",
-          "Anapher"
-        ],
-        "richtig": 3
+        "optionen": ["Epipher", "Alliteration", "Chiasmus", "Anapher"],
+        "richtig": 3,
+        "zusatz": "Berühmt ist die Wiederholung von „I have a dream“ in der Rede von Martin Luther King."
       }
     ]
   },
@@ -2136,22 +1670,12 @@
       },
       {
         "frage": "Welcher König ließ im 15. Jahrhundert die koreanische Schrift Hangeul entwickeln?",
-        "optionen": [
-          "König Taejo",
-          "König Sejong",
-          "Kaiser Meiji",
-          "Kublai Khan"
-        ],
+        "optionen": ["König Taejo", "König Sejong", "Kaiser Meiji", "Kublai Khan"],
         "richtig": 1
       },
       {
         "frage": "Wie heißt das germanische Runenalphabet nach seinen ersten Zeichen?",
-        "optionen": [
-          "Ogham",
-          "Fraktur",
-          "Futhark",
-          "Alefbet"
-        ],
+        "optionen": ["Ogham", "Fraktur", "Futhark", "Alefbet"],
         "richtig": 2
       }
     ]
@@ -2170,33 +1694,21 @@
     "fragen": [
       {
         "frage": "Was ist in Norddeutschland ein „Feudel“?",
-        "optionen": [
-          "Ein Hausschuh",
-          "Ein Regenschirm",
-          "Ein Schöpflöffel",
-          "Ein Putzlappen"
-        ],
-        "richtig": 3
+        "optionen": ["Ein Hausschuh", "Ein Regenschirm", "Ein Schöpflöffel", "Ein Putzlappen"],
+        "richtig": 3,
+        "zusatz": "„Feudel“ kommt aus dem Niederdeutschen; anderswo sagt man Wischlappen oder Aufnehmer."
       },
       {
         "frage": "Wie heißt die Tomate in Österreich traditionell?",
-        "optionen": [
-          "Paradeiser",
-          "Erdapfel",
-          "Fisole",
-          "Karfiol"
-        ],
-        "richtig": 0
+        "optionen": ["Paradeiser", "Erdapfel", "Fisole", "Karfiol"],
+        "richtig": 0,
+        "zusatz": "„Paradeiser“ kommt von „Paradiesapfel“, einem alten Namen für die Tomate."
       },
       {
         "frage": "Was meint man in der Pfalz und im Saarland mit „Grumbeere“?",
-        "optionen": [
-          "Stachelbeeren",
-          "Kartoffeln",
-          "Brombeeren",
-          "Preiselbeeren"
-        ],
-        "richtig": 1
+        "optionen": ["Stachelbeeren", "Kartoffeln", "Brombeeren", "Preiselbeeren"],
+        "richtig": 1,
+        "zusatz": "„Grumbeere“ heißt wörtlich „Grundbirne“, weil die Knollen in der Erde wachsen."
       }
     ]
   },
@@ -2220,7 +1732,8 @@
           "Um Antwort wird gebeten",
           "Uhrzeit, Anschrift, wann, gerne"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf Französisch schreibt man dafür „R.S.V.P.“, kurz für „Répondez s’il vous plaît“."
       },
       {
         "frage": "Wofür steht „eG“ hinter einem Firmennamen?",
@@ -2230,7 +1743,8 @@
           "Eigentümergemeinschaft",
           "Eingetragene Genossenschaft"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In einer Genossenschaft hat jedes Mitglied meist eine Stimme, egal wie viele Anteile es besitzt."
       },
       {
         "frage": "Was bedeutet „p. A.“ in einer Anschrift?",
@@ -2240,7 +1754,8 @@
           "Postlagernd am Amt",
           "Privatanschrift"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Heute schreibt man dafür häufiger „c/o“, kurz für das englische „care of“."
       }
     ]
   },
@@ -2264,7 +1779,8 @@
           "Ein Richterstab bei Gericht",
           "Ein Brett für Strafarbeiten"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Stab wurde längs gespalten, und Gläubiger und Schuldner bekamen je eine Hälfte mit denselben Kerben."
       },
       {
         "frage": "Woher kommt „jemandem nicht das Wasser reichen können“?",
@@ -2274,7 +1790,8 @@
           "Diener reichten Wasser zum Händewaschen",
           "Bader brachten Badewasser"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Wer nicht einmal gut genug war, dem Herrn Wasser zu reichen, stand ganz unten."
       },
       {
         "frage": "Worauf geht „für jemanden die Hand ins Feuer legen“ zurück?",
@@ -2284,7 +1801,8 @@
           "Auf eine Mutprobe der Römer",
           "Auf die Feuerprobe im Mittelalter"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei der Feuerprobe galt als unschuldig, wessen Hand das Feuer ohne schwere Verletzung überstand."
       }
     ]
   },
@@ -2302,32 +1820,17 @@
     "fragen": [
       {
         "frage": "Wer erfand Esperanto?",
-        "optionen": [
-          "Ludwik Zamenhof",
-          "Otto Jespersen",
-          "Giuseppe Peano",
-          "Louis Couturat"
-        ],
+        "optionen": ["Ludwik Zamenhof", "Otto Jespersen", "Giuseppe Peano", "Louis Couturat"],
         "richtig": 0
       },
       {
         "frage": "Welche Kunstsprache schuf der Linguist Marc Okrand für eine Science-Fiction-Reihe?",
-        "optionen": [
-          "Na’vi",
-          "Klingonisch",
-          "Dothraki",
-          "Huttisch"
-        ],
+        "optionen": ["Na’vi", "Klingonisch", "Dothraki", "Huttisch"],
         "richtig": 1
       },
       {
         "frage": "Welche Kunstsprache erfand 1879 der badische Pfarrer Johann Martin Schleyer?",
-        "optionen": [
-          "Ido",
-          "Interlingua",
-          "Volapük",
-          "Novial"
-        ],
+        "optionen": ["Ido", "Interlingua", "Volapük", "Novial"],
         "richtig": 2
       }
     ]
@@ -2346,13 +1849,9 @@
     "fragen": [
       {
         "frage": "Aus welcher Stadt stammt die Fischsuppe Bouillabaisse?",
-        "optionen": [
-          "Nizza",
-          "Bordeaux",
-          "Brest",
-          "Marseille"
-        ],
-        "richtig": 3
+        "optionen": ["Nizza", "Bordeaux", "Brest", "Marseille"],
+        "richtig": 3,
+        "zusatz": "Die Bouillabaisse war ursprünglich ein einfaches Essen der Fischer aus Fischen, die sich nicht verkaufen ließen."
       },
       {
         "frage": "Was unterscheidet einen Croque Madame von einem Croque Monsieur?",
@@ -2362,7 +1861,8 @@
           "Ziegenkäse statt Gruyère",
           "Konfitüre statt Senf"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Spiegelei soll an einen Damenhut erinnern, daher der Name Croque Madame."
       },
       {
         "frage": "Was ist das Besondere an einer Tarte Tatin?",
@@ -2372,7 +1872,8 @@
           "Sie wird roh und gekühlt serviert",
           "Sie wird zweimal hintereinander gebacken"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Überlieferung nach entstand die Tarte Tatin aus Versehen im Hotel der Schwestern Tatin."
       }
     ]
   },
@@ -2410,12 +1911,7 @@
       },
       {
         "frage": "Was gehört bei „Himmel un Ääd“ zu Kartoffelpüree und Apfelmus?",
-        "optionen": [
-          "Gebratene Blutwurst",
-          "Leberkäse",
-          "Rostbratwurst",
-          "Frikadelle"
-        ],
+        "optionen": ["Gebratene Blutwurst", "Leberkäse", "Rostbratwurst", "Frikadelle"],
         "richtig": 0
       }
     ]
@@ -2440,27 +1936,20 @@
           "Man frittiert ihn kurz in Öl",
           "Man dämpft ihn über Nacht"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Durch das kurze Kochen wird die Kruste glänzend und das Innere schön dicht und zäh."
       },
       {
         "frage": "Aus welcher Stadt stammt der Hefekuchen Panettone?",
-        "optionen": [
-          "Verona",
-          "Turin",
-          "Mailand",
-          "Neapel"
-        ],
-        "richtig": 2
+        "optionen": ["Verona", "Turin", "Mailand", "Neapel"],
+        "richtig": 2,
+        "zusatz": "Der Panettone ist ein typisches Weihnachtsgebäck und enthält meist Rosinen und kandierte Früchte."
       },
       {
         "frage": "Was gibt dem Sauerteig seinen sauren Geschmack?",
-        "optionen": [
-          "Zugesetzter Essig",
-          "Backhefe",
-          "Malzextrakt",
-          "Milchsäurebakterien"
-        ],
-        "richtig": 3
+        "optionen": ["Zugesetzter Essig", "Backhefe", "Malzextrakt", "Milchsäurebakterien"],
+        "richtig": 3,
+        "zusatz": "Neben den Bakterien sorgen wilde Hefen im Sauerteig dafür, dass der Teig ohne zugesetzte Hefe aufgeht."
       }
     ]
   },
@@ -2478,32 +1967,17 @@
     "fragen": [
       {
         "frage": "Wie heißt die knusprig angeröstete Reisschicht am Boden der Paellapfanne?",
-        "optionen": [
-          "Socarrat",
-          "Sofrito",
-          "Tostada",
-          "Churrasco"
-        ],
+        "optionen": ["Socarrat", "Sofrito", "Tostada", "Churrasco"],
         "richtig": 0
       },
       {
         "frage": "Was fressen die Schweine für den besten Jamón ibérico in den letzten Monaten?",
-        "optionen": [
-          "Kastanien",
-          "Eicheln",
-          "Feigen",
-          "Oliven"
-        ],
+        "optionen": ["Kastanien", "Eicheln", "Feigen", "Oliven"],
         "richtig": 1
       },
       {
         "frage": "Aus welchem Lissabonner Stadtteil stammen die berühmten Pastéis de Nata?",
-        "optionen": [
-          "Alfama",
-          "Chiado",
-          "Belém",
-          "Baixa"
-        ],
+        "optionen": ["Alfama", "Chiado", "Belém", "Baixa"],
         "richtig": 2
       }
     ]
@@ -2522,23 +1996,15 @@
     "fragen": [
       {
         "frage": "Aus welchem Teil des Rinds stammt der Tafelspitz?",
-        "optionen": [
-          "Aus der Schulter",
-          "Aus der Brust",
-          "Aus dem Nacken",
-          "Aus der Hüfte"
-        ],
-        "richtig": 3
+        "optionen": ["Aus der Schulter", "Aus der Brust", "Aus dem Nacken", "Aus der Hüfte"],
+        "richtig": 3,
+        "zusatz": "Tafelspitz wird klassisch in Brühe gekocht und gilt als Wiener Nationalgericht."
       },
       {
         "frage": "Wie heißt das dicke Steak aus der Mitte des Rinderfilets, meist für zwei Personen?",
-        "optionen": [
-          "Chateaubriand",
-          "Entrecôte",
-          "T-Bone-Steak",
-          "Rumpsteak"
-        ],
-        "richtig": 0
+        "optionen": ["Chateaubriand", "Entrecôte", "T-Bone-Steak", "Rumpsteak"],
+        "richtig": 0,
+        "zusatz": "Das Steak ist nach dem französischen Schriftsteller und Politiker François-René de Chateaubriand benannt."
       },
       {
         "frage": "Was ist Kasseler?",
@@ -2548,7 +2014,8 @@
           "Eine Wurst aus reinem Kalbfleisch",
           "Ein gefüllter Schweinebauch"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ob der Name von der Stadt Kassel oder von einem Berliner Metzger namens Cassel stammt, ist umstritten."
       }
     ]
   },
@@ -2620,12 +2087,7 @@
       },
       {
         "frage": "In welchem Land soll Caesar Cardini den Caesar Salad erfunden haben?",
-        "optionen": [
-          "Italien",
-          "USA",
-          "Mexiko",
-          "Spanien"
-        ],
+        "optionen": ["Italien", "USA", "Mexiko", "Spanien"],
         "richtig": 2
       },
       {
@@ -2660,7 +2122,8 @@
           "Im Louvre in Paris",
           "In der Accademia in Venedig"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Uffizien waren ursprünglich ein Verwaltungsgebäude der Medici, der Name bedeutet „Büros“."
       },
       {
         "frage": "Wo hängt Picassos „Guernica“ heute?",
@@ -2670,17 +2133,14 @@
           "MoMA in New York",
           "Centre Pompidou in Paris"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Bild hing lange in New York und kam erst 1981, nach dem Ende der Franco-Diktatur, nach Spanien."
       },
       {
         "frage": "In welcher Stadt steht das Guggenheim-Museum mit der Titanfassade von Frank Gehry?",
-        "optionen": [
-          "Barcelona",
-          "Valencia",
-          "Bilbao",
-          "Abu Dhabi"
-        ],
-        "richtig": 2
+        "optionen": ["Barcelona", "Valencia", "Bilbao", "Abu Dhabi"],
+        "richtig": 2,
+        "zusatz": "Das Museum eröffnete 1997 und machte die Industriestadt zum Reiseziel; man spricht vom „Bilbao-Effekt“."
       }
     ]
   },
@@ -2708,12 +2168,7 @@
       },
       {
         "frage": "Welcher Designer prägte jahrzehntelang die Geräte der Firma Braun?",
-        "optionen": [
-          "Dieter Rams",
-          "Luigi Colani",
-          "Hartmut Esslinger",
-          "Richard Sapper"
-        ],
+        "optionen": ["Dieter Rams", "Luigi Colani", "Hartmut Esslinger", "Richard Sapper"],
         "richtig": 0
       },
       {
@@ -2742,23 +2197,15 @@
     "fragen": [
       {
         "frage": "In welcher Stadt steht das Bolschoi-Theater?",
-        "optionen": [
-          "Sankt Petersburg",
-          "Kiew",
-          "Moskau",
-          "Minsk"
-        ],
-        "richtig": 2
+        "optionen": ["Sankt Petersburg", "Kiew", "Moskau", "Minsk"],
+        "richtig": 2,
+        "zusatz": "„Bolschoi“ ist Russisch und bedeutet einfach „groß“."
       },
       {
         "frage": "Wer komponierte das Ballett „Le Sacre du printemps“, dessen Uraufführung 1913 zum Skandal wurde?",
-        "optionen": [
-          "Sergej Prokofjew",
-          "Maurice Ravel",
-          "Claude Debussy",
-          "Igor Strawinsky"
-        ],
-        "richtig": 3
+        "optionen": ["Sergej Prokofjew", "Maurice Ravel", "Claude Debussy", "Igor Strawinsky"],
+        "richtig": 3,
+        "zusatz": "Bei der Pariser Uraufführung soll das Publikum so laut gewesen sein, dass die Tänzer das Orchester kaum hörten."
       },
       {
         "frage": "Welcher Tänzer setzte sich 1961 in Paris in den Westen ab?",
@@ -2768,7 +2215,8 @@
           "Vaslav Nijinsky",
           "George Balanchine"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Rudolf Nurejew leitete später einige Jahre das Ballett der Pariser Oper."
       }
     ]
   },
@@ -2786,33 +2234,21 @@
     "fragen": [
       {
         "frage": "Wie heißt der kleine gelbe Vogel, der mit Snoopy befreundet ist?",
-        "optionen": [
-          "Tweety",
-          "Woodstock",
-          "Piepsi",
-          "Flitzer"
-        ],
-        "richtig": 1
+        "optionen": ["Tweety", "Woodstock", "Piepsi", "Flitzer"],
+        "richtig": 1,
+        "zusatz": "Der Name des Vogels geht auf das berühmte Musikfestival von 1969 zurück."
       },
       {
         "frage": "Wie heißt Struppi, der Hund von „Tim und Struppi“, im französischen Original?",
-        "optionen": [
-          "Rantanplan",
-          "Idéfix",
-          "Milou",
-          "Pif"
-        ],
-        "richtig": 2
+        "optionen": ["Rantanplan", "Idéfix", "Milou", "Pif"],
+        "richtig": 2,
+        "zusatz": "Der Zeichner Hergé soll den Hund nach seiner ersten Freundin benannt haben, deren Spitzname Milou war."
       },
       {
         "frage": "Wer erfand die Figur Lucky Luke?",
-        "optionen": [
-          "René Goscinny",
-          "Albert Uderzo",
-          "André Franquin",
-          "Morris"
-        ],
-        "richtig": 3
+        "optionen": ["René Goscinny", "Albert Uderzo", "André Franquin", "Morris"],
+        "richtig": 3,
+        "zusatz": "Der Belgier Morris zeichnete die Serie, viele Texte schrieb später René Goscinny, der Miterfinder von Asterix."
       }
     ]
   },
@@ -2836,17 +2272,14 @@
           "Vom feinen Benehmen bei Tisch",
           "Die Kunst des höflichen Lebens"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Knigge schrieb kein Benimmbuch im heutigen Sinn, sondern ein Werk über Takt und Rücksicht im Umgang miteinander."
       },
       {
         "frage": "Wo steht beim klassisch gedeckten Tisch der Brotteller?",
-        "optionen": [
-          "Rechts",
-          "Links",
-          "Oben rechts",
-          "Oben in der Mitte"
-        ],
-        "richtig": 1
+        "optionen": ["Rechts", "Links", "Oben rechts", "Oben in der Mitte"],
+        "richtig": 1,
+        "zusatz": "Die Gläser stehen dagegen rechts oberhalb des Tellers."
       },
       {
         "frage": "Wer reicht nach klassischer Etikette zuerst die Hand?",
@@ -2856,7 +2289,8 @@
           "Die ranghöhere Person",
           "Wer den Raum betritt"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei gleichem Rang reicht nach alter Regel die ältere Person der jüngeren zuerst die Hand."
       }
     ]
   },
@@ -2874,12 +2308,7 @@
     "fragen": [
       {
         "frage": "Wie viele Tage hat ein Mondjahr aus zwölf Mondmonaten ungefähr?",
-        "optionen": [
-          "360",
-          "348",
-          "365",
-          "354"
-        ],
+        "optionen": ["360", "348", "365", "354"],
         "richtig": 3
       },
       {
@@ -2924,27 +2353,20 @@
           "Genau 1 Quadratmeter",
           "Genau 1,5 Quadratmeter"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jedes kleinere Format entsteht durch Halbieren, ein A1-Blatt hat also einen halben Quadratmeter."
       },
       {
         "frage": "Wie breit ist ein DIN-A4-Blatt?",
-        "optionen": [
-          "200 mm",
-          "216 mm",
-          "220 mm",
-          "210 mm"
-        ],
-        "richtig": 3
+        "optionen": ["200 mm", "216 mm", "220 mm", "210 mm"],
+        "richtig": 3,
+        "zusatz": "Ein A4-Blatt misst 210 mal 297 Millimeter, die Seiten stehen im Verhältnis 1 zu Wurzel 2."
       },
       {
         "frage": "Welcher Umschlag passt genau für ein einmal gefaltetes A4-Blatt?",
-        "optionen": [
-          "C5",
-          "DL",
-          "C4",
-          "B6"
-        ],
-        "richtig": 0
+        "optionen": ["C5", "DL", "C4", "B6"],
+        "richtig": 0,
+        "zusatz": "C-Umschläge sind etwas größer als das gleichnamige A-Format, damit das Papier bequem hineinpasst."
       }
     ]
   },
@@ -2963,33 +2385,21 @@
     "fragen": [
       {
         "frage": "In welchem Bundesland ist der Buß- und Bettag ein gesetzlicher Feiertag?",
-        "optionen": [
-          "Bayern",
-          "Sachsen",
-          "Thüringen",
-          "Sachsen-Anhalt"
-        ],
-        "richtig": 1
+        "optionen": ["Bayern", "Sachsen", "Thüringen", "Sachsen-Anhalt"],
+        "richtig": 1,
+        "zusatz": "Bundesweit wurde der Buß- und Bettag 1995 als Feiertag gestrichen, um die Pflegeversicherung zu finanzieren."
       },
       {
         "frage": "In welchem dieser Bundesländer ist der Internationale Frauentag am 8. März gesetzlicher Feiertag?",
-        "optionen": [
-          "Hamburg",
-          "Bremen",
-          "Berlin",
-          "Brandenburg"
-        ],
-        "richtig": 2
+        "optionen": ["Hamburg", "Bremen", "Berlin", "Brandenburg"],
+        "richtig": 2,
+        "zusatz": "Berlin führte den Frauentag 2019 als Feiertag ein, Mecklenburg-Vorpommern folgte 2023."
       },
       {
         "frage": "In welchem dieser Bundesländer ist der Reformationstag ein gesetzlicher Feiertag?",
-        "optionen": [
-          "Bayern",
-          "Hessen",
-          "Nordrhein-Westfalen",
-          "Niedersachsen"
-        ],
-        "richtig": 3
+        "optionen": ["Bayern", "Hessen", "Nordrhein-Westfalen", "Niedersachsen"],
+        "richtig": 3,
+        "zusatz": "Neben den östlichen Ländern machten 2018 auch Niedersachsen, Bremen, Hamburg und Schleswig-Holstein den Tag frei."
       }
     ]
   },
@@ -3007,33 +2417,21 @@
     "fragen": [
       {
         "frage": "Wie viele Punkte gibt beim Kniffel eine große Straße?",
-        "optionen": [
-          "40",
-          "30",
-          "35",
-          "50"
-        ],
-        "richtig": 0
+        "optionen": ["40", "30", "35", "50"],
+        "richtig": 0,
+        "zusatz": "Eine große Straße besteht aus fünf aufeinanderfolgenden Zahlen, also 1 bis 5 oder 2 bis 6."
       },
       {
         "frage": "Wie viele Bonuspunkte gibt es ab 63 Punkten im oberen Block?",
-        "optionen": [
-          "25",
-          "35",
-          "50",
-          "30"
-        ],
-        "richtig": 1
+        "optionen": ["25", "35", "50", "30"],
+        "richtig": 1,
+        "zusatz": "Genau 63 Punkte erreicht man, wenn man bei jeder Zahl drei passende Würfel einträgt."
       },
       {
         "frage": "Wie viele Punkte gibt ein Full House?",
-        "optionen": [
-          "20",
-          "30",
-          "25",
-          "35"
-        ],
-        "richtig": 2
+        "optionen": ["20", "30", "25", "35"],
+        "richtig": 2,
+        "zusatz": "Ein Full House besteht aus einem Drilling und einem Paar, der Name stammt aus dem Poker."
       }
     ]
   },
@@ -3051,33 +2449,21 @@
     "fragen": [
       {
         "frage": "Welches Spiel von Klaus Teuber wurde 1995 „Spiel des Jahres“?",
-        "optionen": [
-          "Carcassonne",
-          "Zug um Zug",
-          "Dominion",
-          "Die Siedler von Catan"
-        ],
-        "richtig": 3
+        "optionen": ["Carcassonne", "Zug um Zug", "Dominion", "Die Siedler von Catan"],
+        "richtig": 3,
+        "zusatz": "Das Spiel wurde zu einem der erfolgreichsten deutschen Brettspiele und heißt seit 2015 nur noch „Catan“."
       },
       {
         "frage": "Welches Spiel bekam 1979 als allererstes die Auszeichnung „Spiel des Jahres“?",
-        "optionen": [
-          "Hase und Igel",
-          "Scotland Yard",
-          "Sagaland",
-          "Rummikub"
-        ],
-        "richtig": 0
+        "optionen": ["Hase und Igel", "Scotland Yard", "Sagaland", "Rummikub"],
+        "richtig": 0,
+        "zusatz": "Im englischen Original des Briten David Parlett läuft der Hase nicht gegen einen Igel, sondern gegen eine Schildkröte."
       },
       {
         "frage": "Welches Legespiel mit Städten, Straßen und Klöstern war 2001 „Spiel des Jahres“?",
-        "optionen": [
-          "Azul",
-          "Carcassonne",
-          "Kingdomino",
-          "Dominion"
-        ],
-        "richtig": 1
+        "optionen": ["Azul", "Carcassonne", "Kingdomino", "Dominion"],
+        "richtig": 1,
+        "zusatz": "Benannt ist das Spiel nach der südfranzösischen Stadt mit ihrer berühmten mittelalterlichen Festung."
       }
     ]
   }

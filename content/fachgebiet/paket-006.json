@@ -14,7 +14,8 @@
       {
         "frage": "Welcher Berg ist der höchste Gipfel des Kaukasus?",
         "optionen": ["Elbrus", "Kasbek", "Schchara", "Ararat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Elbrus ist ein ruhender Vulkan mit zwei Gipfeln und gilt je nach Grenzziehung als höchster Berg Europas."
       },
       {
         "frage": "Zu welcher Sprachfamilie gehört das Georgische?",
@@ -24,12 +25,14 @@
           "Turksprachen",
           "Semitische Sprachen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Georgisch wird mit einem eigenen Alphabet mit auffallend runden Buchstaben geschrieben."
       },
       {
         "frage": "In welchem Land liegt die Schwarzmeer-Hafenstadt Batumi?",
         "optionen": ["Armenien", "Aserbaidschan", "Georgien", "Russland"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Batumi liegt nur wenige Kilometer von der türkischen Grenze entfernt."
       }
     ]
   },
@@ -48,17 +51,20 @@
       {
         "frage": "Welcher Fluss bildet über weite Strecken die Grenze zwischen Laos und Thailand?",
         "optionen": ["Irrawaddy", "Chao Phraya", "Salween", "Mekong"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Mekong entspringt im Hochland von Tibet und mündet in Vietnam in einem großen Delta."
       },
       {
         "frage": "Welche Stadt ist seit 2005 Regierungssitz und Hauptstadt von Myanmar?",
         "optionen": ["Naypyidaw", "Rangun", "Mandalay", "Bagan"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Stadt wurde fast aus dem Nichts neu gebaut und hat breite, oft auffallend leere Straßen."
       },
       {
         "frage": "Mit welchem Land teilt sich Osttimor die Insel Timor?",
         "optionen": ["Malaysia", "Indonesien", "Papua-Neuguinea", "Philippinen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Osttimor war lange eine portugiesische Kolonie, dann von Indonesien besetzt und wurde 2002 unabhängig."
       }
     ]
   },
@@ -77,17 +83,20 @@
       {
         "frage": "Welches Land Mittelamerikas hat keine Küste am Karibischen Meer?",
         "optionen": ["Honduras", "Guatemala", "El Salvador", "Nicaragua"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "El Salvador ist zugleich das kleinste Land auf dem amerikanischen Festland."
       },
       {
         "frage": "Welches Land Mittelamerikas hat seine Armee 1948 abgeschafft?",
         "optionen": ["Nicaragua", "Belize", "Honduras", "Costa Rica"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Geld, das sonst die Armee gekostet hätte, floss vor allem in Bildung und Gesundheit."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Honduras?",
         "optionen": ["Tegucigalpa", "San Pedro Sula", "Managua", "San Salvador"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Flughafen der Stadt gilt wegen seiner kurzen Landebahn zwischen Bergen als schwieriger Anflug."
       }
     ]
   },
@@ -135,17 +144,20 @@
       {
         "frage": "Wie heißt die große Sandwüste im Süden der Arabischen Halbinsel?",
         "optionen": ["Rub al-Chali", "Nefud", "Negev", "Dascht-e Kawir"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name bedeutet „das leere Viertel“, sie ist eine der größten Sandwüsten der Erde."
       },
       {
         "frage": "Wie heißt die Hauptstadt des Oman?",
         "optionen": ["Doha", "Maskat", "Manama", "Sanaa"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Maskat liegt am Golf von Oman und war früher ein wichtiger Hafen für den Handel mit Indien."
       },
       {
         "frage": "Welcher Staat besteht aus einer Inselgruppe im Persischen Golf?",
         "optionen": ["Katar", "Kuwait", "Bahrain", "Oman"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Eine rund 25 Kilometer lange Dammstraße verbindet Bahrain mit Saudi-Arabien."
       }
     ]
   },
@@ -164,17 +176,20 @@
       {
         "frage": "Welcher ist der längste Gletscher der Alpen?",
         "optionen": ["Pasterze", "Mer de Glace", "Gornergletscher", "Großer Aletschgletscher"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Gletscher gehört zum UNESCO-Welterbe und schrumpft durch die Erderwärmung deutlich."
       },
       {
         "frage": "Welcher Alpenpass mit berühmtem Hospiz verbindet das Wallis mit dem Aostatal?",
         "optionen": ["Großer Sankt Bernhard", "Simplon", "Furka", "Kleiner Sankt Bernhard"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Mönche des Hospizes züchteten dort die berühmten Bernhardiner als Rettungshunde."
       },
       {
         "frage": "In welchem Land liegt der Triglav, der höchste Berg der Julischen Alpen?",
         "optionen": ["Kroatien", "Slowenien", "Italien", "Österreich"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Triglav ist ein Nationalsymbol und sogar auf dem Wappen und der Flagge des Landes abgebildet."
       }
     ]
   },
@@ -193,17 +208,20 @@
       {
         "frage": "Welche Stadt löste 1991 Lagos als Hauptstadt Nigerias ab?",
         "optionen": ["Ibadan", "Kano", "Abuja", "Port Harcourt"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Abuja wurde als Planstadt in der Mitte des Landes neu angelegt."
       },
       {
         "frage": "Welche Stadt war bis 1997 die Hauptstadt Kasachstans?",
         "optionen": ["Schymkent", "Karaganda", "Taschkent", "Almaty"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Almaty ist bis heute die größte Stadt Kasachstans und liegt am Fuß des Tian-Shan-Gebirges."
       },
       {
         "frage": "Welche Stadt ist offiziell die Hauptstadt der Elfenbeinküste?",
         "optionen": ["Yamoussoukro", "Abidjan", "Bouaké", "Korhogo"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Viele Ministerien und Botschaften sitzen bis heute in der Wirtschaftsmetropole Abidjan."
       }
     ]
   },
@@ -222,17 +240,20 @@
       {
         "frage": "Wo liegt der nördlichste Punkt Deutschlands?",
         "optionen": ["Auf Fehmarn", "Auf Sylt", "Auf Rügen", "In Flensburg"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Punkt liegt am Ellenbogen bei List, einer Landzunge ganz im Norden der Insel."
       },
       {
         "frage": "Wo liegt der tiefste Landpunkt Deutschlands, gut 3,5 Meter unter dem Meeresspiegel?",
         "optionen": ["Im Rheiderland", "Im Oderbruch", "In der Wilstermarsch", "Am Dümmer"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Gebiet liegt in Schleswig-Holstein; der Boden sank durch jahrhundertelange Entwässerung ab."
       },
       {
         "frage": "In welchem Bundesland liegt der östlichste Punkt Deutschlands?",
         "optionen": ["Brandenburg", "Mecklenburg-Vorpommern", "Bayern", "Sachsen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Punkt liegt an einer Flussschleife der Neiße an der Grenze zu Polen."
       }
     ]
   },
@@ -280,17 +301,20 @@
       {
         "frage": "Welcher Papst rief 1095 in Clermont zum Ersten Kreuzzug auf?",
         "optionen": ["Gregor VII.", "Innozenz III.", "Leo IX.", "Urban II."],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Ruf „Deus lo vult“, also „Gott will es“, wurde zum Schlachtruf der Kreuzfahrer."
       },
       {
         "frage": "Welcher Sultan eroberte 1187 Jerusalem von den Kreuzfahrern zurück?",
         "optionen": ["Saladin", "Baibars", "Nur ad-Din", "Suleiman"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Saladin galt sogar bei seinen christlichen Gegnern als ritterlicher und großmütiger Herrscher."
       },
       {
         "frage": "Welche Stadt eroberten und plünderten die Kreuzfahrer 1204 im Vierten Kreuzzug?",
         "optionen": ["Akkon", "Konstantinopel", "Antiochia", "Damaskus"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Weil die Kreuzfahrer bei Venedig hoch verschuldet waren, ließen sie sich gegen eine christliche Stadt umlenken."
       }
     ]
   },
@@ -401,17 +425,20 @@
       {
         "frage": "Wie viele Konsuln standen der Römischen Republik in jedem Jahr vor?",
         "optionen": ["Einer", "Drei", "Vier", "Zwei"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Jeder Konsul konnte die Entscheidungen des anderen blockieren, und beide blieben nur ein Jahr im Amt."
       },
       {
         "frage": "Welche Brüder wollten im 2. Jahrhundert v. Chr. eine Landreform und wurden beide ermordet?",
         "optionen": ["Die Gracchen", "Die Scipionen", "Die Catonen", "Die Claudier"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tiberius und Gaius Gracchus wollten Staatsland an arme Bürger verteilen."
       },
       {
         "frage": "Wie heißt das Bündnis von Caesar, Pompeius und Crassus?",
         "optionen": ["Zweites Triumvirat", "Erstes Triumvirat", "Tetrarchie", "Prinzipat"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Bündnis war eine private Absprache der drei Männer und kein offizielles Staatsamt."
       }
     ]
   },
@@ -435,17 +462,20 @@
           "Vertrag von Verdun",
           "Vertrag von Aachen"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Viele sehen in dieser Teilung einen frühen Schritt zur Entstehung von Frankreich und Deutschland."
       },
       {
         "frage": "Welcher Hausmeier schlug 732 zwischen Tours und Poitiers ein arabisches Heer?",
         "optionen": ["Pippin der Jüngere", "Karlmann", "Pippin der Mittlere", "Karl Martell"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Sein Beiname „Martell“ bedeutet „der Hammer“; er war der Großvater Karls des Großen."
       },
       {
         "frage": "Wie hieß der Gelehrte aus York, der am Hof Karls des Großen die Bildung reformierte?",
         "optionen": ["Alkuin", "Einhard", "Beda", "Hrabanus Maurus"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In dieser Zeit entstand die gut lesbare karolingische Minuskel, auf die unsere Kleinbuchstaben zurückgehen."
       }
     ]
   },
@@ -464,17 +494,20 @@
       {
         "frage": "Welcher Diplomat vertrat Frankreich auf dem Wiener Kongress?",
         "optionen": ["Fouché", "Talleyrand", "Richelieu", "Chateaubriand"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Talleyrand diente vor und nach Napoleon vielen Regierungen und galt als Meister des Seitenwechsels."
       },
       {
         "frage": "Welches Bündnis schlossen Russland, Österreich und Preußen 1815?",
         "optionen": ["Quadrupelallianz", "Dreikaiserbund", "Heilige Allianz", "Entente cordiale"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die drei Monarchen wollten nach christlichen Grundsätzen regieren und gemeinsam Revolutionen verhindern."
       },
       {
         "frage": "Welcher Staat erhielt 1815 das Rheinland und Westfalen?",
         "optionen": ["Bayern", "Hannover", "Österreich", "Preußen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In den neuen Gebieten im Westen entstand später das Ruhrgebiet als großes Industriezentrum."
       }
     ]
   },
@@ -498,17 +531,20 @@
           "Anna Iwanowna",
           "Alexandra Fjodorowna"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die spätere Zarin hieß eigentlich Sophie Friederike Auguste und wurde in Stettin geboren."
       },
       {
         "frage": "In welcher Stadt wurde die Zarenfamilie 1918 ermordet?",
         "optionen": ["Tobolsk", "Jekaterinburg", "Perm", "Omsk"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Familie wurde im Ipatjew-Haus erschossen; an seiner Stelle steht heute eine Kirche."
       },
       {
         "frage": "Welcher Zar schaffte 1861 die Leibeigenschaft ab?",
         "optionen": ["Nikolaus I.", "Alexander III.", "Alexander II.", "Alexander I."],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Alexander II. wurde 1881 in Sankt Petersburg bei einem Bombenanschlag getötet."
       }
     ]
   },
@@ -527,12 +563,14 @@
       {
         "frage": "Welche baskische Stadt bombardierte 1937 die deutsche Legion Condor?",
         "optionen": ["Bilbao", "San Sebastián", "Pamplona", "Guernica"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weltbekannt wurde der Angriff durch Pablo Picassos großes Gemälde mit dem Namen der Stadt."
       },
       {
         "frage": "Welcher britische Autor verarbeitete seine Zeit als Kämpfer in „Mein Katalonien“?",
         "optionen": ["George Orwell", "Aldous Huxley", "Evelyn Waugh", "Graham Greene"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Orwell kämpfte in einer Miliz und wurde an der Front durch einen Schuss in den Hals verletzt."
       },
       {
         "frage": "Welcher Roman von Ernest Hemingway spielt im Spanischen Bürgerkrieg?",
@@ -542,7 +580,8 @@
           "In einem andern Land",
           "Haben und Nichthaben"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Titel stammt aus einem Text des englischen Dichters John Donne."
       }
     ]
   },
@@ -561,17 +600,20 @@
       {
         "frage": "Mit welchem Schiff ließ sich Fridtjof Nansen ab 1893 durchs Nordpolarmeer treiben?",
         "optionen": ["Gjøa", "Belgica", "Fram", "Polaris"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Fram“ heißt auf Norwegisch „vorwärts“; das Schiff steht heute in einem eigenen Museum in Oslo."
       },
       {
         "frage": "Welches Schiff Ernest Shackletons wurde 1915 im antarktischen Packeis zerdrückt?",
         "optionen": ["Discovery", "Nimrod", "Terra Nova", "Endurance"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Wrack wurde 2022 in rund 3.000 Metern Tiefe im Weddellmeer entdeckt."
       },
       {
         "frage": "Wessen Expedition auf der Suche nach der Nordwestpassage verschwand ab 1845 spurlos?",
         "optionen": ["John Franklin", "Robert Falcon Scott", "Ernest Shackleton", "Henry Hudson"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Wracks seiner beiden Schiffe „Erebus“ und „Terror“ wurden erst 2014 und 2016 gefunden."
       }
     ]
   },
@@ -590,17 +632,20 @@
       {
         "frage": "Welches Schiff sank 1945 nach einem U-Boot-Angriff mit den meisten Toten der Seefahrtsgeschichte?",
         "optionen": ["Cap Arcona", "Wilhelm Gustloff", "Goya", "Steuben"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "An Bord waren vor allem Flüchtlinge aus Ostpreußen; Schätzungen gehen von über 9.000 Toten aus."
       },
       {
         "frage": "Welche Fähre sank 1994 in der Ostsee mit über 850 Toten?",
         "optionen": ["Herald of Free Enterprise", "Scandinavian Star", "Estonia", "Jan Heweliusz"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Fähre war auf dem Weg von Tallinn nach Stockholm, als bei Sturm die Bugklappe abriss."
       },
       {
         "frage": "Welches deutsche Segelschulschiff sank 1957 in einem Hurrikan im Atlantik?",
         "optionen": ["Passat", "Gorch Fock", "Niobe", "Pamir"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Von den 86 Menschen an Bord überlebten nur sechs."
       }
     ]
   },
@@ -619,17 +664,20 @@
       {
         "frage": "Welche ist die größte Eulenart Europas?",
         "optionen": ["Uhu", "Bartkauz", "Habichtskauz", "Schneeeule"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die auffälligen Federohren des Uhus haben mit dem Hören nichts zu tun."
       },
       {
         "frage": "Welcher Greifvogel hat einen tief gegabelten, rostroten Schwanz?",
         "optionen": ["Mäusebussard", "Rotmilan", "Wespenbussard", "Turmfalke"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein großer Teil aller Rotmilane der Welt brütet in Deutschland."
       },
       {
         "frage": "Welcher Geier ernährt sich überwiegend von Knochen?",
         "optionen": ["Gänsegeier", "Mönchsgeier", "Bartgeier", "Schmutzgeier"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Große Knochen lässt der Bartgeier aus der Höhe auf Felsen fallen, damit sie zerbrechen."
       }
     ]
   },
@@ -648,17 +696,20 @@
       {
         "frage": "Welches Säugetier legt neben dem Schnabeltier ebenfalls Eier?",
         "optionen": ["Wombat", "Beutelmarder", "Numbat", "Ameisenigel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Weibchen trägt sein Ei in einer Bauchtasche, bis das Junge schlüpft."
       },
       {
         "frage": "Welches Beuteltier lebt nur noch auf Tasmanien und ist durch einen ansteckenden Gesichtstumor bedroht?",
         "optionen": ["Beutelteufel", "Wombat", "Quokka", "Numbat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Tasmanische Teufel ist das größte heute lebende fleischfressende Beuteltier."
       },
       {
         "frage": "Welcher australische Vogel ahmt Geräusche wie Kameraverschlüsse und Kettensägen täuschend echt nach?",
         "optionen": ["Kookaburra", "Leierschwanz", "Laubenvogel", "Kakadu"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Männchen spreizt bei der Balz seine leierförmigen Schwanzfedern zu einem prächtigen Fächer."
       }
     ]
   },
@@ -677,17 +728,20 @@
       {
         "frage": "Welche Ameisen schneiden Blätter, um darauf Pilze zu züchten?",
         "optionen": ["Weberameisen", "Treiberameisen", "Blattschneiderameisen", "Rossameisen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Ameisen fressen die Blätter nicht selbst, sondern den Pilz, der darauf wächst."
       },
       {
         "frage": "Mit welchen Insekten sind Termiten am engsten verwandt?",
         "optionen": ["Ameisen", "Wespen", "Käfer", "Schaben"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Heute ordnen Forscher die Termiten sogar direkt in die Gruppe der Schaben ein."
       },
       {
         "frage": "Wie heißt es, wenn bei Bienen aus unbefruchteten Eiern Drohnen schlüpfen?",
         "optionen": ["Jungfernzeugung", "Metamorphose", "Knospung", "Zwittrigkeit"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Drohnen haben deshalb keinen Vater, aber einen Großvater."
       }
     ]
   },
@@ -706,17 +760,20 @@
       {
         "frage": "In welchem heutigen Land wurde der Mais zuerst angebaut?",
         "optionen": ["Peru", "Mexiko", "China", "Ägypten"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Mais stammt von einem Wildgras namens Teosinte ab, das nur winzige Kolben hat."
       },
       {
         "frage": "Aus welcher Pflanze wird Tapioka gewonnen?",
         "optionen": ["Yams", "Taro", "Maniok", "Süßkartoffel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Roher Maniok ist giftig und muss vor dem Essen gründlich verarbeitet werden."
       },
       {
         "frage": "Aus den Blättern welcher Pflanze wird die Faser Sisal gewonnen?",
         "optionen": ["Hanf", "Jute", "Kokospalme", "Agave"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Sisal ist sehr reißfest und wird für Seile, Teppiche und Dartscheiben verwendet."
       }
     ]
   },
@@ -735,17 +792,20 @@
       {
         "frage": "Aus welcher Pflanze stammt der Herzwirkstoff Digitalis?",
         "optionen": ["Fingerhut", "Maiglöckchen", "Eisenhut", "Tollkirsche"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Schon kleine Mengen der Pflanze sind giftig, als genau dosiertes Medikament stärkt der Wirkstoff aber das Herz."
       },
       {
         "frage": "Welche Pflanze gilt als giftigste Pflanze Europas?",
         "optionen": ["Tollkirsche", "Blauer Eisenhut", "Gefleckter Schierling", "Goldregen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Gift kann sogar über die Haut aufgenommen werden, deshalb sollte man die Pflanze nicht anfassen."
       },
       {
         "frage": "Welche giftige Pflanze blüht im Herbst auf feuchten Wiesen und ähnelt einem Krokus?",
         "optionen": ["Märzenbecher", "Schneeglöckchen", "Herbstzeitlose", "Bärlauch"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ihre Blätter erscheinen erst im Frühjahr und werden leicht mit Bärlauch verwechselt."
       }
     ]
   },
@@ -764,17 +824,20 @@
       {
         "frage": "Wie heißt die Lebensgemeinschaft aus einem Pilz und einer Alge?",
         "optionen": ["Mykorrhiza", "Moos", "Plankton", "Flechte"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Flechten wachsen sehr langsam und besiedeln sogar nackten Fels."
       },
       {
         "frage": "Welche Pflanze wächst als Halbschmarotzer in den Kronen von Bäumen?",
         "optionen": ["Mistel", "Efeu", "Waldrebe", "Hopfen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Mistel betreibt selbst Fotosynthese und zapft dem Baum nur Wasser und Nährsalze ab."
       },
       {
         "frage": "Welcher Fisch heftet sich mit einer Saugscheibe auf dem Kopf an Haie und Wale?",
         "optionen": ["Pilotfisch", "Schiffshalter", "Putzerlippfisch", "Igelfisch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Schiffshalter frisst Reste der Beute und Parasiten seines Wirts."
       }
     ]
   },
@@ -793,17 +856,20 @@
       {
         "frage": "Nach welchem schwedischen Dorf sind gleich vier chemische Elemente benannt?",
         "optionen": ["Uppsala", "Falun", "Ytterby", "Kiruna"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In einem Bergwerk dort fand man die Erze für Yttrium, Ytterbium, Terbium und Erbium."
       },
       {
         "frage": "Welches chemische Element ist nach Deutschland benannt?",
         "optionen": ["Gallium", "Rhenium", "Polonium", "Germanium"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Chemiker Clemens Winkler entdeckte das Element 1886 in Freiberg in Sachsen."
       },
       {
         "frage": "Welches Element ist nach dem griechischen Wort für „Sonne“ benannt?",
         "optionen": ["Helium", "Selen", "Tellur", "Iridium"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Helium wurde zuerst im Licht der Sonne nachgewiesen, Jahre bevor man es auf der Erde fand."
       }
     ]
   },
@@ -822,7 +888,8 @@
       {
         "frage": "Wer bewies 1994 den Großen Fermatschen Satz?",
         "optionen": ["Grigori Perelman", "Andrew Wiles", "Terence Tao", "John Nash"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Pierre de Fermat notierte, der Rand sei zu schmal für seinen Beweis; der Satz blieb über 350 Jahre offen."
       },
       {
         "frage": "Welche Vermutung bewies Grigori Perelman Anfang der 2000er-Jahre?",
@@ -832,12 +899,14 @@
           "Poincaré-Vermutung",
           "Collatz-Vermutung"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Perelman lehnte die Fields-Medaille und ein Preisgeld von einer Million Dollar ab."
       },
       {
         "frage": "Wie viele Farben reichen laut einem berühmten Satz für jede Landkarte, damit Nachbarländer verschieden gefärbt sind?",
         "optionen": ["Drei", "Fünf", "Sechs", "Vier"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Satz wurde 1976 als einer der ersten großen Beweise mit Computerhilfe geführt."
       }
     ]
   },
@@ -856,17 +925,20 @@
       {
         "frage": "Wer schrieb im 19. Jahrhundert ein Programm für Charles Babbages Analytical Engine?",
         "optionen": ["Ada Lovelace", "Grace Hopper", "Mary Somerville", "Emmy Noether"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ada Lovelace war die Tochter des Dichters Lord Byron."
       },
       {
         "frage": "Nach wem ist die Rechnerarchitektur mit gemeinsamem Speicher für Daten und Programm benannt?",
         "optionen": ["Alan Turing", "John von Neumann", "Claude Shannon", "Konrad Zuse"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "John von Neumann stammte aus Budapest und begründete auch die Spieltheorie mit."
       },
       {
         "frage": "Wie hieß der erste vollelektronische Universalrechner der USA, 1946 vorgestellt?",
         "optionen": ["UNIVAC", "Mark I", "ENIAC", "Colossus"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der ENIAC wog rund 27 Tonnen und arbeitete mit fast 18.000 Elektronenröhren."
       }
     ]
   },
@@ -885,7 +957,8 @@
       {
         "frage": "Bei wie viel Grad Celsius liegt der absolute Nullpunkt?",
         "optionen": ["−271,15 °C", "−255,37 °C", "−283,15 °C", "−273,15 °C"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kälter als am absoluten Nullpunkt kann es nicht werden, er entspricht 0 Kelvin."
       },
       {
         "frage": "Welcher Grundsatz besagt, dass Wärme nie von selbst vom kälteren zum wärmeren Körper fließt?",
@@ -895,12 +968,14 @@
           "Nullter Hauptsatz der Thermodynamik",
           "Dritter Hauptsatz der Thermodynamik"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Deshalb wird ein heißer Kaffee im Zimmer kalt, aber nie von selbst wieder heiß."
       },
       {
         "frage": "Bei welcher Temperatur zeigen die Celsius- und die Fahrenheit-Skala denselben Wert?",
         "optionen": ["−32 Grad", "−40 Grad", "0 Grad", "−10 Grad"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wasser gefriert bei 0 °C oder 32 °F und siedet bei 100 °C oder 212 °F."
       }
     ]
   },
@@ -919,17 +994,20 @@
       {
         "frage": "Welche Zellen bilden Antikörper?",
         "optionen": ["T-Helferzellen", "Fresszellen", "B-Lymphozyten", "Blutplättchen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das „B“ steht für die Bursa Fabricii, ein Organ bei Vögeln, in dem man diese Zellen entdeckte."
       },
       {
         "frage": "In welchem Organ reifen die T-Zellen heran?",
         "optionen": ["Milz", "Knochenmark", "Leber", "Thymus"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Thymus liegt hinter dem Brustbein und bildet sich nach der Pubertät stark zurück."
       },
       {
         "frage": "Wer bekam 1901 den ersten Nobelpreis für Medizin für die Serumtherapie gegen Diphtherie?",
         "optionen": ["Emil von Behring", "Robert Koch", "Paul Ehrlich", "Rudolf Virchow"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Emil von Behring wurde für sein Heilserum gegen Diphtherie als „Retter der Kinder“ gefeiert."
       }
     ]
   },
@@ -948,12 +1026,14 @@
       {
         "frage": "Wie hieß der erste vollsynthetische Kunststoff, 1907 von Leo Baekeland entwickelt?",
         "optionen": ["Zelluloid", "Bakelit", "Nylon", "Galalith"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Aus Bakelit wurden früher Telefone, Radiogehäuse und Lichtschalter gefertigt."
       },
       {
         "frage": "Unter welchem Markennamen ist Polytetrafluorethylen (PTFE) bekannt?",
         "optionen": ["Plexiglas", "Styropor", "Teflon", "Kevlar"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Stoff wurde 1938 zufällig vom Chemiker Roy Plunkett entdeckt."
       },
       {
         "frage": "Wofür steht die Abkürzung PET bei Getränkeflaschen?",
@@ -963,7 +1043,8 @@
           "Polypropylenethylat",
           "Polyethylenterephthalat"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "PET-Flaschen lassen sich gut recyceln, etwa zu neuen Flaschen oder zu Fleecestoff."
       }
     ]
   },
@@ -987,7 +1068,8 @@
           "Martin Waldseemüller",
           "Sebastian Münster"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf seiner Karte wirken Länder nahe den Polen viel zu groß, etwa Grönland."
       },
       {
         "frage": "Auf wessen Weltkarte von 1507 erscheint erstmals der Name „America“?",
@@ -997,12 +1079,14 @@
           "Martin Behaim",
           "Abraham Ortelius"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Er benannte den neuen Kontinent nach dem Seefahrer Amerigo Vespucci."
       },
       {
         "frage": "Wie heißt der älteste erhaltene Erdglobus, 1492 in Nürnberg gefertigt?",
         "optionen": ["Weltenei", "Erdkugel", "Erdapfel", "Weltapfel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Martin Behaim ließ den Globus fertigen; Amerika fehlt darauf noch."
       }
     ]
   },
@@ -1021,17 +1105,20 @@
       {
         "frage": "Wie hieß die erste Raumstation der Welt, 1971 gestartet?",
         "optionen": ["Skylab", "Mir", "Almas", "Saljut 1"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die erste Besatzung starb bei der Rückkehr zur Erde, weil ihre Kapsel Luft verlor."
       },
       {
         "frage": "Wie heißt die chinesische Raumstation?",
         "optionen": ["Tiangong", "Shenzhou", "Chang'e", "Tianwen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name bedeutet auf Deutsch „Himmelspalast“."
       },
       {
         "frage": "Wie hieß die einzige rein amerikanische Raumstation der 1970er-Jahre?",
         "optionen": ["Freedom", "Skylab", "Spacelab", "Columbia"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Skylab stürzte 1979 ab, und Trümmer fielen über Westaustralien."
       }
     ]
   },
@@ -1055,12 +1142,14 @@
           "Olympiasieg",
           "Platz eins der Weltrangliste"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Steffi Graf gewann 1988 als erste Spielerin einen Golden Slam im Einzel."
       },
       {
         "frage": "Welcher Deutsche gewann 1991 Wimbledon im Herreneinzel?",
         "optionen": ["Boris Becker", "Carl-Uwe Steeb", "Nicolas Kiefer", "Michael Stich"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Finale besiegte Stich seinen Landsmann Boris Becker."
       },
       {
         "frage": "Nach wem ist das Stadion der French Open benannt?",
@@ -1070,7 +1159,8 @@
           "Einem General",
           "Einem Bürgermeister"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Roland Garros überquerte 1913 als Erster das Mittelmeer im Flugzeug."
       }
     ]
   },
@@ -1090,7 +1180,8 @@
       {
         "frage": "Welches Land hat bei Winterspielen insgesamt die meisten Goldmedaillen gewonnen?",
         "optionen": ["Deutschland", "Norwegen", "USA", "Sowjetunion"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Besonders viele Goldmedaillen holte Norwegen im Skilanglauf und im Biathlon."
       },
       {
         "frage": "Welche deutsche Eisschnellläuferin gewann fünf olympische Goldmedaillen?",
@@ -1100,12 +1191,14 @@
           "Claudia Pechstein",
           "Karin Enke"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Claudia Pechstein nahm an acht Olympischen Winterspielen teil."
       },
       {
         "frage": "In welchem Ort fanden 1936 die Olympischen Winterspiele statt?",
         "optionen": ["Oberstdorf", "Berchtesgaden", "Innsbruck", "Garmisch-Partenkirchen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Garmisch und Partenkirchen wurden erst 1935 für die Spiele zu einem Ort vereinigt."
       }
     ]
   },
@@ -1153,17 +1246,20 @@
       {
         "frage": "Welches Land gewann 1960 die erste Fußball-Europameisterschaft?",
         "optionen": ["Jugoslawien", "Spanien", "Frankreich", "Sowjetunion"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Finale fand in Paris statt, im Siegerteam stand der legendäre Torwart Lew Jaschin."
       },
       {
         "frage": "Gegen welches Land verlor Deutschland das EM-Finale 1976 im Elfmeterschießen?",
         "optionen": ["Tschechoslowakei", "Jugoslawien", "Niederlande", "Sowjetunion"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Antonín Panenka entschied das Elfmeterschießen mit einem frech gelupften Schuss in die Mitte."
       },
       {
         "frage": "Wer schoss 1996 im EM-Finale das erste Golden Goal eines großen Turniers?",
         "optionen": ["Jürgen Klinsmann", "Oliver Bierhoff", "Andreas Möller", "Thomas Häßler"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bierhoff traf in Wembley zweimal, obwohl er erst als Einwechselspieler gekommen war."
       }
     ]
   },
@@ -1182,17 +1278,20 @@
       {
         "frage": "Wie viele Spieler hat eine Cricket-Mannschaft auf dem Feld?",
         "optionen": ["Neun", "Dreizehn", "Elf", "Fünfzehn"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Cricket-Spiel im Testformat kann bis zu fünf Tage dauern."
       },
       {
         "frage": "Wie heißt die traditionsreiche Cricket-Serie zwischen England und Australien?",
         "optionen": ["The Wisden Trophy", "The Calcutta Cup", "The Bledisloe Cup", "The Ashes"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Symbol der Serie ist eine winzige Urne, in der der Überlieferung nach Asche liegen soll."
       },
       {
         "frage": "Wie viele Spieler hat eine Mannschaft im Rugby Union auf dem Feld?",
         "optionen": ["Fünfzehn", "Elf", "Dreizehn", "Zwölf"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Beim Rugby darf der Ball mit der Hand nur nach hinten oder seitlich gepasst werden."
       }
     ]
   },
@@ -1211,17 +1310,20 @@
       {
         "frage": "Wer bestieg 1978 mit Peter Habeler als Erster den Everest ohne Flaschensauerstoff?",
         "optionen": ["Hermann Buhl", "Reinhold Messner", "Kurt Diemberger", "Edmund Hillary"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Reinhold Messner stammt aus Südtirol und gilt als erster Mensch auf allen 14 Achttausendern."
       },
       {
         "frage": "Welcher Achttausender war das Ziel vieler deutscher Expeditionen und heißt „Schicksalsberg der Deutschen“?",
         "optionen": ["K2", "Annapurna", "Nanga Parbat", "Kangchendzönga"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Nanga Parbat steht am westlichen Ende des Himalaya in Pakistan."
       },
       {
         "frage": "Wie nennt man die Besteigung der höchsten Gipfel aller sieben Kontinente?",
         "optionen": ["Grand Slam", "Triple Crown", "Big Seven", "Seven Summits"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dazu gehört neben dem Mount Everest auch der Kilimandscharo in Afrika."
       }
     ]
   },
@@ -1245,17 +1347,20 @@
           "Michelangelo Antonioni",
           "Roberto Rossellini"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Berühmt ist die Szene, in der Anita Ekberg nachts im Trevi-Brunnen badet."
       },
       {
         "frage": "Welcher Film von Vittorio De Sica gilt als Hauptwerk des Neorealismus?",
         "optionen": ["Rom, offene Stadt", "Fahrraddiebe", "Bitterer Reis", "La Strada"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "De Sica besetzte die Hauptrollen mit Laien statt mit bekannten Schauspielern."
       },
       {
         "frage": "Welcher italienische Regisseur drehte „Der letzte Kaiser“?",
         "optionen": ["Sergio Leone", "Giuseppe Tornatore", "Bernardo Bertolucci", "Ettore Scola"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Film gewann neun Oscars und durfte als erster westlicher Film in der Verbotenen Stadt drehen."
       }
     ]
   },
@@ -1274,17 +1379,20 @@
       {
         "frage": "Wer drehte „Die sieben Samurai“?",
         "optionen": ["Yasujirō Ozu", "Kenji Mizoguchi", "Takeshi Kitano", "Akira Kurosawa"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Western „Die glorreichen Sieben“ ist eine Neuverfilmung dieses Films."
       },
       {
         "frage": "Welcher südkoreanische Film gewann 2020 als erster nicht englischsprachiger Film den Oscar als bester Film?",
         "optionen": ["Parasite", "Oldboy", "Burning", "Die Taschendiebin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Regie führte Bong Joon-ho, der Film hatte zuvor auch die Goldene Palme in Cannes gewonnen."
       },
       {
         "frage": "Welcher Regisseur aus Hongkong drehte „In the Mood for Love“?",
         "optionen": ["John Woo", "Wong Kar-wai", "Zhang Yimou", "Ang Lee"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Film spielt im Hongkong der 1960er-Jahre und ist berühmt für seine Farben und seine Musik."
       }
     ]
   },
@@ -1303,17 +1411,20 @@
       {
         "frage": "Welcher Regisseur begründete mit „Für eine Handvoll Dollar“ den Erfolg des Italowesterns?",
         "optionen": ["Sergio Corbucci", "Sergio Sollima", "Sergio Leone", "Duccio Tessari"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Musik zu Leones Western schrieb Ennio Morricone."
       },
       {
         "frage": "Wer spielte den „Mann ohne Namen“ in der Dollar-Trilogie?",
         "optionen": ["Lee Van Cleef", "Franco Nero", "Charles Bronson", "Clint Eastwood"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Clint Eastwood trug in den Filmen einen Poncho und kaute auf einem Zigarillo."
       },
       {
         "frage": "Welcher Western mit Franco Nero von 1966 zog zahllose inoffizielle Fortsetzungen nach sich?",
         "optionen": ["Django", "Ringo", "Sabata", "Sartana"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Viele Filme bekamen später einfach „Django“ in den Titel, ohne mit dem Original verwandt zu sein."
       }
     ]
   },
@@ -1337,7 +1448,8 @@
           "Volker Schlöndorff",
           "Werner Herzog"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Fassbinder drehte in nur rund 15 Jahren über 40 Filme und Fernsehproduktionen."
       },
       {
         "frage": "Welcher Regisseur erzählte in „Heimat“ die Chronik eines Hunsrückdorfs?",
@@ -1347,7 +1459,8 @@
           "Edgar Reitz",
           "Hans W. Geißendörfer"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die erste „Heimat“-Staffel dauert zusammen über 15 Stunden."
       },
       {
         "frage": "Welcher Film von Wim Wenders gewann 1984 die Goldene Palme in Cannes?",
@@ -1357,7 +1470,8 @@
           "Der amerikanische Freund",
           "Paris, Texas"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Musik mit der Slide-Gitarre stammt von Ry Cooder."
       }
     ]
   },
@@ -1434,7 +1548,8 @@
       {
         "frage": "Wie viele Sinfonien schrieb Joseph Haydn ungefähr?",
         "optionen": ["41", "56", "104", "72"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Haydn wird wegen seiner Bedeutung für die Gattung oft „Vater der Sinfonie“ genannt."
       },
       {
         "frage": "Welche Haydn-Sinfonie erschreckt im langsamen Satz mit einem plötzlichen lauten Schlag?",
@@ -1444,7 +1559,8 @@
           "Sinfonie „Die Uhr“",
           "Sinfonie mit dem Paukenschlag"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Überlieferung nach wollte Haydn damit schläfrige Zuhörer im Konzert aufwecken."
       },
       {
         "frage": "Wer vollendete nach Mozarts Tod dessen Requiem?",
@@ -1454,7 +1570,8 @@
           "Johann Nepomuk Hummel",
           "Carl Czerny"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mozart starb 1791 mitten in der Arbeit am Requiem, einem Auftragswerk."
       }
     ]
   },
@@ -1478,7 +1595,8 @@
           "Monterey Pop Festival",
           "Isle of Wight Festival"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Viele Folk-Fans empfanden den elektrischen Auftritt als Verrat an ihrer Musik."
       },
       {
         "frage": "Welchen Dylan-Song machte Jimi Hendrix mit einer berühmten Coverversion zum Hit?",
@@ -1488,12 +1606,14 @@
           "All Along the Watchtower",
           "Mr. Tambourine Man"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dylan selbst spielte den Song später oft in der Art von Hendrix' Fassung."
       },
       {
         "frage": "Welche Auszeichnung erhielt Bob Dylan 2016 – für einen Songschreiber eine Sensation?",
         "optionen": ["Pritzker-Preis", "Friedensnobelpreis", "Turner-Preis", "Literaturnobelpreis"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dylan kam nicht selbst zur Preisverleihung nach Stockholm, dort sang Patti Smith eines seiner Lieder."
       }
     ]
   },
@@ -1512,17 +1632,20 @@
       {
         "frage": "Wie hieß Bowies Kunstfigur, die mit den „Spiders from Mars“ auftrat?",
         "optionen": ["Ziggy Stardust", "Major Tom", "Aladdin Sane", "Thin White Duke"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei einem Konzert 1973 in London verkündete Bowie überraschend das Ende dieser Figur."
       },
       {
         "frage": "Nach welcher Stadt ist Bowies Albumtrilogie „Low“, „Heroes“ und „Lodger“ benannt?",
         "optionen": ["London", "Berlin", "Montreux", "New York"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Den Song „Heroes“ nahm Bowie in den Hansa-Studios nahe der Mauer auf."
       },
       {
         "frage": "Wie hieß Bowies letztes Album, das zwei Tage vor seinem Tod 2016 erschien?",
         "optionen": ["The Next Day", "Heathen", "Blackstar", "Reality"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Album erschien an Bowies 69. Geburtstag, dem 8. Januar 2016."
       }
     ]
   },
@@ -1541,17 +1664,20 @@
       {
         "frage": "Welche Band hatte mit „Da Da Da“ einen weltweiten Hit?",
         "optionen": ["Ideal", "Extrabreit", "Fehlfarben", "Trio"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Da Da Da“ wurde mit einem kleinen Casio-Keyboard eingespielt."
       },
       {
         "frage": "Welche Band sang „Ein Jahr (Es geht voran)“?",
         "optionen": ["Fehlfarben", "Ideal", "DAF", "Grauzone"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ihr Album „Monarchie und Alltag“ gilt als eines der wichtigsten deutschen Rockalben."
       },
       {
         "frage": "Wer sang „Major Tom (völlig losgelöst)“?",
         "optionen": ["Markus", "Peter Schilling", "Joachim Witt", "Hubert Kah"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Lied knüpft an die Figur Major Tom aus David Bowies „Space Oddity“ an."
       }
     ]
   },
@@ -1570,17 +1696,20 @@
       {
         "frage": "Welches Stück von John Cage besteht aus Stille?",
         "optionen": ["Silence", "Music of Changes", "4′33″", "In C"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bei der Uraufführung saß ein Pianist still am Flügel, die Musik waren die Geräusche der Umgebung."
       },
       {
         "frage": "Wer entwickelte die Zwölftontechnik?",
         "optionen": ["Alban Berg", "Anton Webern", "Paul Hindemith", "Arnold Schönberg"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dabei kommen alle zwölf Töne der chromatischen Tonleiter gleichberechtigt in einer festen Reihe vor."
       },
       {
         "frage": "Welcher Komponist der Minimal Music schrieb „Music for 18 Musicians“?",
         "optionen": ["Steve Reich", "Philip Glass", "Terry Riley", "John Adams"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Minimal Music lebt von kurzen Mustern, die sich oft wiederholen und langsam verändern."
       }
     ]
   },
@@ -1599,17 +1728,20 @@
       {
         "frage": "Welches Instrument gibt im Orchester beim Stimmen das A vor?",
         "optionen": ["Erste Violine", "Oboe", "Klarinette", "Querflöte"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Oboe hat einen klaren, durchdringenden Ton, der im ganzen Orchester gut zu hören ist."
       },
       {
         "frage": "Welches ist das tiefste Holzblasinstrument im Sinfonieorchester?",
         "optionen": ["Bassklarinette", "Fagott", "Kontrafagott", "Englischhorn"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Rohr des Kontrafagotts ist fast sechs Meter lang und mehrfach geknickt."
       },
       {
         "frage": "Welches Tasteninstrument mit Metallplatten erklingt im „Tanz der Zuckerfee“?",
         "optionen": ["Glockenspiel", "Cembalo", "Vibraphon", "Celesta"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Tschaikowsky soll das neue Instrument in Paris entdeckt und vor anderen Komponisten geheim gehalten haben."
       }
     ]
   },
@@ -1628,12 +1760,14 @@
       {
         "frage": "Was ist Powidl?",
         "optionen": ["Ein Pflaumenmus", "Eine Teigtasche", "Ein Hefegebäck", "Ein Rübensirup"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Powidl wird ohne Zucker sehr lange eingekocht und steckt zum Beispiel im Germknödel."
       },
       {
         "frage": "Was sind in Österreich „Fisolen“?",
         "optionen": ["Johannisbeeren", "Grüne Bohnen", "Aprikosen", "Blumenkohl"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Viele österreichische Wörter für Lebensmittel sind eigen, etwa „Paradeiser“ für Tomaten."
       },
       {
         "frage": "Was ist eine Frittatensuppe?",
@@ -1643,7 +1777,8 @@
           "Rindsuppe mit Pfannkuchenstreifen",
           "Rindsuppe mit Brotwürfeln"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Wort „Frittaten“ kommt vom italienischen „frittata“ für Eierkuchen."
       }
     ]
   },
@@ -1662,7 +1797,8 @@
       {
         "frage": "Woraus wird Tahini hergestellt?",
         "optionen": ["Kichererbsen", "Pinienkernen", "Erdnüssen", "Sesam"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Tahini ist eine wichtige Zutat im Kichererbsenpüree Hummus."
       },
       {
         "frage": "Was ist Za'atar?",
@@ -1672,12 +1808,14 @@
           "Ein Dip aus Joghurt und Gurke",
           "Ein Salat aus Bulgur und Minze"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Mischung wird oft mit Olivenöl verrührt und auf Fladenbrot gestrichen."
       },
       {
         "frage": "Welcher Salat besteht vor allem aus Petersilie und Bulgur?",
         "optionen": ["Fattousch", "Tabouleh", "Baba Ghanoush", "Muhammara"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Tabouleh stammt aus der Levante und wird mit Zitronensaft, Tomaten und Minze angemacht."
       }
     ]
   },
@@ -1696,17 +1834,20 @@
       {
         "frage": "Was ist Ghee?",
         "optionen": ["Ein Frischkäse", "Ein Linsenbrei", "Geklärte Butter", "Ein Joghurtgetränk"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Klären werden Wasser und Eiweiß entfernt, so wird die Butter länger haltbar."
       },
       {
         "frage": "Wie heißt der Lehmofen, in dem Naan-Brot gebacken wird?",
         "optionen": ["Tawa", "Karahi", "Handi", "Tandur"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Tandur wird es sehr heiß, das Naan klebt beim Backen direkt an der Innenwand."
       },
       {
         "frage": "Wie heißt der dünne, knusprige Pfannkuchen aus Reis- und Linsenteig aus Südindien?",
         "optionen": ["Dosa", "Chapati", "Paratha", "Pakora"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Dosa wird oft mit einer würzigen Kartoffelfüllung und Kokos-Chutney gegessen."
       }
     ]
   },
@@ -1725,17 +1866,20 @@
       {
         "frage": "Welche Frucht ist wegen ihres Geruchs in Singapurs U-Bahn verboten?",
         "optionen": ["Jackfrucht", "Durian", "Rambutan", "Mangostane"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Durian hat eine stachelige Schale und wird in Südostasien „König der Früchte“ genannt."
       },
       {
         "frage": "Zu welcher Pflanzenfamilie gehört die Ananas?",
         "optionen": ["Palmengewächse", "Rautengewächse", "Bromeliengewächse", "Rosengewächse"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Ananas ist keine Einzelfrucht, sondern ein Fruchtverband aus vielen verwachsenen Beeren."
       },
       {
         "frage": "Welche Frucht wächst direkt am Stamm und ist die größte Baumfrucht der Welt?",
         "optionen": ["Durian", "Brotfrucht", "Papaya", "Jackfrucht"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Unreife Jackfrucht wird wegen ihrer faserigen Struktur gern als Fleischersatz verwendet."
       }
     ]
   },
@@ -1754,17 +1898,20 @@
       {
         "frage": "Welches „Getreide“ aus den Anden ist botanisch ein Fuchsschwanzgewächs?",
         "optionen": ["Quinoa", "Hirse", "Buchweizen", "Teff"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Quinoa ist botanisch mit Spinat und Roter Bete verwandt."
       },
       {
         "frage": "Aus welchem Getreide wird Bulgur hergestellt?",
         "optionen": ["Gerste", "Weizen", "Reis", "Hirse"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für Bulgur wird das Getreide gekocht, getrocknet und dann grob geschrotet."
       },
       {
         "frage": "Aus welchem Getreide wird Grünkern gewonnen?",
         "optionen": ["Emmer", "Einkorn", "Dinkel", "Roggen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Körner werden halbreif geerntet und anschließend gedarrt, was ihnen ein würziges Aroma gibt."
       }
     ]
   },
@@ -1783,17 +1930,20 @@
       {
         "frage": "Welcher Monat hieß bei den Römern ursprünglich Quintilis?",
         "optionen": ["August", "Juni", "September", "Juli"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Monat wurde zu Ehren von Julius Caesar umbenannt."
       },
       {
         "frage": "Was bedeutet der Monatsname „September“ wörtlich?",
         "optionen": ["Der siebte", "Der neunte", "Der Erntemonat", "Der Herbstmonat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im alten römischen Kalender begann das Jahr im März, daher war der September der siebte Monat."
       },
       {
         "frage": "Welcher germanische Gott steckt im englischen „Wednesday“?",
         "optionen": ["Thor", "Wodan", "Tyr", "Frigg"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auch der Donnerstag ist nach einem germanischen Gott benannt, nämlich nach Donar."
       }
     ]
   },
@@ -1812,17 +1962,20 @@
       {
         "frage": "Wie heißen die kleinen Abschlussstriche an den Buchstaben mancher Schriften?",
         "optionen": ["Ligaturen", "Versalien", "Serifen", "Punzen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Schriften ohne diese Striche heißen Grotesk oder serifenlos, etwa Arial oder Helvetica."
       },
       {
         "frage": "Wie heißt die Verbindung zweier Buchstaben zu einem Zeichen, etwa bei „fi“?",
         "optionen": ["Diphthong", "Digraph", "Kerning", "Ligatur"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auch das „ß“ ist ursprünglich eine Ligatur aus zwei Buchstaben."
       },
       {
         "frage": "Wie nennt man Großbuchstaben in der Fachsprache?",
         "optionen": ["Versalien", "Gemeine", "Kapitälchen", "Minuskeln"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kleinbuchstaben heißen in der Fachsprache Gemeine."
       }
     ]
   },
@@ -1841,12 +1994,14 @@
       {
         "frage": "Welche dieser Sprachen ist mit dem Ungarischen verwandt?",
         "optionen": ["Türkisch", "Finnisch", "Rumänisch", "Albanisch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Beide gehören zur uralischen Sprachfamilie, sind sich im Alltag aber kaum verständlich."
       },
       {
         "frage": "Welche Sprache Europas hat keine nachweisbaren Verwandten?",
         "optionen": ["Albanisch", "Maltesisch", "Baskisch", "Bretonisch"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Baskisch wird beiderseits der Pyrenäen in Spanien und Frankreich gesprochen."
       },
       {
         "frage": "Zu welcher Sprachfamilie gehört das Maltesische?",
@@ -1856,7 +2011,8 @@
           "Germanische Sprachen",
           "Semitische Sprachen"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Maltesisch ist eng mit dem Arabischen verwandt, wird aber mit lateinischen Buchstaben geschrieben."
       }
     ]
   },
@@ -1875,17 +2031,20 @@
       {
         "frage": "Wie nennt man Wörter, die gleich klingen, aber verschieden geschrieben werden, etwa „Lerche“ und „Lärche“?",
         "optionen": ["Homophone", "Homographen", "Synonyme", "Paronyme"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wörter, die gleich geschrieben, aber verschieden ausgesprochen werden, wie „modern“, heißen Homographe."
       },
       {
         "frage": "Wie nennt man einen Satz, der alle Buchstaben des Alphabets enthält?",
         "optionen": ["Lipogramm", "Pangramm", "Palindrom", "Tautogramm"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein bekanntes deutsches Beispiel lautet „Victor jagt zwölf Boxkämpfer quer über den großen Sylter Deich“."
       },
       {
         "frage": "Wie heißt ein Text, in dem jedes Wort mit demselben Buchstaben beginnt?",
         "optionen": ["Pangramm", "Anagramm", "Tautogramm", "Akrostichon"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Vorsilbe „tauto“ kommt aus dem Griechischen und bedeutet „dasselbe“."
       }
     ]
   },
@@ -1938,17 +2097,20 @@
       {
         "frage": "Welches Bundesland zeigt als einziges Motiv ein springendes weißes Pferd auf Rot?",
         "optionen": ["Hessen", "Sachsen-Anhalt", "Niedersachsen", "Thüringen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das springende Pferd ist auch im Wappen von Nordrhein-Westfalen zu sehen."
       },
       {
         "frage": "Welches Bundesland hat die Landesfarben Grün und Weiß?",
         "optionen": ["Thüringen", "Sachsen-Anhalt", "Rheinland-Pfalz", "Sachsen"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das sächsische Wappen zeigt einen grünen Rautenkranz auf schwarz-goldenen Streifen."
       },
       {
         "frage": "Welches Bundesland zeigt drei schwarze Löwen in seinem Wappen?",
         "optionen": ["Baden-Württemberg", "Bayern", "Hessen", "Schleswig-Holstein"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die drei Löwen gehen auf das Wappen der Staufer zurück."
       }
     ]
   },
@@ -1972,17 +2134,20 @@
           "Köln und Aachen",
           "Braunschweig und Wolfenbüttel"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Auf der Strecke lag bei Oberau der erste Eisenbahntunnel Deutschlands, der 1933/34 abgetragen wurde."
       },
       {
         "frage": "Wie hieß die Lokomotive, die 1835 die erste deutsche Eisenbahn von Nürnberg nach Fürth zog?",
         "optionen": ["Saxonia", "Rocket", "Adler", "Pegasus"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Lokomotive kam aus England, und auch ihr Lokführer William Wilson war Engländer."
       },
       {
         "frage": "Wie hieß der Schnelltriebwagen, der ab 1933 Berlin und Hamburg verband?",
         "optionen": ["Rheingold", "Blauer Enzian", "Schienenzeppelin", "Fliegender Hamburger"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Triebwagen fuhr im Linienbetrieb bis zu 160 Kilometer pro Stunde schnell."
       }
     ]
   },
@@ -2001,12 +2166,14 @@
       {
         "frage": "Wie hieß die erste Briefmarke der Welt, 1840 in Großbritannien?",
         "optionen": ["Penny Black", "Blaue Mauritius", "Basler Taube", "Schwarzer Einser"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Marke zeigt das Profil der jungen Königin Victoria."
       },
       {
         "frage": "Welcher deutsche Staat gab 1849 die erste deutsche Briefmarke heraus?",
         "optionen": ["Preußen", "Bayern", "Sachsen", "Baden"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die erste bayerische Marke heißt wegen ihres Motivs „Schwarzer Einser“."
       },
       {
         "frage": "In welcher Gegend beginnen die Postleitzahlen mit 0?",
@@ -2016,7 +2183,8 @@
           "In Sachsen und Umgebung",
           "In München und Umgebung"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die heutigen fünfstelligen Postleitzahlen gibt es in Deutschland seit 1993."
       }
     ]
   },
@@ -2074,17 +2242,20 @@
           "Louis Daguerre",
           "Hippolyte Bayard"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jedes Bild dieses Verfahrens war ein Einzelstück und ließ sich nicht vervielfältigen."
       },
       {
         "frage": "In welcher hessischen Stadt wurde die Leica entwickelt?",
         "optionen": ["Marburg", "Gießen", "Kassel", "Wetzlar"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name Leica steht für „Leitz Camera“."
       },
       {
         "frage": "Welcher französische Fotograf prägte die Idee vom „entscheidenden Augenblick“?",
         "optionen": ["Henri Cartier-Bresson", "Robert Doisneau", "Robert Capa", "Brassaï"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Cartier-Bresson gründete 1947 mit Robert Capa und anderen die Fotoagentur Magnum."
       }
     ]
   },
@@ -2103,17 +2274,20 @@
       {
         "frage": "Welcher Maler war der erste Präsident der Wiener Secession?",
         "optionen": ["Egon Schiele", "Gustav Klimt", "Koloman Moser", "Oskar Kokoschka"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Über dem Eingang des Secessionsgebäudes steht: „Der Zeit ihre Kunst, der Kunst ihre Freiheit“."
       },
       {
         "frage": "Welcher Architekt schrieb den Aufsatz „Ornament und Verbrechen“?",
         "optionen": ["Otto Wagner", "Josef Hoffmann", "Adolf Loos", "Joseph Maria Olbrich"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Sein schlichtes Haus am Michaelerplatz gegenüber der Hofburg sorgte in Wien für einen Skandal."
       },
       {
         "frage": "Wer schrieb „Leutnant Gustl“ und die „Traumnovelle“?",
         "optionen": ["Hugo von Hofmannsthal", "Stefan Zweig", "Karl Kraus", "Arthur Schnitzler"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Stanley Kubrick verfilmte die „Traumnovelle“ als „Eyes Wide Shut“."
       }
     ]
   },
@@ -2161,17 +2335,20 @@
       {
         "frage": "Wie heißt der Kapitän, der in „Moby-Dick“ den weißen Wal jagt?",
         "optionen": ["Nemo", "Queequeg", "Starbuck", "Ahab"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Roman beginnt mit dem berühmten Satz „Nennt mich Ismael“."
       },
       {
         "frage": "Wer schrieb „Früchte des Zorns“?",
         "optionen": ["John Steinbeck", "William Faulkner", "Sinclair Lewis", "John Dos Passos"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Roman erzählt von einer Farmerfamilie, die in der Dürre der 1930er-Jahre nach Kalifornien zieht."
       },
       {
         "frage": "Wer schrieb „Wer die Nachtigall stört“?",
         "optionen": ["Carson McCullers", "Harper Lee", "Flannery O'Connor", "Truman Capote"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Harper Lee erhielt für den Roman 1961 den Pulitzerpreis."
       }
     ]
   },
@@ -2190,17 +2367,20 @@
       {
         "frage": "In welcher Stadt spielen die „Buddenbrooks“?",
         "optionen": ["Hamburg", "Bremen", "Lübeck", "Rostock"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das frühere Haus der Familie Mann ist heute als Buddenbrookhaus ein Museum."
       },
       {
         "frage": "In welchem Kurort liegt das Sanatorium im „Zauberberg“?",
         "optionen": ["Arosa", "St. Moritz", "Meran", "Davos"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Idee kam Thomas Mann 1912 bei einem Besuch seiner Frau Katia, die dort zur Kur war."
       },
       {
         "frage": "Wie heißt der Musiker, der in „Doktor Faustus“ einen Teufelspakt eingeht?",
         "optionen": ["Adrian Leverkühn", "Hans Castorp", "Tonio Kröger", "Gustav von Aschenbach"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Für die Musik im Roman ließ sich Thomas Mann vom Philosophen Theodor W. Adorno beraten."
       }
     ]
   },
@@ -2219,7 +2399,8 @@
       {
         "frage": "Wer tötet im Nibelungenlied Siegfried?",
         "optionen": ["Gunther", "Hagen von Tronje", "Etzel", "Dietrich von Bern"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Hagen trifft Siegfried an seiner einzigen verwundbaren Stelle zwischen den Schulterblättern."
       },
       {
         "frage": "Wer schrieb den Versroman „Parzival“?",
@@ -2229,12 +2410,14 @@
           "Wolfram von Eschenbach",
           "Walther von der Vogelweide"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Richard Wagner machte aus dem Stoff seine letzte Oper „Parsifal“."
       },
       {
         "frage": "Welche Liedersammlung wurde im Kloster Benediktbeuern gefunden?",
         "optionen": ["Codex Manesse", "Edda", "Hildebrandslied", "Carmina Burana"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Carl Orff vertonte Lieder daraus, besonders bekannt ist der Chor „O Fortuna“."
       }
     ]
   },
@@ -2253,17 +2436,20 @@
       {
         "frage": "Wer tötete Achilles mit einem Pfeil?",
         "optionen": ["Paris", "Hektor", "Aeneas", "Priamos"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Achilles war nur an der Ferse verwundbar, daher sprechen wir von der Achillesferse."
       },
       {
         "frage": "Welcher Priester warnte die Trojaner vor dem Holzpferd und wurde von Schlangen getötet?",
         "optionen": ["Kalchas", "Laokoon", "Teiresias", "Chryses"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Eine berühmte antike Marmorgruppe des Laokoon steht heute in den Vatikanischen Museen."
       },
       {
         "frage": "Wer grub im 19. Jahrhundert am Hügel Hisarlık nach Troja?",
         "optionen": ["Arthur Evans", "Ernst Curtius", "Heinrich Schliemann", "Howard Carter"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Schliemann fand dort einen Goldschatz, den er „Schatz des Priamos“ nannte."
       }
     ]
   },
@@ -2282,17 +2468,20 @@
       {
         "frage": "Wessen angebliches Leben als falscher Pilot und Arzt verfilmte Steven Spielberg in „Catch Me If You Can“?",
         "optionen": ["Victor Lustig", "Charles Ponzi", "Gert Postel", "Frank Abagnale"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Viele seiner Geschichten gelten heute als stark übertrieben oder sogar erfunden."
       },
       {
         "frage": "Wer fälschte die 1983 vom „Stern“ veröffentlichten Hitler-Tagebücher?",
         "optionen": ["Konrad Kujau", "Gerd Heidemann", "Wolfgang Beltracchi", "Lothar Malskat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Fälschung flog nach wenigen Tagen auf, unter anderem wegen moderner Stoffe im Papier."
       },
       {
         "frage": "Welcher Kunstfälscher brachte unter anderem falsche Werke von Max Ernst und Campendonk in Umlauf?",
         "optionen": ["Han van Meegeren", "Wolfgang Beltracchi", "Elmyr de Hory", "Lothar Malskat"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Beltracchi flog auf, weil in einem Bild ein Weißpigment steckte, das es damals noch nicht gab."
       }
     ]
   },
@@ -2311,17 +2500,20 @@
       {
         "frage": "Wie hieß das Pferd, das um 1904 in Berlin angeblich rechnen konnte?",
         "optionen": ["Schlauer Max", "Weiser Fritz", "Kluger Hans", "Kluger Karl"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Hans reagierte in Wahrheit auf winzige Bewegungen der Menschen, die ihm zusahen."
       },
       {
         "frage": "Wie hieß der Krake, der zur WM 2010 im Sea Life Oberhausen Spielausgänge „vorhersagte“?",
         "optionen": ["Otto", "Fritz", "Karl", "Paul"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Paul lag bei allen deutschen Spielen dieser WM richtig und auch beim Finale."
       },
       {
         "frage": "Wie hieß der Hund, der in Tokio jahrelang am Bahnhof auf sein verstorbenes Herrchen wartete?",
         "optionen": ["Hachikō", "Shiro", "Akira", "Taro"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Am Bahnhof Shibuya erinnert heute eine Bronzestatue an den treuen Hund."
       }
     ]
   }

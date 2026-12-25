@@ -14,17 +14,20 @@
       {
         "frage": "Welches Land nennt seine Fußball-Nationalmannschaft „Oranje“?",
         "optionen": ["Niederlande", "Belgien", "Irland", "Elfenbeinküste"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name erinnert an das niederländische Königshaus Oranien-Nassau."
       },
       {
         "frage": "Welche Nationalmannschaft wird „La Albiceleste“ genannt, die Weiß-Himmelblaue?",
         "optionen": ["Uruguay", "Argentinien", "Griechenland", "Honduras"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Farben stammen von der argentinischen Flagge, die ebenfalls weiß und himmelblau ist."
       },
       {
         "frage": "Welches Land schickt die „Socceroos“ aufs Feld?",
         "optionen": ["Kanada", "Neuseeland", "Australien", "Südafrika"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name verbindet das englische „Soccer“ mit „Kangaroo“, dem Känguru."
       }
     ]
   },
@@ -43,7 +46,8 @@
       {
         "frage": "Wie viele Spieler darf eine Mannschaft in einem Bundesligaspiel in der regulären Spielzeit höchstens einwechseln?",
         "optionen": ["Drei", "Vier", "Sechs", "Fünf"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Wechsel müssen in höchstens drei Unterbrechungen erfolgen, die Halbzeitpause zählt dabei nicht mit."
       },
       {
         "frage": "Wie zeigt der Schiedsrichter an, dass er „Vorteil“ laufen lässt?",
@@ -53,7 +57,8 @@
           "Ein Rechteck in die Luft gemalt",
           "Pfiff und Zeigen auf den Punkt"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bringt der Vorteil nichts, darf der Schiedsrichter das Foul kurz danach noch pfeifen."
       },
       {
         "frage": "Wofür steht die Abkürzung VAR?",
@@ -63,7 +68,8 @@
           "Video Angle Review",
           "Visual Assist Rule"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Video-Assistent der Bundesliga sitzt nicht im Stadion, sondern in einem Zentrum in Köln."
       }
     ]
   },
@@ -82,17 +88,20 @@
       {
         "frage": "Welche Springen finden jedes Jahr rund um Neujahr in Oberstdorf, Garmisch-Partenkirchen, Innsbruck und Bischofshofen statt?",
         "optionen": ["Raw Air", "Skiflug-WM", "Vierschanzentournee", "Weltcup-Finale"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Vierschanzentournee wird seit dem Winter 1952/53 ausgetragen."
       },
       {
         "frage": "Wie heißt die Landung mit einem Bein vorn und einem hinten, für die es bessere Haltungsnoten gibt?",
         "optionen": ["Axel", "Rittberger", "Christiania", "Telemark"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Telemark ist eine Region in Norwegen, aus der diese Technik stammt."
       },
       {
         "frage": "Wer gewann 2002 als Erster alle vier Springen der Vierschanzentournee?",
         "optionen": ["Sven Hannawald", "Martin Schmitt", "Jens Weißflog", "Dieter Thoma"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Erst 2018 schaffte der Pole Kamil Stoch als Zweiter diesen Grand Slam."
       }
     ]
   },
@@ -111,12 +120,14 @@
       {
         "frage": "Wie hieß das Maskottchen von München 1972, das erste offizielle olympische Maskottchen?",
         "optionen": ["Mischa", "Waldi", "Hansi", "Bello"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Maskottchen war bunt gestreift, auf Rot und Schwarz verzichtete man dabei bewusst."
       },
       {
         "frage": "Welches Tier war dieses Maskottchen?",
         "optionen": ["Ein Bär", "Ein Adler", "Ein Dackel", "Ein Fuchs"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Dackel soll gewählt worden sein, weil er als zäh, ausdauernd und wendig gilt."
       },
       {
         "frage": "Wofür ist das Münchner Olympiastadion bis heute berühmt?",
@@ -126,7 +137,8 @@
           "Ein Rasen, der sich herausfahren lässt",
           "Ein Zeltdach aus Acrylglas"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Zeltdach entwarfen Günter Behnisch und Frei Otto, es sollte leicht und heiter wirken."
       }
     ]
   },
@@ -184,17 +196,20 @@
       {
         "frage": "In welcher Stadt steht der Signal Iduna Park?",
         "optionen": ["Dortmund", "Gelsenkirchen", "Bochum", "Düsseldorf"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die riesige Südtribüne im Dortmunder Stadion nennt man die „Gelbe Wand“."
       },
       {
         "frage": "Welcher Verein spielt im Camp Nou?",
         "optionen": ["Real Madrid", "FC Barcelona", "Atlético Madrid", "FC Valencia"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Camp Nou ist Katalanisch und bedeutet „neues Feld“."
       },
       {
         "frage": "Wie heißt das Stadion des FC Schalke 04 heute?",
         "optionen": ["Allianz Arena", "Volksparkstadion", "Veltins-Arena", "Weserstadion"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Arena hat ein schließbares Dach und einen Rasen, den man aus dem Stadion hinausfahren kann."
       }
     ]
   },
@@ -218,17 +233,20 @@
           "Hannover 96",
           "Borussia Mönchengladbach"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Spitznamen bekam die junge, stürmische Mannschaft in den 1960er-Jahren."
       },
       {
         "frage": "Welcher Verein trägt den Spitznamen „die Knappen“?",
         "optionen": ["FC Schalke 04", "VfL Bochum", "1. FC Köln", "MSV Duisburg"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Knappen ist ein altes Wort für Bergleute, denn Gelsenkirchen war eine Bergbaustadt."
       },
       {
         "frage": "Welcher Verein heißt auch „die Werkself“?",
         "optionen": ["VfL Wolfsburg", "Bayer 04 Leverkusen", "VfB Stuttgart", "SC Freiburg"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Verein wurde 1904 von Mitarbeitern des Chemiekonzerns Bayer gegründet."
       }
     ]
   },
@@ -247,17 +265,20 @@
       {
         "frage": "Wer wurde „der Kaiser“ genannt?",
         "optionen": ["Gerd Müller", "Günter Netzer", "Franz Beckenbauer", "Uwe Seeler"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Franz Beckenbauer wurde als Spieler und als Trainer Fußballweltmeister."
       },
       {
         "frage": "Welcher Torwart war als „der Titan“ bekannt?",
         "optionen": ["Jens Lehmann", "Sepp Maier", "Manuel Neuer", "Oliver Kahn"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Oliver Kahn wurde 2002 als erster Torwart zum besten Spieler einer WM gewählt."
       },
       {
         "frage": "Welche Tennisspielerin hieß wegen ihres stärksten Schlags „Fräulein Vorhand“?",
         "optionen": ["Steffi Graf", "Anke Huber", "Angelique Kerber", "Martina Navratilova"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Steffi Graf gewann 1988 alle vier Grand-Slam-Turniere und dazu Olympiagold."
       }
     ]
   },
@@ -281,7 +302,8 @@
           "Ein Tor per Fallrückzieher",
           "Ein Pass mit der Hacke"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für eine Schwalbe kann der Schiedsrichter eine Gelbe Karte zeigen."
       },
       {
         "frage": "Was ist ein „Tunnel“?",
@@ -291,12 +313,14 @@
           "Ein Ball durch die Beine des Gegners",
           "Ein Eckstoß direkt aufs Tor"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf Englisch heißt dieser Trick „Nutmeg“."
       },
       {
         "frage": "Welche Position meint man, wenn von „dem Sechser“ die Rede ist?",
         "optionen": ["Linker Verteidiger", "Mittelstürmer", "Torwart", "Defensives Mittelfeld"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name stammt aus der Zeit, als die Rückennummern fest nach Positionen vergeben wurden."
       }
     ]
   },
@@ -315,17 +339,20 @@
       {
         "frage": "Welches Land gewann die Frauen-WM 2023 in Australien und Neuseeland?",
         "optionen": ["Spanien", "England", "Schweden", "USA"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Spanien gewann 2023 zum ersten Mal die Frauen-WM, im Finale gegen England."
       },
       {
         "frage": "Welche deutsche Spielerin wurde dreimal Weltfußballerin des Jahres?",
         "optionen": ["Nadine Angerer", "Birgit Prinz", "Alexandra Popp", "Steffi Jones"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Birgit Prinz gewann mit der Nationalmannschaft 2003 und 2007 die Weltmeisterschaft."
       },
       {
         "frage": "Wo gewannen die deutschen Fußballerinnen olympisches Gold?",
         "optionen": ["London 2012", "Peking 2008", "Rio de Janeiro 2016", "Tokio 2021"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im olympischen Finale von Rio besiegten die deutschen Fußballerinnen Schweden mit 2:1."
       }
     ]
   },
@@ -344,17 +371,20 @@
       {
         "frage": "Mit welchem Verein gewann Jürgen Klopp 2019 die Champions League?",
         "optionen": ["Manchester City", "FC Chelsea", "Tottenham Hotspur", "FC Liverpool"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Finale 2019 in Madrid besiegte Liverpool Tottenham Hotspur mit 2:0."
       },
       {
         "frage": "Welches Land führte Otto Rehhagel 2004 zum EM-Titel?",
         "optionen": ["Griechenland", "Portugal", "Dänemark", "Tschechien"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Otto Rehhagel wurde in Griechenland liebevoll „König Otto“ genannt."
       },
       {
         "frage": "Mit welchem Verein gewann Thomas Tuchel 2021 die Champions League?",
         "optionen": ["Paris Saint-Germain", "FC Chelsea", "FC Bayern München", "Manchester United"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Finale 2021 schlug Chelsea Manchester City mit 1:0."
       }
     ]
   },
@@ -373,17 +403,20 @@
       {
         "frage": "In welcher Sportart gibt es den „Fosbury-Flop“?",
         "optionen": ["Turmspringen", "Stabhochsprung", "Hochsprung", "Weitsprung"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dick Fosbury gewann 1968 Olympia-Gold, indem er rücklings über die Latte sprang."
       },
       {
         "frage": "In welcher Sportart wirft man einen „Spare“?",
         "optionen": ["Darts", "Curling", "Boccia", "Bowling"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Einen Spare wirft man, wenn man alle zehn Pins mit zwei Würfen abräumt."
       },
       {
         "frage": "In welcher Sportart ruft man bei einem Treffer traditionell „Touché“?",
         "optionen": ["Fechten", "Boxen", "Judo", "Ringen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Touché“ ist Französisch und heißt „getroffen“."
       }
     ]
   },

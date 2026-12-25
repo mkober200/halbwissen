@@ -10,7 +10,8 @@
     "version": 1,
     "quelle": "Herzschrittmacher (Wikipedia)",
     "ereignis": "In Schweden wird der erste Herzschrittmacher eingesetzt",
-    "jahr": 1958
+    "jahr": 1958,
+    "zusatz": "Der erste Patient lebte mit Schrittmachern noch über 40 Jahre."
   },
   {
     "id": "zs-000702",
@@ -23,7 +24,8 @@
     "version": 1,
     "quelle": "Anästhesie (Wikipedia)",
     "ereignis": "In Boston wird erstmals öffentlich eine Operation unter Äthernarkose gezeigt",
-    "jahr": 1846
+    "jahr": 1846,
+    "zusatz": "Der Hörsaal im Massachusetts General Hospital heißt heute „Ether Dome“."
   },
   {
     "id": "zs-000703",
@@ -50,7 +52,8 @@
     "version": 1,
     "quelle": "Dmitri Mendelejew (Wikipedia)",
     "ereignis": "Dmitri Mendelejew stellt sein Periodensystem der Elemente vor",
-    "jahr": 1869
+    "jahr": 1869,
+    "zusatz": "Er ließ Lücken für Elemente, die noch niemand kannte."
   },
   {
     "id": "zs-000705",
@@ -63,7 +66,8 @@
     "version": 1,
     "quelle": "Guglielmo Marconi (Wikipedia)",
     "ereignis": "Marconi schickt das erste Funksignal über den Atlantik",
-    "jahr": 1901
+    "jahr": 1901,
+    "zusatz": "Das Signal war nur der Morsebuchstabe S, drei kurze Töne."
   },
   {
     "id": "zs-000706",
@@ -76,7 +80,8 @@
     "version": 1,
     "quelle": "Straßenbahn Berlin (Wikipedia)",
     "ereignis": "In Berlin-Lichterfelde fährt die erste elektrische Straßenbahn der Welt",
-    "jahr": 1881
+    "jahr": 1881,
+    "zusatz": "Gebaut wurde sie von der Firma Siemens & Halske."
   },
   {
     "id": "zs-000707",
@@ -89,7 +94,8 @@
     "version": 1,
     "quelle": "Nicolaus August Otto (Wikipedia)",
     "ereignis": "Nicolaus Otto baut den ersten Viertaktmotor",
-    "jahr": 1876
+    "jahr": 1876,
+    "zusatz": "Viertaktmotoren nennt man darum auch Ottomotoren."
   },
   {
     "id": "zs-000708",
@@ -102,7 +108,8 @@
     "version": 1,
     "quelle": "LZ 1 (Wikipedia)",
     "ereignis": "Das erste Zeppelin-Luftschiff steigt über dem Bodensee auf",
-    "jahr": 1900
+    "jahr": 1900,
+    "zusatz": "Graf Zeppelin war beim ersten Aufstieg schon über 60 Jahre alt."
   },
   {
     "id": "zs-000709",
@@ -115,7 +122,8 @@
     "version": 1,
     "quelle": "Transistor (Wikipedia)",
     "ereignis": "In den Bell Labs wird der Transistor erfunden",
-    "jahr": 1947
+    "jahr": 1947,
+    "zusatz": "Die drei Erfinder bekamen dafür später den Physik-Nobelpreis."
   },
   {
     "id": "zs-000710",
@@ -128,7 +136,8 @@
     "version": 1,
     "quelle": "René Laennec (Wikipedia)",
     "ereignis": "René Laennec erfindet das Stethoskop",
-    "jahr": 1816
+    "jahr": 1816,
+    "zusatz": "Der Überlieferung nach rollte Laennec zuerst ein Blatt Papier zu einer Röhre zusammen."
   },
   {
     "id": "zs-000711",
@@ -155,7 +164,8 @@
     "version": 1,
     "quelle": "Auguste und Louis Lumière (Wikipedia)",
     "ereignis": "Die Brüder Lumière zeigen in Paris erstmals Filme gegen Eintritt",
-    "jahr": 1895
+    "jahr": 1895,
+    "zusatz": "Die Vorführung fand im Keller eines Pariser Cafés statt."
   },
   {
     "id": "zs-000713",
@@ -168,7 +178,8 @@
     "version": 1,
     "quelle": "Der Jazzsänger (Wikipedia)",
     "ereignis": "„Der Jazzsänger“ kommt als erster Tonfilm mit Spielhandlung ins Kino",
-    "jahr": 1927
+    "jahr": 1927,
+    "zusatz": "Gesprochen und gesungen wird darin nur in wenigen Szenen."
   },
   {
     "id": "zs-000714",
@@ -181,7 +192,8 @@
     "version": 1,
     "quelle": "Chicago Pile 1 (Wikipedia)",
     "ereignis": "Enrico Fermi bringt in Chicago den ersten Kernreaktor zum Laufen",
-    "jahr": 1942
+    "jahr": 1942,
+    "zusatz": "Der Reaktor stand unter der Tribüne eines Sportplatzes."
   },
   {
     "id": "zs-000715",
@@ -194,7 +206,8 @@
     "version": 1,
     "quelle": "Higgs-Boson (Wikipedia)",
     "ereignis": "Am CERN wird das Higgs-Teilchen nachgewiesen",
-    "jahr": 2012
+    "jahr": 2012,
+    "zusatz": "Peter Higgs bekam für seine Vorhersage im Jahr darauf den Nobelpreis."
   },
   {
     "id": "zs-000716",
@@ -207,7 +220,8 @@
     "version": 1,
     "quelle": "London Underground (Wikipedia)",
     "ereignis": "In London fährt die erste U-Bahn der Welt",
-    "jahr": 1863
+    "jahr": 1863,
+    "zusatz": "Die ersten Züge wurden noch von Dampfloks gezogen."
   },
   {
     "id": "zs-000717",
@@ -220,7 +234,8 @@
     "version": 1,
     "quelle": "U-Bahn Berlin (Wikipedia)",
     "ereignis": "Berlin bekommt als erste deutsche Stadt eine U-Bahn",
-    "jahr": 1902
+    "jahr": 1902,
+    "zusatz": "Die erste Strecke war größtenteils eine Hochbahn."
   },
   {
     "id": "zs-000718",
@@ -233,7 +248,8 @@
     "version": 1,
     "quelle": "Brooklyn Bridge (Wikipedia)",
     "ereignis": "Die Brooklyn Bridge in New York wird eröffnet",
-    "jahr": 1883
+    "jahr": 1883,
+    "zusatz": "Nach dem Tod des Planers führten Sohn und Schwiegertochter den Bau zu Ende."
   },
   {
     "id": "zs-000719",
@@ -246,7 +262,8 @@
     "version": 1,
     "quelle": "Big Ben (Wikipedia)",
     "ereignis": "Die Glocke Big Ben in London schlägt zum ersten Mal",
-    "jahr": 1859
+    "jahr": 1859,
+    "zusatz": "Eigentlich heißt nur die große Glocke Big Ben, nicht der Turm."
   },
   {
     "id": "zs-000720",
@@ -259,7 +276,8 @@
     "version": 1,
     "quelle": "Hagia Sophia (Wikipedia)",
     "ereignis": "Die Hagia Sophia in Konstantinopel wird geweiht",
-    "jahr": 537
+    "jahr": 537,
+    "zusatz": "Fast tausend Jahre lang war sie die größte Kirche der Welt."
   },
   {
     "id": "zs-000721",
@@ -272,7 +290,8 @@
     "version": 1,
     "quelle": "Kölner Dom (Wikipedia)",
     "ereignis": "Der Grundstein für den Kölner Dom wird gelegt",
-    "jahr": 1248
+    "jahr": 1248,
+    "zusatz": "Der Dom sollte die Reliquien der Heiligen Drei Könige aufnehmen."
   },
   {
     "id": "zs-000722",
@@ -285,7 +304,8 @@
     "version": 1,
     "quelle": "Petersdom (Wikipedia)",
     "ereignis": "Der Petersdom in Rom wird geweiht",
-    "jahr": 1626
+    "jahr": 1626,
+    "zusatz": "An seinem Bau arbeiteten über die Jahre unter anderem Bramante, Michelangelo und Bernini."
   },
   {
     "id": "zs-000723",
@@ -298,7 +318,8 @@
     "version": 1,
     "quelle": "Schloss Versailles (Wikipedia)",
     "ereignis": "Ludwig XIV. verlegt seinen Hof nach Versailles",
-    "jahr": 1682
+    "jahr": 1682,
+    "zusatz": "Vorher war Versailles nur ein kleines Jagdschloss."
   },
   {
     "id": "zs-000724",
@@ -311,7 +332,8 @@
     "version": 1,
     "quelle": "Machu Picchu (Wikipedia)",
     "ereignis": "Hiram Bingham macht Machu Picchu weltbekannt",
-    "jahr": 1911
+    "jahr": 1911,
+    "zusatz": "Die Inka-Stadt liegt auf rund 2.400 Metern Höhe in den Anden Perus."
   },
   {
     "id": "zs-000725",
@@ -324,7 +346,8 @@
     "version": 1,
     "quelle": "Heinrich Schliemann (Wikipedia)",
     "ereignis": "Heinrich Schliemann beginnt in Troja mit seinen großen Ausgrabungen",
-    "jahr": 1871
+    "jahr": 1871,
+    "zusatz": "Schliemanns „Schatz des Priamos“ war in Wahrheit viel älter als der Trojanische Krieg."
   },
   {
     "id": "zs-000726",
@@ -337,7 +360,8 @@
     "version": 1,
     "quelle": "Terrakotta-Armee (Wikipedia)",
     "ereignis": "Bauern stoßen in China auf die Terrakotta-Armee",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Die Gesichter der Tonsoldaten sehen auffallend verschieden aus."
   },
   {
     "id": "zs-000727",
@@ -364,7 +388,8 @@
     "version": 1,
     "quelle": "Höhle von Lascaux (Wikipedia)",
     "ereignis": "Jugendliche entdecken die Höhlenmalereien von Lascaux",
-    "jahr": 1940
+    "jahr": 1940,
+    "zusatz": "Den Eingang zur Höhle soll ein Hund namens Robot gefunden haben."
   },
   {
     "id": "zs-000729",
@@ -377,7 +402,8 @@
     "version": 1,
     "quelle": "Büste der Nofretete (Wikipedia)",
     "ereignis": "Deutsche Archäologen finden in Amarna die Büste der Nofretete",
-    "jahr": 1912
+    "jahr": 1912,
+    "zusatz": "Die Büste der Nofretete steht heute im Neuen Museum in Berlin."
   },
   {
     "id": "zs-000730",
@@ -404,7 +430,8 @@
     "version": 1,
     "quelle": "Fall von Konstantinopel (Wikipedia)",
     "ereignis": "Die Osmanen erobern Konstantinopel",
-    "jahr": 1453
+    "jahr": 1453,
+    "zusatz": "Damit endete das Byzantinische Reich nach über 1.000 Jahren."
   },
   {
     "id": "zs-000732",
@@ -417,7 +444,8 @@
     "version": 1,
     "quelle": "Spanische Armada (Wikipedia)",
     "ereignis": "Die Spanische Armada wird geschlagen",
-    "jahr": 1588
+    "jahr": 1588,
+    "zusatz": "Viele Schiffe der Armada sanken danach in Stürmen vor Schottland und Irland."
   },
   {
     "id": "zs-000733",
@@ -444,7 +472,8 @@
     "version": 1,
     "quelle": "Hambacher Fest (Wikipedia)",
     "ereignis": "Tausende feiern auf dem Hambacher Fest für Einheit und Freiheit",
-    "jahr": 1832
+    "jahr": 1832,
+    "zusatz": "Dort wehten Fahnen in Schwarz-Rot-Gold, den heutigen Farben Deutschlands."
   },
   {
     "id": "zs-000735",
@@ -457,7 +486,8 @@
     "version": 1,
     "quelle": "Alaska Purchase (Wikipedia)",
     "ereignis": "Die USA kaufen Russland Alaska ab",
-    "jahr": 1867
+    "jahr": 1867,
+    "zusatz": "Alaska kostete die USA damals 7,2 Millionen Dollar."
   },
   {
     "id": "zs-000736",
@@ -470,7 +500,8 @@
     "version": 1,
     "quelle": "VW Käfer (Wikipedia)",
     "ereignis": "In Mexiko läuft der letzte VW Käfer vom Band",
-    "jahr": 2003
+    "jahr": 2003,
+    "zusatz": "Insgesamt wurden mehr als 21 Millionen VW Käfer gebaut."
   },
   {
     "id": "zs-000737",
@@ -483,7 +514,8 @@
     "version": 1,
     "quelle": "Römische Verträge (Wikipedia)",
     "ereignis": "Mit den Römischen Verträgen wird die EWG gegründet",
-    "jahr": 1957
+    "jahr": 1957,
+    "zusatz": "Die EWG gründeten sechs Länder, darunter Deutschland und Frankreich."
   },
   {
     "id": "zs-000738",
@@ -496,7 +528,8 @@
     "version": 1,
     "quelle": "Salzmarsch (Wikipedia)",
     "ereignis": "Gandhi bricht zu seinem Salzmarsch auf",
-    "jahr": 1930
+    "jahr": 1930,
+    "zusatz": "Gandhi protestierte mit dem Marsch gegen die britische Steuer auf Salz."
   },
   {
     "id": "zs-000739",
@@ -509,7 +542,8 @@
     "version": 1,
     "quelle": "Napoleon Bonaparte (Wikipedia)",
     "ereignis": "Napoleon stirbt in der Verbannung auf St. Helena",
-    "jahr": 1821
+    "jahr": 1821,
+    "zusatz": "Napoleons Leichnam wurde 1840 nach Paris überführt."
   },
   {
     "id": "zs-000740",
@@ -522,7 +556,8 @@
     "version": 1,
     "quelle": "Victoria (Vereinigtes Königreich) (Wikipedia)",
     "ereignis": "Queen Victoria stirbt nach über sechzig Jahren auf dem Thron",
-    "jahr": 1901
+    "jahr": 1901,
+    "zusatz": "Nach ihr ist eine ganze Epoche benannt: das Viktorianische Zeitalter."
   },
   {
     "id": "zs-000741",
@@ -535,7 +570,8 @@
     "version": 1,
     "quelle": "Elisabeth I. (Wikipedia)",
     "ereignis": "Elisabeth I. wird Königin von England",
-    "jahr": 1558
+    "jahr": 1558,
+    "zusatz": "Elisabeth I. heiratete nie und hieß darum „jungfräuliche Königin“."
   },
   {
     "id": "zs-000742",
@@ -548,7 +584,8 @@
     "version": 1,
     "quelle": "Katharina II. (Russland) (Wikipedia)",
     "ereignis": "Katharina die Große wird Zarin von Russland",
-    "jahr": 1762
+    "jahr": 1762,
+    "zusatz": "Katharina die Große war eigentlich eine deutsche Prinzessin aus Anhalt-Zerbst."
   },
   {
     "id": "zs-000743",
@@ -561,7 +598,8 @@
     "version": 1,
     "quelle": "Otto von Bismarck (Wikipedia)",
     "ereignis": "Kaiser Wilhelm II. entlässt Reichskanzler Bismarck",
-    "jahr": 1890
+    "jahr": 1890,
+    "zusatz": "Eine berühmte Karikatur dazu heißt „Der Lotse geht von Bord“."
   },
   {
     "id": "zs-000744",
@@ -574,7 +612,8 @@
     "version": 1,
     "quelle": "Ludwig II. (Bayern) (Wikipedia)",
     "ereignis": "König Ludwig II. von Bayern stirbt im Starnberger See",
-    "jahr": 1886
+    "jahr": 1886,
+    "zusatz": "Ludwig II. ließ das Märchenschloss Neuschwanstein bauen."
   },
   {
     "id": "zs-000745",
@@ -587,7 +626,8 @@
     "version": 1,
     "quelle": "Elisabeth von Österreich-Ungarn (Wikipedia)",
     "ereignis": "Kaiserin Elisabeth, genannt Sisi, wird in Genf ermordet",
-    "jahr": 1898
+    "jahr": 1898,
+    "zusatz": "Sisi war über 40 Jahre lang Kaiserin von Österreich."
   },
   {
     "id": "zs-000746",
@@ -600,7 +640,8 @@
     "version": 1,
     "quelle": "Louis Blériot (Wikipedia)",
     "ereignis": "Louis Blériot fliegt als Erster über den Ärmelkanal",
-    "jahr": 1909
+    "jahr": 1909,
+    "zusatz": "Blériot brauchte für den Flug von Calais nach Dover rund 37 Minuten."
   },
   {
     "id": "zs-000747",
@@ -613,7 +654,8 @@
     "version": 1,
     "quelle": "Amelia Earhart (Wikipedia)",
     "ereignis": "Amelia Earhart fliegt als erste Frau allein über den Atlantik",
-    "jahr": 1932
+    "jahr": 1932,
+    "zusatz": "Earhart wollte nach Paris, landete aber auf einer Weide in Nordirland."
   },
   {
     "id": "zs-000748",
@@ -627,7 +669,7 @@
     "quelle": "Henry Morton Stanley (Wikipedia)",
     "ereignis": "Stanley findet Livingstone am Tanganjikasee",
     "jahr": 1871,
-    "zusatz": "„Dr. Livingstone, nehme ich an?“"
+    "zusatz": "Stanley will ihn mit den Worten „Dr. Livingstone, nehme ich an?“ begrüßt haben."
   },
   {
     "id": "zs-000749",
@@ -640,7 +682,8 @@
     "version": 1,
     "quelle": "Alexander von Humboldt (Wikipedia)",
     "ereignis": "Alexander von Humboldt bricht zu seiner Amerikareise auf",
-    "jahr": 1799
+    "jahr": 1799,
+    "zusatz": "Der Humboldtstrom vor Südamerika ist nach Alexander von Humboldt benannt."
   },
   {
     "id": "zs-000750",
@@ -653,7 +696,8 @@
     "version": 1,
     "quelle": "Galápagos-Inseln (Wikipedia)",
     "ereignis": "Charles Darwin erreicht mit der „Beagle“ die Galápagos-Inseln",
-    "jahr": 1835
+    "jahr": 1835,
+    "zusatz": "Darwin fiel auf, dass sich die Spottdrosseln von Insel zu Insel unterschieden."
   },
   {
     "id": "zs-000751",
@@ -666,7 +710,8 @@
     "version": 1,
     "quelle": "Kalifornischer Goldrausch (Wikipedia)",
     "ereignis": "In Kalifornien wird Gold gefunden, der Goldrausch beginnt",
-    "jahr": 1848
+    "jahr": 1848,
+    "zusatz": "Nach dem Jahr 1849 bekamen viele Goldsucher den Spitznamen „Forty-Niners“."
   },
   {
     "id": "zs-000752",
@@ -679,7 +724,8 @@
     "version": 1,
     "quelle": "Matterhorn (Wikipedia)",
     "ereignis": "Das Matterhorn wird zum ersten Mal bestiegen",
-    "jahr": 1865
+    "jahr": 1865,
+    "zusatz": "Beim Abstieg stürzten vier der sieben Erstbesteiger tödlich ab."
   },
   {
     "id": "zs-000753",
@@ -692,7 +738,8 @@
     "version": 1,
     "quelle": "Eiger-Nordwand (Wikipedia)",
     "ereignis": "Bergsteiger durchsteigen erstmals die Eiger-Nordwand",
-    "jahr": 1938
+    "jahr": 1938,
+    "zusatz": "Die Erstbegeher der Eiger-Nordwand waren zwei Deutsche und zwei Österreicher."
   },
   {
     "id": "zs-000754",
@@ -705,7 +752,8 @@
     "version": 1,
     "quelle": "Kilimandscharo (Wikipedia)",
     "ereignis": "Hans Meyer und Ludwig Purtscheller besteigen als Erste den Kilimandscharo",
-    "jahr": 1889
+    "jahr": 1889,
+    "zusatz": "Der Gipfel hieß lange „Kaiser-Wilhelm-Spitze“ und heißt heute Uhuru Peak."
   },
   {
     "id": "zs-000755",
@@ -718,7 +766,8 @@
     "version": 1,
     "quelle": "Kon-Tiki (Wikipedia)",
     "ereignis": "Thor Heyerdahl segelt mit dem Floß „Kon-Tiki“ über den Pazifik",
-    "jahr": 1947
+    "jahr": 1947,
+    "zusatz": "Die „Kon-Tiki“ war aus Balsaholz und trieb rund 100 Tage über das Meer."
   },
   {
     "id": "zs-000756",
@@ -731,7 +780,8 @@
     "version": 1,
     "quelle": "Walentina Tereschkowa (Wikipedia)",
     "ereignis": "Valentina Tereschkowa fliegt als erste Frau ins All",
-    "jahr": 1963
+    "jahr": 1963,
+    "zusatz": "Tereschkowas Funkrufname lautete „Tschaika“, auf Deutsch „Möwe“."
   },
   {
     "id": "zs-000757",
@@ -744,7 +794,8 @@
     "version": 1,
     "quelle": "Viking 1 (Wikipedia)",
     "ereignis": "Viking 1 landet als erste Sonde erfolgreich auf dem Mars",
-    "jahr": 1976
+    "jahr": 1976,
+    "zusatz": "Viking 1 schickte die ersten scharfen Fotos von der Marsoberfläche."
   },
   {
     "id": "zs-000758",
@@ -757,7 +808,8 @@
     "version": 1,
     "quelle": "Selbstbildnis im Pelzrock (Wikipedia)",
     "ereignis": "Albrecht Dürer malt sein Selbstbildnis im Pelzrock",
-    "jahr": 1500
+    "jahr": 1500,
+    "zusatz": "Dürer zeigt sich auf dem Bild in einer Haltung, die an Christusbilder erinnert."
   },
   {
     "id": "zs-000759",
@@ -770,7 +822,8 @@
     "version": 1,
     "quelle": "Die Sternennacht (Wikipedia)",
     "ereignis": "Vincent van Gogh malt „Die Sternennacht“",
-    "jahr": 1889
+    "jahr": 1889,
+    "zusatz": "„Die Sternennacht“ hängt heute im Museum of Modern Art in New York."
   },
   {
     "id": "zs-000760",
@@ -783,7 +836,8 @@
     "version": 1,
     "quelle": "Der Schrei (Wikipedia)",
     "ereignis": "Edvard Munch malt die erste Fassung von „Der Schrei“",
-    "jahr": 1893
+    "jahr": 1893,
+    "zusatz": "Munch schuf vom „Schrei“ mehrere Fassungen, als Gemälde, Pastell und Druck."
   },
   {
     "id": "zs-000761",
@@ -796,7 +850,8 @@
     "version": 1,
     "quelle": "Guernica (Bild) (Wikipedia)",
     "ereignis": "Picasso malt „Guernica“",
-    "jahr": 1937
+    "jahr": 1937,
+    "zusatz": "Picassos „Guernica“ ist fast acht Meter breit."
   },
   {
     "id": "zs-000762",
@@ -809,7 +864,8 @@
     "version": 1,
     "quelle": "Fountain (Duchamp) (Wikipedia)",
     "ereignis": "Marcel Duchamp reicht ein Urinal als Kunstwerk ein",
-    "jahr": 1917
+    "jahr": 1917,
+    "zusatz": "Das Werk heißt „Fountain“, also „Brunnen“, und war mit „R. Mutt“ signiert."
   },
   {
     "id": "zs-000763",
@@ -822,7 +878,8 @@
     "version": 1,
     "quelle": "Die Freiheit führt das Volk (Wikipedia)",
     "ereignis": "Delacroix malt „Die Freiheit führt das Volk“",
-    "jahr": 1830
+    "jahr": 1830,
+    "zusatz": "Das Bild von Delacroix erinnert an die Julirevolution in Paris."
   },
   {
     "id": "zs-000764",
@@ -835,7 +892,8 @@
     "version": 1,
     "quelle": "Documenta (Wikipedia)",
     "ereignis": "In Kassel findet die erste Documenta statt",
-    "jahr": 1955
+    "jahr": 1955,
+    "zusatz": "Die Documenta in Kassel findet nur alle fünf Jahre statt."
   },
   {
     "id": "zs-000765",
@@ -848,7 +906,8 @@
     "version": 1,
     "quelle": "Die Verwandlung (Wikipedia)",
     "ereignis": "Kafkas Erzählung „Die Verwandlung“ erscheint",
-    "jahr": 1915
+    "jahr": 1915,
+    "zusatz": "Gregor Samsa erwacht darin als riesiges Ungeziefer."
   },
   {
     "id": "zs-000766",
@@ -861,7 +920,8 @@
     "version": 1,
     "quelle": "Buddenbrooks (Wikipedia)",
     "ereignis": "Thomas Manns Roman „Buddenbrooks“ erscheint",
-    "jahr": 1901
+    "jahr": 1901,
+    "zusatz": "Den Nobelpreis bekam Thomas Mann später vor allem für die „Buddenbrooks“."
   },
   {
     "id": "zs-000767",
@@ -874,7 +934,8 @@
     "version": 1,
     "quelle": "Im Westen nichts Neues (Wikipedia)",
     "ereignis": "„Im Westen nichts Neues“ erscheint als Buch",
-    "jahr": 1929
+    "jahr": 1929,
+    "zusatz": "Der Autor Erich Maria Remarque war selbst Soldat im Ersten Weltkrieg."
   },
   {
     "id": "zs-000768",
@@ -887,7 +948,8 @@
     "version": 1,
     "quelle": "Schöne neue Welt (Wikipedia)",
     "ereignis": "Aldous Huxleys „Schöne neue Welt“ erscheint",
-    "jahr": 1932
+    "jahr": 1932,
+    "zusatz": "In Huxleys Zukunftswelt werden Menschen im Labor gezüchtet."
   },
   {
     "id": "zs-000769",
@@ -900,7 +962,8 @@
     "version": 1,
     "quelle": "Der Hobbit (Wikipedia)",
     "ereignis": "Tolkiens „Der kleine Hobbit“ erscheint",
-    "jahr": 1937
+    "jahr": 1937,
+    "zusatz": "Tolkien erfand die Geschichte vom Hobbit zuerst für seine eigenen Kinder."
   },
   {
     "id": "zs-000770",
@@ -913,7 +976,8 @@
     "version": 1,
     "quelle": "Schuld und Sühne (Wikipedia)",
     "ereignis": "Dostojewskis „Schuld und Sühne“ erscheint",
-    "jahr": 1866
+    "jahr": 1866,
+    "zusatz": "Die Hauptfigur Raskolnikow lebt in Sankt Petersburg."
   },
   {
     "id": "zs-000771",
@@ -926,7 +990,8 @@
     "version": 1,
     "quelle": "Der Glöckner von Notre-Dame (Wikipedia)",
     "ereignis": "Victor Hugos „Der Glöckner von Notre-Dame“ erscheint",
-    "jahr": 1831
+    "jahr": 1831,
+    "zusatz": "Im Original heißt der Roman einfach „Notre-Dame de Paris“."
   },
   {
     "id": "zs-000772",
@@ -939,7 +1004,8 @@
     "version": 1,
     "quelle": "Eine Weihnachtsgeschichte (Wikipedia)",
     "ereignis": "Charles Dickens’ „Eine Weihnachtsgeschichte“ erscheint",
-    "jahr": 1843
+    "jahr": 1843,
+    "zusatz": "Der Geizhals Ebenezer Scrooge bekommt darin an Weihnachten Besuch von Geistern."
   },
   {
     "id": "zs-000773",
@@ -952,7 +1018,8 @@
     "version": 1,
     "quelle": "Stolz und Vorurteil (Wikipedia)",
     "ereignis": "Jane Austens „Stolz und Vorurteil“ erscheint",
-    "jahr": 1813
+    "jahr": 1813,
+    "zusatz": "Jane Austen veröffentlichte das Buch ohne ihren Namen."
   },
   {
     "id": "zs-000774",
@@ -965,7 +1032,8 @@
     "version": 1,
     "quelle": "Moby-Dick (Wikipedia)",
     "ereignis": "Herman Melvilles „Moby-Dick“ erscheint",
-    "jahr": 1851
+    "jahr": 1851,
+    "zusatz": "„Moby-Dick“ beginnt mit dem Satz „Nennt mich Ismael“."
   },
   {
     "id": "zs-000775",
@@ -978,7 +1046,8 @@
     "version": 1,
     "quelle": "Reise zum Mittelpunkt der Erde (Wikipedia)",
     "ereignis": "Jules Vernes „Reise zum Mittelpunkt der Erde“ erscheint",
-    "jahr": 1864
+    "jahr": 1864,
+    "zusatz": "Der Weg ins Erdinnere beginnt im Roman in einem Vulkan auf Island."
   },
   {
     "id": "zs-000776",
@@ -991,7 +1060,8 @@
     "version": 1,
     "quelle": "Dracula (Roman) (Wikipedia)",
     "ereignis": "Bram Stokers „Dracula“ erscheint",
-    "jahr": 1897
+    "jahr": 1897,
+    "zusatz": "Graf Dracula wohnt im Roman in einem Schloss in Transsilvanien."
   },
   {
     "id": "zs-000777",
@@ -1004,7 +1074,8 @@
     "version": 1,
     "quelle": "Eine Studie in Scharlachrot (Wikipedia)",
     "ereignis": "Sherlock Holmes ermittelt zum ersten Mal in einem Roman",
-    "jahr": 1887
+    "jahr": 1887,
+    "zusatz": "Der erste Holmes-Roman heißt „Eine Studie in Scharlachrot“."
   },
   {
     "id": "zs-000778",
@@ -1017,7 +1088,8 @@
     "version": 1,
     "quelle": "Alice im Wunderland (Wikipedia)",
     "ereignis": "Lewis Carroll veröffentlicht „Alice im Wunderland“",
-    "jahr": 1865
+    "jahr": 1865,
+    "zusatz": "Vorbild für Alice war ein echtes Mädchen namens Alice Liddell."
   },
   {
     "id": "zs-000779",
@@ -1030,7 +1102,8 @@
     "version": 1,
     "quelle": "Deutschland. Ein Wintermärchen (Wikipedia)",
     "ereignis": "Heinrich Heines „Deutschland. Ein Wintermärchen“ erscheint",
-    "jahr": 1844
+    "jahr": 1844,
+    "zusatz": "Heine schrieb das Werk im Pariser Exil nach einer Reise nach Deutschland."
   },
   {
     "id": "zs-000780",
@@ -1043,7 +1116,8 @@
     "version": 1,
     "quelle": "Die Räuber (Wikipedia)",
     "ereignis": "Schillers „Die Räuber“ werden in Mannheim uraufgeführt",
-    "jahr": 1782
+    "jahr": 1782,
+    "zusatz": "Schiller musste kurz darauf aus Württemberg fliehen."
   },
   {
     "id": "zs-000781",
@@ -1056,7 +1130,8 @@
     "version": 1,
     "quelle": "Kritik der reinen Vernunft (Wikipedia)",
     "ereignis": "Immanuel Kants „Kritik der reinen Vernunft“ erscheint",
-    "jahr": 1781
+    "jahr": 1781,
+    "zusatz": "Kant verließ seine Heimatstadt Königsberg sein Leben lang kaum."
   },
   {
     "id": "zs-000782",
@@ -1083,7 +1158,8 @@
     "version": 1,
     "quelle": "Duden (Wikipedia)",
     "ereignis": "Konrad Duden veröffentlicht sein erstes Wörterbuch",
-    "jahr": 1880
+    "jahr": 1880,
+    "zusatz": "Konrad Dudens erstes Wörterbuch hatte rund 27.000 Stichwörter."
   },
   {
     "id": "zs-000784",
@@ -1096,7 +1172,8 @@
     "version": 1,
     "quelle": "Deutsches Wörterbuch (Wikipedia)",
     "ereignis": "Das Deutsche Wörterbuch der Brüder Grimm ist nach über hundert Jahren fertig",
-    "jahr": 1961
+    "jahr": 1961,
+    "zusatz": "Jacob Grimm kam bis zum Stichwort „Frucht“, danach führten andere das Werk weiter."
   },
   {
     "id": "zs-000785",
@@ -1109,7 +1186,8 @@
     "version": 1,
     "quelle": "A Dictionary of the English Language (Wikipedia)",
     "ereignis": "Samuel Johnson veröffentlicht sein großes englisches Wörterbuch",
-    "jahr": 1755
+    "jahr": 1755,
+    "zusatz": "Johnson arbeitete rund neun Jahre daran, nur mit wenigen Schreibgehilfen."
   },
   {
     "id": "zs-000786",
@@ -1136,7 +1214,8 @@
     "version": 1,
     "quelle": "Relation (Zeitung) (Wikipedia)",
     "ereignis": "In Straßburg erscheint die erste Zeitung der Welt",
-    "jahr": 1605
+    "jahr": 1605,
+    "zusatz": "Sie hieß „Relation“ und wurde von Johann Carolus herausgegeben."
   },
   {
     "id": "zs-000788",
@@ -1149,7 +1228,8 @@
     "version": 1,
     "quelle": "Der Messias (Händel) (Wikipedia)",
     "ereignis": "Händels „Messias“ wird in Dublin uraufgeführt",
-    "jahr": 1742
+    "jahr": 1742,
+    "zusatz": "Beim Chor „Halleluja“ steht das Publikum traditionell oft auf."
   },
   {
     "id": "zs-000789",
@@ -1162,7 +1242,8 @@
     "version": 1,
     "quelle": "Gott erhalte Franz den Kaiser (Wikipedia)",
     "ereignis": "Haydn komponiert die Melodie der heutigen deutschen Nationalhymne",
-    "jahr": 1797
+    "jahr": 1797,
+    "zusatz": "Die Melodie stammt aus Haydns Kaiserhymne „Gott erhalte Franz den Kaiser“."
   },
   {
     "id": "zs-000790",
@@ -1175,7 +1256,8 @@
     "version": 1,
     "quelle": "Carmen (Oper) (Wikipedia)",
     "ereignis": "Bizets Oper „Carmen“ wird in Paris uraufgeführt",
-    "jahr": 1875
+    "jahr": 1875,
+    "zusatz": "Bizet starb nur drei Monate nach der Uraufführung von „Carmen“."
   },
   {
     "id": "zs-000791",
@@ -1188,7 +1270,8 @@
     "version": 1,
     "quelle": "Aida (Oper) (Wikipedia)",
     "ereignis": "Verdis Oper „Aida“ wird in Kairo uraufgeführt",
-    "jahr": 1871
+    "jahr": 1871,
+    "zusatz": "„Aida“ spielt im alten Ägypten, passend zum Ort der Uraufführung."
   },
   {
     "id": "zs-000792",
@@ -1201,7 +1284,8 @@
     "version": 1,
     "quelle": "An der schönen blauen Donau (Wikipedia)",
     "ereignis": "Johann Strauss’ Walzer „An der schönen blauen Donau“ wird uraufgeführt",
-    "jahr": 1867
+    "jahr": 1867,
+    "zusatz": "Der Donauwalzer gilt als heimliche Hymne Österreichs."
   },
   {
     "id": "zs-000793",
@@ -1214,7 +1298,8 @@
     "version": 1,
     "quelle": "Stille Nacht, heilige Nacht (Wikipedia)",
     "ereignis": "„Stille Nacht, heilige Nacht“ erklingt zum ersten Mal in Oberndorf",
-    "jahr": 1818
+    "jahr": 1818,
+    "zusatz": "Beim ersten Mal wurde „Stille Nacht“ mit Gitarre statt mit Orgel begleitet."
   },
   {
     "id": "zs-000794",
@@ -1227,7 +1312,8 @@
     "version": 1,
     "quelle": "Boléro (Ravel) (Wikipedia)",
     "ereignis": "Ravels „Boléro“ wird in Paris uraufgeführt",
-    "jahr": 1928
+    "jahr": 1928,
+    "zusatz": "Im „Boléro“ wechseln sich nur zwei Melodien ab, und die Musik wird immer lauter."
   },
   {
     "id": "zs-000795",
@@ -1240,7 +1326,8 @@
     "version": 1,
     "quelle": "(I Can’t Get No) Satisfaction (Wikipedia)",
     "ereignis": "Die Rolling Stones veröffentlichen „Satisfaction“",
-    "jahr": 1965
+    "jahr": 1965,
+    "zusatz": "Keith Richards soll das berühmte Gitarrenriff im Schlaf eingefallen sein."
   },
   {
     "id": "zs-000796",
@@ -1253,7 +1340,8 @@
     "version": 1,
     "quelle": "Autobahn (Album) (Wikipedia)",
     "ereignis": "Kraftwerk veröffentlichen „Autobahn“",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Das Titelstück „Autobahn“ dauert auf der Platte über 22 Minuten."
   },
   {
     "id": "zs-000797",
@@ -1266,7 +1354,8 @@
     "version": 1,
     "quelle": "Udo Jürgens (Wikipedia)",
     "ereignis": "Udo Jürgens gewinnt für Österreich den Eurovision Song Contest",
-    "jahr": 1966
+    "jahr": 1966,
+    "zusatz": "Udo Jürgens’ Siegertitel hieß „Merci, Chérie“."
   },
   {
     "id": "zs-000798",
@@ -1279,7 +1368,8 @@
     "version": 1,
     "quelle": "The Beatles (Wikipedia)",
     "ereignis": "Die Beatles spielen zum ersten Mal in Hamburg",
-    "jahr": 1960
+    "jahr": 1960,
+    "zusatz": "In Hamburg spielte noch Stuart Sutcliffe als Bassist bei den Beatles."
   },
   {
     "id": "zs-000799",
@@ -1292,7 +1382,8 @@
     "version": 1,
     "quelle": "Emil Berliner (Wikipedia)",
     "ereignis": "Emil Berliner erfindet das Grammophon mit Schallplatte",
-    "jahr": 1887
+    "jahr": 1887,
+    "zusatz": "Emil Berliner stammte aus Hannover und wanderte in die USA aus."
   },
   {
     "id": "zs-000800",
@@ -1305,7 +1396,8 @@
     "version": 1,
     "quelle": "Berlinale (Wikipedia)",
     "ereignis": "In Berlin finden die ersten Internationalen Filmfestspiele statt",
-    "jahr": 1951
+    "jahr": 1951,
+    "zusatz": "Der Hauptpreis der Berlinale ist der Goldene Bär."
   },
   {
     "id": "zs-000801",
@@ -1318,7 +1410,8 @@
     "version": 1,
     "quelle": "Metropolis (Film) (Wikipedia)",
     "ereignis": "Fritz Langs „Metropolis“ kommt ins Kino",
-    "jahr": 1927
+    "jahr": 1927,
+    "zusatz": "Der Stummfilm „Metropolis“ gehört heute zum Weltdokumentenerbe der UNESCO."
   },
   {
     "id": "zs-000802",
@@ -1331,7 +1424,8 @@
     "version": 1,
     "quelle": "Der blaue Engel (Wikipedia)",
     "ereignis": "Marlene Dietrich spielt in „Der blaue Engel“",
-    "jahr": 1930
+    "jahr": 1930,
+    "zusatz": "Berühmt wurde ihr Lied „Ich bin von Kopf bis Fuß auf Liebe eingestellt“."
   },
   {
     "id": "zs-000803",
@@ -1344,7 +1438,8 @@
     "version": 1,
     "quelle": "Casablanca (Film) (Wikipedia)",
     "ereignis": "„Casablanca“ mit Humphrey Bogart kommt ins Kino",
-    "jahr": 1942
+    "jahr": 1942,
+    "zusatz": "Der Satz „Spiel’s noch einmal, Sam“ fällt so im Film gar nicht."
   },
   {
     "id": "zs-000804",
@@ -1357,7 +1452,8 @@
     "version": 1,
     "quelle": "Psycho (1960) (Wikipedia)",
     "ereignis": "Hitchcocks „Psycho“ kommt ins Kino",
-    "jahr": 1960
+    "jahr": 1960,
+    "zusatz": "Bei „Psycho“ durfte nach Filmbeginn niemand mehr in den Kinosaal."
   },
   {
     "id": "zs-000805",
@@ -1384,7 +1480,8 @@
     "version": 1,
     "quelle": "Das Leben der Anderen (Wikipedia)",
     "ereignis": "„Das Leben der Anderen“ gewinnt den Oscar",
-    "jahr": 2007
+    "jahr": 2007,
+    "zusatz": "Der Film erzählt von einem Stasi-Offizier, der in der DDR einen Schriftsteller abhört."
   },
   {
     "id": "zs-000807",
@@ -1397,7 +1494,8 @@
     "version": 1,
     "quelle": "Ben Hur (1959) (Wikipedia)",
     "ereignis": "Das Monumentalepos „Ben Hur“ mit Charlton Heston kommt ins Kino",
-    "jahr": 1959
+    "jahr": 1959,
+    "zusatz": "„Ben Hur“ gewann elf Oscars."
   },
   {
     "id": "zs-000808",
@@ -1410,7 +1508,8 @@
     "version": 1,
     "quelle": "Der große Diktator (Wikipedia)",
     "ereignis": "Charlie Chaplins „Der große Diktator“ kommt ins Kino",
-    "jahr": 1940
+    "jahr": 1940,
+    "zusatz": "Chaplin spielt in „Der große Diktator“ eine Doppelrolle."
   },
   {
     "id": "zs-000809",
@@ -1423,7 +1522,8 @@
     "version": 1,
     "quelle": "Sissi (Film) (Wikipedia)",
     "ereignis": "Romy Schneider spielt zum ersten Mal „Sissi“",
-    "jahr": 1955
+    "jahr": 1955,
+    "zusatz": "Romy Schneiders Mutter Magda spielte im Film auch Sissis Mutter."
   },
   {
     "id": "zs-000810",
@@ -1436,7 +1536,8 @@
     "version": 1,
     "quelle": "Der Schatz im Silbersee (Film) (Wikipedia)",
     "ereignis": "Der erste Karl-May-Film „Der Schatz im Silbersee“ kommt ins Kino",
-    "jahr": 1962
+    "jahr": 1962,
+    "zusatz": "Pierre Brice spielte Winnetou, Lex Barker Old Shatterhand."
   },
   {
     "id": "zs-000811",
@@ -1449,7 +1550,8 @@
     "version": 1,
     "quelle": "Winnetou I (Wikipedia)",
     "ereignis": "Karl Mays „Winnetou I“ erscheint",
-    "jahr": 1893
+    "jahr": 1893,
+    "zusatz": "Karl May reiste erst viele Jahre später selbst nach Amerika."
   },
   {
     "id": "zs-000812",
@@ -1462,7 +1564,8 @@
     "version": 1,
     "quelle": "Raumschiff Enterprise (Wikipedia)",
     "ereignis": "„Raumschiff Enterprise“ läuft zum ersten Mal im US-Fernsehen",
-    "jahr": 1966
+    "jahr": 1966,
+    "zusatz": "Die erste „Enterprise“-Serie wurde schon nach drei Staffeln eingestellt."
   },
   {
     "id": "zs-000813",
@@ -1475,7 +1578,8 @@
     "version": 1,
     "quelle": "Lindenstraße (Wikipedia)",
     "ereignis": "Die erste Folge der „Lindenstraße“ läuft",
-    "jahr": 1985
+    "jahr": 1985,
+    "zusatz": "Die Serie lief mehr als 34 Jahre lang, bis 2020."
   },
   {
     "id": "zs-000814",
@@ -1488,7 +1592,8 @@
     "version": 1,
     "quelle": "Derrick (Fernsehserie) (Wikipedia)",
     "ereignis": "Die Krimiserie „Derrick“ läuft zum ersten Mal",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Horst Tappert spielte Oberinspektor Derrick."
   },
   {
     "id": "zs-000815",
@@ -1501,7 +1606,8 @@
     "version": 1,
     "quelle": "ZDF (Wikipedia)",
     "ereignis": "Das ZDF geht auf Sendung",
-    "jahr": 1963
+    "jahr": 1963,
+    "zusatz": "Das ZDF hat seinen Sitz in Mainz."
   },
   {
     "id": "zs-000816",
@@ -1514,7 +1620,8 @@
     "version": 1,
     "quelle": "Farbfernsehen (Wikipedia)",
     "ereignis": "Willy Brandt startet per Knopfdruck das Farbfernsehen in Westdeutschland",
-    "jahr": 1967
+    "jahr": 1967,
+    "zusatz": "Der Startknopf soll nur eine Attrappe gewesen sein."
   },
   {
     "id": "zs-000817",
@@ -1527,7 +1634,8 @@
     "version": 1,
     "quelle": "Die Biene Maja und ihre Abenteuer (Wikipedia)",
     "ereignis": "Waldemar Bonsels’ Buch „Die Biene Maja“ erscheint",
-    "jahr": 1912
+    "jahr": 1912,
+    "zusatz": "Das Titellied der späteren Zeichentrickserie sang Karel Gott."
   },
   {
     "id": "zs-000818",
@@ -1540,7 +1648,8 @@
     "version": 1,
     "quelle": "Marilyn Monroe (Wikipedia)",
     "ereignis": "Marilyn Monroe singt „Happy Birthday, Mr. President“",
-    "jahr": 1962
+    "jahr": 1962,
+    "zusatz": "Das Ständchen galt Präsident John F. Kennedy."
   },
   {
     "id": "zs-000819",
@@ -1553,7 +1662,8 @@
     "version": 1,
     "quelle": "Wimbledon Championships (Wikipedia)",
     "ereignis": "In Wimbledon wird das erste Tennisturnier gespielt",
-    "jahr": 1877
+    "jahr": 1877,
+    "zusatz": "Beim ersten Wimbledon-Turnier gab es nur das Einzel der Männer."
   },
   {
     "id": "zs-000820",
@@ -1566,7 +1676,8 @@
     "version": 1,
     "quelle": "Deutsche Fußballnationalmannschaft (Wikipedia)",
     "ereignis": "Die deutsche Fußball-Nationalmannschaft bestreitet ihr erstes Länderspiel",
-    "jahr": 1908
+    "jahr": 1908,
+    "zusatz": "Das erste Länderspiel in Basel gegen die Schweiz ging verloren."
   },
   {
     "id": "zs-000821",
@@ -1579,7 +1690,8 @@
     "version": 1,
     "quelle": "Fußball-Länderspiel (Wikipedia)",
     "ereignis": "Schottland und England bestreiten das erste offizielle Fußball-Länderspiel",
-    "jahr": 1872
+    "jahr": 1872,
+    "zusatz": "Das Spiel in Glasgow endete torlos 0:0."
   },
   {
     "id": "zs-000822",
@@ -1592,7 +1704,8 @@
     "version": 1,
     "quelle": "Super Bowl I (Wikipedia)",
     "ereignis": "Der erste Super Bowl wird gespielt",
-    "jahr": 1967
+    "jahr": 1967,
+    "zusatz": "Offiziell hieß das Spiel damals noch nicht Super Bowl."
   },
   {
     "id": "zs-000823",
@@ -1605,7 +1718,8 @@
     "version": 1,
     "quelle": "Ironman Hawaii (Wikipedia)",
     "ereignis": "Auf Hawaii findet der erste Ironman statt",
-    "jahr": 1978
+    "jahr": 1978,
+    "zusatz": "Beim Ironman warten 3,8 km Schwimmen, 180 km Radfahren und ein Marathon."
   },
   {
     "id": "zs-000824",
@@ -1618,7 +1732,8 @@
     "version": 1,
     "quelle": "Roger Bannister (Wikipedia)",
     "ereignis": "Roger Bannister läuft die Meile als Erster unter vier Minuten",
-    "jahr": 1954
+    "jahr": 1954,
+    "zusatz": "Roger Bannister war damals Medizinstudent."
   },
   {
     "id": "zs-000825",
@@ -1631,7 +1746,8 @@
     "version": 1,
     "quelle": "Rumble in the Jungle (Wikipedia)",
     "ereignis": "Muhammad Ali schlägt George Foreman beim „Rumble in the Jungle“",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Der Kampf fand in Kinshasa im damaligen Zaire statt."
   },
   {
     "id": "zs-000826",
@@ -1644,7 +1760,8 @@
     "version": 1,
     "quelle": "Max Schmeling (Wikipedia)",
     "ereignis": "Max Schmeling schlägt Joe Louis in New York k. o.",
-    "jahr": 1936
+    "jahr": 1936,
+    "zusatz": "Zwei Jahre später gewann Joe Louis den Rückkampf schon in der ersten Runde."
   },
   {
     "id": "zs-000827",
@@ -1657,7 +1774,8 @@
     "version": 1,
     "quelle": "Niki Lauda (Wikipedia)",
     "ereignis": "Niki Lauda verunglückt schwer auf dem Nürburgring",
-    "jahr": 1976
+    "jahr": 1976,
+    "zusatz": "Nur 42 Tage nach dem Unfall fuhr Niki Lauda wieder ein Rennen."
   },
   {
     "id": "zs-000828",
@@ -1670,7 +1788,8 @@
     "version": 1,
     "quelle": "Fußball-Weltmeisterschaft der Frauen 1991 (Wikipedia)",
     "ereignis": "Die erste Fußball-WM der Frauen findet in China statt",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "Die USA gewannen das erste WM-Finale der Frauen gegen Norwegen."
   },
   {
     "id": "zs-000829",
@@ -1683,7 +1802,8 @@
     "version": 1,
     "quelle": "Volleyball (Wikipedia)",
     "ereignis": "Volleyball wird in den USA erfunden",
-    "jahr": 1895
+    "jahr": 1895,
+    "zusatz": "Ursprünglich hieß das Spiel „Mintonette“."
   },
   {
     "id": "zs-000830",
@@ -1696,7 +1816,8 @@
     "version": 1,
     "quelle": "UEFA Champions League (Wikipedia)",
     "ereignis": "Die erste Saison unter dem Namen Champions League beginnt",
-    "jahr": 1992
+    "jahr": 1992,
+    "zusatz": "Erster Sieger der Champions League wurde Olympique Marseille."
   },
   {
     "id": "zs-000831",
@@ -1709,7 +1830,8 @@
     "version": 1,
     "quelle": "Schachweltmeisterschaft 1972 (Wikipedia)",
     "ereignis": "Bobby Fischer wird gegen Boris Spasski Schachweltmeister",
-    "jahr": 1972
+    "jahr": 1972,
+    "zusatz": "Das Schach-Duell fand in Reykjavík auf Island statt."
   },
   {
     "id": "zs-000832",
@@ -1722,7 +1844,8 @@
     "version": 1,
     "quelle": "Michael Edwards (Skispringer) (Wikipedia)",
     "ereignis": "Skispringer „Eddie the Eagle“ wird bei Olympia zum Publikumsliebling",
-    "jahr": 1988
+    "jahr": 1988,
+    "zusatz": "Eddie Edwards wurde in Calgary Letzter und trotzdem ein Star."
   },
   {
     "id": "zs-000833",
@@ -1735,7 +1858,8 @@
     "version": 1,
     "quelle": "Wandertaube (Wikipedia)",
     "ereignis": "Die letzte Wandertaube stirbt in einem Zoo in Cincinnati",
-    "jahr": 1914
+    "jahr": 1914,
+    "zusatz": "Sie hieß Martha, dabei hatte es in Nordamerika einst Milliarden Wandertauben gegeben."
   },
   {
     "id": "zs-000834",
@@ -1748,7 +1872,8 @@
     "version": 1,
     "quelle": "Beutelwolf (Wikipedia)",
     "ereignis": "Der letzte bekannte Beutelwolf stirbt in einem Zoo",
-    "jahr": 1936
+    "jahr": 1936,
+    "zusatz": "Wegen der Streifen auf dem Rücken nennt man den Beutelwolf auch Tasmanischen Tiger."
   },
   {
     "id": "zs-000835",
@@ -1761,7 +1886,8 @@
     "version": 1,
     "quelle": "Krakatau (Wikipedia)",
     "ereignis": "Der Vulkan Krakatau explodiert",
-    "jahr": 1883
+    "jahr": 1883,
+    "zusatz": "Den Knall soll man noch in rund 4.800 Kilometern Entfernung gehört haben."
   },
   {
     "id": "zs-000836",
@@ -1774,7 +1900,8 @@
     "version": 1,
     "quelle": "Tunguska-Ereignis (Wikipedia)",
     "ereignis": "Die Tunguska-Explosion verwüstet riesige Wälder in Sibirien",
-    "jahr": 1908
+    "jahr": 1908,
+    "zusatz": "Vermutlich zerplatzte ein Asteroid oder Komet in der Luft, denn ein Krater fehlt."
   },
   {
     "id": "zs-000837",
@@ -1787,7 +1914,8 @@
     "version": 1,
     "quelle": "Erdbeben von San Francisco 1906 (Wikipedia)",
     "ereignis": "Ein Erdbeben zerstört San Francisco",
-    "jahr": 1906
+    "jahr": 1906,
+    "zusatz": "Nach dem Beben wüteten tagelang Großbrände in San Francisco."
   },
   {
     "id": "zs-000838",
@@ -1800,7 +1928,8 @@
     "version": 1,
     "quelle": "Erdbeben von Lissabon 1755 (Wikipedia)",
     "ereignis": "Ein Erdbeben zerstört Lissabon",
-    "jahr": 1755
+    "jahr": 1755,
+    "zusatz": "Das Erdbeben von Lissabon geschah ausgerechnet an Allerheiligen."
   },
   {
     "id": "zs-000839",
@@ -1813,7 +1942,8 @@
     "version": 1,
     "quelle": "Okapi (Wikipedia)",
     "ereignis": "Das Okapi wird von der Wissenschaft entdeckt",
-    "jahr": 1901
+    "jahr": 1901,
+    "zusatz": "Das Okapi hat Streifen an den Beinen wie ein Zebra, ist aber mit der Giraffe verwandt."
   },
   {
     "id": "zs-000840",
@@ -1826,7 +1956,8 @@
     "version": 1,
     "quelle": "Archaeopteryx (Wikipedia)",
     "ereignis": "In Solnhofen wird das erste Skelett des Urvogels Archaeopteryx gefunden",
-    "jahr": 1861
+    "jahr": 1861,
+    "zusatz": "Der Archaeopteryx hatte Federn wie ein Vogel, aber Zähne und einen langen Knochenschwanz."
   },
   {
     "id": "zs-000841",
@@ -1839,7 +1970,8 @@
     "version": 1,
     "quelle": "Tyrannosaurus (Wikipedia)",
     "ereignis": "Der Tyrannosaurus rex bekommt seinen wissenschaftlichen Namen",
-    "jahr": 1905
+    "jahr": 1905,
+    "zusatz": "Der Name bedeutet ungefähr „König der Tyrannenechsen“."
   },
   {
     "id": "zs-000842",
@@ -1852,7 +1984,8 @@
     "version": 1,
     "quelle": "Sturmflut 1962 (Wikipedia)",
     "ereignis": "Eine schwere Sturmflut überschwemmt Hamburg",
-    "jahr": 1962
+    "jahr": 1962,
+    "zusatz": "Helmut Schmidt leitete damals als Hamburger Senator die Rettung."
   },
   {
     "id": "zs-000843",
@@ -1865,7 +1998,8 @@
     "version": 1,
     "quelle": "Nationalpark Bayerischer Wald (Wikipedia)",
     "ereignis": "Der Bayerische Wald wird erster Nationalpark Deutschlands",
-    "jahr": 1970
+    "jahr": 1970,
+    "zusatz": "Im Nationalpark gilt das Motto „Natur Natur sein lassen“."
   },
   {
     "id": "zs-000844",
@@ -1878,7 +2012,8 @@
     "version": 1,
     "quelle": "Wolf in Deutschland (Wikipedia)",
     "ereignis": "In Deutschland werden wieder frei lebende Wolfswelpen geboren",
-    "jahr": 2000
+    "jahr": 2000,
+    "zusatz": "Die ersten Wolfswelpen kamen in der Lausitz in Sachsen zur Welt."
   },
   {
     "id": "zs-000845",
@@ -1891,7 +2026,8 @@
     "version": 1,
     "quelle": "Kartoffelbefehl (Wikipedia)",
     "ereignis": "Friedrich der Große erlässt seinen „Kartoffelbefehl“",
-    "jahr": 1756
+    "jahr": 1756,
+    "zusatz": "Angeblich ließ er Kartoffelfelder bewachen, um die Knolle begehrt zu machen."
   },
   {
     "id": "zs-000846",
@@ -1904,7 +2040,8 @@
     "version": 1,
     "quelle": "Haribo (Wikipedia)",
     "ereignis": "Hans Riegel gründet in Bonn die Firma Haribo",
-    "jahr": 1920
+    "jahr": 1920,
+    "zusatz": "Der Name Haribo steht für Hans Riegel Bonn."
   },
   {
     "id": "zs-000847",
@@ -1917,7 +2054,8 @@
     "version": 1,
     "quelle": "Ritter Sport (Wikipedia)",
     "ereignis": "Die Schokolade von Ritter Sport wird quadratisch",
-    "jahr": 1932
+    "jahr": 1932,
+    "zusatz": "Die Tafel sollte in jede Sakkotasche passen, ohne zu brechen."
   },
   {
     "id": "zs-000848",
@@ -1930,7 +2068,8 @@
     "version": 1,
     "quelle": "Maggi (Wikipedia)",
     "ereignis": "Julius Maggi bringt seine Speisewürze auf den Markt",
-    "jahr": 1886
+    "jahr": 1886,
+    "zusatz": "Das Kraut Liebstöckel riecht ähnlich wie Maggi-Würze und heißt deshalb auch „Maggikraut“."
   },
   {
     "id": "zs-000849",
@@ -1943,7 +2082,8 @@
     "version": 1,
     "quelle": "Dr. Oetker (Wikipedia)",
     "ereignis": "Dr. Oetker verkauft sein Backpulver „Backin“",
-    "jahr": 1893
+    "jahr": 1893,
+    "zusatz": "Ein Tütchen „Backin“ reichte genau für 500 Gramm Mehl."
   },
   {
     "id": "zs-000850",
@@ -1956,7 +2096,8 @@
     "version": 1,
     "quelle": "Nescafé (Wikipedia)",
     "ereignis": "Nestlé bringt den löslichen Kaffee Nescafé heraus",
-    "jahr": 1938
+    "jahr": 1938,
+    "zusatz": "Nescafé sollte helfen, überschüssige Kaffeebohnen aus Brasilien zu verwerten."
   },
   {
     "id": "zs-000851",
@@ -1969,7 +2110,8 @@
     "version": 1,
     "quelle": "Konservendose (Wikipedia)",
     "ereignis": "Peter Durand lässt die Konservendose patentieren",
-    "jahr": 1810
+    "jahr": 1810,
+    "zusatz": "Der Dosenöffner wurde erst Jahrzehnte später erfunden."
   },
   {
     "id": "zs-000852",
@@ -1982,7 +2124,8 @@
     "version": 1,
     "quelle": "Margarine (Wikipedia)",
     "ereignis": "Ein französischer Chemiker erfindet die Margarine",
-    "jahr": 1869
+    "jahr": 1869,
+    "zusatz": "Kaiser Napoleon III. hatte einen Preis für einen günstigen Butterersatz ausgeschrieben."
   },
   {
     "id": "zs-000853",
@@ -1995,7 +2138,8 @@
     "version": 1,
     "quelle": "Sachertorte (Wikipedia)",
     "ereignis": "Franz Sacher erfindet in Wien die Sachertorte",
-    "jahr": 1832
+    "jahr": 1832,
+    "zusatz": "Der Überlieferung nach war Franz Sacher damals erst 16 Jahre alt und noch Lehrling."
   },
   {
     "id": "zs-000854",
@@ -2008,7 +2152,8 @@
     "version": 1,
     "quelle": "Toast Hawaii (Wikipedia)",
     "ereignis": "Fernsehkoch Clemens Wilmenrod stellt den Toast Hawaii vor",
-    "jahr": 1955
+    "jahr": 1955,
+    "zusatz": "Clemens Wilmenrod gilt als erster Fernsehkoch Deutschlands."
   },
   {
     "id": "zs-000855",
@@ -2021,7 +2166,8 @@
     "version": 1,
     "quelle": "Coca-Cola (Wikipedia)",
     "ereignis": "Coca-Cola wird zum ersten Mal in Deutschland abgefüllt",
-    "jahr": 1929
+    "jahr": 1929,
+    "zusatz": "Die erste deutsche Coca-Cola wurde in Essen abgefüllt."
   },
   {
     "id": "zs-000856",
@@ -2034,7 +2180,8 @@
     "version": 1,
     "quelle": "Tupperware (Wikipedia)",
     "ereignis": "Earl Tupper bringt seine Frischhaltedosen auf den Markt",
-    "jahr": 1946
+    "jahr": 1946,
+    "zusatz": "Berühmt wurden die Tupperdosen durch Verkaufspartys in Wohnzimmern."
   },
   {
     "id": "zs-000857",
@@ -2047,7 +2194,8 @@
     "version": 1,
     "quelle": "Milka (Wikipedia)",
     "ereignis": "Die Schokolade Milka kommt auf den Markt",
-    "jahr": 1901
+    "jahr": 1901,
+    "zusatz": "Der Name Milka setzt sich aus Milch und Kakao zusammen."
   },
   {
     "id": "zs-000858",
@@ -2060,7 +2208,8 @@
     "version": 1,
     "quelle": "Lichtsignalanlage (Wikipedia)",
     "ereignis": "Am Potsdamer Platz in Berlin regelt die erste Ampel Deutschlands den Verkehr",
-    "jahr": 1924
+    "jahr": 1924,
+    "zusatz": "Die erste Ampel stand auf einem Turm und wurde von Hand geschaltet."
   },
   {
     "id": "zs-000859",
@@ -2073,7 +2222,8 @@
     "version": 1,
     "quelle": "Gurtpflicht (Wikipedia)",
     "ereignis": "In Westdeutschland wird der Sicherheitsgurt auf den Vordersitzen Pflicht",
-    "jahr": 1976
+    "jahr": 1976,
+    "zusatz": "Ein Bußgeld für nicht angeschnallte Fahrer gab es erst ab 1984."
   },
   {
     "id": "zs-000860",
@@ -2086,7 +2236,8 @@
     "version": 1,
     "quelle": "Bundesautobahn 555 (Wikipedia)",
     "ereignis": "Die erste kreuzungsfreie Autobahn von Köln nach Bonn wird eröffnet",
-    "jahr": 1932
+    "jahr": 1932,
+    "zusatz": "Die Strecke hieß damals noch „Kraftwagenstraße“."
   },
   {
     "id": "zs-000861",
@@ -2113,7 +2264,8 @@
     "version": 1,
     "quelle": "Friedrich Fröbel (Wikipedia)",
     "ereignis": "Friedrich Fröbel gründet den ersten Kindergarten",
-    "jahr": 1840
+    "jahr": 1840,
+    "zusatz": "Das Wort „Kindergarten“ gibt es sogar im Englischen."
   },
   {
     "id": "zs-000863",
@@ -2126,7 +2278,8 @@
     "version": 1,
     "quelle": "Schulpflicht (Wikipedia)",
     "ereignis": "Preußen führt die allgemeine Schulpflicht ein",
-    "jahr": 1717
+    "jahr": 1717,
+    "zusatz": "Eingeführt hat sie König Friedrich Wilhelm I., genannt der „Soldatenkönig“."
   },
   {
     "id": "zs-000864",
@@ -2139,7 +2292,8 @@
     "version": 1,
     "quelle": "Mensch ärgere Dich nicht (Wikipedia)",
     "ereignis": "Das Spiel „Mensch ärgere Dich nicht“ kommt in den Handel",
-    "jahr": 1914
+    "jahr": 1914,
+    "zusatz": "Josef Friedrich Schmidt soll das Spiel für seine Söhne erfunden haben."
   },
   {
     "id": "zs-000865",
@@ -2152,7 +2306,8 @@
     "version": 1,
     "quelle": "Catan (Wikipedia)",
     "ereignis": "Das Brettspiel „Die Siedler von Catan“ erscheint",
-    "jahr": 1995
+    "jahr": 1995,
+    "zusatz": "Erfunden hat das Spiel der Zahntechniker Klaus Teuber."
   },
   {
     "id": "zs-000866",
@@ -2165,7 +2320,8 @@
     "version": 1,
     "quelle": "Playmobil (Wikipedia)",
     "ereignis": "Die ersten Playmobil-Figuren kommen in die Läden",
-    "jahr": 1974
+    "jahr": 1974,
+    "zusatz": "Erfinder der Playmobil-Figuren war Hans Beck."
   },
   {
     "id": "zs-000867",
@@ -2178,7 +2334,8 @@
     "version": 1,
     "quelle": "Gleichberechtigung (Wikipedia)",
     "ereignis": "Ein neues Eherecht schafft in Westdeutschland die Hausfrauenehe als Leitbild ab",
-    "jahr": 1977
+    "jahr": 1977,
+    "zusatz": "Seitdem regeln Ehepaare selbst, wer Haushalt und Beruf übernimmt."
   },
   {
     "id": "zs-000868",
@@ -2191,7 +2348,8 @@
     "version": 1,
     "quelle": "Postkarte (Wikipedia)",
     "ereignis": "In Österreich wird die erste Postkarte verschickt",
-    "jahr": 1869
+    "jahr": 1869,
+    "zusatz": "Die erste Postkarte hieß damals „Correspondenz-Karte“."
   },
   {
     "id": "zs-000869",
@@ -2204,7 +2362,8 @@
     "version": 1,
     "quelle": "Tulpenmanie (Wikipedia)",
     "ereignis": "An der Tulpenbörse in Holland platzt die Spekulationsblase",
-    "jahr": 1637
+    "jahr": 1637,
+    "zusatz": "Auf dem Höhepunkt soll eine einzige Tulpenzwiebel so viel gekostet haben wie ein Haus."
   },
   {
     "id": "zs-000870",
@@ -2217,7 +2376,8 @@
     "version": 1,
     "quelle": "Krieg der Welten (Hörspiel) (Wikipedia)",
     "ereignis": "Das Hörspiel „Krieg der Welten“ sorgt in den USA für Aufregung",
-    "jahr": 1938
+    "jahr": 1938,
+    "zusatz": "Orson Welles inszenierte das Hörspiel wie eine echte Live-Reportage."
   },
   {
     "id": "zs-000871",
@@ -2230,7 +2390,8 @@
     "version": 1,
     "quelle": "Hitler-Tagebücher (Wikipedia)",
     "ereignis": "Der „Stern“ veröffentlicht die gefälschten Hitler-Tagebücher",
-    "jahr": 1983
+    "jahr": 1983,
+    "zusatz": "Der Fälscher Konrad Kujau wurde dafür später zu einer Haftstrafe verurteilt."
   },
   {
     "id": "zs-000872",
@@ -2243,7 +2404,8 @@
     "version": 1,
     "quelle": "Ungeheuer von Loch Ness (Wikipedia)",
     "ereignis": "Das berühmte gefälschte Foto von Nessie erscheint",
-    "jahr": 1934
+    "jahr": 1934,
+    "zusatz": "Das Foto zeigte in Wahrheit ein Spielzeug-U-Boot mit aufgesetztem Kopf."
   },
   {
     "id": "zs-000873",
@@ -2270,7 +2432,8 @@
     "version": 1,
     "quelle": "Trojan Room coffee pot (Wikipedia)",
     "ereignis": "Forscher in Cambridge richten eine Kamera auf ihre Kaffeemaschine, den Urahn der Webcam",
-    "jahr": 1991
+    "jahr": 1991,
+    "zusatz": "So sahen die Forscher vom Schreibtisch aus, ob noch Kaffee da war."
   },
   {
     "id": "zs-000875",
@@ -2283,7 +2446,8 @@
     "version": 1,
     "quelle": "Robert Cornelius (Wikipedia)",
     "ereignis": "Robert Cornelius macht das erste bekannte Selfie",
-    "jahr": 1839
+    "jahr": 1839,
+    "zusatz": "Für das Foto musste Cornelius mehrere Minuten stillhalten."
   },
   {
     "id": "zs-000876",
@@ -2296,7 +2460,8 @@
     "version": 1,
     "quelle": "Panini (Unternehmen) (Wikipedia)",
     "ereignis": "Panini bringt das erste Sammelalbum zu einer Fußball-WM heraus",
-    "jahr": 1970
+    "jahr": 1970,
+    "zusatz": "Das erste Panini-Album gehörte zur WM in Mexiko."
   },
   {
     "id": "zs-000877",
@@ -2309,7 +2474,8 @@
     "version": 1,
     "quelle": "Nord-Ostsee-Kanal (Wikipedia)",
     "ereignis": "Der Nord-Ostsee-Kanal wird eröffnet",
-    "jahr": 1895
+    "jahr": 1895,
+    "zusatz": "Anfangs hieß er Kaiser-Wilhelm-Kanal."
   },
   {
     "id": "zs-000878",
@@ -2322,7 +2488,8 @@
     "version": 1,
     "quelle": "Brasília (Wikipedia)",
     "ereignis": "Brasília wird die neue Hauptstadt Brasiliens",
-    "jahr": 1960
+    "jahr": 1960,
+    "zusatz": "Von oben sieht der Grundriss von Brasília wie ein Flugzeug aus."
   },
   {
     "id": "zs-000879",
@@ -2335,7 +2502,8 @@
     "version": 1,
     "quelle": "Hawaii (Wikipedia)",
     "ereignis": "Hawaii wird der fünfzigste Bundesstaat der USA",
-    "jahr": 1959
+    "jahr": 1959,
+    "zusatz": "Hawaii ist der einzige US-Bundesstaat, der nur aus Inseln besteht."
   },
   {
     "id": "zs-000880",
@@ -2348,7 +2516,8 @@
     "version": 1,
     "quelle": "Victoriafälle (Wikipedia)",
     "ereignis": "David Livingstone sieht als erster Europäer die Victoriafälle",
-    "jahr": 1855
+    "jahr": 1855,
+    "zusatz": "Livingstone benannte die Fälle nach der britischen Königin."
   },
   {
     "id": "zs-000881",
@@ -2361,7 +2530,8 @@
     "version": 1,
     "quelle": "Zugspitze (Wikipedia)",
     "ereignis": "Die Zugspitze wird zum ersten Mal bestiegen",
-    "jahr": 1820
+    "jahr": 1820,
+    "zusatz": "Der Vermessungsoffizier Josef Naus erreichte den Gipfel zusammen mit zwei Begleitern."
   },
   {
     "id": "zs-000882",
@@ -2374,7 +2544,8 @@
     "version": 1,
     "quelle": "Tschechoslowakei (Wikipedia)",
     "ereignis": "Die Tschechoslowakei teilt sich in zwei Staaten",
-    "jahr": 1993
+    "jahr": 1993,
+    "zusatz": "Weil die Trennung friedlich verlief, nennt man sie oft „samtene Scheidung“."
   },
   {
     "id": "zs-000883",
@@ -2387,7 +2558,8 @@
     "version": 1,
     "quelle": "Saarland (Wikipedia)",
     "ereignis": "Das Saarland wird Teil der Bundesrepublik",
-    "jahr": 1957
+    "jahr": 1957,
+    "zusatz": "1955 stimmten die Saarländer gegen einen europäischen Sonderstatus für ihr Land."
   },
   {
     "id": "zs-000884",
@@ -2400,7 +2572,8 @@
     "version": 1,
     "quelle": "Helgoland-Sansibar-Vertrag (Wikipedia)",
     "ereignis": "Deutschland tauscht mit Großbritannien Helgoland gegen Sansibar",
-    "jahr": 1890
+    "jahr": 1890,
+    "zusatz": "Sansibar gehörte nie zu Deutschland, das nur auf Ansprüche verzichtete."
   },
   {
     "id": "zs-000885",
@@ -2427,7 +2600,8 @@
     "version": 1,
     "quelle": "Petra (Jordanien) (Wikipedia)",
     "ereignis": "Ein Schweizer Forscher entdeckt die Felsenstadt Petra wieder",
-    "jahr": 1812
+    "jahr": 1812,
+    "zusatz": "Johann Ludwig Burckhardt reiste verkleidet und unter dem Namen „Scheich Ibrahim“ dorthin."
   },
   {
     "id": "zs-000887",
@@ -2440,7 +2614,8 @@
     "version": 1,
     "quelle": "Galileo Galilei (Wikipedia)",
     "ereignis": "Galileo Galilei muss vor der Inquisition abschwören",
-    "jahr": 1633
+    "jahr": 1633,
+    "zusatz": "Danach soll er „Und sie bewegt sich doch“ gemurmelt haben."
   },
   {
     "id": "zs-000888",
@@ -2453,7 +2628,8 @@
     "version": 1,
     "quelle": "Max Planck (Wikipedia)",
     "ereignis": "Max Planck begründet die Quantentheorie",
-    "jahr": 1900
+    "jahr": 1900,
+    "zusatz": "Für seine Entdeckung bekam Max Planck später den Nobelpreis für Physik."
   },
   {
     "id": "zs-000889",
@@ -2466,7 +2642,8 @@
     "version": 1,
     "quelle": "Marie Curie (Wikipedia)",
     "ereignis": "Marie Curie bekommt ihren zweiten Nobelpreis",
-    "jahr": 1911
+    "jahr": 1911,
+    "zusatz": "Marie Curie bekam Nobelpreise in Physik und in Chemie."
   },
   {
     "id": "zs-000890",
@@ -2479,7 +2656,8 @@
     "version": 1,
     "quelle": "Clermont (Schiff) (Wikipedia)",
     "ereignis": "Robert Fultons Dampfschiff fährt auf dem Hudson",
-    "jahr": 1807
+    "jahr": 1807,
+    "zusatz": "Fultons Dampfschiff fuhr von New York flussaufwärts nach Albany."
   },
   {
     "id": "zs-000891",
@@ -2492,7 +2670,8 @@
     "version": 1,
     "quelle": "Otto Lilienthal (Wikipedia)",
     "ereignis": "Otto Lilienthal gelingen seine ersten Gleitflüge",
-    "jahr": 1891
+    "jahr": 1891,
+    "zusatz": "Lilienthal ließ sich in Berlin-Lichterfelde einen eigenen Fliegeberg bauen."
   },
   {
     "id": "zs-000892",
@@ -2505,7 +2684,8 @@
     "version": 1,
     "quelle": "Philipp Reis (Wikipedia)",
     "ereignis": "Philipp Reis führt in Frankfurt sein Telefon vor",
-    "jahr": 1861
+    "jahr": 1861,
+    "zusatz": "Ein erster Testsatz soll „Das Pferd frisst keinen Gurkensalat“ gelautet haben."
   },
   {
     "id": "zs-000893",
@@ -2518,7 +2698,8 @@
     "version": 1,
     "quelle": "Computermaus (Wikipedia)",
     "ereignis": "Douglas Engelbart stellt die erste Computermaus vor",
-    "jahr": 1968
+    "jahr": 1968,
+    "zusatz": "Die erste Computermaus hatte ein Gehäuse aus Holz."
   },
   {
     "id": "zs-000894",
@@ -2545,7 +2726,8 @@
     "version": 1,
     "quelle": "Polaroid (Wikipedia)",
     "ereignis": "Polaroid verkauft die erste Sofortbildkamera",
-    "jahr": 1948
+    "jahr": 1948,
+    "zusatz": "Die Idee soll von Edwin Lands Tochter stammen, die nicht warten wollte."
   },
   {
     "id": "zs-000896",
@@ -2558,7 +2740,8 @@
     "version": 1,
     "quelle": "Nivea (Wikipedia)",
     "ereignis": "Beiersdorf bringt die Nivea-Creme heraus",
-    "jahr": 1911
+    "jahr": 1911,
+    "zusatz": "Der Name Nivea kommt vom lateinischen Wort für „schneeweiß“."
   },
   {
     "id": "zs-000897",
@@ -2571,7 +2754,8 @@
     "version": 1,
     "quelle": "Nintendo (Wikipedia)",
     "ereignis": "Nintendo wird als Hersteller von Spielkarten gegründet",
-    "jahr": 1889
+    "jahr": 1889,
+    "zusatz": "Die ersten Karten von Nintendo waren japanische Hanafuda-Spielkarten."
   },
   {
     "id": "zs-000898",
@@ -2584,7 +2768,8 @@
     "version": 1,
     "quelle": "Spartacus (Wikipedia)",
     "ereignis": "Spartacus führt einen Sklavenaufstand gegen Rom an",
-    "jahr": -73
+    "jahr": -73,
+    "zusatz": "Hollywood verfilmte die Geschichte mit Kirk Douglas als Spartacus."
   },
   {
     "id": "zs-000899",
@@ -2597,7 +2782,8 @@
     "version": 1,
     "quelle": "Caesars Überschreitung des Rubikon (Wikipedia)",
     "ereignis": "Caesar überschreitet den Rubikon",
-    "jahr": -49
+    "jahr": -49,
+    "zusatz": "Dabei soll Caesar „Der Würfel ist gefallen“ gesagt haben."
   },
   {
     "id": "zs-000900",
@@ -2610,7 +2796,8 @@
     "version": 1,
     "quelle": "Kleopatra VII. (Wikipedia)",
     "ereignis": "Kleopatra stirbt in Alexandria",
-    "jahr": -30
+    "jahr": -30,
+    "zusatz": "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide."
   },
   {
     "id": "zs-000901",
@@ -2623,7 +2810,8 @@
     "version": 1,
     "quelle": "Schlacht bei den Thermopylen (Wikipedia)",
     "ereignis": "Die Spartaner kämpfen bei den Thermopylen",
-    "jahr": -480
+    "jahr": -480,
+    "zusatz": "Nach der Sage hielten 300 Spartaner das riesige persische Heer auf."
   },
   {
     "id": "zs-000902",
@@ -2636,7 +2824,8 @@
     "version": 1,
     "quelle": "Karthago (Wikipedia)",
     "ereignis": "Rom zerstört Karthago",
-    "jahr": -146
+    "jahr": -146,
+    "zusatz": "Im selben Jahr zerstörten die Römer auch die griechische Stadt Korinth."
   },
   {
     "id": "zs-000903",
@@ -2649,7 +2838,8 @@
     "version": 1,
     "quelle": "Reichsteilung von 395 (Wikipedia)",
     "ereignis": "Das Römische Reich wird endgültig in West und Ost geteilt",
-    "jahr": 395
+    "jahr": 395,
+    "zusatz": "Nach dem Tod von Kaiser Theodosius erbten seine zwei Söhne je eine Hälfte."
   },
   {
     "id": "zs-000904",
@@ -2676,7 +2866,8 @@
     "version": 1,
     "quelle": "Vertrag von Verdun (Wikipedia)",
     "ereignis": "Der Vertrag von Verdun teilt das Frankenreich",
-    "jahr": 843
+    "jahr": 843,
+    "zusatz": "Aus den Teilen entstanden grob die Vorläufer von Frankreich und Deutschland."
   },
   {
     "id": "zs-000906",
@@ -2689,7 +2880,8 @@
     "version": 1,
     "quelle": "Gang nach Canossa (Wikipedia)",
     "ereignis": "König Heinrich IV. geht nach Canossa",
-    "jahr": 1077
+    "jahr": 1077,
+    "zusatz": "Daher kommt die Redewendung „nach Canossa gehen“."
   },
   {
     "id": "zs-000907",
@@ -2702,7 +2894,8 @@
     "version": 1,
     "quelle": "Friedrich I. (HRR) (Wikipedia)",
     "ereignis": "Kaiser Barbarossa ertrinkt in einem Fluss in Kleinasien",
-    "jahr": 1190
+    "jahr": 1190,
+    "zusatz": "Barbarossa ertrank auf dem Weg zu einem Kreuzzug im Fluss Saleph."
   },
   {
     "id": "zs-000908",
@@ -2715,7 +2908,8 @@
     "version": 1,
     "quelle": "Dschingis Khan (Wikipedia)",
     "ereignis": "Dschingis Khan wird Herrscher aller Mongolen",
-    "jahr": 1206
+    "jahr": 1206,
+    "zusatz": "Dschingis Khans eigentlicher Name war Temüdschin."
   },
   {
     "id": "zs-000909",
@@ -2728,7 +2922,8 @@
     "version": 1,
     "quelle": "Jeanne d’Arc (Wikipedia)",
     "ereignis": "Jeanne d’Arc wird in Rouen verbrannt",
-    "jahr": 1431
+    "jahr": 1431,
+    "zusatz": "Jeanne d’Arc war damals erst etwa 19 Jahre alt."
   },
   {
     "id": "zs-000910",
@@ -2741,7 +2936,8 @@
     "version": 1,
     "quelle": "Tenochtitlan (Wikipedia)",
     "ereignis": "Hernán Cortés erobert die Aztekenhauptstadt Tenochtitlan",
-    "jahr": 1521
+    "jahr": 1521,
+    "zusatz": "Auf den Ruinen von Tenochtitlan steht heute Mexiko-Stadt."
   },
   {
     "id": "zs-000911",
@@ -2754,7 +2950,8 @@
     "version": 1,
     "quelle": "Erste Wiener Türkenbelagerung (Wikipedia)",
     "ereignis": "Die Osmanen belagern zum ersten Mal Wien",
-    "jahr": 1529
+    "jahr": 1529,
+    "zusatz": "Die erste Belagerung Wiens endete nach wenigen Wochen ohne Erfolg."
   },
   {
     "id": "zs-000912",
@@ -2767,7 +2964,8 @@
     "version": 1,
     "quelle": "Britische Ostindien-Kompanie (Wikipedia)",
     "ereignis": "Die Britische Ostindien-Kompanie wird gegründet",
-    "jahr": 1600
+    "jahr": 1600,
+    "zusatz": "Die Ostindien-Kompanie hatte sogar eigene Armeen."
   },
   {
     "id": "zs-000913",
@@ -2780,7 +2978,8 @@
     "version": 1,
     "quelle": "New York City (Wikipedia)",
     "ereignis": "Die Engländer benennen Neu-Amsterdam in New York um",
-    "jahr": 1664
+    "jahr": 1664,
+    "zusatz": "Gegründet hatten Neu-Amsterdam zuvor niederländische Siedler."
   },
   {
     "id": "zs-000914",
@@ -2793,7 +2992,8 @@
     "version": 1,
     "quelle": "Elisabeth II. (Wikipedia)",
     "ereignis": "Elisabeth II. wird in Westminster Abbey gekrönt",
-    "jahr": 1953
+    "jahr": 1953,
+    "zusatz": "Viele britische Familien kauften sich extra dafür ihren ersten Fernseher."
   },
   {
     "id": "zs-000915",
@@ -2820,7 +3020,8 @@
     "version": 1,
     "quelle": "Tower Bridge (Wikipedia)",
     "ereignis": "Die Tower Bridge in London wird eröffnet",
-    "jahr": 1894
+    "jahr": 1894,
+    "zusatz": "Für große Schiffe lassen sich die Fahrbahnen der Tower Bridge hochklappen."
   },
   {
     "id": "zs-000917",
@@ -2833,7 +3034,8 @@
     "version": 1,
     "quelle": "Atomium (Wikipedia)",
     "ereignis": "Das Atomium in Brüssel wird zur Weltausstellung gebaut",
-    "jahr": 1958
+    "jahr": 1958,
+    "zusatz": "Das Atomium zeigt eine Eisenkristallzelle, milliardenfach vergrößert."
   },
   {
     "id": "zs-000918",
@@ -2846,7 +3048,8 @@
     "version": 1,
     "quelle": "Völkerschlacht bei Leipzig (Wikipedia)",
     "ereignis": "Napoleon verliert die Völkerschlacht bei Leipzig",
-    "jahr": 1813
+    "jahr": 1813,
+    "zusatz": "Über eine halbe Million Soldaten kämpften in der Völkerschlacht."
   },
   {
     "id": "zs-000919",
@@ -2859,7 +3062,8 @@
     "version": 1,
     "quelle": "Der alte Mann und das Meer (Wikipedia)",
     "ereignis": "Hemingways „Der alte Mann und das Meer“ erscheint",
-    "jahr": 1952
+    "jahr": 1952,
+    "zusatz": "Für dieses Buch bekam Hemingway den Pulitzerpreis."
   },
   {
     "id": "zs-000920",
@@ -2872,6 +3076,7 @@
     "version": 1,
     "quelle": "Citizen Kane (Wikipedia)",
     "ereignis": "Orson Welles’ „Citizen Kane“ kommt ins Kino",
-    "jahr": 1941
+    "jahr": 1941,
+    "zusatz": "Das letzte Wort des Helden, „Rosebud“, ist das große Rätsel des Films."
   }
 ]

@@ -14,17 +14,20 @@
       {
         "frage": "Wie hießen die Metallbänder mit Stoffbezug, die sich mit einem Klaps ums Handgelenk rollten?",
         "optionen": ["Schnapparmbänder", "Freundschaftsbänder", "Loom-Bänder", "Schweißbänder"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Inneren steckt ein gebogenes Metallband, ähnlich wie bei einem Maßband."
       },
       {
         "frage": "Wie hießen die runden Pappscheiben, die Mitte der 90er auf Schulhöfen gesammelt und mit einer schwereren Wurfscheibe, dem Slammer, umgedreht wurden?",
         "optionen": ["Gogos", "Pogs", "Diddl-Blätter", "Panini-Bilder"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name „Pogs“ geht auf eine Saftmarke aus Hawaii zurück, deren Flaschendeckel man sammelte."
       },
       {
         "frage": "Wie heißt die Spielzeugreihe mit winzigen Figuren, die in aufklappbaren Dosen wohnen?",
         "optionen": ["Sylvanian Families", "Littlest Pet Shop", "Polly Pocket", "My Little Pony"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die ersten Polly-Pocket-Figuren lebten in einer Dose, die wie eine Puderdose aussah."
       }
     ]
   },
@@ -48,17 +51,20 @@
           "Small Mobile Service",
           "Short Message Service"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Eine klassische SMS war auf 160 Zeichen begrenzt."
       },
       {
         "frage": "Welcher Chatdienst meldete neue Nachrichten mit einem „Uh-oh“?",
         "optionen": ["ICQ", "MSN Messenger", "Skype", "AOL Instant Messenger"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name ICQ klingt auf Englisch wie „I seek you“, also „Ich suche dich“."
       },
       {
         "frage": "Wie hieß die Worterkennung, mit der alte Handys aus wenigen Tastendrücken ganze Wörter machten?",
         "optionen": ["Swype", "T9", "Autotext", "Wortblitz"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "T9 steht für „Text on 9 keys“, also Text auf neun Tasten."
       }
     ]
   },
@@ -77,17 +83,20 @@
       {
         "frage": "Wie heißt der kleine grüne Drache aus Peter Maffays Musikmärchen und der Zeichentrickserie?",
         "optionen": ["Grisu", "Fuchur", "Tabaluga", "Nepomuk"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In Grünland kämpft Tabaluga gegen den eisigen Schneemann Arktos."
       },
       {
         "frage": "Wer wohnte in den 90ern in der Sendung „Löwenzahn“ in einem blauen Bauwagen?",
         "optionen": ["Armin Maiwald", "Fritz Fuchs", "Ralph Caspers", "Peter Lustig"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Am Ende jeder Folge forderte Peter Lustig die Kinder auf, den Fernseher abzuschalten."
       },
       {
         "frage": "Welche Farbe hat der Teletubby Po?",
         "optionen": ["Rot", "Gelb", "Grün", "Lila"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Po ist der kleinste der vier Teletubbys."
       }
     ]
   },
@@ -111,17 +120,20 @@
           "Star Search",
           "The Voice of Germany"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die No Angels landeten mit „Daylight in Your Eyes“ gleich einen Nummer-eins-Hit."
       },
       {
         "frage": "Wer gewann 2003 die erste Staffel von „Deutschland sucht den Superstar“?",
         "optionen": ["Daniel Küblböck", "Juliette Schoppmann", "Alexander Klaws", "Mark Medlock"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Alexander Klaws hatte danach mit „Take Me Tonight“ einen Nummer-eins-Hit."
       },
       {
         "frage": "Welche Sängerin hatte 2001 mit „Can’t Get You Out of My Head“ einen Welthit?",
         "optionen": ["Britney Spears", "Nelly Furtado", "Shakira", "Kylie Minogue"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kylie Minogue stammt aus Australien und wurde zuerst als Schauspielerin in der Serie „Nachbarn“ bekannt."
       }
     ]
   },
@@ -145,17 +157,20 @@
           "„Ein Ball, ein Land, ein Traum“",
           "„Willkommen im Herzen Europas“"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wegen der ausgelassenen Stimmung wird die WM 2006 oft „Sommermärchen“ genannt."
       },
       {
         "frage": "Wie hieß der Löwe, der Maskottchen der WM 2006 war?",
         "optionen": ["Footix", "Goleo", "Zakumi", "Striker"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Löwe Goleo hatte einen sprechenden Ball namens Pille als Begleiter."
       },
       {
         "frage": "Welches Wort wählte die Gesellschaft für deutsche Sprache zum Wort des Jahres 2002?",
         "optionen": ["Ich-AG", "Klimakatastrophe", "Teuro", "Handygeneration"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Teuro“ verband die Wörter „teuer“ und „Euro“ kurz nach der Einführung des Euro-Bargelds."
       }
     ]
   },
@@ -174,17 +189,20 @@
       {
         "frage": "Wer spielte die Titelrolle in „Forrest Gump“?",
         "optionen": ["Kevin Costner", "Tom Hanks", "Robin Williams", "Jim Carrey"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Für „Forrest Gump“ gewann Tom Hanks den Oscar, nur ein Jahr nach seinem Oscar für „Philadelphia“."
       },
       {
         "frage": "Welche Schauspielerin spielte 1990 die Hauptrolle in „Pretty Woman“?",
         "optionen": ["Meg Ryan", "Sandra Bullock", "Demi Moore", "Julia Roberts"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ihr Filmpartner in „Pretty Woman“ war Richard Gere."
       },
       {
         "frage": "In welchem Film von 1993 fliehen Besucher eines Freizeitparks auf einer Insel vor Dinosauriern?",
         "optionen": ["Jurassic Park", "Godzilla", "Twister", "Independence Day"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Regie führte Steven Spielberg, die Romanvorlage stammt von Michael Crichton."
       }
     ]
   },
@@ -203,12 +221,14 @@
       {
         "frage": "In welcher Stadt hat die Europäische Zentralbank ihren Sitz?",
         "optionen": ["Brüssel", "Luxemburg", "Frankfurt am Main", "Straßburg"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Europäische Zentralbank sitzt seit 2014 in einem Hochhaus im Frankfurter Ostend."
       },
       {
         "frage": "Welche Euromünze ist die kleinste?",
         "optionen": ["1 Cent", "2 Cent", "5 Cent", "10 Cent"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Eine 1-Cent-Münze wiegt nur etwa 2,3 Gramm."
       },
       {
         "frage": "Was zeigen die deutschen 1- und 2-Euro-Münzen?",
@@ -218,7 +238,8 @@
           "Das Reichstagsgebäude",
           "Den Bundesadler"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Seite mit dem Wert ist in allen Euroländern gleich, nur die andere Seite unterscheidet sich."
       }
     ]
   },
@@ -266,17 +287,20 @@
       {
         "frage": "Wie hieß die sprechende Büroklammer, die in Microsoft Office ungefragt Hilfe anbot, auf Deutsch?",
         "optionen": ["Paul Papier", "Karl Klammer", "Otto Ordner", "Max Maus"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Im Englischen nannte man die Büroklammer meist „Clippy“."
       },
       {
         "frage": "Welcher Browser verlor Ende der 90er den „Browserkrieg“ gegen den Internet Explorer?",
         "optionen": ["Opera", "Mosaic", "Netscape Navigator", "Firefox"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Aus Netscape ging später das Projekt Mozilla hervor, das den Browser Firefox entwickelte."
       },
       {
         "frage": "Bei welchem Windows-Spiel verraten Zahlen, wie viele Gefahren in den Nachbarfeldern lauern?",
         "optionen": ["Minesweeper", "Solitär", "Hearts", "3D Pinball"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei Minesweeper markiert man vermutete Minen mit einem kleinen Fähnchen."
       }
     ]
   },
@@ -295,17 +319,20 @@
       {
         "frage": "Mit welcher Boygroup wurde Justin Timberlake berühmt?",
         "optionen": ["Backstreet Boys", "Boyzone", "*NSYNC", "Westlife"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Justin Timberlake stand schon als Kind im „Mickey Mouse Club“ vor der Kamera, zusammen mit Britney Spears."
       },
       {
         "frage": "Aus welchem Land kommt die Boygroup Westlife?",
         "optionen": ["England", "Irland", "Schottland", "USA"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Westlife wurde in Sligo gegründet und hatte mit „Flying Without Wings“ einen großen Hit."
       },
       {
         "frage": "Mit welcher Gruppe wurde Beyoncé berühmt?",
         "optionen": ["Destiny’s Child", "All Saints", "Sugababes", "TLC"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Destiny’s Child kam aus Houston in Texas und sang Hits wie „Survivor“."
       }
     ]
   },
@@ -324,17 +351,20 @@
       {
         "frage": "Welche Sendung moderierte Stefan Raab ab 1999 auf ProSieben?",
         "optionen": ["Schlag den Raab", "Die Harald Schmidt Show", "Wetten, dass..?", "TV total"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„TV total“ zeigte vor allem lustige Ausschnitte aus anderen Fernsehsendungen."
       },
       {
         "frage": "Mit welcher Kunstfigur, einem Lokaljournalisten aus Grevenbroich, hatte Hape Kerkeling in den 2000ern großen Erfolg?",
         "optionen": ["Horst Schlämmer", "Siggi Schwäbli", "Uschi Blum", "Hannilein"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein bekannter Spruch von Horst Schlämmer lautet „Isch habe Rücken“."
       },
       {
         "frage": "Wie hieß die Sat.1-Sendung, in der Anke Engelke und Bastian Pastewka ab 1996 die Nachrichten der Woche parodierten?",
         "optionen": ["RTL Samstag Nacht", "Die Wochenshow", "Switch", "Freitag Nacht News"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auch Ingolf Lück und Markus Maria Profitlich gehörten zum Ensemble der „Wochenshow“."
       }
     ]
   },
@@ -353,17 +383,20 @@
       {
         "frage": "Wie hieß die Marke der klobigen Plateau-Turnschuhe, die durch die Spice Girls berühmt wurden?",
         "optionen": ["Converse", "Vans", "Buffalo", "Dr. Martens"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Sohlen der Buffalo-Schuhe waren oft mehrere Zentimeter hoch."
       },
       {
         "frage": "Wie heißt die weite Hose mit aufgesetzten Taschen an den Beinen, die in den 2000ern überall zu sehen war?",
         "optionen": ["Karottenhose", "Cargohose", "Schlaghose", "Haremshose"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Cargo“ heißt Fracht, die Hose mit den vielen Taschen stammt ursprünglich vom Militär."
       },
       {
         "frage": "Wie hieß das eng anliegende Halsband aus gedehntem Plastikfaden, das in den 90ern Kult war?",
         "optionen": ["Panzerkette", "Perlenkette", "Gliederkette", "Tattoo-Kette"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Kette sieht am Hals aus wie ein Tattoo, daher kommt ihr Name."
       }
     ]
   },
@@ -382,12 +415,14 @@
       {
         "frage": "Welche deutsche Daily Soap läuft seit 1992 und ist damit die älteste im deutschen Fernsehen?",
         "optionen": ["Gute Zeiten, schlechte Zeiten", "Verbotene Liebe", "Marienhof", "Unter uns"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die ersten Folgen von GZSZ beruhten auf Drehbüchern der australischen Serie „The Restless Years“."
       },
       {
         "frage": "Auf welchem Sender lief die Talkshow „Arabella“?",
         "optionen": ["RTL", "Sat.1", "ProSieben", "RTL II"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Moderiert wurde die Talkshow von Arabella Kiesbauer."
       },
       {
         "frage": "Wie hieß die Gerichtsshow, die ab 1999 bei Sat.1 lief?",
@@ -397,7 +432,8 @@
           "Streit um drei",
           "Richterin Barbara Salesch"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Barbara Salesch war vor ihrer Fernsehzeit echte Richterin in Hamburg."
       }
     ]
   },
@@ -416,12 +452,14 @@
       {
         "frage": "Wie hieß die 100-Megabyte-Diskette der Firma Iomega, die Ende der 90er beliebt war?",
         "optionen": ["Jaz", "ZIP", "SuperDisk", "MiniDisc"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Gefürchtet war beim Zip-Laufwerk das „Klicken des Todes“, ein Zeichen für einen Defekt."
       },
       {
         "frage": "Welche Firma brachte 1992 die MiniDisc heraus?",
         "optionen": ["Philips", "Panasonic", "Toshiba", "Sony"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die MiniDisc steckte in einer festen Plastikhülle und ließ sich immer wieder bespielen."
       },
       {
         "frage": "Wofür steht DVD nach der gängigsten Erklärung?",
@@ -431,7 +469,8 @@
           "Data Visual Disk",
           "Direct Video Drive"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Anfangs wurde DVD oft als „Digital Video Disc“ gedeutet."
       }
     ]
   },
@@ -450,12 +489,14 @@
       {
         "frage": "Unter welchem Namen gab es den Schokoriegel Twix in Deutschland bis 1991?",
         "optionen": ["Treets", "Banjo", "Raider", "Nuts"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Zur Umbenennung warb man mit dem Spruch „Raider heißt jetzt Twix, sonst ändert sich nix“."
       },
       {
         "frage": "Wie hieß der Kaugummi von Hubba Bubba, der als fast zwei Meter langes Band in einer runden Dose steckte?",
         "optionen": ["Bubble Tape", "Big Red", "Airwaves", "Chewits"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die runde Dose von Bubble Tape erinnert an eine Rolle Klebeband."
       },
       {
         "frage": "Wie hieß der extrem saure Kaugummi mit flüssiger Füllung, mit dem man sich in den 90ern gegenseitig auf die Probe stellte?",

@@ -19,7 +19,8 @@
           "Feta, Oliven und Paprika",
           "Sahne, Kräuter und Zitrone"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Tzatziki isst man in Griechenland gern als Vorspeise mit Brot oder zu Gegrilltem."
       },
       {
         "frage": "Was ist Moussaka?",
@@ -29,12 +30,14 @@
           "Ein Blätterteig mit Spinat und Schafskäse",
           "Ein Eintopf aus weißen Bohnen und Tomaten"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Moussaka bekommt oben meist eine Schicht aus heller, cremiger Béchamelsoße."
       },
       {
         "frage": "Wie heißen die mit Reis gefüllten Weinblätter?",
         "optionen": ["Souvlaki", "Spanakopita", "Dolmades", "Keftedes"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Wort Dolmades kommt aus dem Türkischen und bedeutet ungefähr „Gefülltes“."
       }
     ]
   },
@@ -53,12 +56,14 @@
       {
         "frage": "Welche Stufe des Nutri-Score steht für die günstigste Zusammensetzung?",
         "optionen": ["E", "C", "B", "A"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Nutri-Score reicht von A in Dunkelgrün bis E in Rot."
       },
       {
         "frage": "Welche Ziffer am Anfang des Codes auf einem Ei steht für Bio-Haltung?",
         "optionen": ["0", "1", "2", "3"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die 1 steht für Freilandhaltung, die 2 für Bodenhaltung und die 3 für Käfighaltung."
       },
       {
         "frage": "Was bedeutet das Verbrauchsdatum, etwa auf Hackfleisch?",
@@ -68,7 +73,8 @@
           "Danach schmeckt es nur etwas fader",
           "Bis dahin bleibt es tiefgefroren haltbar"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Anders ist es beim Mindesthaltbarkeitsdatum: Danach sind viele Lebensmittel noch lange gut."
       }
     ]
   },
@@ -92,12 +98,14 @@
           "Maximilian Bircher-Benner",
           "Albert Hofmann"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Birchermüesli entstand um 1900 in Bircher-Benners Sanatorium in Zürich."
       },
       {
         "frage": "Aus welcher Schweizer Stadt stammen die Läckerli, ein harter Honiglebkuchen?",
         "optionen": ["Bern", "Zürich", "Luzern", "Basel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Basler Läckerli werden aus Honig, Mandeln, Orangeat und Zitronat gebacken und glasiert."
       },
       {
         "frage": "Woraus wird Rösti gemacht?",
@@ -107,7 +115,8 @@
           "Aus Maisgrieß und Käse",
           "Aus Mehl, Milch und Speck"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Sprachgrenze zwischen Deutsch- und Westschweiz nennt man scherzhaft „Röstigraben“."
       }
     ]
   },
@@ -131,17 +140,20 @@
           "In Essig eingelegter Seelachs",
           "Getrockneter, gesalzener Kabeljau"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Matjes“ kommt vom niederländischen Wort für „Mädchen“, weil die Heringe noch nicht laichreif sind."
       },
       {
         "frage": "Wie heißt ein ganzer, heiß geräucherter Hering?",
         "optionen": ["Rollmops", "Brathering", "Bückling", "Sprotte"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Heißräuchern wird der Hering zugleich gegart und bekommt seine goldene Farbe."
       },
       {
         "frage": "Unter welchem Namen wird der Dorsch aus Nordsee und Atlantik meist verkauft?",
         "optionen": ["Seelachs", "Schellfisch", "Zander", "Kabeljau"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Fängt man denselben Fisch in der Ostsee, heißt er dagegen meist Dorsch."
       }
     ]
   },
@@ -160,7 +172,8 @@
       {
         "frage": "Welcher Cocktail besteht zu gleichen Teilen aus Gin, Campari und rotem Wermut?",
         "optionen": ["Negroni", "Americano", "Manhattan", "Aperol Spritz"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Negroni soll nach einem Grafen Negroni benannt sein, der in Florenz seinen Americano mit Gin verlangte."
       },
       {
         "frage": "Was kommt beim Gibson anstelle der Olive ins Glas?",
@@ -170,12 +183,14 @@
           "Eine Cocktailkirsche",
           "Eine Gurkenscheibe"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Abgesehen von der Zwiebel ist der Gibson im Grunde ein Martini aus Gin und Wermut."
       },
       {
         "frage": "Aus welcher Frucht wird der Saft für einen klassischen Daiquiri gepresst?",
         "optionen": ["Zitrone", "Limette", "Grapefruit", "Orange"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Daiquiri ist nach einem Strand bei Santiago de Cuba benannt und war ein Lieblingsgetränk von Hemingway."
       }
     ]
   },
@@ -194,7 +209,8 @@
       {
         "frage": "Welches Gebäck in Halbmondform gehört zum klassischen französischen Frühstück?",
         "optionen": ["Croissant", "Brioche", "Baguette", "Éclair"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Wort Croissant ist französisch und bedeutet „Mondsichel“."
       },
       {
         "frage": "Was ist Porridge, wie man ihn in Schottland und England frühstückt?",
@@ -204,12 +220,14 @@
           "Ein Toast mit Bohnen",
           "Ein Pfannkuchen mit Sirup"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Schottland soll man Porridge traditionell mit Salz statt mit Zucker essen."
       },
       {
         "frage": "Was streuen viele Niederländer gern auf ihr Butterbrot, das sie „Hagelslag“ nennen?",
         "optionen": ["Grobes Salz", "Geriebenen Käse", "Schokostreusel", "Gehackte Nüsse"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Hagelslag heißt übersetzt „Hagelschlag“, weil die Streusel wie kleine Hagelkörner aussehen."
       }
     ]
   },
@@ -228,7 +246,8 @@
       {
         "frage": "Wie nennt man Kartoffeln in Österreich und Teilen Süddeutschlands oft?",
         "optionen": ["Erdbirnen", "Bodenrüben", "Ackerknollen", "Erdäpfel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auch auf Französisch heißt die Kartoffel so ähnlich, nämlich „pomme de terre“, also Erdapfel."
       },
       {
         "frage": "Was sind Kroketten?",
@@ -238,12 +257,14 @@
           "Kartoffelpuffer mit Apfelmus",
           "Gekochte Kartoffeln mit Schale"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Wort Krokette kommt vom französischen „croquer“, was „knuspern“ bedeutet."
       },
       {
         "frage": "Welche Kartoffelsorte nimmt man üblicherweise für Kartoffelsalat?",
         "optionen": ["Mehligkochende", "Festkochende", "Süßkartoffeln", "Lila Kartoffeln"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Festkochende Kartoffeln bleiben beim Kochen in Form und zerfallen nicht."
       }
     ]
   },
@@ -267,7 +288,8 @@
           "Das Grillgut liegt nicht direkt über der Glut",
           "Man grillt bei geschlossenem Fenster drinnen"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "So gart großes Grillgut wie ein ganzes Hähnchen langsam, ohne außen zu verbrennen."
       },
       {
         "frage": "Was ist „Pulled Pork“?",
@@ -277,12 +299,14 @@
           "Eine geräucherte Schweinswurst",
           "Lange gegartes, zerrupftes Schweinefleisch"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Pulled“ heißt „gezogen“, weil man das weiche Fleisch mit Gabeln auseinanderzieht."
       },
       {
         "frage": "Woraus wird Grillkohle hergestellt?",
         "optionen": ["Aus Holz", "Aus Braunkohle", "Aus Torf", "Aus Steinkohle"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Holzkohle entsteht, wenn Holz unter wenig Luft sehr stark erhitzt wird."
       }
     ]
   },
@@ -301,7 +325,8 @@
       {
         "frage": "Aus wie vielen Brötchenteilen besteht ein Big Mac?",
         "optionen": ["Zwei", "Drei", "Vier", "Fünf"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das mittlere Brötchenstück hält die zwei Fleischscheiben auseinander."
       },
       {
         "frage": "Was bekommt man, wenn man „Pommes rot-weiß“ bestellt?",
@@ -311,7 +336,8 @@
           "Pommes mit Ketchup und Mayonnaise",
           "Pommes mit Tomaten und Zaziki"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im Ruhrgebiet nennt man die gleiche Kombination auch „Pommes Schranke“."
       },
       {
         "frage": "Was ist ein „Halve Hahn“ in einer Kölner Kneipe?",
@@ -321,7 +347,8 @@
           "Ein Teller Hühnersuppe",
           "Ein Roggenbrötchen mit Käse"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Halve Hahn“ heißt „halbes Hähnchen“, obwohl gar kein Fleisch dabei ist."
       }
     ]
   },
@@ -345,7 +372,8 @@
           "Ein Tee aus Apfelstücken",
           "Ein Saft aus Granatäpfeln"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ayran wird aus Joghurt, Wasser und etwas Salz gemischt."
       },
       {
         "frage": "Was ist Lahmacun?",
@@ -355,12 +383,14 @@
           "Ein Eintopf aus roten Linsen",
           "Eine gefüllte Paprikaschote"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Lahmacun wird meist mit Salat und Zitronensaft belegt und dann aufgerollt gegessen."
       },
       {
         "frage": "Wie heißen die kleinen gefüllten Teigtaschen, die man mit Joghurt und Knoblauch isst?",
         "optionen": ["Börek", "Köfte", "Mantı", "Pide"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die winzigen Teigtaschen werden oft noch mit zerlassener Butter und Paprika beträufelt."
       }
     ]
   },
@@ -379,17 +409,20 @@
       {
         "frage": "Welche Kerne gehören in ein echtes Pesto alla genovese?",
         "optionen": ["Walnüsse", "Sonnenblumenkerne", "Mandeln", "Pinienkerne"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Pesto alla genovese stammt aus Genua und enthält außerdem Basilikum, Olivenöl, Käse und Knoblauch."
       },
       {
         "frage": "Woher stammt die Macadamianuss ursprünglich?",
         "optionen": ["Aus Australien", "Aus Brasilien", "Aus Hawaii", "Aus Südafrika"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Macadamianüsse haben eine extrem harte Schale, die man nur mit viel Kraft knacken kann."
       },
       {
         "frage": "Zu welcher Pflanzengattung gehört die Pflanze, die Chiasamen liefert?",
         "optionen": ["Zu den Gräsern", "Zu den Salbeien", "Zu den Leinpflanzen", "Zu den Hirsen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Chia ist eine Salbeiart aus Mittelamerika, deren Samen im Wasser stark aufquellen."
       }
     ]
   },

@@ -39,7 +39,7 @@
     "quelle": "Abul Abbas (Wikipedia)",
     "ereignis": "Der Elefant Abul Abbas kommt als Geschenk des Kalifen in Aachen an",
     "jahr": 802,
-    "zusatz": "Er war ein Geschenk von Harun ar-Raschid an Karl den Großen."
+    "zusatz": "Er kam per Schiff nach Italien und lief dann über die Alpen nach Aachen."
   },
   {
     "id": "zs-001304",
@@ -193,7 +193,7 @@
     "quelle": "Evangelista Torricelli (Wikipedia)",
     "ereignis": "Evangelista Torricelli baut das erste Quecksilberbarometer",
     "jahr": 1643,
-    "zusatz": "Er bewies damit, dass Luft ein Gewicht hat."
+    "zusatz": "Damit zeigte er, dass die Luft um uns herum Druck ausübt."
   },
   {
     "id": "zs-001315",
@@ -249,7 +249,7 @@
     "quelle": "Weihnachtsbaum (Wikipedia)",
     "ereignis": "Ein Weihnachtsbaum wird in einer Rechnung im elsässischen Schlettstadt erwähnt",
     "jahr": 1521,
-    "zusatz": "Es gilt als ältester schriftlicher Beleg für den Brauch."
+    "zusatz": "Laut der Rechnung sollte ein Förster die Bäume im Wald vor Dieben schützen."
   },
   {
     "id": "zs-001319",
@@ -277,7 +277,7 @@
     "quelle": "Laokoon-Gruppe (Wikipedia)",
     "ereignis": "In einem Weinberg in Rom wird die Laokoon-Gruppe ausgegraben",
     "jahr": 1506,
-    "zusatz": "Michelangelo war bei der Bergung dabei."
+    "zusatz": "Michelangelo soll herbeigeeilt sein, um den Fund zu sehen."
   },
   {
     "id": "zs-001321",
@@ -319,7 +319,7 @@
     "quelle": "William Webb Ellis (Wikipedia)",
     "ereignis": "Der Legende nach nimmt ein Schüler in Rugby den Ball beim Fußball in die Hand",
     "jahr": 1823,
-    "zusatz": "Der Schüler hieß William Webb Ellis."
+    "zusatz": "Der Schüler hieß William Webb Ellis, nach ihm ist der Pokal der Rugby-WM benannt."
   },
   {
     "id": "zs-001324",
@@ -403,7 +403,7 @@
     "quelle": "Kaffeehaus (Wikipedia)",
     "ereignis": "Ein Grieche eröffnet in der Londoner City das erste Kaffeehaus der Stadt",
     "jahr": 1652,
-    "zusatz": "Er hieß Pasqua Rosée."
+    "zusatz": "Der Wirt Pasqua Rosée pries seinen Kaffee auf Handzetteln als Heilmittel an."
   },
   {
     "id": "zs-001330",
@@ -417,7 +417,7 @@
     "quelle": "Adventskranz (Wikipedia)",
     "ereignis": "Johann Hinrich Wichern stellt im Hamburger „Rauhen Haus“ den ersten Adventskranz auf",
     "jahr": 1839,
-    "zusatz": "Er hatte Kerzen für jeden Tag bis Weihnachten."
+    "zusatz": "Sein Kranz hatte eine Kerze für jeden Tag bis Weihnachten."
   },
   {
     "id": "zs-001331",
@@ -501,7 +501,7 @@
     "quelle": "Hays Code (Wikipedia)",
     "ereignis": "Hollywood beginnt, den strengen Hays Code durch eine eigene Prüfstelle durchzusetzen",
     "jahr": 1934,
-    "zusatz": "Er verbot unter anderem lange Küsse."
+    "zusatz": "Der Code verbot unter anderem allzu leidenschaftliche Küsse."
   },
   {
     "id": "zs-001337",
@@ -627,7 +627,7 @@
     "quelle": "RSPCA (Wikipedia)",
     "ereignis": "In London gründet sich der erste Tierschutzverein der Welt",
     "jahr": 1824,
-    "zusatz": "Später nannte er sich „Royal Society“."
+    "zusatz": "Seit 1840 darf sich der Verein „königlich“ nennen, heute heißt er RSPCA."
   },
   {
     "id": "zs-001346",
@@ -655,7 +655,7 @@
     "quelle": "America’s Cup (Wikipedia)",
     "ereignis": "Der Schoner „America“ gewinnt eine Regatta rund um die Isle of Wight",
     "jahr": 1851,
-    "zusatz": "Der Pokal ist seitdem nach dem Schiff benannt."
+    "zusatz": "Der Siegerpokal heißt seitdem nach dem Schiff „America’s Cup“."
   },
   {
     "id": "zs-001348",
@@ -669,7 +669,7 @@
     "quelle": "Becky Sharp (Wikipedia)",
     "ereignis": "Mit „Becky Sharp“ kommt der erste Spielfilm in Dreifarben-Technicolor ins Kino",
     "jahr": 1935,
-    "zusatz": "Vorher gab es nur kurze Farbfilme."
+    "zusatz": "Vorher konnten Technicolor-Spielfilme meist nur Rot- und Grüntöne zeigen."
   },
   {
     "id": "zs-001349",
@@ -735,11 +735,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Schokolade (Wikipedia)",
-    "ereignis": "In Steinhude entsteht die erste Schokoladenfabrik Deutschlands",
-    "jahr": 1756,
-    "zusatz": "Gegründet hat sie Graf Wilhelm zu Schaumburg-Lippe."
+    "ereignis": "In Steinhude entsteht eine der ersten Schokoladenfabriken Deutschlands",
+    "jahr": 1765,
+    "zusatz": "Das Steinhuder Meer ist der größte See im Nordwesten Deutschlands."
   },
   {
     "id": "zs-001354",
@@ -889,9 +889,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Würfelzucker (Wikipedia)",
-    "ereignis": "In Böhmen wird der erste Würfelzucker hergestellt",
+    "ereignis": "In Mähren wird der erste Würfelzucker patentiert",
     "jahr": 1843,
     "zusatz": "Die Frau des Fabrikdirektors hatte sich beim Zuckerhacken verletzt."
   },
@@ -1005,7 +1005,7 @@
     "quelle": "Diokletian (Wikipedia)",
     "ereignis": "Kaiser Diokletian tritt freiwillig von seinem Amt zurück",
     "jahr": 305,
-    "zusatz": "Er zog sich in seinen Palast in Split zurück und baute Kohl an."
+    "zusatz": "Er zog sich in seinen Palast in Split zurück und soll dort Kohl angebaut haben."
   },
   {
     "id": "zs-001373",
@@ -1103,7 +1103,7 @@
     "quelle": "Tierschutzverein (Wikipedia)",
     "ereignis": "In Stuttgart gründet sich der erste Tierschutzverein Deutschlands",
     "jahr": 1837,
-    "zusatz": "Gründer war der Pfarrer Albert Knapp."
+    "zusatz": "Gründer war der Pfarrer Albert Knapp, der auch viele Kirchenlieder dichtete."
   },
   {
     "id": "zs-001380",
@@ -1313,7 +1313,7 @@
     "quelle": "Benedikt von Nursia (Wikipedia)",
     "ereignis": "Benedikt von Nursia gründet das Kloster Monte Cassino",
     "jahr": 529,
-    "zusatz": "Seine Regel „Ora et labora“ prägte das Mönchtum."
+    "zusatz": "Nach seinen Regeln für das Klosterleben richten sich Mönche und Nonnen bis heute."
   },
   {
     "id": "zs-001395",
@@ -1831,7 +1831,7 @@
     "quelle": "R.U.R. (Wikipedia)",
     "ereignis": "Karel Čapek veröffentlicht ein Drama, das das Wort „Roboter“ in die Welt bringt",
     "jahr": 1920,
-    "zusatz": "Das Stück heißt „R.U.R.“"
+    "zusatz": "Das Stück heißt „R.U.R.“, das Wort „Roboter“ schlug Čapeks Bruder Josef vor."
   },
   {
     "id": "zs-001432",
@@ -1845,7 +1845,7 @@
     "quelle": "Schatz des Priamos (Wikipedia)",
     "ereignis": "Heinrich Schliemann entdeckt den sogenannten „Schatz des Priamos“",
     "jahr": 1873,
-    "zusatz": "Er schmückte seine Frau mit dem Diadem für ein Foto."
+    "zusatz": "Seine Frau Sophia ließ sich mit dem Schmuck aus dem Fund fotografieren."
   },
   {
     "id": "zs-001433",
@@ -1911,9 +1911,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Chimborazo (Wikipedia)",
-    "ereignis": "Alexander von Humboldt steigt am Chimborazo höher als je ein Mensch zuvor",
+    "ereignis": "Alexander von Humboldt steigt am Chimborazo höher als je ein Europäer zuvor",
     "jahr": 1802,
     "zusatz": "Den Gipfel erreichte er nicht."
   },
@@ -2223,7 +2223,7 @@
     "quelle": "Marskanäle (Wikipedia)",
     "ereignis": "Giovanni Schiaparelli sieht auf dem Mars „canali“",
     "jahr": 1877,
-    "zusatz": "Ins Englische übersetzt wurden daraus Kanäle von Marsbewohnern."
+    "zusatz": "Auf Englisch wurde daraus „canals“, viele glaubten an Kanäle von Marsbewohnern."
   },
   {
     "id": "zs-001460",
@@ -2475,7 +2475,7 @@
     "quelle": "Erdbeben von Messina 1908 (Wikipedia)",
     "ereignis": "Ein Erdbeben und ein Tsunami zerstören Messina",
     "jahr": 1908,
-    "zusatz": "Es war das schwerste Beben in Europa im 20. Jahrhundert."
+    "zusatz": "Kein Beben in Europa forderte im 20. Jahrhundert mehr Todesopfer."
   },
   {
     "id": "zs-001478",
@@ -2559,7 +2559,7 @@
     "quelle": "Crystal Palace (Wikipedia)",
     "ereignis": "In London brennt der Kristallpalast nieder",
     "jahr": 1936,
-    "zusatz": "Das Feuer war bis nach Brighton zu sehen."
+    "zusatz": "Der Feuerschein war noch in acht englischen Grafschaften zu sehen."
   },
   {
     "id": "zs-001484",
@@ -2741,7 +2741,7 @@
     "quelle": "Quarzuhr (Wikipedia)",
     "ereignis": "Bei den Bell Labs entsteht die erste Quarzuhr",
     "jahr": 1927,
-    "zusatz": "Sie füllte einen ganzen Raum."
+    "zusatz": "Ihr Taktgeber war ein Quarzkristall, der 50.000-mal pro Sekunde schwang."
   },
   {
     "id": "zs-001497",
@@ -2755,7 +2755,7 @@
     "quelle": "Chauvet-Höhle (Wikipedia)",
     "ereignis": "In einer Höhle in der Ardèche entdecken Forscher Bilder von Löwen und Nashörnern",
     "jahr": 1994,
-    "zusatz": "Die Chauvet-Höhle ist über 30.000 Jahre alt."
+    "zusatz": "Manche Bilder in der Chauvet-Höhle sind über 30.000 Jahre alt."
   },
   {
     "id": "zs-001498",
@@ -2867,7 +2867,7 @@
     "quelle": "Schlacht am Morgarten (Wikipedia)",
     "ereignis": "Eidgenossen besiegen am Morgarten ein habsburgisches Ritterheer",
     "jahr": 1315,
-    "zusatz": "Die Bauern rollten Steine und Baumstämme den Hang hinunter."
+    "zusatz": "Die Eidgenossen sollen Steine und Baumstämme den Hang hinuntergerollt haben."
   },
   {
     "id": "zs-001506",
@@ -3217,7 +3217,7 @@
     "quelle": "Daily-Telegraph-Affäre (Wikipedia)",
     "ereignis": "Ein Interview des Kaisers im „Daily Telegraph“ löst einen Skandal aus",
     "jahr": 1908,
-    "zusatz": "Wilhelm II. hatte sich darin über die Briten geäußert."
+    "zusatz": "Wilhelm II. nannte die Engländer darin „verrückt wie Märzhasen“."
   },
   {
     "id": "zs-001531",
