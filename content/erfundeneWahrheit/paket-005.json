@@ -1,0 +1,2789 @@
+[
+  {
+    "id": "ew-000466",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Neuntöter“",
+    "begriff": "Neuntöter",
+    "antwort": "Ein Singvogel, der seine Beute auf Dornen spießt",
+    "aliase": ["Rotrückenwürger", "Dorndreher", "Würger"],
+    "koeder": [
+      "Ein Käfer, der sich bei Gefahr tot stellt",
+      "Eine Spinne, die ihre Netze über Wasser spannt"
+    ],
+    "erklaerung": "So legt er sich Vorräte an. Der Name kommt vom alten Glauben, er töte immer erst neun Tiere, bevor er eines frisst."
+  },
+  {
+    "id": "ew-000467",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Wechte“",
+    "begriff": "Wechte",
+    "antwort": "Ein überhängender Schneewulst an einem Berggrat",
+    "aliase": ["Schneewechte", "Wächte", "Überhang aus Schnee"],
+    "koeder": [
+      "Ein vereister Wasserfall an einer steilen Felswand",
+      "Eine schmale Schneebrücke über einer Gletscherspalte"
+    ],
+    "erklaerung": "Der Wind bläst Schnee über die Kante, bis ein Dach entsteht. Wechten können plötzlich abbrechen, darum sind sie für Bergsteiger gefährlich."
+  },
+  {
+    "id": "ew-000468",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bergschrund“",
+    "begriff": "Bergschrund",
+    "antwort": "Eine Spalte am oberen Ende eines Gletschers, nahe am Fels",
+    "aliase": ["Gletscherspalte am oberen Ende", "Obere Randspalte"],
+    "koeder": [
+      "Die Rinne, in der ein Gletscherbach unter dem Eis fließt",
+      "Der Schutthaufen, den ein Gletscher an seinem Rand ablädt"
+    ],
+    "erklaerung": "Dort reißt das fließende Gletschereis vom festgefrorenen Eis am Hang ab. Für Bergsteiger ist der Bergschrund oft die erste schwierige Stelle."
+  },
+  {
+    "id": "ew-000469",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Knick“",
+    "begriff": "Knick",
+    "antwort": "Eine Hecke auf einem Erdwall zwischen Feldern",
+    "aliase": ["Wallhecke", "Heckenwall", "Feldhecke"],
+    "koeder": [
+      "Ein Graben voll Wasser zwischen zwei Weiden",
+      "Ein Pfad aus Holzbohlen durch ein nasses Moor"
+    ],
+    "erklaerung": "Knicks prägen die Landschaft in Schleswig-Holstein. Der Name kommt daher, dass man die Sträucher regelmäßig umknickte oder kurz über dem Boden abschnitt."
+  },
+  {
+    "id": "ew-000470",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hümmelchen“",
+    "begriff": "Hümmelchen",
+    "antwort": "Ein kleiner, leiser Dudelsack",
+    "aliase": ["Kleiner Dudelsack", "Sackpfeife", "Kleine Sackpfeife"],
+    "koeder": ["Eine kleine Trommel für Kinder", "Ein kurzes Wiegenlied zum Summen"],
+    "erklaerung": "Bekannt seit der Renaissance. Der Name kommt vermutlich von niederdeutsch „humeln“, stutzen, oder vom Summen einer Hummel."
+  },
+  {
+    "id": "ew-000471",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lüftlmalerei“",
+    "begriff": "Lüftlmalerei",
+    "antwort": "Bunte Bilder, direkt auf Hauswände gemalt",
+    "aliase": ["Fassadenmalerei", "Hausmalerei", "Wandmalerei"],
+    "koeder": ["Bunte Bilder, mit Rauch auf Glas gemalt", "Bunte Muster, in Butter geschnitzt"],
+    "erklaerung": "Typisch für Oberbayern und Tirol. Der Name stammt vermutlich vom Haus „Zum Lüftl“ in Oberammergau, wo ein berühmter Maler wohnte."
+  },
+  {
+    "id": "ew-000472",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dülfersitz“",
+    "begriff": "Dülfersitz",
+    "antwort": "Abseilen am Fels nur mit dem Seil um den Körper",
+    "aliase": ["Abseiltechnik", "Abseilen ohne Gerät"],
+    "koeder": [
+      "Rasten am Fels in einer schmalen Hängematte",
+      "Klettern am Fels nur mit den Fingerspitzen"
+    ],
+    "erklaerung": "Benannt nach dem Bergsteiger Hans Dülfer. Weil die Reibung am Körper wehtut, nimmt man heute fast immer ein Abseilgerät."
+  },
+  {
+    "id": "ew-000473",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chiffonade“",
+    "begriff": "Chiffonade",
+    "antwort": "Kräuter oder Salat, in sehr feine Streifen geschnitten",
+    "aliase": ["Feine Blattstreifen", "In Streifen geschnittene Kräuter", "Feine Streifen"],
+    "koeder": [
+      "Kräuter oder Salat, mit Öl zu einer Paste zerstoßen",
+      "Kräuter oder Salat, kurz in heißem Fett frittiert"
+    ],
+    "erklaerung": "Für eine Chiffonade rollt man Blätter wie Basilikum auf und schneidet sie quer. Das Wort kommt vom französischen „chiffon“, Lappen."
+  },
+  {
+    "id": "ew-000474",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mirepoix“",
+    "begriff": "Mirepoix",
+    "antwort": "Grob gewürfeltes Gemüse, das man für Soßen anröstet",
+    "aliase": ["Röstgemüse", "Wurzelgemüse für Soßen", "Suppengemüse"],
+    "koeder": [
+      "Fein geriebener Käse, den man über Suppen streut",
+      "Dünn geschnittene Äpfel, die man in Butter karamellisiert"
+    ],
+    "erklaerung": "Klassisch sind Zwiebeln, Karotten und Sellerie. Benannt ist es vermutlich nach einem französischen Herzog von Mirepoix aus dem 18. Jahrhundert."
+  },
+  {
+    "id": "ew-000475",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „legieren“",
+    "begriff": "legieren",
+    "antwort": "Eine Suppe mit Eigelb und Sahne sämig machen",
+    "aliase": ["Mit Eigelb binden", "Abziehen", "Binden", "Metalle mischen"],
+    "koeder": [
+      "Eine Suppe mit Essig und Zucker abschmecken",
+      "Eine Suppe mit Brot und Käse überbacken"
+    ],
+    "erklaerung": "Das Wort kennt man sonst vom Metall. In der Küche darf die Suppe danach nicht mehr kochen, sonst gerinnt das Eigelb."
+  },
+  {
+    "id": "ew-000476",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „parieren“",
+    "begriff": "parieren",
+    "antwort": "Fleisch von Sehnen, Haut und Fett befreien",
+    "aliase": ["Fleisch zuputzen", "Sehnen entfernen", "Zurichten", "Gehorchen"],
+    "koeder": [
+      "Fleisch mit Kräutern und Öl einreiben",
+      "Fleisch in Scheiben gegen die Faser schneiden"
+    ],
+    "erklaerung": "Die abgeschnittenen Reste heißen Parüren. Köche kochen daraus oft einen kräftigen Fond, damit nichts verloren geht."
+  },
+  {
+    "id": "ew-000477",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „bardieren“",
+    "begriff": "bardieren",
+    "antwort": "Mageres Fleisch mit dünnen Speckscheiben umwickeln",
+    "aliase": ["Mit Speck umwickeln", "In Speck einhüllen", "Umspecken"],
+    "koeder": [
+      "Mageres Fleisch in Salzlake einlegen und räuchern",
+      "Mageres Fleisch kurz in Milch einweichen lassen"
+    ],
+    "erklaerung": "Der Speck schützt das Fleisch beim Braten vor dem Austrocknen, etwa bei Wild oder Geflügel. Von französisch „barde“, Speckscheibe."
+  },
+  {
+    "id": "ew-000478",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „deglacieren“",
+    "begriff": "deglacieren",
+    "antwort": "Den Bratensatz in der Pfanne mit Flüssigkeit lösen",
+    "aliase": ["Ablöschen", "Bratensatz lösen", "Loskochen"],
+    "koeder": [
+      "Den Teig in der Form mit flüssiger Butter bestreichen",
+      "Den Fisch auf dem Teller mit Eiswürfeln kühlen"
+    ],
+    "erklaerung": "Das französische Wort heißt eigentlich „enteisen“. Mit Wein oder Brühe wird aus dem Bratensatz die Grundlage einer Soße."
+  },
+  {
+    "id": "ew-000479",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Neidkopf“",
+    "begriff": "Neidkopf",
+    "antwort": "Eine Fratze an einem Haus, die Böses abwehren soll",
+    "aliase": ["Fratze am Haus", "Schutzfratze", "Abwehrkopf"],
+    "koeder": [
+      "Eine Steinbank vor dem Haus für den Dorfklatsch",
+      "Ein Spiegel am Fenster zum Beobachten der Straße"
+    ],
+    "erklaerung": "Von althochdeutsch „nid“, Hass oder Neid. Der Volksglaube sagte, die Fratze halte böse Geister und neidische Blicke fern."
+  },
+  {
+    "id": "ew-000480",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Klippfisch“",
+    "begriff": "Klippfisch",
+    "antwort": "Gesalzener und getrockneter Kabeljau",
+    "aliase": ["Bacalhau", "Salzfisch", "Getrockneter Salzkabeljau", "Bacalao"],
+    "koeder": ["Geräucherter und gefüllter Tintenfisch", "Eingelegter und gegrillter Hering"],
+    "erklaerung": "Früher trocknete man ihn auf Felsklippen an der Küste, daher der Name. In Portugal heißt er Bacalhau und ist ein Nationalgericht."
+  },
+  {
+    "id": "ew-000481",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Grieben“",
+    "begriff": "Grieben",
+    "antwort": "Knusprige Speckstückchen, die beim Auslassen übrig bleiben",
+    "aliase": ["Grammeln", "Griebenspeck", "Speckgrieben", "Schmalzgrieben"],
+    "koeder": [
+      "Knusprige Brotwürfel, die man über die Erbsensuppe streut",
+      "Knusprige Zwiebelringe, die man über Bratkartoffeln gibt"
+    ],
+    "erklaerung": "Beim Schmalzauslassen bleiben die Grieben zurück. Im Griebenschmalz stecken sie als knusprige Stückchen, in Österreich sagt man Grammeln."
+  },
+  {
+    "id": "ew-000482",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „tourieren“",
+    "begriff": "tourieren",
+    "antwort": "Teig mehrmals ausrollen und falten, damit er Schichten bekommt",
+    "aliase": ["Teig falten", "Touren geben", "Blätterteig herstellen"],
+    "koeder": [
+      "Teig mehrmals kneten und ruhen lassen, damit er Luft bekommt",
+      "Teig mehrmals einstechen und kühlen, damit er flach bleibt"
+    ],
+    "erklaerung": "So entstehen Blätterteig und Croissants: Butter und Teig liegen nach mehreren „Touren“ in vielen hauchdünnen Lagen übereinander."
+  },
+  {
+    "id": "ew-000483",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Brät“",
+    "begriff": "Brät",
+    "antwort": "Fein gehacktes Fleisch, aus dem man Würste macht",
+    "aliase": ["Wurstbrät", "Wurstmasse", "Fleischmasse", "Bratwurstfüllung"],
+    "koeder": [
+      "Der Fettrand, der beim Braten in der Pfanne bleibt",
+      "Ein Stück Fleisch, das man zum Schmoren einlegt"
+    ],
+    "erklaerung": "Mit Braten hat das Wort ursprünglich nichts zu tun: Es kommt von einem alten Wort für Fleisch. Die Bratwurst ist also eine Wurst aus Brät."
+  },
+  {
+    "id": "ew-000484",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Bries“",
+    "begriff": "Bries",
+    "antwort": "Die Thymusdrüse junger Kälber als Speise",
+    "aliase": ["Kalbsbries", "Milken", "Thymus", "Briesel"],
+    "koeder": ["Das Knochenmark junger Kälber als Speise", "Die Zunge junger Lämmer als Speise"],
+    "erklaerung": "Bries gilt als Delikatesse und schmeckt mild und zart. In der Schweiz heißt es Milken, in Österreich auch Briesel."
+  },
+  {
+    "id": "ew-000485",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Beuschel“",
+    "begriff": "Beuschel",
+    "antwort": "Ein Ragout aus Lunge und Herz in saurer Soße",
+    "aliase": ["Lungenragout", "Salonbeuschel", "Lüngerl", "Saures Lüngerl"],
+    "koeder": [
+      "Ein Eintopf aus Bohnen und Speck in Brühe",
+      "Ein Auflauf aus Kartoffeln und Kraut mit Käse"
+    ],
+    "erklaerung": "Beuschel ist ein Klassiker der Wiener Küche, oft mit Semmelknödel. In Bayern heißt ein ähnliches Gericht „saures Lüngerl“."
+  },
+  {
+    "id": "ew-000486",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Flädle“",
+    "begriff": "Flädle",
+    "antwort": "Pfannkuchenstreifen, die man in klarer Brühe isst",
+    "aliase": ["Flädlesuppe", "Frittaten", "Pfannkuchenstreifen", "Fladenstreifen"],
+    "koeder": [
+      "Kleine Teigtaschen, die man mit Spinat füllt",
+      "Dünne Kartoffelpuffer, die man mit Apfelmus isst"
+    ],
+    "erklaerung": "Flädlesuppe gibt es in Schwaben und Baden. In Österreich heißen die Streifen Frittaten, in der Schweiz Flädli."
+  },
+  {
+    "id": "ew-000487",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Powidl“",
+    "begriff": "Powidl",
+    "antwort": "Ein dick eingekochtes Pflaumenmus ohne Zucker",
+    "aliase": ["Pflaumenmus", "Zwetschgenmus", "Latwerge", "Zwetschkenmus"],
+    "koeder": [
+      "Ein locker gebackener Hefekuchen mit Mohn",
+      "Ein süßer Kartoffelknödel mit Zimtzucker"
+    ],
+    "erklaerung": "Powidl kommt aus der böhmischen und österreichischen Küche und steckt etwa in Buchteln. „Das ist mir powidl“ heißt in Wien: Das ist mir egal."
+  },
+  {
+    "id": "ew-000488",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Salamander“",
+    "begriff": "Salamander",
+    "antwort": "Ein Grill mit starker Hitze von oben zum Überbacken",
+    "aliase": ["Oberhitzegrill", "Gratiniergerät", "Überbackgrill"],
+    "koeder": [
+      "Ein Topf mit doppeltem Boden zum langsamen Schmoren",
+      "Ein Messer mit gezackter Klinge zum Brotschneiden"
+    ],
+    "erklaerung": "Ursprünglich war der Salamander eine glühende Eisenplatte. Benannt ist er nach dem Tier, dem man früher nachsagte, es könne im Feuer leben."
+  },
+  {
+    "id": "ew-000489",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rittberger“",
+    "begriff": "Rittberger",
+    "antwort": "Ein Sprung im Eiskunstlauf",
+    "aliase": ["Eiskunstlaufsprung", "Loop", "Sprung beim Eislaufen"],
+    "koeder": ["Ein Griff beim Ringen", "Ein Schlag beim Tennis"],
+    "erklaerung": "Benannt nach dem Berliner Eiskunstläufer Werner Rittberger, der ihn um 1910 erfand. International heißt der Sprung „Loop“."
+  },
+  {
+    "id": "ew-000490",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Krähwinkel“",
+    "begriff": "Krähwinkel",
+    "antwort": "Eine spießige, rückständige Kleinstadt",
+    "aliase": ["Spießiges Kaff", "Provinznest", "Spießige Kleinstadt"],
+    "koeder": ["Eine düstere, verwinkelte Gasse", "Eine laute, verrauchte Hafenkneipe"],
+    "erklaerung": "Ein erfundener Ortsname, den schon Jean Paul benutzte. Berühmt wurde er durch August von Kotzebues Lustspiel „Die deutschen Kleinstädter“."
+  },
+  {
+    "id": "ew-000491",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mulligan“",
+    "begriff": "Mulligan",
+    "antwort": "Im Golf ein inoffizieller zweiter Versuch nach einem Fehlschlag",
+    "aliase": ["Freischlag", "Zweiter Versuch", "Wiederholungsschlag"],
+    "koeder": [
+      "Im Golf ein Schlag, bei dem der Ball den Fahnenstock trifft",
+      "Im Golf ein Schläger mit besonders flacher Schlagfläche"
+    ],
+    "erklaerung": "Im Turnier ist er verboten, unter Freunden beliebt. Der Name geht vermutlich auf einen Golfer namens Mulligan zurück, die genaue Geschichte ist umstritten."
+  },
+  {
+    "id": "ew-000492",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Kiebitz“",
+    "begriff": "Kiebitz",
+    "antwort": "Jemand, der beim Kartenspielen zuschaut und dazwischenredet",
+    "aliase": ["Zuschauer beim Spiel", "Besserwisser am Spieltisch", "Ein Vogel", "Kiebitzer"],
+    "koeder": [
+      "Jemand, der beim Kartenspielen heimlich die Karten zählt",
+      "Jemand, der beim Kartenspielen immer als Erster ausgibt"
+    ],
+    "erklaerung": "Eigentlich ist der Kiebitz ein Vogel, der als neugierig gilt. Wer kiebitzt, schaut anderen beim Spiel über die Schulter."
+  },
+  {
+    "id": "ew-000493",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Riposte“",
+    "begriff": "Riposte",
+    "antwort": "Ein Gegenangriff im Fechten direkt nach einer Abwehr",
+    "aliase": ["Nachstoß", "Gegenstoß", "Konter"],
+    "koeder": [
+      "Ein Scheinangriff im Fechten, der den Gegner täuscht",
+      "Ein Ehrengruß im Fechten vor dem ersten Gefecht"
+    ],
+    "erklaerung": "Erst kommt die Parade, dann die Riposte. Im übertragenen Sinn heißt so auch eine schlagfertige Antwort."
+  },
+  {
+    "id": "ew-000494",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fahrtspiel“",
+    "begriff": "Fahrtspiel",
+    "antwort": "Ein Lauftraining mit spontanem Wechsel des Tempos",
+    "aliase": ["Fartlek", "Tempowechseltraining", "Wechsellauf"],
+    "koeder": [
+      "Ein Lauftraining mit schweren Gewichten am Rücken",
+      "Ein Lauftraining nur auf Treppen und steilen Hängen"
+    ],
+    "erklaerung": "Das Fahrtspiel stammt aus Schweden, dort heißt es Fartlek. Man läuft je nach Lust und Gelände mal schnell, mal locker."
+  },
+  {
+    "id": "ew-000495",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Domestik“",
+    "begriff": "Domestik",
+    "antwort": "Ein Radprofi, der im Team für seinen Kapitän fährt",
+    "aliase": ["Edelhelfer", "Wasserträger", "Helfer im Radteam", "Diener"],
+    "koeder": [
+      "Ein Radprofi, der nur bei Rennen im eigenen Land fährt",
+      "Ein Radprofi, der im Team die Bergwertung anführt"
+    ],
+    "erklaerung": "Domestiken holen Trinkflaschen, geben Windschatten und opfern ihre eigenen Chancen. Das Wort kommt von französisch „domestique“, Diener."
+  },
+  {
+    "id": "ew-000496",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Besenwagen“",
+    "begriff": "Besenwagen",
+    "antwort": "Ein Fahrzeug, das am Ende eines Radrennens Aufgebende einsammelt",
+    "aliase": ["Schlussfahrzeug", "Lumpensammler", "Besenfahrzeug"],
+    "koeder": [
+      "Ein Fahrzeug, das vor einem Radrennen die Strecke sauber fegt",
+      "Ein Fahrzeug, das während eines Radrennens Ersatzräder bringt"
+    ],
+    "erklaerung": "Bei der Tour de France hing früher wirklich ein Besen daran. Auch bei Marathons und Wanderungen gibt es solche Schlussfahrzeuge."
+  },
+  {
+    "id": "ew-000497",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rotpunkt“",
+    "begriff": "Rotpunkt",
+    "antwort": "Eine Kletterroute ohne Sturz und ohne Rasten im Seil schaffen",
+    "aliase": ["Rotpunktbegehung", "Freie Begehung", "Durchstieg ohne Sturz"],
+    "koeder": [
+      "Eine Kletterroute als Erster einer Gruppe ganz ohne Seil schaffen",
+      "Eine Kletterroute an einem Tag gleich zweimal hintereinander schaffen"
+    ],
+    "erklaerung": "Der Kletterer Kurt Albert malte im Frankenjura einen roten Punkt an Routen, die er frei geklettert hatte. Daraus wurde ein weltweiter Begriff."
+  },
+  {
+    "id": "ew-000498",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Piaffe“",
+    "begriff": "Piaffe",
+    "antwort": "Ein Trab auf der Stelle in der Dressur",
+    "aliase": ["Trab auf der Stelle", "Piaffieren", "Stehtrab"],
+    "koeder": ["Ein Galopp rückwärts in der Dressur", "Ein Halt mit Verbeugung in der Dressur"],
+    "erklaerung": "Das Pferd hebt die Beine im Takt, kommt aber kaum voran. Die Piaffe gehört zu den schwersten Lektionen der Hohen Schule."
+  },
+  {
+    "id": "ew-000499",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Oxer“",
+    "begriff": "Oxer",
+    "antwort": "Ein breites Hindernis aus zwei Stangenreihen beim Springreiten",
+    "aliase": ["Weitsprung-Hindernis", "Doppelstangen-Hindernis", "Hochweitsprung"],
+    "koeder": [
+      "Ein schmaler Wassergraben vor der Mauer beim Springreiten",
+      "Ein hohes Hindernis aus nur einer Holzwand beim Springreiten"
+    ],
+    "erklaerung": "Der Name kommt vermutlich vom englischen „ox“, Ochse: Vorbild waren Zäune auf Weiden, die Ochsen am Ausbrechen hindern sollten."
+  },
+  {
+    "id": "ew-000500",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Pudel“",
+    "begriff": "Pudel",
+    "antwort": "Beim Kegeln ein Wurf, der keinen einzigen Kegel trifft",
+    "aliase": ["Fehlwurf", "Rinnenwurf", "Kein Kegel getroffen"],
+    "koeder": [
+      "Beim Kegeln ein Wurf, der genau den mittleren Kegel trifft",
+      "Beim Kegeln ein Wurf, der zweimal von der Bande abprallt"
+    ],
+    "erklaerung": "Davon kommt „pudeln“ für danebenwerfen oder patzen. Wie der Hundename geht es vermutlich auf „pudeln“ für im Wasser plantschen zurück."
+  },
+  {
+    "id": "ew-000501",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Icing“",
+    "begriff": "Icing",
+    "antwort": "Im Eishockey ein unerlaubter Befreiungsschlag über das ganze Feld",
+    "aliase": ["Unerlaubter Weitschuss", "Befreiungsschlag", "Zuckerguss", "Icing the puck"],
+    "koeder": [
+      "Im Eishockey ein Foul, bei dem man mit dem Schläger hakt",
+      "Im Eishockey das Glätten des Eises zwischen zwei Dritteln"
+    ],
+    "erklaerung": "Schießt ein Team den Puck aus der eigenen Hälfte über die gegnerische Torlinie, wird unterbrochen. Das Bully findet dann vor dem eigenen Tor statt."
+  },
+  {
+    "id": "ew-000502",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kempa-Trick“",
+    "begriff": "Kempa-Trick",
+    "antwort": "Ein Handballzug, bei dem der Ball in der Luft gefangen und geworfen wird",
+    "aliase": ["Kempa", "Fangen und Werfen im Sprung", "Luftpass"],
+    "koeder": [
+      "Ein Handballzug, bei dem der Torwart den Ball weit nach vorn wirft",
+      "Ein Handballzug, bei dem zwei Spieler gleichzeitig zum Wurf ansetzen"
+    ],
+    "erklaerung": "Benannt nach Bernhard Kempa, der für Frisch Auf Göppingen spielte. Ein Spieler springt in den Kreis, fängt den Pass im Flug und wirft noch vor der Landung aufs Tor."
+  },
+  {
+    "id": "ew-000503",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Lunker“",
+    "begriff": "Lunker",
+    "antwort": "Ein Hohlraum, der beim Gießen von Metall entsteht",
+    "aliase": ["Hohlraum im Gussstück", "Gussfehler", "Luftloch im Metall"],
+    "koeder": [
+      "Ein Haken, mit dem man glühendes Eisen hebt",
+      "Ein Rest Schlacke, der oben auf Metall schwimmt"
+    ],
+    "erklaerung": "Metall schrumpft beim Abkühlen, dabei bleiben Hohlräume. Das Wort kommt vom rheinischen „lunken“, hohl werden."
+  },
+  {
+    "id": "ew-000504",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Frosch“",
+    "begriff": "Frosch",
+    "antwort": "Das Griffende am Bogen einer Geige",
+    "aliase": ["Griff am Bogen", "Bogengriff", "Bogenfrosch"],
+    "koeder": ["Der kleine Holzsteg am Hals einer Geige", "Die kleine Kinnstütze an einer Geige"],
+    "erklaerung": "Am Frosch hält man den Bogen, und mit einer Schraube darin spannt man die Haare. Woher der Name kommt, ist umstritten."
+  },
+  {
+    "id": "ew-000505",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Stimmstock“",
+    "begriff": "Stimmstock",
+    "antwort": "Ein Holzstäbchen im Inneren einer Geige zwischen Decke und Boden",
+    "aliase": ["Seele", "Stimme", "Stäbchen in der Geige"],
+    "koeder": [
+      "Ein Holzstäbchen zum Stimmen, das man in die Wirbel steckt",
+      "Ein Holzstab, mit dem der Dirigent im Orchester den Takt gibt"
+    ],
+    "erklaerung": "Er überträgt die Schwingungen und stützt die Decke. Weil er für den Klang so wichtig ist, nennt man ihn auch die Seele der Geige."
+  },
+  {
+    "id": "ew-000506",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Korrepetitor“",
+    "begriff": "Korrepetitor",
+    "antwort": "Ein Pianist, der mit Sängern ihre Rollen einübt",
+    "aliase": ["Probenpianist", "Repetitor", "Begleiter bei Proben"],
+    "koeder": [
+      "Ein Pianist, der bei Stummfilmen live begleitet",
+      "Ein Pianist, der für ein Orchester die Noten kopiert"
+    ],
+    "erklaerung": "An Opernhäusern spielen Korrepetitoren den Orchesterpart am Klavier, solange das Orchester noch nicht mitprobt."
+  },
+  {
+    "id": "ew-000507",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rimshot“",
+    "begriff": "Rimshot",
+    "antwort": "Ein Schlag, der Fell und Rand einer Trommel zugleich trifft",
+    "aliase": ["Randschlag", "Rand-Fell-Schlag", "Rim Shot"],
+    "koeder": [
+      "Ein Schlag, der mit dem Fuß auf das große Becken trifft",
+      "Ein Schlag, der nur mit der Hand ohne Stöcke gespielt wird"
+    ],
+    "erklaerung": "Der Rimshot klingt besonders laut und knallig. Das bekannte „Ba-dum-tss“ nach einem Witz wird oft ebenfalls Rimshot genannt."
+  },
+  {
+    "id": "ew-000508",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Flageolett“",
+    "begriff": "Flageolett",
+    "antwort": "Ein hoher, zarter Ton, wenn man eine Saite nur leicht berührt",
+    "aliase": ["Oberton", "Flageoletton", "Harmonic", "Kleine Schnabelflöte"],
+    "koeder": [
+      "Ein tiefer, rauer Ton, wenn man eine Saite mit Kraft zupft",
+      "Ein kurzer, harter Ton, wenn man eine Saite sofort abdämpft"
+    ],
+    "erklaerung": "Auch eine kleine Schnabelflöte heißt Flageolett, nach ihrem Klang sind diese Töne benannt. Gitarristen nennen sie oft Harmonics."
+  },
+  {
+    "id": "ew-000509",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Bordun“",
+    "begriff": "Bordun",
+    "antwort": "Ein tiefer Ton, der unter einer Melodie gleichbleibend klingt",
+    "aliase": ["Halteton", "Liegeton", "Bordunton"],
+    "koeder": [
+      "Ein hoher Ton, der eine Melodie am Ende kurz verziert",
+      "Ein lauter Ton, der den Beginn eines Liedes ankündigt"
+    ],
+    "erklaerung": "Typisch ist der Bordun beim Dudelsack und bei der Drehleier: Ein Ton brummt die ganze Zeit mit. Das französische „bourdon“ bedeutet Hummel."
+  },
+  {
+    "id": "ew-000510",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Rubato“",
+    "begriff": "Rubato",
+    "antwort": "Ein freies Spiel mit dem Tempo, mal schneller, mal langsamer",
+    "aliase": ["Tempo rubato", "Freies Tempo", "Gestohlene Zeit"],
+    "koeder": [
+      "Ein freies Spiel mit der Lautstärke, mal leiser, mal lauter",
+      "Ein freies Spiel ohne Noten, ganz aus dem Kopf heraus"
+    ],
+    "erklaerung": "Italienisch für „geraubt“: Man stiehlt hier etwas Zeit und gibt sie dort zurück. Chopin war berühmt für sein Rubato."
+  },
+  {
+    "id": "ew-000511",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bandoneon“",
+    "begriff": "Bandoneon",
+    "antwort": "Ein Instrument mit Balg und Knöpfen, typisch für den Tango",
+    "aliase": ["Handzuginstrument", "Tango-Akkordeon", "Bandonion"],
+    "koeder": [
+      "Ein Instrument mit Saiten und Kurbel, typisch für Jahrmärkte",
+      "Ein Instrument mit Fellen und Rasseln, typisch für Samba"
+    ],
+    "erklaerung": "Benannt nach Heinrich Band aus Krefeld, der es um 1850 verbreitete. Auswanderer brachten es nach Argentinien, wo es zur Stimme des Tangos wurde."
+  },
+  {
+    "id": "ew-000512",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sousaphon“",
+    "begriff": "Sousaphon",
+    "antwort": "Eine große Tuba, die man um den Körper gelegt trägt",
+    "aliase": ["Marschtuba", "Tuba zum Umhängen"],
+    "koeder": [
+      "Eine kleine Harfe, die man beim Spielen auf die Knie stellt",
+      "Eine lange Flöte, die man quer vor dem Gesicht hält"
+    ],
+    "erklaerung": "Benannt nach dem Marschkomponisten John Philip Sousa. Mit dem großen Schalltrichter über dem Kopf ist es in Marschkapellen unübersehbar."
+  },
+  {
+    "id": "ew-000513",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Dutch Angle“",
+    "begriff": "Dutch Angle",
+    "antwort": "Eine Kamera, die schräg gekippt filmt",
+    "aliase": ["Schräge Kamera", "Gekippte Kamera", "Schiefer Bildwinkel"],
+    "koeder": ["Eine Kamera, die von oben herabfilmt", "Eine Kamera, die rückwärts fährt"],
+    "erklaerung": "Der schiefe Horizont soll verunsichern. „Dutch“ kommt vermutlich von „Deutsch“, weil der deutsche Stummfilm das Mittel bekannt machte."
+  },
+  {
+    "id": "ew-000514",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Craquelé“",
+    "begriff": "Craquelé",
+    "antwort": "Ein feines Netz aus Rissen in alter Farbe oder Glasur",
+    "aliase": ["Krakelee", "Haarrisse", "Rissnetz", "Krakelüre"],
+    "koeder": [
+      "Ein feiner Schleier aus Staub auf alten Gemälden",
+      "Ein dünner Rahmen aus Blattgold um alte Gemälde"
+    ],
+    "erklaerung": "Bei alten Gemälden entsteht Craquelé, wenn Farbe und Leinwand altern. Bei Keramik wird es oft absichtlich als Zierde erzeugt."
+  },
+  {
+    "id": "ew-000515",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Staffage“",
+    "begriff": "Staffage",
+    "antwort": "Kleine Figuren, die ein Landschaftsbild beleben",
+    "aliase": ["Beiwerk", "Belebende Figuren", "Nebenfiguren"],
+    "koeder": [
+      "Kleine Fehler, die ein Maler absichtlich einbaut",
+      "Kleine Skizzen, die ein Maler vor dem Bild macht"
+    ],
+    "erklaerung": "Menschen und Tiere als Staffage sind nur Beiwerk, das Thema ist die Landschaft. Im Alltag meint das Wort auch bloße Dekoration."
+  },
+  {
+    "id": "ew-000516",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Triforium“",
+    "begriff": "Triforium",
+    "antwort": "Ein schmaler Laufgang in der Wand einer Kirche",
+    "aliase": ["Laufgang in der Kirchenwand", "Wandgalerie im Kirchenschiff"],
+    "koeder": [
+      "Ein schmaler Glockenturm über dem Dach einer Kirche",
+      "Ein schmaler Gang unter dem Boden einer Kirche"
+    ],
+    "erklaerung": "Der Name kommt vermutlich von lateinisch „tres“, drei, wegen der typischen Dreieröffnungen. In gotischen Kirchen liegt er über den Arkaden und öffnet sich zum Innenraum."
+  },
+  {
+    "id": "ew-000517",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lisene“",
+    "begriff": "Lisene",
+    "antwort": "Ein flacher, senkrechter Mauerstreifen an einer Fassade",
+    "aliase": ["Senkrechter Mauerstreifen", "Wandvorlage ohne Kapitell"],
+    "koeder": [
+      "Ein schmaler, gemauerter Schornstein auf einem Dach",
+      "Ein flacher, steinerner Trog vor einem Dorfbrunnen"
+    ],
+    "erklaerung": "Anders als ein Pilaster hat die Lisene weder Sockel noch Kapitell. Sie gliedert glatte Wände, besonders an romanischen Kirchen."
+  },
+  {
+    "id": "ew-000518",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wimperg“",
+    "begriff": "Wimperg",
+    "antwort": "Ein spitzer Ziergiebel über gotischen Portalen und Fenstern",
+    "aliase": ["Ziergiebel", "Spitzgiebel über Portalen"],
+    "koeder": [
+      "Ein spitzer Eisenhaken zum Aufhängen von Kirchenglocken",
+      "Ein spitzer Wetterhahn auf mittelalterlichen Kirchtürmen"
+    ],
+    "erklaerung": "Wimperge sind oft mit Maßwerk und einer Kreuzblume verziert. Das Wort kommt vermutlich von althochdeutsch „wintberga“, Windschutz."
+  },
+  {
+    "id": "ew-000519",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Entasis“",
+    "begriff": "Entasis",
+    "antwort": "Die leichte Schwellung in der Mitte einer Säule",
+    "aliase": ["Säulenschwellung", "Ausbauchung des Säulenschafts"],
+    "koeder": [
+      "Die feine Riffelung an der Oberfläche einer Säule",
+      "Der schmale Ring am oberen Ende einer Säule"
+    ],
+    "erklaerung": "Griechische Baumeister ließen Säulen leicht anschwellen, damit sie nicht dünn und eingeknickt wirken. Gut zu sehen am Parthenon in Athen."
+  },
+  {
+    "id": "ew-000520",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Barbakane“",
+    "begriff": "Barbakane",
+    "antwort": "Ein Vorwerk, das ein Burg- oder Stadttor zusätzlich schützt",
+    "aliase": ["Vorwerk vor dem Tor", "Torvorbau zur Verteidigung"],
+    "koeder": [
+      "Ein Turm, in dem eine Burg ihre Vorräte für den Winter lagert",
+      "Ein Graben, den man vor einem Stadttor mit Wasser füllte"
+    ],
+    "erklaerung": "Angreifer mussten erst die Barbakane erobern, bevor sie das eigentliche Tor erreichten. Eine berühmte, runde Barbakane steht in Krakau."
+  },
+  {
+    "id": "ew-000521",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Rustika“",
+    "begriff": "Rustika",
+    "antwort": "Mauerwerk aus Steinen mit grob behauener Vorderseite",
+    "aliase": ["Bossenwerk", "Mauerwerk aus Buckelquadern"],
+    "koeder": [
+      "Mauerwerk aus Ziegeln in einem schrägen Fischgrätmuster",
+      "Mauerwerk aus Feldsteinen, ganz ohne Mörtel gestapelt"
+    ],
+    "erklaerung": "Von lateinisch „rusticus“, ländlich. Florentiner Paläste der Renaissance wirken dadurch im Erdgeschoss wuchtig und wehrhaft."
+  },
+  {
+    "id": "ew-000522",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kenotaph“",
+    "begriff": "Kenotaph",
+    "antwort": "Ein Grabmal für einen Toten, der woanders begraben ist",
+    "aliase": ["Leeres Grabmal", "Scheingrab", "Ehrengrabmal ohne Leichnam"],
+    "koeder": [
+      "Ein Grabmal für mehrere Tote einer einzigen Familie",
+      "Ein Grabmal aus Holz, das jedes Jahr erneuert wird"
+    ],
+    "erklaerung": "Griechisch für „leeres Grab“. Kenotaphe erinnern oft an Seeleute oder Soldaten, deren Leichnam nie gefunden wurde."
+  },
+  {
+    "id": "ew-000523",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Impluvium“",
+    "begriff": "Impluvium",
+    "antwort": "Ein Becken im römischen Haus, das Regenwasser auffängt",
+    "aliase": ["Regenwasserbecken im Atrium", "Wasserbecken im Atrium"],
+    "koeder": [
+      "Ein Ofen im römischen Haus, der das Badewasser erwärmt",
+      "Ein Schrank im römischen Haus für die Schriftrollen"
+    ],
+    "erklaerung": "Das Dach über dem Atrium hatte eine Öffnung, durch die es hineinregnete. Das Wasser floss oft weiter in eine Zisterne."
+  },
+  {
+    "id": "ew-000524",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hypokaustum“",
+    "begriff": "Hypokaustum",
+    "antwort": "Eine römische Heizung unter dem Fußboden",
+    "aliase": ["Fußbodenheizung", "Römische Bodenheizung"],
+    "koeder": [
+      "Eine römische Kühlung unter dem Vorratsraum",
+      "Eine römische Wasserleitung unter der Straße"
+    ],
+    "erklaerung": "Heiße Luft aus einem Ofen strömte durch Hohlräume unter dem Boden, der auf kleinen Ziegelsäulen stand. So waren vor allem die Bäder warm."
+  },
+  {
+    "id": "ew-000525",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vomitorium“",
+    "begriff": "Vomitorium",
+    "antwort": "Ein Durchgang, durch den Zuschauer ein Stadion verlassen",
+    "aliase": ["Ausgang im Amphitheater", "Zuschauerausgang"],
+    "koeder": [
+      "Ein Raum, in dem Gladiatoren vor dem Kampf warteten",
+      "Ein Becken, in dem Römer nach dem Bad abkühlten"
+    ],
+    "erklaerung": "Von lateinisch „vomere“, ausspeien: Die Gänge „spien“ die Menge hinaus. Einen Raum zum Erbrechen nach Festmahlen gab es nie, das ist ein Mythos."
+  },
+  {
+    "id": "ew-000526",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Spolie“",
+    "begriff": "Spolie",
+    "antwort": "Ein Bauteil, das aus einem älteren Gebäude wiederverwendet wird",
+    "aliase": ["Wiederverwendetes Bauteil", "Bauteil aus einem alten Bau"],
+    "koeder": [
+      "Ein Bauteil, das nur zur Probe für ein neues Gebäude entsteht",
+      "Ein Bauteil, das ein Bauherr einer Stadt als Spende schenkt"
+    ],
+    "erklaerung": "Von lateinisch „spolium“, Beute. Im Mittelalter baute man antike Säulen gern in neue Kirchen ein, teils aus Not, teils als Zeichen von Macht."
+  },
+  {
+    "id": "ew-000527",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Palas“",
+    "begriff": "Palas",
+    "antwort": "Das Hauptwohngebäude mit Festsaal auf einer Burg",
+    "aliase": ["Wohnbau der Burg", "Saalbau einer Burg"],
+    "koeder": [
+      "Der tiefe Brunnen im innersten Hof einer Burg",
+      "Die Kapelle über dem Eingangstor einer Burg"
+    ],
+    "erklaerung": "Von lateinisch „palatium“, Palast. Im Palas wohnte und feierte die Burgherrschaft, während der Bergfried vor allem der Verteidigung diente."
+  },
+  {
+    "id": "ew-000528",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Blide“",
+    "begriff": "Blide",
+    "antwort": "Eine mittelalterliche Wurfmaschine mit schwerem Gegengewicht",
+    "aliase": ["Tribok", "Trebuchet", "Gegengewichtsschleuder"],
+    "koeder": [
+      "Eine mittelalterliche Armbrust, die zwei Männer spannen",
+      "Eine mittelalterliche Leiter, die auf Rädern zur Mauer rollt"
+    ],
+    "erklaerung": "Auch Tribok genannt. Das fallende Gegengewicht riss einen langen Wurfarm hoch, der schwere Steinkugeln gegen Burgmauern schleuderte."
+  },
+  {
+    "id": "ew-000529",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tjost“",
+    "begriff": "Tjost",
+    "antwort": "Ein Zweikampf zweier Ritter zu Pferd mit Lanzen",
+    "aliase": ["Lanzenstechen", "Ritterlicher Lanzenkampf"],
+    "koeder": [
+      "Ein Wettlauf zweier Ritter in voller Rüstung",
+      "Ein Schwertkampf zweier Ritter zu Fuß im Sand"
+    ],
+    "erklaerung": "Ziel war, den Gegner mit der Lanze aus dem Sattel zu stoßen oder die Lanze an seinem Schild zu brechen. Beliebt bei Turnieren des Mittelalters."
+  },
+  {
+    "id": "ew-000530",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Buhurt“",
+    "begriff": "Buhurt",
+    "antwort": "Ein Kampfspiel, bei dem zwei Rittergruppen gegeneinander reiten",
+    "aliase": ["Gruppenkampf von Rittern", "Reiterkampfspiel in Gruppen"],
+    "koeder": [
+      "Ein Kampfspiel, bei dem Ritter Ringe mit der Lanze aufspießen",
+      "Ein Kampfspiel, bei dem Knappen um eine Fahne ringen"
+    ],
+    "erklaerung": "Der Buhurt gehörte zu den beliebtesten Turnierformen des Hochmittelalters. Gekämpft wurde in Gruppen, meist eher zur Übung als im Ernst. Heute heißt so auch ein Kampfsport in Ritterrüstung."
+  },
+  {
+    "id": "ew-000531",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Gugel“",
+    "begriff": "Gugel",
+    "antwort": "Eine Kapuze mit Schulterkragen, wie sie im Mittelalter üblich war",
+    "aliase": ["Kapuze mit Kragen", "Mittelalterliche Kapuze"],
+    "koeder": [
+      "Ein Schuh mit langer Spitze, wie er im Mittelalter üblich war",
+      "Ein Gürtel mit kleinen Glöckchen, wie er im Mittelalter üblich war"
+    ],
+    "erklaerung": "Die Gugel hatte oft einen langen Zipfel am Hinterkopf. Das Wort stammt von lateinisch „cucullus“, Kapuze."
+  },
+  {
+    "id": "ew-000532",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wergeld“",
+    "begriff": "Wergeld",
+    "antwort": "Eine Geldbuße, die man im Frühmittelalter für eine Tötung zahlte",
+    "aliase": ["Sühnegeld für eine Tötung", "Manngeld", "Blutgeld"],
+    "koeder": [
+      "Eine Geldbuße, die man im Frühmittelalter für Wilderei zahlte",
+      "Eine Abgabe, die man im Frühmittelalter für eine Heirat zahlte"
+    ],
+    "erklaerung": "„Wer“ ist ein altes Wort für Mann, wie in Werwolf. Die Zahlung sollte Blutrache zwischen Familien verhindern."
+  },
+  {
+    "id": "ew-000533",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Stapelrecht“",
+    "begriff": "Stapelrecht",
+    "antwort": "Das Recht einer Stadt, Händler zum Anbieten ihrer Waren zu zwingen",
+    "aliase": ["Niederlagsrecht", "Recht auf Warenstapel"],
+    "koeder": [
+      "Das Recht einer Stadt, Händlern das Übernachten zu verbieten",
+      "Das Recht einer Stadt, für jede Brückenüberquerung zu kassieren"
+    ],
+    "erklaerung": "Durchreisende Kaufleute mussten ihre Waren einige Tage vor Ort anbieten, etwa in Köln. So kamen die Bürger zuerst an begehrte Güter."
+  },
+  {
+    "id": "ew-000534",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Liktor“",
+    "begriff": "Liktor",
+    "antwort": "Ein Amtsdiener, der vor römischen Beamten herging",
+    "aliase": ["Amtsdiener im alten Rom", "Begleiter römischer Beamter"],
+    "koeder": [
+      "Ein Vorkoster, der für römische Kaiser das Essen prüfte",
+      "Ein Bote, der römische Gesetze auf Märkten verlas"
+    ],
+    "erklaerung": "Liktoren trugen ein Rutenbündel, die Fasces, als Zeichen der Amtsgewalt. Ein Konsul hatte zwölf von ihnen."
+  },
+  {
+    "id": "ew-000535",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Saturnalien“",
+    "begriff": "Saturnalien",
+    "antwort": "Ein römisches Fest im Winter mit Geschenken und Rollentausch",
+    "aliase": ["Fest zu Ehren Saturns", "Römisches Winterfest"],
+    "koeder": [
+      "Ein römisches Fest im Frühling mit Wagenrennen und Opfern",
+      "Ein römisches Fest im Sommer mit Fackeln und Gesang"
+    ],
+    "erklaerung": "Zu Ehren des Gottes Saturn ging es im Dezember ausgelassen zu: Sklaven durften mit am Tisch sitzen, man schenkte sich Kerzen und kleine Figuren."
+  },
+  {
+    "id": "ew-000536",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Inkunabel“",
+    "begriff": "Inkunabel",
+    "antwort": "Ein Buch, das in den ersten Jahrzehnten des Buchdrucks entstand",
+    "aliase": ["Wiegendruck", "Frühdruck"],
+    "koeder": [
+      "Ein Buch, das ein Mönch ganz allein von Hand abgeschrieben hat",
+      "Ein Buch, das man mit einer Kette am Lesepult befestigte"
+    ],
+    "erklaerung": "Auch Wiegendruck genannt, von lateinisch „incunabula“, Windeln. Gemeint sind Drucke bis zum Jahr 1500, etwa Gutenbergs Bibel."
+  },
+  {
+    "id": "ew-000537",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Kustos“",
+    "begriff": "Kustode (im Buchdruck)",
+    "antwort": "Ein Wort am Seitenende, das die nächste Seite ankündigt",
+    "aliase": ["Seitenweiser", "Kustos"],
+    "koeder": [
+      "Ein Zeichen am Seitenrand, das eine Korrektur markiert",
+      "Ein Name am Buchrücken, der den Drucker verrät"
+    ],
+    "erklaerung": "Früher stand unten auf der Seite schon das erste Wort der folgenden. So konnten Buchbinder prüfen, ob die Bogen richtig lagen."
+  },
+  {
+    "id": "ew-000538",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Exlibris“",
+    "begriff": "Ex libris",
+    "antwort": "Ein eingeklebter Zettel, der den Besitzer eines Buches zeigt",
+    "aliase": ["Bucheignerzeichen", "Exlibris"],
+    "koeder": [
+      "Ein eingeklebter Zettel, der die Fehler eines Buches auflistet",
+      "Ein eingeklebter Zettel, der die Ausleihen eines Buches zählt"
+    ],
+    "erklaerung": "Lateinisch für „aus den Büchern von …“. Oft sind es kleine Kunstwerke mit Wappen oder Bildern; manche Menschen sammeln sie."
+  },
+  {
+    "id": "ew-000539",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Vademecum“",
+    "begriff": "Vademecum",
+    "antwort": "Ein kleines Handbuch, das man immer bei sich trägt",
+    "aliase": ["Taschenbuch zum Nachschlagen", "Ratgeber für unterwegs", "Leitfaden"],
+    "koeder": [
+      "Ein kleines Notizbuch, das man als Tagebuch führt",
+      "Ein kleines Rätselbuch für lange Zugfahrten"
+    ],
+    "erklaerung": "Lateinisch für „geh mit mir“. Früher war es ein Ratgeber für Ärzte oder Reisende, heute steht das Wort oft im Titel von Leitfäden."
+  },
+  {
+    "id": "ew-000540",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Majuskel“",
+    "begriff": "Majuskel",
+    "antwort": "Ein Großbuchstabe des Alphabets",
+    "aliase": ["Großbuchstabe", "Versal"],
+    "koeder": ["Ein Satzzeichen am Ende einer Frage", "Eine Lücke zwischen zwei Wörtern"],
+    "erklaerung": "Von lateinisch „maiusculus“, etwas größer. Das Gegenstück, der Kleinbuchstabe, heißt Minuskel. Alte römische Inschriften bestehen nur aus Majuskeln."
+  },
+  {
+    "id": "ew-000541",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Trema“",
+    "begriff": "Trema",
+    "antwort": "Zwei Punkte über einem Vokal als Hinweis zur Aussprache",
+    "aliase": ["Zwei Punkte über einem Vokal", "Trennpunkte"],
+    "koeder": [
+      "Ein kleiner Haken unter einem Buchstaben als Lesehilfe",
+      "Ein schräger Strich über einem Vokal als Betonungszeichen"
+    ],
+    "erklaerung": "Griechisch für „Punkt“. Im Französischen zeigt es, dass zwei Vokale getrennt gesprochen werden, wie bei „Noël“. Es sieht aus wie unsere Umlautpunkte."
+  },
+  {
+    "id": "ew-000542",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tautogramm“",
+    "begriff": "Tautogramm",
+    "antwort": "Ein Satz, dessen Wörter alle mit demselben Buchstaben beginnen",
+    "aliase": ["Gleicher Anfangsbuchstabe bei allen Wörtern", "Text mit gleichem Anlaut"],
+    "koeder": [
+      "Ein Satz, der vorwärts und rückwärts gelesen gleich bleibt",
+      "Ein Satz, der jeden einzelnen Buchstaben des Alphabets enthält"
+    ],
+    "erklaerung": "„Viele verwegene Vögel versuchen vergeblich voranzukommen“ wäre eins. Verwandt ist die Alliteration, bei der nur einige Wörter gleich anlauten."
+  },
+  {
+    "id": "ew-000543",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hendiadyoin“",
+    "begriff": "Hendiadyoin",
+    "antwort": "Zwei Wörter, die zusammen einen einzigen Begriff ausdrücken",
+    "aliase": ["Zwei Wörter für eine Sache", "Zwillingsformel"],
+    "koeder": [
+      "Zwei Wörter, die gleich klingen, aber anders geschrieben werden",
+      "Zwei Wörter, die zu einem neuen Kunstwort verschmolzen sind"
+    ],
+    "erklaerung": "Griechisch für „eins durch zwei“. Beispiele sind „Hab und Gut“ oder „Grund und Boden“: Beide Wörter zusammen meinen eine Sache."
+  },
+  {
+    "id": "ew-000544",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Litotes“",
+    "begriff": "Litotes",
+    "antwort": "Eine Untertreibung durch Verneinung des Gegenteils",
+    "aliase": ["Untertreibung durch Verneinung", "Doppelte Verneinung als Lob"],
+    "koeder": [
+      "Eine Übertreibung durch Häufung ähnlicher Wörter",
+      "Eine Andeutung durch einen abgebrochenen Satz"
+    ],
+    "erklaerung": "„Nicht schlecht“ für „gut“ oder „nicht unbegabt“ für „talentiert“. Oft klingt das Lob dadurch sogar stärker. Griechisch für „Schlichtheit“."
+  },
+  {
+    "id": "ew-000545",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Stichomythie“",
+    "begriff": "Stichomythie",
+    "antwort": "Ein schneller Wortwechsel im Drama, Vers um Vers",
+    "aliase": ["Zeilenweise Wechselrede", "Wechselrede Vers für Vers"],
+    "koeder": [
+      "Ein langer Monolog im Drama, ganz ohne Unterbrechung",
+      "Ein stummer Auftritt im Drama, nur mit Gesten"
+    ],
+    "erklaerung": "Griechisch für „Reihenrede“. Zwei Figuren werfen sich Zeile für Zeile die Worte zu, oft im Streit. Beliebt bei Sophokles und später bei Goethe."
+  },
+  {
+    "id": "ew-000546",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vedute“",
+    "begriff": "Vedute",
+    "antwort": "Ein Gemälde, das eine Stadt oder Landschaft naturgetreu zeigt",
+    "aliase": ["Stadtansicht", "Naturgetreue Ansicht"],
+    "koeder": [
+      "Ein Gemälde, das auf eine feuchte Kalkwand gemalt wird",
+      "Ein Gemälde, das mehrere Szenen nebeneinander zeigt"
+    ],
+    "erklaerung": "Italienisch für „Ansicht“. Canaletto malte Venedig so genau, dass man heute noch einzelne Häuser darauf wiedererkennt."
+  },
+  {
+    "id": "ew-000547",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Grisaille“",
+    "begriff": "Grisaille",
+    "antwort": "Eine Malerei, die nur aus Grautönen besteht",
+    "aliase": ["Grau-in-Grau-Malerei", "Malerei in Grautönen"],
+    "koeder": [
+      "Eine Malerei, die nur aus kleinen Punkten besteht",
+      "Eine Malerei, die nur mit den Fingern entsteht"
+    ],
+    "erklaerung": "Von französisch „gris“, grau. Oft täuscht eine Grisaille Figuren aus Stein vor, etwa auf den Außenseiten von Altarflügeln."
+  },
+  {
+    "id": "ew-000548",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Fliegenkopf“",
+    "begriff": "Fliegenkopf",
+    "antwort": "Ein Buchstabe, der beim Drucken verkehrt herum steckte",
+    "aliase": ["Verkehrt eingesetzte Letter", "Kopfstehende Letter", "Druckfehler"],
+    "koeder": [
+      "Ein Tintenfleck, der beim Drucken verschmierte",
+      "Ein Faden, der beim Binden aus dem Buch heraushängt"
+    ],
+    "erklaerung": "Im Bleisatz druckte die Unterseite der Letter zwei kleine Rechtecke, die an Insektenaugen erinnerten."
+  },
+  {
+    "id": "ew-000549",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Impasto“",
+    "begriff": "Impasto",
+    "antwort": "Ein sehr dicker Farbauftrag auf einem Gemälde",
+    "aliase": ["Dicker Farbauftrag", "Pastoser Farbauftrag"],
+    "koeder": [
+      "Ein sehr dünner Firnis auf einem Gemälde",
+      "Ein sehr feiner Pinselstrich auf einem Gemälde"
+    ],
+    "erklaerung": "Italienisch für „Teig“. Bei Vincent van Gogh stehen die Farbwülste so dick auf der Leinwand, dass sie kleine Schatten werfen."
+  },
+  {
+    "id": "ew-000550",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ossia“",
+    "begriff": "Ossia",
+    "antwort": "Eine andere Fassung einer Stelle im Notentext",
+    "aliase": ["Alternative Stelle", "Spielvariante", "Ersatzstelle"],
+    "koeder": [
+      "Ein langer Ton am Ende eines Musikstücks",
+      "Eine kurze Pause in der Mitte eines Taktes"
+    ],
+    "erklaerung": "Italienisch für „oder auch“. Die zweite Fassung steht über oder unter den Noten und ist oft leichter zu spielen."
+  },
+  {
+    "id": "ew-000551",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Canthus“",
+    "begriff": "Canthus",
+    "antwort": "Der Augenwinkel, wo Ober- und Unterlid sich treffen",
+    "aliase": ["Augenwinkel", "Lidwinkel"],
+    "koeder": [
+      "Die Kuhle, wo Nasenflügel und Wange sich treffen",
+      "Die Stelle, wo Ohrläppchen und Wange sich treffen"
+    ],
+    "erklaerung": "Jedes Auge hat zwei davon: einen inneren zur Nase hin und einen äußeren zur Schläfe. Die Mehrzahl heißt Canthi."
+  },
+  {
+    "id": "ew-000552",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Lanugobehaarung“",
+    "begriff": "Lanugo",
+    "antwort": "Feiner Flaum, der ein ungeborenes Kind bedeckt",
+    "aliase": ["Wollhaar", "Flaumhaar", "Lanugohaar"],
+    "koeder": [
+      "Feine Linien in den Händen eines ungeborenen Kindes",
+      "Feiner Schorf auf dem Kopf eines Neugeborenen"
+    ],
+    "erklaerung": "Von lateinisch „lana“, Wolle. Die zarten Härchen wachsen ab etwa dem vierten Monat und fallen meist schon vor der Geburt wieder aus."
+  },
+  {
+    "id": "ew-000553",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Vernix caseosa“",
+    "begriff": "Vernix caseosa",
+    "antwort": "Eine weiße Schutzschicht auf der Haut von Neugeborenen",
+    "aliase": ["Käseschmiere", "Fruchtschmiere"],
+    "koeder": [
+      "Eine weiße Linie auf den Nägeln von Neugeborenen",
+      "Ein weißer Punkt auf der Zunge von Neugeborenen"
+    ],
+    "erklaerung": "Lateinisch für „käsiger Firnis“, auf Deutsch Käseschmiere. Sie schützt die Haut des Babys im Fruchtwasser und hält nach der Geburt warm."
+  },
+  {
+    "id": "ew-000554",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Columella nasi“",
+    "begriff": "Columella",
+    "antwort": "Der schmale Steg zwischen den beiden Nasenlöchern",
+    "aliase": ["Nasensteg", "Steg zwischen den Nasenlöchern"],
+    "koeder": [
+      "Der schmale Knorpel ganz oben am Rand des Ohres",
+      "Die schmale Haut zwischen Daumen und Zeigefinger"
+    ],
+    "erklaerung": "Lateinisch für „kleine Säule“. Auch bei Schneckenhäusern heißt die innere Achse, um die sich das Haus windet, Columella."
+  },
+  {
+    "id": "ew-000555",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Plica semilunaris conjunctivae“",
+    "begriff": "Plica semilunaris",
+    "antwort": "Eine kleine Hautfalte im inneren Augenwinkel",
+    "aliase": ["Halbmondfalte am Auge", "Bindehautfalte im Augenwinkel"],
+    "koeder": [
+      "Eine kleine Hautfalte am Ansatz des Daumens",
+      "Eine kleine Hautfalte hinter dem Ohrläppchen"
+    ],
+    "erklaerung": "Lateinisch für „halbmondförmige Falte“. Sie gilt als Rest eines dritten Augenlids, wie es Vögel und Katzen als Nickhaut haben."
+  },
+  {
+    "id": "ew-000556",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Eponychium“",
+    "begriff": "Eponychium",
+    "antwort": "Die Nagelhaut am unteren Rand eines Fingernagels",
+    "aliase": ["Nagelhaut", "Nagelhäutchen"],
+    "koeder": [
+      "Die helle Linie an der Spitze eines Fingernagels",
+      "Die feine Rille in der Mitte eines Fingernagels"
+    ],
+    "erklaerung": "Griechisch für „auf dem Nagel“. Sie schützt die Stelle, an der der Nagel wächst, vor Keimen. Darum sollte man sie nicht wegschneiden."
+  },
+  {
+    "id": "ew-000557",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DocCheck Flexikon „Cerumen“",
+    "begriff": "Cerumen",
+    "antwort": "Der Fachbegriff für Ohrenschmalz",
+    "aliase": ["Ohrenschmalz", "Ohrschmalz"],
+    "koeder": ["Der Fachbegriff für Tränenflüssigkeit", "Der Fachbegriff für Nasenschleim"],
+    "erklaerung": "Von lateinisch „cera“, Wachs. Ohrenschmalz reinigt den Gehörgang von selbst und wandert langsam nach außen."
+  },
+  {
+    "id": "ew-000558",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Libration“",
+    "begriff": "Libration",
+    "antwort": "Ein scheinbares Schwanken des Mondes, von der Erde aus gesehen",
+    "aliase": ["Schwanken des Mondes", "Taumeln des Mondes"],
+    "koeder": [
+      "Ein langsames Abkühlen des Mondes seit seiner Entstehung",
+      "Ein rötliches Leuchten des Mondes kurz vor dem Untergang"
+    ],
+    "erklaerung": "Von lateinisch „libra“, Waage. Weil der Mond scheinbar leicht schwankt, sehen wir mit der Zeit nicht nur die Hälfte, sondern etwa 59 Prozent seiner Oberfläche."
+  },
+  {
+    "id": "ew-000559",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Regolith“",
+    "begriff": "Regolith",
+    "antwort": "Die lose Schicht aus Staub und Geröll auf dem Mond",
+    "aliase": ["Mondstaub", "Lockere Gesteinsdecke"],
+    "koeder": [
+      "Die dünne Schicht aus Gas und Staub um den Mond",
+      "Die harte Schicht aus Eis unter der Mondoberfläche"
+    ],
+    "erklaerung": "Griechisch etwa „Decke aus Stein“. Auch auf der Erde und dem Mars heißt lockeres Material über festem Fels so. Die Fußabdrücke der Apollo-Astronauten stehen im Regolith des Mondes."
+  },
+  {
+    "id": "ew-000560",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sastrugi“",
+    "begriff": "Sastrugi",
+    "antwort": "Vom Wind geformte Rippen und Kämme im Schnee",
+    "aliase": ["Windgangeln", "Schneerippen"],
+    "koeder": [
+      "Vom Frost geformte Nadeln an Baumästen",
+      "Vom Wasser geformte Rinnen im Gletschereis"
+    ],
+    "erklaerung": "Das Wort stammt aus dem Russischen. In der Antarktis können Sastrugi über einen Meter hoch werden und Schlitten ausbremsen."
+  },
+  {
+    "id": "ew-000561",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Büßerschnee“",
+    "begriff": "Büßerschnee",
+    "antwort": "Spitze Säulen aus Schnee und Eis in sonnigen Hochgebirgen",
+    "aliase": ["Penitentes", "Schneesäulen", "Eiszacken im Hochgebirge"],
+    "koeder": [
+      "Grauer, schmutziger Schnee an den Rändern von Straßen",
+      "Roter Schnee, den winzige Algen auf Gletschern färben"
+    ],
+    "erklaerung": "Die Säulen erinnern an Büßer in weißen Kapuzen, daher der Name. Sie entstehen, wenn starke Sonne den Schnee in trockener Luft ungleichmäßig abträgt."
+  },
+  {
+    "id": "ew-000562",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Kar“",
+    "begriff": "Kar",
+    "antwort": "Eine Mulde am Berghang, die ein Gletscher ausgeschürft hat",
+    "aliase": ["Gletschermulde", "Karmulde"],
+    "koeder": [
+      "Eine Höhle im Kalkstein, die ein Fluss ausgewaschen hat",
+      "Eine Rinne am Berghang, die Lawinen ausgeräumt haben"
+    ],
+    "erklaerung": "In vielen Karen liegt heute ein kleiner, runder Bergsee, ein Karsee. Das Wort meinte ursprünglich ein Gefäß oder eine Schüssel."
+  },
+  {
+    "id": "ew-000563",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Polje“",
+    "begriff": "Polje",
+    "antwort": "Ein großes, flaches Becken in einer Karstlandschaft",
+    "aliase": ["Karstbecken", "Karstwanne"],
+    "koeder": [
+      "Ein schmaler, tiefer Fjord an einer Steilküste",
+      "Ein hoher, steiler Kegel aus vulkanischer Asche"
+    ],
+    "erklaerung": "Das Wort ist slawisch und heißt „Feld“. Poljen sind oft fruchtbar, laufen aber nach starkem Regen manchmal zu Seen voll."
+  },
+  {
+    "id": "ew-000564",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Lahar“",
+    "begriff": "Lahar",
+    "antwort": "Ein Schlammstrom aus Vulkanasche und Wasser",
+    "aliase": ["Vulkanischer Schlammstrom", "Schlammlawine am Vulkan"],
+    "koeder": [
+      "Ein Gesteinsbrocken, den ein Vulkan ausspuckt",
+      "Ein Dampfstrahl aus einem heißen Erdloch"
+    ],
+    "erklaerung": "Das Wort kommt aus dem Indonesischen. Lahare können so schnell wie ein Auto talwärts rasen und ganze Dörfer begraben."
+  },
+  {
+    "id": "ew-000565",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geografie",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Bifurkation“",
+    "begriff": "Bifurkation",
+    "antwort": "Eine Gabelung, bei der ein Fluss in zwei Flusssysteme abfließt",
+    "aliase": ["Flussgabelung", "Flussteilung"],
+    "koeder": [
+      "Eine Mündung, an der sich Süßwasser und Salzwasser mischen",
+      "Eine Schleife, die sich vom Hauptlauf eines Flusses abtrennt"
+    ],
+    "erklaerung": "Ein berühmtes Beispiel ist der Casiquiare in Südamerika: Er verbindet den Orinoco mit dem Amazonas-Gebiet."
+  },
+  {
+    "id": "ew-000566",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Barteln“",
+    "begriff": "Barteln",
+    "antwort": "Fühlfäden am Maul mancher Fische",
+    "aliase": ["Bartfäden", "Tastfäden"],
+    "koeder": ["Hautlappen am Kopf mancher Vögel", "Hornplatten am Bauch mancher Echsen"],
+    "erklaerung": "Welse und Karpfen tasten und schmecken damit im trüben Wasser nach Futter. Das Wort ist verwandt mit „Bart“."
+  },
+  {
+    "id": "ew-000567",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Fluke“",
+    "begriff": "Fluke",
+    "antwort": "Die waagerechte Schwanzflosse eines Wals",
+    "aliase": ["Schwanzflosse des Wals", "Walschwanz"],
+    "koeder": ["Das Atemloch oben auf dem Kopf eines Wals", "Die Barten im Maul eines großen Wals"],
+    "erklaerung": "Jede Fluke hat eine eigene Form und Zeichnung. Forscher erkennen einzelne Buckelwale daran wie an einem Fingerabdruck."
+  },
+  {
+    "id": "ew-000568",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kiemendeckel“",
+    "begriff": "Operculum",
+    "antwort": "Der Kiemendeckel eines Fisches",
+    "aliase": ["Kiemendeckel", "Kiemenklappe"],
+    "koeder": ["Die Schwimmblase eines Fisches", "Die Seitenlinie eines Fisches"],
+    "erklaerung": "Lateinisch für „Deckel“. Auch manche Schnecken haben ein Operculum: eine kleine Platte, mit der sie ihr Haus verschließen."
+  },
+  {
+    "id": "ew-000569",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Atemwurzel“",
+    "begriff": "Pneumatophoren",
+    "antwort": "Wurzeln, die aus dem Schlamm nach oben zur Luft wachsen",
+    "aliase": ["Atemwurzeln", "Luftwurzeln aus dem Schlamm"],
+    "koeder": [
+      "Wurzeln, die von Ästen herab bis zum Boden hängen",
+      "Wurzeln, die sich in andere Pflanzen hineinbohren"
+    ],
+    "erklaerung": "Griechisch für „Luftträger“. Mangroven stehen in sauerstoffarmem Schlick und atmen über diese Wurzeln, die wie Spargel aus dem Boden ragen."
+  },
+  {
+    "id": "ew-000570",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kauliflorie“",
+    "begriff": "Kauliflorie",
+    "antwort": "Das Blühen direkt am Stamm statt an den Zweigen",
+    "aliase": ["Stammblütigkeit", "Stammblüte"],
+    "koeder": [
+      "Das Blühen nur in der Nacht statt am Tag",
+      "Das Blühen nur einmal im Leben einer Pflanze"
+    ],
+    "erklaerung": "Von lateinisch „caulis“, Stängel. Der Kakaobaum blüht so, darum hängen seine Früchte direkt am Stamm."
+  },
+  {
+    "id": "ew-000571",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Epiphyt“",
+    "begriff": "Epiphyt",
+    "antwort": "Eine Pflanze, die auf einer anderen wächst, ohne ihr zu schaden",
+    "aliase": ["Aufsitzerpflanze", "Aufsitzer", "Überpflanze"],
+    "koeder": [
+      "Eine Pflanze, die nur im tiefen Schatten unter Bäumen gedeiht",
+      "Eine Pflanze, die mit ihren Blättern kleine Insekten fängt"
+    ],
+    "erklaerung": "Griechisch für „auf der Pflanze“. Viele Orchideen und Bromelien sitzen hoch in den Baumkronen und holen sich Wasser aus Regen und Luft."
+  },
+  {
+    "id": "ew-000572",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Nastie“",
+    "begriff": "Thigmonastie",
+    "antwort": "Eine Pflanzenbewegung, die durch Berührung ausgelöst wird",
+    "aliase": ["Berührungsbewegung", "Seismonastie"],
+    "koeder": [
+      "Eine Pflanzenbewegung, die durch Mondlicht ausgelöst wird",
+      "Eine Pflanzenbewegung, die durch Magnetfelder ausgelöst wird"
+    ],
+    "erklaerung": "Griechisch „thigma“, Berührung. Die Mimose klappt bei Berührung ihre Blätter zusammen, die Venusfliegenfalle schnappt zu."
+  },
+  {
+    "id": "ew-000573",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Ästivation“",
+    "begriff": "Ästivation",
+    "antwort": "Ein Ruhezustand, mit dem Tiere heiße Trockenzeiten überstehen",
+    "aliase": ["Sommerschlaf", "Trockenschlaf", "Sommerruhe"],
+    "koeder": [
+      "Ein Wanderzug, mit dem Tiere heißen Trockenzeiten ausweichen",
+      "Ein Fastenzustand, den Tiere während der Balz einhalten"
+    ],
+    "erklaerung": "Von lateinisch „aestas“, Sommer: also eine Art Sommerschlaf. Lungenfische graben sich dafür in Schlamm ein und überdauern so Monate."
+  },
+  {
+    "id": "ew-000574",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Autotomie“",
+    "begriff": "Autotomie",
+    "antwort": "Das Abwerfen eines Körperteils, um Feinden zu entkommen",
+    "aliase": ["Selbstverstümmelung zur Flucht", "Abwerfen des Schwanzes"],
+    "koeder": [
+      "Das Ablegen von Eiern im Nest einer anderen Tierart",
+      "Das Erstarren des ganzen Körpers, um tot zu wirken"
+    ],
+    "erklaerung": "Griechisch für „Selbstabschneiden“. Eidechsen werfen ihren Schwanz ab, der noch zappelt und den Angreifer ablenkt. Später wächst ein neuer nach."
+  },
+  {
+    "id": "ew-000575",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Imago“",
+    "begriff": "Imago",
+    "antwort": "Ein Insekt im fertigen, erwachsenen Zustand",
+    "aliase": ["Erwachsenes Insekt", "Vollinsekt"],
+    "koeder": [
+      "Ein Insekt im Ruhezustand, eingesponnen in Seide",
+      "Ein Insekt kurz nach dem Schlüpfen aus dem Ei"
+    ],
+    "erklaerung": "Lateinisch für „Bild“. Nach Ei, Larve und oft Puppe ist das Imago das letzte Stadium, etwa der fertige Schmetterling."
+  },
+  {
+    "id": "ew-000576",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kavitation“",
+    "begriff": "Kavitation",
+    "antwort": "Die Bildung von Dampfblasen in schnell strömendem Wasser",
+    "aliase": ["Dampfblasenbildung", "Hohlraumbildung in Flüssigkeiten"],
+    "koeder": [
+      "Die Bildung von Eiskristallen in sehr salzigem Wasser",
+      "Die Bildung von Kalkkrusten in sehr heißem Wasser"
+    ],
+    "erklaerung": "Fallen die Blasen zusammen, entstehen winzige Druckstöße, die Schiffsschrauben zernagen können. Der Knallkrebs nutzt das sogar zur Jagd."
+  },
+  {
+    "id": "ew-000577",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chiralität (Chemie)“",
+    "begriff": "Chiralität",
+    "antwort": "Die Eigenschaft, nicht mit dem eigenen Spiegelbild deckungsgleich zu sein",
+    "aliase": ["Händigkeit", "Spiegelbildliche Ungleichheit"],
+    "koeder": [
+      "Die Eigenschaft, im Dunkeln vorher gespeichertes Licht wieder abzugeben",
+      "Die Eigenschaft, bei jeder Temperatur dieselbe Farbe zu behalten"
+    ],
+    "erklaerung": "Griechisch „cheir“, Hand: Linke und rechte Hand sind Spiegelbilder, passen aber nicht aufeinander. Auch viele Moleküle sind so gebaut."
+  },
+  {
+    "id": "ew-000578",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Azeotrop“",
+    "begriff": "Azeotrop",
+    "antwort": "Ein Gemisch, das sich durch Destillieren nicht trennen lässt",
+    "aliase": ["Azeotropes Gemisch", "Untrennbares Siedegemisch"],
+    "koeder": [
+      "Ein Gemisch, das sich bei Kälte von selbst wieder entmischt",
+      "Ein Gemisch, das sich schon beim Schütteln stark erwärmt"
+    ],
+    "erklaerung": "Darum lässt sich Alkohol durch Brennen nicht ganz rein gewinnen: Bei etwa 96 Prozent verdampfen Wasser und Alkohol im gleichen Verhältnis."
+  },
+  {
+    "id": "ew-000579",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Chatoyance“",
+    "begriff": "Chatoyance",
+    "antwort": "Ein wandernder Lichtstreifen auf einem polierten Edelstein",
+    "aliase": ["Katzenaugeneffekt", "Lichtstreifen im Edelstein"],
+    "koeder": [
+      "Ein feiner Sprung im Inneren eines polierten Edelsteins",
+      "Ein milchiger Schleier im Inneren eines polierten Edelsteins"
+    ],
+    "erklaerung": "Von französisch „chat“, Katze, weil es an ein Katzenauge erinnert. Feine Fasern im Stein werfen das Licht als hellen Streifen zurück."
+  },
+  {
+    "id": "ew-000580",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Wasseruhr“",
+    "begriff": "Klepsydra",
+    "antwort": "Eine Uhr, die die Zeit mit auslaufendem Wasser misst",
+    "aliase": ["Wasseruhr", "Auslaufuhr"],
+    "koeder": [
+      "Eine Uhr, die die Zeit mit brennenden Kerzen misst",
+      "Eine Uhr, die die Zeit mit dem Mondschatten misst"
+    ],
+    "erklaerung": "Griechisch für „Wasserdieb“. In Athener Gerichten begrenzte sie die Redezeit: War das Wasser ausgelaufen, musste der Redner schweigen."
+  },
+  {
+    "id": "ew-000581",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Armillarsphäre“",
+    "begriff": "Armillarsphäre",
+    "antwort": "Ein Himmelsmodell aus ineinander liegenden Ringen",
+    "aliase": ["Ringkugel", "Himmelsmodell aus Ringen"],
+    "koeder": [
+      "Ein Himmelsmodell aus Glas mit eingeritzten Sternen",
+      "Ein Himmelsmodell, das man an die Decke projiziert"
+    ],
+    "erklaerung": "Von lateinisch „armilla“, Armreif. Die Ringe stehen für Himmelsäquator, Wendekreise und die Bahn der Sonne; in der Mitte sitzt oft die Erde."
+  },
+  {
+    "id": "ew-000582",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Hemiole“",
+    "begriff": "Hemiole",
+    "antwort": "Ein kurzer Rhythmuswechsel, der den Takt umzukippen scheint",
+    "aliase": ["Rhythmische Verschiebung", "Taktumdeutung"],
+    "koeder": [
+      "Ein kurzer Tonartwechsel, der in eine Molltonart führt",
+      "Ein kurzer Tempowechsel, der das Stück deutlich abbremst"
+    ],
+    "erklaerung": "Statt zweimal drei Schläge hört man dreimal zwei. Bekannt aus Barocktänzen und aus „America“ in der „West Side Story“."
+  },
+  {
+    "id": "ew-000583",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kunst & Kultur",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Repoussoir“",
+    "begriff": "Repoussoir",
+    "antwort": "Eine dunkle Figur im Vordergrund eines Bildes",
+    "aliase": ["Dunkler Vordergrund", "Rahmende Figur", "Vordergrundmotiv"],
+    "koeder": ["Eine helle Wolke am Himmel eines Bildes", "Ein goldener Rand um ein Heiligenbild"],
+    "erklaerung": "Französisch für „zurückstoßen“. Der dunkle Vordergrund schiebt das Bild optisch nach hinten und lenkt den Blick zur Mitte."
+  },
+  {
+    "id": "ew-000584",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Col legno“",
+    "begriff": "Col legno",
+    "antwort": "Das Spielen einer Geige mit dem Holz des Bogens",
+    "aliase": ["Mit dem Bogenholz spielen", "Spiel mit der Bogenstange"],
+    "koeder": [
+      "Das Spielen einer Geige mit abgedämpften Saiten",
+      "Das Spielen einer Geige mit dem Bogen ganz am Steg"
+    ],
+    "erklaerung": "Italienisch für „mit dem Holz“. Der Klang ist trocken und klopfend; Gustav Holst lässt so den „Mars“ aus den „Planeten“ bedrohlich beginnen."
+  },
+  {
+    "id": "ew-000585",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Musik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Serpent (Instrument)“",
+    "begriff": "Serpent",
+    "antwort": "Ein altes Blasinstrument aus Holz mit vielen Windungen",
+    "aliase": ["Schlangenhorn", "Gewundenes Blasinstrument"],
+    "koeder": [
+      "Ein altes Saiteninstrument aus Holz mit langem, krummem Hals",
+      "Ein altes Tasteninstrument aus Holz mit kleinen Blasebälgen"
+    ],
+    "erklaerung": "Französisch für „Schlange“. Der Serpent aus Holz und Leder stützte ab dem 16. Jahrhundert den Gesang in Kirchen und klingt tief und brummig."
+  },
+  {
+    "id": "ew-000586",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Levade“",
+    "begriff": "Levade",
+    "antwort": "Ein Pferd hebt die Vorderbeine bei tief gebeugter Hinterhand",
+    "aliase": ["Pferd auf den Hinterbeinen", "Steigen in der Dressur", "Lektion der Hohen Schule"],
+    "koeder": [
+      "Ein Pferd springt mit allen vier Beinen in die Luft",
+      "Ein Pferd dreht sich auf der Hinterhand einmal im Kreis"
+    ],
+    "erklaerung": "Eine Lektion der Hohen Schule, etwa bei der Spanischen Hofreitschule. Ist der Körper steiler als 45 Grad, heißt sie Pesade."
+  },
+  {
+    "id": "ew-000587",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Amerikanische Nacht“",
+    "begriff": "Amerikanische Nacht",
+    "antwort": "Eine Nachtszene, die am Tag gedreht und dann abgedunkelt wird",
+    "aliase": ["Day for Night", "Tag-für-Nacht-Aufnahme"],
+    "koeder": [
+      "Eine Nachtszene, die nur mit Kerzen und Fackeln beleuchtet wird",
+      "Eine Nachtszene, die ganz ohne Schnitt am Stück gedreht wird"
+    ],
+    "erklaerung": "Früher drehte man mit Filtern und unterbelichtete das Bild. François Truffaut benannte sogar einen ganzen Film danach."
+  },
+  {
+    "id": "ew-000588",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Kuleschow-Effekt“",
+    "begriff": "Kuleschow-Effekt",
+    "antwort": "Die Wirkung, dass ein Gesicht je nach Schnitt anders gedeutet wird",
+    "aliase": ["Schnitt verändert den Gesichtsausdruck", "Montage-Effekt"],
+    "koeder": [
+      "Die Wirkung, dass ein Film in Schwarz-Weiß älter erscheint",
+      "Die Wirkung, dass Musik eine Szene schneller erscheinen lässt"
+    ],
+    "erklaerung": "Lew Kuleschow schnitt dasselbe Gesicht vor einen Teller Suppe, ein Kind oder einen Sarg. Das Publikum sah jedes Mal ein anderes Gefühl."
+  },
+  {
+    "id": "ew-000589",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Albatros“",
+    "begriff": "Albatros (beim Golf)",
+    "antwort": "Ein Golfloch, das man drei Schläge unter Par spielt",
+    "aliase": ["Drei unter Par", "Double Eagle"],
+    "koeder": [
+      "Ein Golfschlag, der vom Baum zurück aufs Grün springt",
+      "Ein Golfball, der genau auf der Lochkante liegen bleibt"
+    ],
+    "erklaerung": "Nach „Birdie“ (einer unter Par) und „Eagle“ (zwei unter Par) kommt der noch seltenere Albatros. Er gelingt selbst Profis kaum einmal."
+  },
+  {
+    "id": "ew-000590",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Sepak Takraw“",
+    "begriff": "Sepak Takraw",
+    "antwort": "Ein Ballspiel übers Netz, bei dem die Hände tabu sind",
+    "aliase": ["Fußvolleyball", "Kick-Volleyball"],
+    "koeder": [
+      "Ein Ballspiel im Wasser, bei dem man auf Reifen sitzt",
+      "Ein Ballspiel auf Eis, bei dem man einen Korb trifft"
+    ],
+    "erklaerung": "Es stammt aus Südostasien. Der kleine Ball ist aus Rattan oder Kunststoff geflochten; die Spieler zeigen spektakuläre Fallrückzieher am Netz."
+  },
+  {
+    "id": "ew-000591",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Volleyball“",
+    "begriff": "Mintonette",
+    "antwort": "Der ursprüngliche Name des Volleyballs",
+    "aliase": ["Ursprünglicher Name von Volleyball", "Alter Name für Volleyball"],
+    "koeder": ["Der ursprüngliche Name des Badmintons", "Der ursprüngliche Name des Handballs"],
+    "erklaerung": "William G. Morgan erfand das Spiel 1895 in den USA als sanftere Alternative zum Basketball. Erst später setzte sich der Name Volleyball durch."
+  },
+  {
+    "id": "ew-000592",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sport",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Bandy“",
+    "begriff": "Bandy",
+    "antwort": "Eine Mannschaftssportart auf Eis mit Ball statt Puck",
+    "aliase": ["Eishockey mit Ball", "Russisches Hockey"],
+    "koeder": [
+      "Eine Mannschaftssportart im Sand mit Schlägern aus Holz",
+      "Eine Mannschaftssportart auf Rasen mit einem Lederkissen"
+    ],
+    "erklaerung": "Gespielt wird auf einer Eisfläche, etwa so groß wie ein Fußballfeld, mit elf Leuten pro Team. Sehr beliebt ist es in Schweden, Finnland und Russland."
+  },
+  {
+    "id": "ew-000593",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Boßeln“",
+    "begriff": "Boßeln",
+    "antwort": "Ein Wurfspiel, bei dem man eine Kugel über Landstraßen rollt",
+    "aliase": ["Kugelwerfen auf der Straße", "Straßenboßeln"],
+    "koeder": [
+      "Ein Ruderspiel, bei dem man in hölzernen Bottichen paddelt",
+      "Ein Laufspiel, bei dem man über breite Wassergräben springt"
+    ],
+    "erklaerung": "Besonders beliebt in Ostfriesland: Zwei Gruppen werfen eine Kugel möglichst weit die Straße entlang. Wer weniger Würfe braucht, gewinnt."
+  },
+  {
+    "id": "ew-000594",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Garum“",
+    "begriff": "Garum",
+    "antwort": "Eine römische Würzsoße aus vergorenem Fisch",
+    "aliase": ["Fischsoße der Römer", "Liquamen"],
+    "koeder": [
+      "Ein römischer Brei aus gekochtem Dinkel",
+      "Ein römischer Kuchen aus Honig und Käse"
+    ],
+    "erklaerung": "Die Römer gaben Garum an fast alles. Fisch und Salz gärten dafür oft monatelang in der Sonne. Heutige Fischsoßen aus Asien ähneln ihm."
+  },
+  {
+    "id": "ew-000595",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Posca“",
+    "begriff": "Posca",
+    "antwort": "Ein römisches Getränk aus Essig und Wasser",
+    "aliase": ["Essigwasser", "Römisches Essiggetränk"],
+    "koeder": [
+      "Ein römisches Getränk aus Milch und Honig",
+      "Ein römisches Getränk aus Gerste und Minze"
+    ],
+    "erklaerung": "Römische Soldaten tranken Posca, weil sie erfrischte und lange haltbar war. Oft kamen noch Kräuter hinein."
+  },
+  {
+    "id": "ew-000596",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Kothurn“",
+    "begriff": "Kothurn",
+    "antwort": "Ein Schuh mit hoher Sohle für Schauspieler",
+    "aliase": ["Bühnenschuh", "Theaterschuh", "Plateauschuh"],
+    "koeder": ["Ein Helm mit Federbusch für Soldaten", "Ein Mantel mit weiter Kapuze für Pilger"],
+    "erklaerung": "Im antiken Theater ließ er Helden größer wirken. „Auf hohem Kothurn gehen“ heißt noch heute: sehr hochtrabend reden."
+  },
+  {
+    "id": "ew-000597",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Essen & Trinken",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Hautgout“",
+    "begriff": "Hautgout",
+    "antwort": "Der strenge Geschmack von abgehangenem Wildfleisch",
+    "aliase": ["Wildgeschmack", "Strenger Wildgeruch"],
+    "koeder": [
+      "Der bittere Geschmack von zu lange gezogenem Tee",
+      "Der rauchige Geschmack von im Fass gereiftem Wein"
+    ],
+    "erklaerung": "Französisch für „hoher Geschmack“. Früher ließ man Wild lange abhängen und schätzte diesen kräftigen Ton; heute gilt er eher als Makel."
+  },
+  {
+    "id": "ew-000598",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Danaergeschenk“",
+    "begriff": "Danaergeschenk",
+    "antwort": "Ein Geschenk, das dem Beschenkten Unheil bringt",
+    "aliase": ["Unheilvolles Geschenk", "Schädliches Geschenk"],
+    "koeder": [
+      "Ein Geschenk, das man heimlich weiterverschenkt",
+      "Ein Geschenk, das man beim ersten Treffen überreicht"
+    ],
+    "erklaerung": "Danaer nannte Homer die Griechen. Ihr hölzernes Pferd vor Troja war das berühmteste Danaergeschenk."
+  },
+  {
+    "id": "ew-000599",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Prokrustesbett“",
+    "begriff": "Prokrustesbett",
+    "antwort": "Ein starres Schema, in das etwas gewaltsam gepresst wird",
+    "aliase": ["Starres Schema", "Zwangsjacke"],
+    "koeder": [
+      "Ein uraltes Ritual, mit dem man Gäste willkommen heißt",
+      "Ein harter Prüfstein, an dem sich echte Helden zeigen"
+    ],
+    "erklaerung": "Der Räuber Prokrustes aus der griechischen Sage machte Gäste passend für sein Bett: Zu Große kürzte er, zu Kleine streckte er."
+  },
+  {
+    "id": "ew-000600",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Philippika“",
+    "begriff": "Philippika",
+    "antwort": "Eine leidenschaftliche, scharfe Strafrede gegen jemanden",
+    "aliase": ["Strafrede", "Brandrede", "Kampfrede"],
+    "koeder": [
+      "Eine feierliche, lange Lobrede auf einen Verstorbenen",
+      "Eine spontane, witzige Stegreifrede bei einem Fest"
+    ],
+    "erklaerung": "Der Athener Demosthenes hielt solche Reden gegen König Philipp II. von Makedonien. Später nannte Cicero seine Reden gegen Marcus Antonius ebenso."
+  },
+  {
+    "id": "ew-000601",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Bramarbas“",
+    "begriff": "Bramarbas",
+    "antwort": "Ein Angeber, der laut mit Heldentaten prahlt",
+    "aliase": ["Prahlhans", "Aufschneider", "Großsprecher"],
+    "koeder": [
+      "Ein Feigling, der beim kleinsten Geräusch zittert",
+      "Ein Faulpelz, der den ganzen Tag im Bett liegt"
+    ],
+    "erklaerung": "Der Name einer prahlerischen Figur aus dem 18. Jahrhundert. Davon kommt auch das Verb „bramarbasieren“, großsprecherisch reden."
+  },
+  {
+    "id": "ew-000602",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Schlemihl“",
+    "begriff": "Schlemihl",
+    "antwort": "Ein Pechvogel, dem nichts gelingen will",
+    "aliase": ["Pechvogel", "Unglücksrabe"],
+    "koeder": [
+      "Ein Besserwisser, der jedem ins Wort fällt",
+      "Ein Träumer, der ständig vor sich hin summt"
+    ],
+    "erklaerung": "Das Wort kommt aus dem Jiddischen. Berühmt wurde Chamissos Erzählung von Peter Schlemihl, der seinen Schatten verkauft."
+  },
+  {
+    "id": "ew-000603",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Stentorstimme“",
+    "begriff": "Stentorstimme",
+    "antwort": "Eine besonders laute, kräftige Stimme",
+    "aliase": ["Sehr laute Stimme", "Donnerstimme"],
+    "koeder": ["Eine besonders hohe, schrille Stimme", "Eine besonders tiefe, brummige Stimme"],
+    "erklaerung": "Stentor ist ein Krieger aus Homers „Ilias“, der so laut rufen konnte wie fünfzig Männer zusammen."
+  },
+  {
+    "id": "ew-000604",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Sinekure“",
+    "begriff": "Sinekure",
+    "antwort": "Ein Amt, das Einkommen bringt, aber kaum Arbeit macht",
+    "aliase": ["Pfründe", "Ruheposten", "Versorgungsposten"],
+    "koeder": [
+      "Ein Amt, das man nur für einen einzigen Tag ausübt",
+      "Ein Amt, das man vom eigenen Vater erben muss"
+    ],
+    "erklaerung": "Von lateinisch „sine cura“, ohne Sorge. Ursprünglich war es eine Kirchenstelle mit Einkünften, aber ohne Pflicht zur Seelsorge."
+  },
+  {
+    "id": "ew-000605",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Duden „Velleität“",
+    "begriff": "Velleität",
+    "antwort": "Ein schwacher Wille, der nie zur Tat wird",
+    "aliase": ["Halbherziges Wollen", "Kraftloser Wunsch"],
+    "koeder": [
+      "Ein starker Drang, alles sofort zu erledigen",
+      "Ein plötzlicher Einfall mitten in der Nacht"
+    ],
+    "erklaerung": "Von lateinisch „velle“, wollen. Wer nur Velleitäten hat, nimmt sich viel vor und tut dann doch nichts."
+  },
+  {
+    "id": "ew-000606",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Semantische Sättigung“",
+    "begriff": "Semantische Sättigung",
+    "antwort": "Das Phänomen, dass ein oft wiederholtes Wort sinnlos klingt",
+    "aliase": ["Wort verliert durch Wiederholung den Sinn", "Bedeutungsverlust durch Wiederholung"],
+    "koeder": [
+      "Das Phänomen, dass ein neu gelerntes Wort überall auftaucht",
+      "Das Phänomen, dass einem ein Wort einfach nicht einfallen will"
+    ],
+    "erklaerung": "Sag zwanzigmal hintereinander „Löffel“ – irgendwann klingt es fremd. Das Gehirn reagiert auf ständige Wiederholung immer schwächer."
+  },
+  {
+    "id": "ew-000607",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Mithridatisation“",
+    "begriff": "Mithridatismus",
+    "antwort": "Das Gewöhnen an Gift durch kleine, wachsende Mengen",
+    "aliase": ["Giftgewöhnung", "Gewöhnung an Gift"],
+    "koeder": [
+      "Das Erkennen von Gift am Geruch oder an der Farbe",
+      "Das Vorkosten von Speisen durch einen Diener"
+    ],
+    "erklaerung": "Benannt nach König Mithridates VI., der aus Angst vor Mördern täglich Gift genommen haben soll. Ob das wirklich schützt, ist umstritten."
+  },
+  {
+    "id": "ew-000608",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Präzession“",
+    "begriff": "Präzession",
+    "antwort": "Das langsame Kreiseln der Erdachse über Tausende Jahre",
+    "aliase": ["Kreiselbewegung der Erdachse", "Taumeln der Erdachse"],
+    "koeder": [
+      "Das langsame Abbremsen der Erddrehung durch den Mond",
+      "Das langsame Wandern der Magnetpole über die Erde"
+    ],
+    "erklaerung": "Ein Umlauf dauert rund 26.000 Jahre. In ferner Zukunft steht deshalb nicht mehr der Polarstern, sondern Wega ungefähr über dem Nordpol."
+  },
+  {
+    "id": "ew-000609",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Elmsfeuer“",
+    "begriff": "Elmsfeuer",
+    "antwort": "Ein bläuliches Leuchten an Mastspitzen bei Gewitter",
+    "aliase": ["Sankt-Elms-Feuer", "Leuchten an Spitzen bei Gewitter"],
+    "koeder": [
+      "Ein grünliches Leuchten über dem Meer bei Sonnenuntergang",
+      "Ein rötliches Leuchten auf Berggipfeln am Abend"
+    ],
+    "erklaerung": "Benannt nach dem heiligen Erasmus, dem Schutzpatron der Seeleute. Elektrische Entladungen lassen Spitzen von Masten oder Türmen sanft glimmen."
+  },
+  {
+    "id": "ew-000610",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Zodiakallicht“",
+    "begriff": "Gegenschein",
+    "antwort": "Ein schwacher, ovaler Lichtfleck am dunklen Nachthimmel",
+    "aliase": ["Schwaches Leuchten am Nachthimmel", "Lichtfleck gegenüber der Sonne"],
+    "koeder": [
+      "Ein heller Lichtring um den Mond in klaren Frostnächten",
+      "Ein grüner Lichtblitz am Horizont kurz vor dem Gewitter"
+    ],
+    "erklaerung": "Er steht genau gegenüber der Sonne: Staub im Weltall wirft ihr Licht zurück. Man sieht ihn nur in sehr dunklen Nächten weit weg von Städten."
+  },
+  {
+    "id": "ew-000611",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Quipu“",
+    "begriff": "Quipu",
+    "antwort": "Geknotete Schnüre, mit denen die Inka Zahlen festhielten",
+    "aliase": ["Knotenschnüre", "Knotenschrift der Inka"],
+    "koeder": [
+      "Bemalte Steine, mit denen die Inka ihre Wege markierten",
+      "Geflochtene Matten, auf denen die Inka Getreide trockneten"
+    ],
+    "erklaerung": "Das Wort heißt in der Sprache Quechua „Knoten“. Art und Lage der Knoten standen für Zahlen; ob auch Wörter darin stecken, ist umstritten."
+  },
+  {
+    "id": "ew-000612",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Geschichte",
+    "schwierigkeit": 3,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Tironische Noten“",
+    "begriff": "Tironische Noten",
+    "antwort": "Eine Kurzschrift aus dem alten Rom",
+    "aliase": ["Römische Kurzschrift", "Stenografie der Römer"],
+    "koeder": ["Eine Notenschrift aus dem alten Rom", "Eine Zeichensprache aus dem alten Rom"],
+    "erklaerung": "Benannt nach Tiro, dem Schreiber Ciceros, der damit Reden mitschreiben konnte. Ein Zeichen daraus, „⁊“ für „und“, sieht man in Irland bis heute."
+  },
+  {
+    "id": "ew-000613",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Phenakistiskop“",
+    "begriff": "Phenakistiskop",
+    "antwort": "Eine Drehscheibe, die Bilder in Bewegung zu bringen scheint",
+    "aliase": ["Lebensrad", "Wundertrommel-Vorläufer"],
+    "koeder": [
+      "Ein Kasten, der Bilder als Schatten an die Wand wirft",
+      "Ein Spiegelrohr, das Bilder in bunte Sternmuster zerlegt"
+    ],
+    "erklaerung": "Erfunden in den 1830er-Jahren: Man drehte die Scheibe vor einem Spiegel und blickte durch Schlitze. Die Bilder verschmolzen zu einer Bewegung."
+  },
+  {
+    "id": "ew-000614",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Natur & Tiere",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Oologie“",
+    "begriff": "Oologie",
+    "antwort": "Die Wissenschaft von den Vogeleiern",
+    "aliase": ["Eierkunde", "Vogeleierkunde"],
+    "koeder": ["Die Wissenschaft von den Vogelstimmen", "Die Wissenschaft von den Vogelfedern"],
+    "erklaerung": "Griechisch „oon“, Ei. Früher sammelten Oologen leidenschaftlich Eier; heute ist das Ausnehmen von Nestern in Deutschland verboten."
+  },
+  {
+    "id": "ew-000615",
+    "spiel": "erfundeneWahrheit",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 3,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Wikipedia „Vexillologie“",
+    "begriff": "Vexillologie",
+    "antwort": "Die Wissenschaft von den Flaggen",
+    "aliase": ["Flaggenkunde", "Fahnenkunde"],
+    "koeder": ["Die Wissenschaft von den Glocken", "Die Wissenschaft von den Wappen"],
+    "erklaerung": "Von lateinisch „vexillum“, Fahne. Vexillologen erforschen Geschichte und Gestaltung von Flaggen, etwa warum so viele drei Streifen haben."
+  }
+]
