@@ -133,8 +133,7 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   }),
   erfundeneWahrheit: eintrag(ErfundeneWahrheitRunde, {
     Wartet: ErfundenWartet,
-    amZug: alleinIn('erfinden'),
-    taetigkeit: immer('stimmtAb'),
+    taetigkeit: jeSchritt({ erfinden: 'schreibt', waehlen: 'stimmtAb' }),
   }),
   einerMeinung: eintrag(EinerMeinungRunde, {
     Wartet: EinerMeinungWartet,

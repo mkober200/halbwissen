@@ -397,16 +397,19 @@ export const EXOT = {
 
 /** Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“). */
 export const ERFUNDENE_WAHRHEIT = {
-  /** Die wahre Bedeutung gewählt (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 75, vorher 60). */
-  wahr: 75,
+  /**
+   * Die wahre Bedeutung gewählt (DECISIONS.md „Erfundene Wahrheit: jeder erfindet zu seinem
+   * Wort“: immer 50, vorher 75).
+   */
+  wahr: 50,
   /** Für den Erfinder, pro Spieler, der seine Erfindung gewählt hat. */
   reingelegt: 50,
-  // Keine Obergrenze pro Auftritt mehr (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
-  /** Begriffe pro Auftritt; im Ein-Handy-Modus ab 6 Spielern weniger. */
-  begriffe: 3,
-  begriffeViele: 2,
-  /** In der Lobby immer so viele (DECISIONS.md „Erfundene Wahrheit in der Lobby“). */
-  begriffeLobby: 2,
+  // Keine Obergrenze pro Auftritt (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
+  /**
+   * Am einen Handy schreiben höchstens so viele pro Auftritt, jeder zu seinem eigenen Wort. In der
+   * Lobby schreiben alle (DECISIONS.md „Erfundene Wahrheit: jeder erfindet zu seinem Wort“).
+   */
+  schreiberEinHandy: 4,
   /** Zeit zum Erfinden (SPEC 4.8: 45 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 90 s). */
   erfindenMs: 120_000, // Zeitliste 10e (vorher 90_000)
   /** Zeit zum Wählen (drei Bedeutungen lesen). */

@@ -537,10 +537,14 @@
     "erfundeneWahrheit": {
       "name": "Erfundene Wahrheit",
       "prinzip": "Erfinde eine Erklärung, die echt klingt.",
-      "schritt1": "Ein seltenes, echtes Wort erscheint. Reihum ist einer der Erfinder. Nur er sieht, was das Wort wirklich heißt.",
-      "schritt2": "Er schreibt geheim eine falsche Erklärung, die echt klingt.",
-      "schritt3": "Die anderen sehen drei Erklärungen und tippen geheim auf die, die sie für wahr halten.",
-      "chips": "Richtig getippt: +75. Erfinder: +50 für jeden, der auf seine Erklärung tippt."
+      "schritt1": "Jeder bekommt ein eigenes seltenes, echtes Wort. Nur er sieht, was es wirklich heißt. Am einen Handy schreiben höchstens 4, das Handy geht verdeckt reihum.",
+      "schritt2": "Jeder schreibt geheim eine falsche Erklärung zu seinem Wort, die echt klingt.",
+      "schritt3": "Dann geht ihr die Wörter nacheinander durch. Die anderen sehen drei Erklärungen: die wahre, die erfundene und einen Köder der App. Jeder tippt geheim auf die, die er für wahr hält.",
+      "chips": "Richtig getippt: +50. Wer das Wort hatte: +50 für jeden, der auf seine Erklärung tippt. Köder: nichts.",
+      "lobby": {
+        "schritt1": "Jeder bekommt ein eigenes seltenes, echtes Wort. Nur er sieht, was es wirklich heißt.",
+        "schritt2": "Alle schreiben gleichzeitig auf dem eigenen Handy eine falsche Erklärung zu ihrem Wort, die echt klingt."
+      }
     },
     "einerMeinung": {
       "name": "Einer Meinung",
@@ -869,7 +873,7 @@
     "sonderregeln": {
       "titel": "Besondere Regeln einzelner Spiele",
       "p1": "Chipturm: Tippt 45 Sekunden lang niemand, ist der Zug vorbei, und der Turm zählt, wie er steht. Jeder Tipp startet die 45 Sekunden neu. Die Uhr erscheint erst in den letzten 15 Sekunden.",
-      "p2": "Erfundene Wahrheit: Der Erfinder hat 120 Sekunden. Eine der drei Erklärungen ist ein Köder der App. Wer darauf tippt, bekommt nichts.",
+      "p2": "Erfundene Wahrheit: Zum Schreiben hat jeder 120 Sekunden. Am einen Handy schreiben höchstens 4, die anderen raten mit. Eine der drei Erklärungen ist ein Köder der App. Wer darauf tippt, bekommt nichts.",
       "p3": "Exot: Am einen Handy gibt es ab 6 Spielern nur 2 Aufgaben. Steht eine Antwort nicht in der Liste, entscheidet ihr zusammen.",
       "p4": "Fünf Hinweise: Alle 15 Sekunden kommt ein neuer Hinweis. Die Lösung kommt nach dem fünften Hinweis oder sobald alle geraten haben.",
       "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben.",
@@ -887,7 +891,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Geräuschemacher und 2 Begriffe bei Erfundene Wahrheit.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“ und 2 Geräuschemacher. Bei Erfundene Wahrheit schreiben dagegen alle gleichzeitig, jeder zu seinem eigenen Wort.",
       "p2": "Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo.",
       "p3": "Der Host führt durch die Partie. Tippt er auf „Weiter“, gehen alle Handys mit.",
       "p4": "Vor jedem Spiel wählt jeder an seinem Handy „Video ansehen“ oder „Anleitung lesen“, liest die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
@@ -1883,8 +1887,10 @@
     "reingelegt_one": "hat {{count}} Spieler hereingelegt",
     "reingelegt_other": "hat {{count}} Spieler hereingelegt",
     "niemand": "Diesmal bekommt niemand Chips.",
-    "lobbyErfindet": "{{name}} denkt sich eine falsche Bedeutung aus. Überlege schon einmal, was das Wort heißen könnte.",
-    "lobbyAndereWaehlen": "Die anderen wählen jetzt.",
+    "lobbyAlleSchreiben": "Alle erfinden",
+    "lobbyErfinden": "Jeder denkt sich zu seinem eigenen Wort eine falsche Bedeutung aus. Gleich geht ihr die Wörter nacheinander durch.",
+    "lobbyAndereSchreiben": "Die anderen schreiben noch.",
+    "lobbyAndereWaehlen": "Das ist dein Wort. Die anderen wählen jetzt.",
     "lobbyDeineErfindung": "Deine Erfindung: {{text}}",
     "lobbyKeineErfindung": "Dir ist nichts eingefallen. Die App legt zwei Köder aus.",
     "lobbyDeineWahl": "Deine Wahl: {{buchstabe}}",

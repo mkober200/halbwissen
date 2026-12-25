@@ -23,16 +23,37 @@ const petrichor: Begriff = {
   koeder: ['Das Knistern von Laub unter den Füßen', 'Der Glanz von Tau auf einem Spinnennetz'],
   erklaerung: 'Aus dem Griechischen: Stein und Götterblut.',
 };
-const zweiter: Begriff = { ...petrichor, id: 'ew-000002', begriff: 'Zweitwort' };
+/** Ein Wort je Schreiber, jedes mit eigenem Namen und eigener Wahrheit. */
+const wort = (n: number): Begriff => ({
+  ...petrichor,
+  id: `ew-00000${n}`,
+  begriff: `Wort${n}`,
+  antwort: `Die wahre Bedeutung von Wort ${n} ist Nummer${n}`,
+  aliase: [],
+});
+const vier = [1, 2, 3, 4].map(wort);
 const leute = spielerListe(4);
 const k = kontext(leute);
-const neu = (begriffe: Begriff[] = [petrichor, zweiter]) =>
-  spiel.start({ spieler: leute, modus: 'einHandy' }, begriffe, new Zufall(3));
-const versuch = (z: Z, a: Aktion) => spiel.reduce(z, a, k);
-const tu = (z: Z, a: Aktion) => ok(versuch(z, a)).zustand;
-const erfinder = (z: Z) => spiel.schritt(z).offen[0]!;
+const ERF = 'Ein Stein, der im Dunkeln leuchtet';
+const neu = (
+  begriffe: Begriff[] = vier,
+  spieler = leute,
+  modus: 'einHandy' | 'lobby' = 'einHandy',
+) => spiel.start({ spieler, modus }, begriffe, new Zufall(3));
+const versuch = (z: Z, a: Aktion, kx = k) => spiel.reduce(z, a, kx);
+const tu = (z: Z, a: Aktion, kx = k) => ok(versuch(z, a, kx)).zustand;
 /** Index der Bedeutung mit dieser Art. */
 const index = (z: Z, art: string) => z.optionen.findIndex((o) => o.art === art);
+/** Alle offenen Schreiber geben eine Erfindung ab. */
+const alleSchreiben = (z: Z, kx = k) => {
+  let n = 0;
+  while (z.schritt === 'erfinden') {
+    const s = spiel.schritt(z).offen[0]!;
+    n += 1;
+    z = tu(z, { typ: 'erfinden', spieler: s, text: `${ERF} (${n})` }, kx);
+  }
+  return z;
+};
 
 describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
   it('erkennt Erfindungen, die zu nah an der Wahrheit sind', () => {
@@ -59,58 +80,109 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     expect(gleich[2]!.text).toBe(petrichor.koeder[1]);
   });
 
-  it('läuft ab: einer erfindet geheim, die anderen wählen geheim, dann Chips', () => {
-    let z = neu();
-    const e = erfinder(z);
-    expect(spiel.schritt(z)).toMatchObject({ geheim: true, timerMs: EW.erfindenMs, offen: [e] });
-    expect(spiel.privat(z, e)).toEqual({ wahreBedeutung: petrichor.antwort });
-    const anderer = leute.find((s) => s.id !== e)!.id;
-    expect(spiel.privat(z, anderer)).toEqual({});
-    // Zu nah: abgelehnt.
-    expect(versuch(z, { typ: 'erfinden', spieler: e, text: 'Regengeruch' }).ok).toBe(false);
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
-    expect(z.schritt).toBe('waehlen');
-    const waehler = spiel.schritt(z).offen;
-    expect(waehler).toHaveLength(3);
-    expect(waehler).not.toContain(e);
-    expect(spiel.schritt(z)).toMatchObject({ geheim: true, timerMs: EW.waehlenMs });
-    const [a, b, c] = waehler as string[];
-    z = tu(z, { typ: 'waehlen', spieler: a!, option: index(z, 'wahr') });
-    z = tu(z, { typ: 'waehlen', spieler: b!, option: index(z, 'erfunden') });
-    const r = ok(versuch(z, { typ: 'waehlen', spieler: c!, option: index(z, 'koeder') }));
-    expect(r.zustand.schritt).toBe('aufloesung');
-    expect(r.chips).toEqual({ [a!]: EW.wahr, [e]: EW.reingelegt });
-    const auf = ansicht(r.zustand).aufgedeckt!;
-    expect(auf.wer[index(r.zustand, 'koeder')]).toEqual([c]);
-    expect(spiel.statistik(r.zustand)).toEqual({
-      [a!]: { richtigWissen: 1, reingelegt: 0 },
-      [e]: { richtigWissen: 0, reingelegt: 1 },
+  it('gibt jedem Schreiber ein eigenes Wort; am einen Handy höchstens 4, in der Lobby alle', () => {
+    expect(begriffeAnzahl(3, 'einHandy')).toBe(3);
+    expect(begriffeAnzahl(4, 'einHandy')).toBe(4);
+    expect(begriffeAnzahl(12, 'einHandy')).toBe(4);
+    expect(begriffeAnzahl(3, 'lobby')).toBe(3);
+    expect(begriffeAnzahl(12, 'lobby')).toBe(12);
+    const z = neu();
+    expect(new Set(z.erfinder).size).toBe(4);
+    expect(z.schritt).toBe('erfinden');
+    // Am einen Handy reihum: alle vier sind offen, das Handy geht der Reihe nach.
+    expect(spiel.schritt(z)).toMatchObject({ geheim: true, timerMs: EW.erfindenMs });
+    expect([...spiel.schritt(z).offen].sort()).toEqual([...z.erfinder].sort());
+    // Jeder sieht nur die Wahrheit seines eigenen Worts.
+    z.erfinder.forEach((id, j) => {
+      expect(spiel.privat(z, id)).toEqual({
+        begriff: vier[j]!.begriff,
+        wahreBedeutung: vier[j]!.antwort,
+      });
     });
-    // Nächster Begriff, nächster Erfinder.
-    const weiter = tu(r.zustand, { typ: 'weiter' });
-    expect(weiter.schritt).toBe('erfinden');
-    expect(erfinder(weiter)).not.toBe(e);
+    // Mit 6 Spielern am einen Handy schreiben 4, zwei raten nur.
+    const sechs = spielerListe(6);
+    const z6 = neu([1, 2, 3, 4].map(wort), sechs);
+    expect(spiel.schritt(z6).offen).toHaveLength(4);
+    const nicht = sechs.map((s) => s.id).filter((id) => !z6.erfinder.includes(id));
+    expect(nicht).toHaveLength(2);
+    for (const id of nicht) expect(spiel.privat(z6, id)).toEqual({});
   });
 
-  it('verrät beim Wählen nicht, welche Bedeutung wahr ist und wer was gewählt hat', () => {
+  it('läuft ab: alle schreiben, dann jedes Wort durchgehen, jeder Tipp und jeder Reingelegte +50', () => {
     let z = neu();
-    const e = erfinder(z);
-    expect(JSON.stringify(spiel.oeffentlich(z))).not.toContain(petrichor.antwort);
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
+    const [e1, e2] = z.erfinder as [string, string];
+    // Zu nah an der eigenen Wahrheit: abgelehnt.
+    expect(versuch(z, { typ: 'erfinden', spieler: e1, text: vier[0]!.antwort }).ok).toBe(false);
+    z = tu(z, { typ: 'erfinden', spieler: e1, text: ERF });
+    expect(spiel.schritt(z).offen).not.toContain(e1);
+    // Zweimal schreiben geht nicht.
+    expect(versuch(z, { typ: 'erfinden', spieler: e1, text: 'Noch etwas anderes' }).ok).toBe(false);
+    z = alleSchreiben(z);
+    expect(z.schritt).toBe('waehlen');
+    expect(z.index).toBe(0);
+    expect(z.optionen.find((o) => o.art === 'erfunden')?.text).toBe(ERF);
+    const waehler = spiel.schritt(z).offen;
+    expect(waehler).toHaveLength(3);
+    expect(waehler).not.toContain(e1);
+    expect(spiel.schritt(z)).toMatchObject({ geheim: true, timerMs: EW.waehlenMs });
+    const [a, b, c] = waehler as [string, string, string];
+    z = tu(z, { typ: 'waehlen', spieler: a, option: index(z, 'wahr') });
+    z = tu(z, { typ: 'waehlen', spieler: b, option: index(z, 'erfunden') });
+    const r = ok(versuch(z, { typ: 'waehlen', spieler: c, option: index(z, 'koeder') }));
+    expect(r.zustand.schritt).toBe('aufloesung');
+    // Köder bringt niemandem etwas.
+    expect(r.chips).toEqual({ [a]: 50, [e1]: 50 });
+    expect(EW.wahr).toBe(50);
+    expect(EW.reingelegt).toBe(50);
+    const auf = ansicht(r.zustand).aufgedeckt!;
+    expect(auf.arten.slice().sort()).toEqual(['erfunden', 'koeder', 'wahr']);
+    expect(auf.wer[index(r.zustand, 'koeder')]).toEqual([c]);
+    expect(auf.erklaerung).toBe(petrichor.erklaerung);
+    // Nächstes Wort: gleich wählen, ohne neues Schreiben.
+    const weiter = tu(r.zustand, { typ: 'weiter' });
+    expect(weiter.schritt).toBe('waehlen');
+    expect(weiter.index).toBe(1);
+    expect(ansicht(weiter).erfinderId).toBe(e2);
+    expect(ansicht(weiter).begriff).toBe('Wort2');
+    expect(spiel.schritt(weiter).offen).not.toContain(e2);
+  });
+
+  it('endet nach dem letzten Wort', () => {
+    let z = alleSchreiben(neu());
+    for (let i = 0; i < 4; i += 1) {
+      expect(z.schritt).toBe('waehlen');
+      for (const w of spiel.schritt(z).offen) z = tu(z, { typ: 'zeitAbgelaufen', spieler: w });
+      z = tu(z, { typ: 'weiter' });
+    }
+    expect(spiel.fertig(z)).toBe(true);
+    expect(spiel.durchgang!(neu())).toEqual({ art: 'begriffe', nummer: 1, anzahl: 4 });
+  });
+
+  it('verrät weder Wahrheiten noch Erfindungen, bevor sie dran sind', () => {
+    let z = neu();
+    const offen0 = JSON.stringify(spiel.oeffentlich(z));
+    for (const b of vier) {
+      expect(offen0).not.toContain(b.antwort);
+      expect(offen0).not.toContain(b.begriff);
+    }
+    z = alleSchreiben(z);
     const w = spiel.schritt(z).offen[0]!;
     z = tu(z, { typ: 'waehlen', spieler: w, option: 1 });
     const offen = JSON.stringify(spiel.oeffentlich(z));
     expect(offen).not.toContain('"wahr"');
     expect(offen).not.toContain('"erfunden"');
+    // Die Erfindungen der späteren Wörter bleiben geheim.
+    for (const j of ['1', '2', '3']) expect(offen).not.toContain(z.erfindungen[j]!);
     for (const s of spiel.geheimeSchluessel) expect(offen).not.toContain(`"${s}"`);
     expect(ansicht(z).bedeutungen).toHaveLength(3);
     expect(ansicht(z).aufgedeckt).toBeNull();
   });
 
-  it('ohne Erfindung: zwei Köder, der Erfinder bekommt nichts', () => {
+  it('ohne Erfindung: zwei Köder, der Schreiber bekommt nichts', () => {
     let z = neu();
-    const e = erfinder(z);
+    const e = z.erfinder[0]!;
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: e });
+    z = alleSchreiben(z);
     expect(z.optionen.filter((o) => o.art === 'koeder')).toHaveLength(2);
     let chips = {};
     for (const w of spiel.schritt(z).offen) {
@@ -122,19 +194,16 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     expect(chips).toEqual({});
   });
 
-  it('zahlt dem Erfinder jeden Reingefallenen, ohne Obergrenze', () => {
+  it('zahlt dem Schreiber jeden Reingefallenen, ohne Obergrenze', () => {
     const viele = spielerListe(9);
+    const kv = kontext(viele);
     let z = spiel.start({ spieler: viele, modus: 'lobby' }, [petrichor], new Zufall(1));
-    const e = erfinder(z);
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
+    const e = spiel.schritt(z).offen[0]!;
+    z = tu(z, { typ: 'erfinden', spieler: e, text: ERF }, kv);
     let r: { zustand: Z; chips?: Record<string, number> } = { zustand: z };
     for (const w of spiel.schritt(z).offen) {
       r = ok(
-        spiel.reduce(
-          r.zustand,
-          { typ: 'waehlen', spieler: w, option: index(z, 'erfunden') },
-          kontext(viele),
-        ),
+        spiel.reduce(r.zustand, { typ: 'waehlen', spieler: w, option: index(z, 'erfunden') }, kv),
       );
     }
     expect(r.chips).toEqual({ [e]: 8 * EW.reingelegt });
@@ -143,147 +212,213 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     });
   });
 
+  it('zu zwölft in der Lobby: wer alle 11 fremden Wörter errät, bekommt 550', () => {
+    const zwoelf = spielerListe(12);
+    const kz = kontext(zwoelf);
+    const woerter = Array.from({ length: 12 }, (_, i) => wort(i + 1));
+    let z = spiel.start({ spieler: zwoelf, modus: 'lobby' }, woerter, new Zufall(5));
+    expect(spiel.schritt(z).offen).toHaveLength(12);
+    z = alleSchreiben(z, kz);
+    let summe = 0;
+    while (z.schritt !== 'fertig') {
+      for (const w of spiel.schritt(z).offen) {
+        const r = ok(
+          spiel.reduce(
+            z,
+            { typ: 'waehlen', spieler: w, option: index(z, w === 's1' ? 'wahr' : 'koeder') },
+            kz,
+          ),
+        );
+        z = r.zustand;
+        summe += r.chips?.s1 ?? 0;
+      }
+      z = tu(z, { typ: 'weiter' }, kz);
+    }
+    expect(summe).toBe(11 * 50);
+  });
+
   it('weist falsche Eingaben ab', () => {
-    const z = neu();
-    const e = erfinder(z);
-    const anderer = leute.find((s) => s.id !== e)!.id;
-    expect(versuch(z, { typ: 'erfinden', spieler: anderer, text: 'Quatsch mit Soße' }).ok).toBe(
+    const fuenf = spielerListe(5);
+    const k5 = kontext(fuenf);
+    const z = neu(vier, fuenf);
+    const nicht = fuenf.find((s) => !z.erfinder.includes(s.id))!.id;
+    const e = z.erfinder[0]!;
+    expect(versuch(z, { typ: 'erfinden', spieler: nicht, text: 'Quatsch mit Soße' }, k5).ok).toBe(
       false,
     );
-    expect(versuch(z, { typ: 'erfinden', spieler: e, text: '   ' }).ok).toBe(false);
-    expect(versuch(z, { typ: 'waehlen', spieler: anderer, option: 0 }).ok).toBe(false);
-    const w = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der leuchtet' });
-    expect(versuch(w, { typ: 'waehlen', spieler: e, option: 0 }).ok).toBe(false);
-    expect(versuch(w, { typ: 'waehlen', spieler: anderer, option: 3 }).ok).toBe(false);
+    expect(versuch(z, { typ: 'zeitAbgelaufen', spieler: nicht }, k5).ok).toBe(false);
+    expect(versuch(z, { typ: 'erfinden', spieler: e, text: '   ' }, k5).ok).toBe(false);
+    expect(versuch(z, { typ: 'waehlen', spieler: nicht, option: 0 }, k5).ok).toBe(false);
+    expect(versuch(z, { typ: 'weiter' }, k5).ok).toBe(false);
+    const w = alleSchreiben(z, k5);
+    expect(versuch(w, { typ: 'waehlen', spieler: e, option: 0 }, k5).ok).toBe(false);
+    expect(versuch(w, { typ: 'waehlen', spieler: nicht, option: 3 }, k5).ok).toBe(false);
+    expect(versuch(w, { typ: 'erfinden', spieler: nicht, text: 'Zu spät' }, k5).ok).toBe(false);
   });
 
-  it('geht weiter, wenn der Erfinder oder der letzte Wähler die Partie verlässt', () => {
+  it('geht weiter, wenn ein Schreiber oder der letzte Wähler die Partie verlässt', () => {
     const z = neu();
-    const e = erfinder(z);
-    const ohne = spiel.spielerEntfernt(z, e, k).zustand;
+    const [e1, e2, e3, e4] = z.erfinder as [string, string, string, string];
+    // Drei haben geschrieben, der Letzte geht: Es geht ans Wählen, sein Wort mit zwei Ködern.
+    let w = tu(z, { typ: 'erfinden', spieler: e1, text: ERF });
+    w = tu(w, { typ: 'erfinden', spieler: e2, text: `${ERF} b` });
+    w = tu(w, { typ: 'erfinden', spieler: e3, text: `${ERF} c` });
+    const ohne = spiel.spielerEntfernt(w, e4, k).zustand;
     expect(ohne.schritt).toBe('waehlen');
-    expect(ohne.optionen.some((o) => o.art === 'erfunden')).toBe(false);
-    let w = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der leuchtet' });
-    const [a, b, c] = spiel.schritt(w).offen as string[];
-    w = tu(w, { typ: 'waehlen', spieler: a!, option: 0 });
-    w = tu(w, { typ: 'waehlen', spieler: b!, option: 0 });
-    expect(spiel.spielerEntfernt(w, c!, k).zustand.schritt).toBe('aufloesung');
+    expect(ohne.index).toBe(0);
+    // Der letzte Wähler geht: Auflösung.
+    const [a, b] = spiel.schritt(ohne).offen as [string, string];
+    expect(spiel.schritt(ohne).offen).toHaveLength(2);
+    let v = tu(ohne, { typ: 'waehlen', spieler: a, option: 0 });
+    v = spiel.spielerEntfernt(v, b, k).zustand;
+    expect(v.schritt).toBe('aufloesung');
+    // Bis zu seinem Wort: zwei Köder, und er wählt nicht mit.
+    v = tu(v, { typ: 'weiter' });
+    for (const s of spiel.schritt(v).offen) v = tu(v, { typ: 'zeitAbgelaufen', spieler: s });
+    v = tu(v, { typ: 'weiter' });
+    for (const s of spiel.schritt(v).offen) v = tu(v, { typ: 'zeitAbgelaufen', spieler: s });
+    v = tu(v, { typ: 'weiter' });
+    expect(v.index).toBe(3);
+    expect(v.optionen.filter((o) => o.art === 'koeder')).toHaveLength(2);
+  });
+});
+
+describe('Erfundene Wahrheit am Stück', () => {
+  it('lässt erst alle einmal schreiben, bevor jemand ein zweites Mal dran ist', () => {
+    const sechs = spielerListe(6);
+    const k6 = kontext(sechs);
+    const woerter = Array.from({ length: 8 }, (_, i) => wort(i + 1));
+    let z = spiel.start({ spieler: sechs, modus: 'einHandy', serie: 2 }, woerter, new Zufall(2));
+    expect(z.block).toBe(4);
+    const erster = z.erfinder.slice(0, 4);
+    const zweiter = z.erfinder.slice(4, 8);
+    expect(new Set(erster).size).toBe(4);
+    expect(new Set(zweiter).size).toBe(4);
+    // Die zwei, die im ersten Block nicht schreiben, schreiben im zweiten.
+    for (const s of sechs) {
+      if (!erster.includes(s.id)) expect(zweiter).toContain(s.id);
+    }
+    z = alleSchreiben(z, k6);
+    for (let i = 0; i < 4; i += 1) {
+      for (const w of spiel.schritt(z).offen) z = tu(z, { typ: 'zeitAbgelaufen', spieler: w }, k6);
+      z = tu(z, { typ: 'weiter' }, k6);
+    }
+    // Neuer Block: wieder erst schreiben, jeder zu seinem neuen Wort.
+    expect(z.schritt).toBe('erfinden');
+    expect(z.index).toBe(4);
+    expect([...spiel.schritt(z).offen].sort()).toEqual([...zweiter].sort());
+    zweiter.forEach((id, j) => {
+      expect(spiel.privat(z, id)).toMatchObject({ wahreBedeutung: woerter[4 + j]!.antwort });
+    });
   });
 
-  it('endet nach dem letzten Begriff; ab 6 Spielern am einen Handy und in der Lobby 2 Begriffe', () => {
-    let z = neu([petrichor]);
-    z = tu(z, { typ: 'zeitAbgelaufen', spieler: erfinder(z) });
-    for (const w of spiel.schritt(z).offen) z = tu(z, { typ: 'zeitAbgelaufen', spieler: w });
-    z = tu(z, { typ: 'weiter' });
-    expect(spiel.fertig(z)).toBe(true);
-    expect(begriffeAnzahl(5, 'einHandy')).toBe(3);
-    expect(begriffeAnzahl(6, 'einHandy')).toBe(2);
-    expect(begriffeAnzahl(3, 'lobby')).toBe(2);
-    expect(begriffeAnzahl(8, 'lobby')).toBe(2);
+  it('gibt spätere Wörter eines Gegangenen an jemanden, der im Block noch nicht schreibt', () => {
+    const sechs = spielerListe(6);
+    const woerter = Array.from({ length: 8 }, (_, i) => wort(i + 1));
+    const z = spiel.start({ spieler: sechs, modus: 'einHandy', serie: 2 }, woerter, new Zufall(2));
+    const geht = z.erfinder[4]!;
+    const ohne = spiel.spielerEntfernt(z, geht, kontext(sechs)).zustand;
+    expect(ohne.erfinder.slice(4)).not.toContain(geht);
+    expect(new Set(ohne.erfinder.slice(4)).size).toBe(4);
   });
 });
 
 describe('Erfundene Wahrheit in der Lobby', () => {
-  const start = () =>
-    spiel.start({ spieler: leute, modus: 'lobby' }, [petrichor, zweiter], new Zufall(3));
+  const start = () => neu(vier, leute, 'lobby');
   const text = (wert: unknown) => JSON.stringify(wert);
 
-  it('lässt erst den Erfinder schreiben, dann alle anderen gleichzeitig wählen', () => {
+  it('lässt alle gleichzeitig schreiben, dann alle anderen gleichzeitig wählen', () => {
     let z = start();
-    const e = erfinder(z);
-    const andere = leute.map((s) => s.id).filter((id) => id !== e);
-    expect(ansicht(z).offen).toEqual([e]);
-    expect(spiel.zug!(z, e)).toEqual({ name: 'erfinden-0', timerMs: EW.erfindenMs });
-    for (const id of andere) expect(spiel.zug!(z, id)).toBeNull();
-
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
+    expect([...ansicht(z).offen].sort()).toEqual(leute.map((x) => x.id));
+    expect(ansicht(z).schreiber).toEqual(z.erfinder);
+    for (const s of leute) {
+      expect(spiel.zug!(z, s.id)).toEqual({ name: 'erfinden-0', timerMs: EW.erfindenMs });
+    }
+    // Die Reihenfolge ist egal: Der Letzte darf zuerst schreiben.
+    const [e1, e2, e3, e4] = z.erfinder as [string, string, string, string];
+    z = tu(z, { typ: 'erfinden', spieler: e4, text: ERF });
+    expect(spiel.zug!(z, e4)).toBeNull();
+    expect([...ansicht(z).offen].sort()).toEqual([e1, e2, e3].sort());
+    z = tu(z, { typ: 'erfinden', spieler: e2, text: `${ERF} b` });
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: e1 });
+    z = tu(z, { typ: 'erfinden', spieler: e3, text: `${ERF} c` });
+    expect(z.schritt).toBe('waehlen');
+    const andere = leute.map((s) => s.id).filter((id) => id !== e1);
     expect(ansicht(z).offen).toEqual(andere);
-    expect(spiel.zug!(z, e)).toBeNull();
+    expect(spiel.zug!(z, e1)).toBeNull();
     for (const id of andere) {
       expect(spiel.zug!(z, id)).toEqual({ name: 'waehlen-0', timerMs: EW.waehlenMs });
     }
-    // Die Reihenfolge ist egal: Der Letzte darf zuerst wählen.
     z = tu(z, { typ: 'waehlen', spieler: andere[2]!, option: 0 });
-    expect(spiel.zug!(z, andere[2]!)).toBeNull();
-    expect(ansicht(z).offen).toEqual([andere[0], andere[1]]);
     z = tu(z, { typ: 'waehlen', spieler: andere[0]!, option: 1 });
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: andere[1]! });
     expect(z.schritt).toBe('aufloesung');
-    expect(ansicht(z).offen).toEqual([]);
     for (const s of leute) expect(spiel.zug!(z, s.id)).toBeNull();
   });
 
-  it('gibt die wahre Bedeutung nur dem Erfinder, und nur solange er schreibt', () => {
+  it('gibt jedem nur die Wahrheit seines eigenen Worts, und nur solange er schreibt', () => {
     let z = start();
-    const e = erfinder(z);
-    const anderer = leute.find((s) => s.id !== e)!.id;
-    const seins = spiel.lokal!(z, e);
-    expect(seins.begriffe[0]!.antwort).toBe(petrichor.antwort);
-    expect(seins.begriffe[0]!.aliase).toEqual(petrichor.aliase);
-    // Köder, Erklärung und der nächste Begriff bleiben auch für ihn beim Host.
+    const [e1, e2] = z.erfinder as [string, string];
+    const seins = spiel.lokal!(z, e1);
+    expect(seins.begriffe[0]!.begriff).toBe('Wort1');
+    expect(seins.begriffe[0]!.antwort).toBe(vier[0]!.antwort);
+    // Köder, Erklärung und die Wörter der anderen bleiben beim Host.
     expect(text(seins)).not.toContain('Knistern');
     expect(text(seins)).not.toContain('Götterblut');
-    expect(text(seins)).not.toContain('Zweitwort');
-    for (const wer of [anderer, null]) {
-      const fremd = text(spiel.lokal!(z, wer));
-      expect(fremd).not.toContain('Geruch');
-      expect(fremd).not.toContain('Regengeruch');
-      expect(fremd).not.toContain('Knistern');
-      expect(fremd).not.toContain('Zweitwort');
+    for (const b of vier.slice(1)) {
+      expect(text(seins)).not.toContain(b.begriff);
+      expect(text(seins)).not.toContain(b.antwort);
     }
-    // Am eigenen Handy ist der Erfinder als Erster dran.
-    expect(spiel.schritt(seins).offen).toEqual([e]);
+    const zuschauer = text(spiel.lokal!(z, null));
+    for (const b of vier) expect(zuschauer).not.toContain(b.begriff);
+    // Am eigenen Handy ist man selbst als Erster dran.
+    expect(spiel.schritt(seins).offen[0]).toBe(e1);
 
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
-    expect(spiel.lokal!(z, e).begriffe[0]!.antwort).toBe('');
+    z = tu(z, { typ: 'erfinden', spieler: e1, text: ERF });
+    expect(spiel.lokal!(z, e1).begriffe[0]!.antwort).toBe('');
+    expect(spiel.lokal!(z, e1).erfindungen).toEqual({ '0': ERF });
+    // Die Erfindung sieht kein anderes Handy.
+    expect(text(spiel.lokal!(z, e2))).not.toContain(ERF);
+    expect(spiel.lokal!(z, e2).begriffe[1]!.antwort).toBe(vier[1]!.antwort);
   });
 
   it('schickt beim Wählen die drei Texte ohne Herkunft und nur die eigene Wahl', () => {
-    let z = start();
-    const e = erfinder(z);
+    let z = alleSchreiben(start());
+    const e = ansicht(z).erfinderId!;
     const [a, b] = leute.map((s) => s.id).filter((id) => id !== e) as [string, string];
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
     z = tu(z, { typ: 'waehlen', spieler: a, option: index(z, 'wahr') });
 
     const vonB = spiel.lokal!(z, b);
     expect(vonB.optionen.map((o) => o.text)).toEqual(z.optionen.map((o) => o.text));
     expect(vonB.optionen.map((o) => o.art)).toEqual(['koeder', 'koeder', 'koeder']);
     expect(vonB.wahlen).toEqual({});
-    expect(vonB.mischungen).toEqual([
-      [0, 1, 2],
-      [0, 1, 2],
-    ]);
-    // B ist am eigenen Handy als Nächster dran, auch wenn er in der Runde weiter hinten sitzt.
+    expect(vonB.mischungen).toEqual(vier.map(() => [0, 1, 2]));
     expect(spiel.schritt(vonB).offen[0]).toBe(b);
     expect(spiel.lokal!(z, a).wahlen).toEqual({ [a]: index(z, 'wahr') });
+    // Spätere Wörter bleiben auch beim Wählen verdeckt.
+    expect(text(vonB)).not.toContain('Wort2');
 
-    // Der Erfinder erkennt seine eigene Erfindung wieder, mehr nicht.
     const vomErfinder = spiel.lokal!(z, e);
-    expect(vomErfinder.optionen.filter((o) => o.art === 'erfunden').map((o) => o.text)).toEqual([
-      'Ein Stein, der im Dunkeln leuchtet',
-    ]);
+    expect(vomErfinder.optionen.filter((o) => o.art === 'erfunden')).toHaveLength(1);
     expect(vomErfinder.optionen.some((o) => o.art === 'wahr')).toBe(false);
     expect(vomErfinder.wahlen).toEqual({});
-    // Zuschauer sehen die Texte, aber weder Herkunft noch Wahlen.
     const zuschauer = spiel.lokal!(z, null);
     expect(zuschauer.optionen.map((o) => o.art)).toEqual(['koeder', 'koeder', 'koeder']);
     expect(zuschauer.wahlen).toEqual({});
   });
 
   it('deckt in der Auflösung Herkunft, Wahlen und Erklärung für alle auf', () => {
-    let z = start();
-    const e = erfinder(z);
-    z = tu(z, { typ: 'erfinden', spieler: e, text: 'Ein Stein, der im Dunkeln leuchtet' });
+    let z = alleSchreiben(start());
     for (const w of spiel.schritt(z).offen) {
       z = tu(z, { typ: 'waehlen', spieler: w, option: index(z, 'erfunden') });
     }
     expect(z.schritt).toBe('aufloesung');
+    const e = ansicht(z).erfinderId!;
     for (const wer of [e, leute.find((s) => s.id !== e)!.id, null]) {
       const l = spiel.lokal!(z, wer);
       expect(ansicht(l).aufgedeckt).toEqual(ansicht(z).aufgedeckt);
       expect(l.optionen).toEqual(z.optionen);
-      // Der nächste Begriff bleibt beim Host.
-      expect(text(l)).not.toContain('Zweitwort');
+      expect(text(l)).not.toContain('Wort2');
     }
   });
 });

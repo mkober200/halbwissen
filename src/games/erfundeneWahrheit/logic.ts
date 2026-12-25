@@ -1,21 +1,23 @@
 /**
  * Erfundene Wahrheit (SPEC 6.8, umgebaut nach Wunsch des Nutzers, DECISIONS.md „Erfundene
- * Wahrheit: Fachbegriff, eine Erfindung, ein Köder“): Ein seltener, echter Begriff erscheint.
- * Reihum ist pro Begriff ein Spieler der Erfinder: Er sieht die wahre Bedeutung und erfindet
- * geheim eine falsche. Die anderen wählen geheim aus drei Bedeutungen: der wahren, der
- * Erfindung und einem Köder der App. Wahr gewählt: +75 für den Wähler. Erfindung gewählt: +50
- * für den Erfinder. Köder gewählt: niemand bekommt etwas. Keine Obergrenze.
+ * Wahrheit: jeder erfindet zu seinem Wort“): Jeder Schreiber bekommt ein eigenes seltenes, echtes
+ * Wort, sieht dessen wahre Bedeutung und erfindet geheim eine falsche. Am einen Handy schreiben
+ * höchstens 4 pro Auftritt (reihum), in der Lobby alle gleichzeitig. Danach geht man die Wörter
+ * nacheinander durch: Alle außer dem Schreiber wählen geheim aus drei Bedeutungen, der wahren, der
+ * Erfindung und einem Köder der App. Wahr gewählt: +50 für den Wähler. Erfindung gewählt: +50 für
+ * den Schreiber. Köder gewählt: niemand bekommt etwas. Keine Obergrenze.
  *
- * Lobby (DECISIONS.md „Erfundene Wahrheit in der Lobby“): Der Erfinder schreibt am eigenen Handy,
- * danach wählen alle anderen gleichzeitig. Welche Bedeutung wahr ist, bleibt bis zur Auflösung
- * beim Host.
+ * Am Stück (mehrere Runden): Jeder Block hat eigene Schreiber, erst wenn alle einmal geschrieben
+ * haben, ist jemand ein zweites Mal dran. Welche Bedeutung wahr ist, bleibt bis zur Auflösung beim
+ * Host.
  */
 import type { Minispiel, Schritt, Schrittergebnis } from '../../engine/minispiel';
-import { bisHier, durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
+import { durchgangAus, ichZuerst, nurEigene, offeneSpieler } from '../../engine/minispiel';
 import type { Posten } from '../../engine/posten';
 import { ERFUNDENE_WAHRHEIT as EW } from '../../engine/scoring';
 import { istRichtig, levenshtein, normalisiere, toleranz } from '../../content/antwort';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import type { Zufall } from '../../engine/zufall';
 import type { Begriff } from './inhalt';
 
 export type Art = 'wahr' | 'erfunden' | 'koeder';
@@ -23,12 +25,17 @@ export type Option = { art: Art; text: string };
 
 export type ErfundeneWahrheitZustand = {
   teilnehmer: SpielerId[];
-  /** Geheim: alle Begriffe samt wahrer Bedeutung. */
+  /** Geheim: alle Wörter samt wahrer Bedeutung, eins pro Schreiber. */
   begriffe: Begriff[];
-  /** Wer bei welchem Begriff erfindet (reihum, Start zufällig). */
+  /** Wer zu welchem Wort erfindet. */
   erfinder: SpielerId[];
-  /** Geheim: Reihenfolge der drei Bedeutungen pro Begriff, beim Start gemischt. */
+  /** Wörter je Block: Erst schreiben alle Schreiber des Blocks, dann geht man ihre Wörter durch. */
+  block: number;
+  /** Geheim: Erfindung je Wort (Schlüssel = Index), null = nichts eingefallen. Fehlt = offen. */
+  erfindungen: Record<string, string | null>;
+  /** Geheim: Reihenfolge der drei Bedeutungen pro Wort, beim Start gemischt. */
   mischungen: number[][];
+  /** Das Wort, das gerade durchgegangen wird; beim Schreiben der Anfang des Blocks. */
   index: number;
   schritt: 'erfinden' | 'waehlen' | 'aufloesung' | 'fertig';
   /** Geheim bis zur Auflösung: welche Bedeutung welche ist. */
@@ -36,7 +43,7 @@ export type ErfundeneWahrheitZustand = {
   /** Geheim bis zur Auflösung: wer was gewählt hat (Index in `optionen`, null = nichts). */
   wahlen: Record<SpielerId, number | null>;
   verlauf: ChipAenderung[];
-  /** Für die Ehrungen: wahr gefunden und reingelegte Mitspieler, über alle Begriffe. */
+  /** Für die Ehrungen: wahr gefunden und reingelegte Mitspieler, über alle Wörter. */
   bilanz: Record<SpielerId, { richtigWissen: number; reingelegt: number }>;
 };
 
@@ -44,10 +51,9 @@ export type ErfundeneWahrheitAktion =
   | { typ: 'erfinden'; spieler: SpielerId; text: string }
   | { typ: 'waehlen'; spieler: SpielerId; option: number };
 
-/** Begriffe pro Auftritt. */
+/** Wörter (= Schreiber) pro Auftritt: am einen Handy höchstens 4, in der Lobby jeder. */
 export function begriffeAnzahl(spielerzahl: number, modus: Modus): number {
-  if (modus === 'lobby') return EW.begriffeLobby;
-  return spielerzahl >= 6 ? EW.begriffeViele : EW.begriffe;
+  return modus === 'lobby' ? spielerzahl : Math.min(EW.schreiberEinHandy, spielerzahl);
 }
 
 /** Füllwörter, die beim Vergleich mit der Wahrheit nicht zählen. */
@@ -116,13 +122,43 @@ function erfinderVon(z: ErfundeneWahrheitZustand): SpielerId | null {
   return z.erfinder[z.index] ?? null;
 }
 
-/** Wer wählt: alle außer dem Erfinder. */
+/** Die Indizes der Wörter im Block, zu dem `index` gehört. */
+function blockIndizes(z: ErfundeneWahrheitZustand, index = z.index): number[] {
+  const groesse = Math.max(1, z.block);
+  const start = Math.floor(index / groesse) * groesse;
+  const ende = Math.min(start + groesse, z.begriffe.length);
+  return Array.from({ length: Math.max(0, ende - start) }, (_, i) => start + i);
+}
+
+/** Beim Schreiben: Wörter des Blocks, deren Schreiber noch dabei ist und noch nichts abgegeben hat. */
+function offeneWoerter(z: ErfundeneWahrheitZustand): number[] {
+  if (z.schritt !== 'erfinden') return [];
+  return blockIndizes(z).filter(
+    (j) => !(String(j) in z.erfindungen) && z.teilnehmer.includes(z.erfinder[j] ?? ''),
+  );
+}
+
+/**
+ * Beim Schreiben: wer noch schreiben muss, in der Reihenfolge der Teilnehmer (am eigenen Handy
+ * steht so der Besitzer vorn).
+ */
+export function offeneSchreiber(z: ErfundeneWahrheitZustand): SpielerId[] {
+  const offen = new Set(offeneWoerter(z).map((j) => z.erfinder[j] ?? ''));
+  return z.teilnehmer.filter((id) => offen.has(id));
+}
+
+/** Das Wort dieses Spielers im laufenden Block (Index), oder null. */
+export function wortVon(z: ErfundeneWahrheitZustand, spieler: SpielerId): number | null {
+  return blockIndizes(z).find((j) => z.erfinder[j] === spieler) ?? null;
+}
+
+/** Wer wählt: alle außer dem Schreiber des Worts. */
 function waehler(z: ErfundeneWahrheitZustand): SpielerId[] {
   const e = erfinderVon(z);
   return z.teilnehmer.filter((id) => id !== e);
 }
 
-/** Chips für einen Begriff, ohne Obergrenze (DECISIONS.md „Keine versteckten Obergrenzen mehr“). */
+/** Chips für ein Wort, ohne Obergrenze (DECISIONS.md „Keine versteckten Obergrenzen mehr“). */
 export function chipsFuer(z: ErfundeneWahrheitZustand): ChipAenderung {
   const chips: Record<SpielerId, number> = {};
   for (const [id, liste] of Object.entries(postenFuer(z))) {
@@ -155,15 +191,20 @@ export function postenFuer(z: ErfundeneWahrheitZustand): Record<SpielerId, Poste
   return posten;
 }
 
-function zumWaehlen(
-  z: ErfundeneWahrheitZustand,
-  erfindung: string | null,
-): Schrittergebnis<ErfundeneWahrheitZustand> {
+/** Zum Wählen beim Wort `z.index`: die drei Bedeutungen in der gemischten Reihenfolge. */
+function zumWaehlen(z: ErfundeneWahrheitZustand): Schrittergebnis<ErfundeneWahrheitZustand> {
   const begriff = aktuell(z);
+  const erfindung = z.erfindungen[String(z.index)] ?? null;
   const optionen = begriff
     ? baueOptionen(begriff, erfindung, z.mischungen[z.index] ?? [0, 1, 2])
     : [];
   return pruefeEnde({ ...z, schritt: 'waehlen', optionen, wahlen: {} });
+}
+
+/** Haben alle Schreiber des Blocks abgegeben, geht man die Wörter durch. */
+function nachErfinden(z: ErfundeneWahrheitZustand): Schrittergebnis<ErfundeneWahrheitZustand> {
+  if (z.schritt !== 'erfinden' || offeneWoerter(z).length > 0) return { zustand: z };
+  return zumWaehlen(z);
 }
 
 function pruefeEnde(z: ErfundeneWahrheitZustand): Schrittergebnis<ErfundeneWahrheitZustand> {
@@ -188,23 +229,39 @@ function pruefeEnde(z: ErfundeneWahrheitZustand): Schrittergebnis<ErfundeneWahrh
   };
 }
 
-/** Für alle sichtbar. Welche Bedeutung wahr ist und wer was gewählt hat, erst in der Auflösung. */
+/** Eine Erfindung (oder null) für das Wort dieses Spielers eintragen. */
+function trageEin(
+  z: ErfundeneWahrheitZustand,
+  spieler: SpielerId,
+  text: string | null,
+): Schrittergebnis<ErfundeneWahrheitZustand> {
+  const j = offeneWoerter(z).find((i) => z.erfinder[i] === spieler);
+  if (j === undefined) return { zustand: z };
+  return nachErfinden({ ...z, erfindungen: { ...z.erfindungen, [String(j)]: text } });
+}
+
+/**
+ * Für alle sichtbar. Beim Schreiben nur, wer noch schreibt (die Wörter selbst sieht nur ihr
+ * Schreiber). Welche Bedeutung wahr ist und wer was gewählt hat, erst in der Auflösung.
+ */
 export function ansicht(z: ErfundeneWahrheitZustand) {
   const begriff = aktuell(z);
   const vorbei = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+  const schreiben = z.schritt === 'erfinden';
   return {
     schritt: z.schritt,
     nummer: z.index + 1,
     anzahl: z.begriffe.length,
-    begriff: begriff?.begriff ?? null,
-    erfinderId: erfinderVon(z),
-    // Wer noch etwas eingeben muss: erst der Erfinder, dann alle, die noch nicht gewählt haben.
-    offen:
-      z.schritt === 'erfinden'
-        ? z.erfinder.slice(z.index, z.index + 1)
-        : z.schritt === 'waehlen'
-          ? offeneSpieler(waehler(z), z.wahlen)
-          : [],
+    begriff: schreiben ? null : (begriff?.begriff ?? null),
+    erfinderId: schreiben ? null : erfinderVon(z),
+    /** Beim Schreiben: alle Schreiber des Blocks. */
+    schreiber: schreiben ? blockIndizes(z).map((j) => z.erfinder[j] ?? '') : [],
+    // Wer noch etwas eingeben muss: erst die Schreiber, dann alle, die noch nicht gewählt haben.
+    offen: schreiben
+      ? offeneSchreiber(z)
+      : z.schritt === 'waehlen'
+        ? offeneSpieler(waehler(z), z.wahlen)
+        : [],
     // Beim Wählen nur die Texte, ohne Art.
     bedeutungen: z.schritt === 'waehlen' || vorbei ? z.optionen.map((o) => o.text) : [],
     gewaehlt: Object.keys(z.wahlen),
@@ -223,6 +280,19 @@ export function ansicht(z: ErfundeneWahrheitZustand) {
   };
 }
 
+/**
+ * Schreiber reihum aus einer gemischten Reihe: Block für Block die Nächsten, so ist jeder einmal
+ * dran, bevor jemand ein zweites Mal schreibt. In einem Block steht niemand doppelt.
+ */
+function verteileSchreiber(
+  teilnehmer: readonly SpielerId[],
+  anzahl: number,
+  zufall: Zufall,
+): SpielerId[] {
+  const reihe = zufall.mischen([...teilnehmer]);
+  return Array.from({ length: anzahl }, (_, i) => reihe[i % Math.max(1, reihe.length)] ?? '');
+}
+
 export const erfundeneWahrheit: Minispiel<
   ErfundeneWahrheitZustand,
   ErfundeneWahrheitAktion,
@@ -235,7 +305,7 @@ export const erfundeneWahrheit: Minispiel<
   langsam: true,
   amStueck: true,
   einstieg: false,
-  geheimeSchluessel: ['begriffe', 'mischungen', 'optionen', 'wahlen'],
+  geheimeSchluessel: ['begriffe', 'erfindungen', 'mischungen', 'optionen', 'wahlen'],
 
   posten(z) {
     return z.schritt === 'aufloesung' ? postenFuer(z) : null;
@@ -245,11 +315,16 @@ export const erfundeneWahrheit: Minispiel<
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const start = zufall.ganz(Math.max(1, teilnehmer.length));
+    const block = Math.max(
+      1,
+      Math.min(begriffeAnzahl(teilnehmer.length, kontext.modus), teilnehmer.length),
+    );
     const z: ErfundeneWahrheitZustand = {
       teilnehmer,
       begriffe: [...inhalte],
-      erfinder: inhalte.map((_, i) => teilnehmer[(start + i) % teilnehmer.length] ?? ''),
+      erfinder: verteileSchreiber(teilnehmer, inhalte.length, zufall),
+      block,
+      erfindungen: {},
       mischungen: inhalte.map(() => zufall.mischen([0, 1, 2])),
       index: 0,
       schritt: 'erfinden',
@@ -263,10 +338,9 @@ export const erfundeneWahrheit: Minispiel<
 
   schritt(z): Schritt {
     if (z.schritt === 'erfinden') {
-      const e = erfinderVon(z);
       return {
         name: `erfinden-${z.index}`,
-        offen: e ? [e] : [],
+        offen: offeneSchreiber(z),
         geheim: true,
         timerMs: EW.erfindenMs,
       };
@@ -285,13 +359,14 @@ export const erfundeneWahrheit: Minispiel<
   reduce(z, aktion) {
     switch (aktion.typ) {
       case 'erfinden': {
-        const begriff = aktuell(z);
-        if (z.schritt !== 'erfinden' || !begriff) return fehler('falscher-schritt');
-        if (aktion.spieler !== erfinderVon(z)) return fehler('nicht-offen');
+        if (z.schritt !== 'erfinden') return fehler('falscher-schritt');
+        const j = offeneWoerter(z).find((i) => z.erfinder[i] === aktion.spieler);
+        const begriff = j === undefined ? undefined : z.begriffe[j];
+        if (!begriff) return fehler('nicht-offen');
         const text = aktion.text.trim().replace(/\s+/g, ' ').slice(0, EW.maxZeichen);
         if (normalisiere(text) === '') return fehler('leer');
         if (zuNah(text, begriff)) return fehler('zu-nah');
-        return erfolg(zumWaehlen(z, text));
+        return erfolg(trageEin(z, aktion.spieler, text));
       }
       case 'waehlen': {
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
@@ -307,8 +382,8 @@ export const erfundeneWahrheit: Minispiel<
       }
       case 'zeitAbgelaufen': {
         if (z.schritt === 'erfinden') {
-          if (aktion.spieler !== erfinderVon(z)) return fehler('nicht-offen');
-          return erfolg(zumWaehlen(z, null));
+          if (!offeneSchreiber(z).includes(aktion.spieler)) return fehler('nicht-offen');
+          return erfolg(trageEin(z, aktion.spieler, null));
         }
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         if (!offeneSpieler(waehler(z), z.wahlen).includes(aktion.spieler)) {
@@ -318,12 +393,16 @@ export const erfundeneWahrheit: Minispiel<
       }
       case 'weiter': {
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
-        if (z.index + 1 >= z.begriffe.length) {
+        const index = z.index + 1;
+        if (index >= z.begriffe.length) {
           return erfolg({ zustand: { ...z, schritt: 'fertig' } });
         }
-        return erfolg({
-          zustand: { ...z, index: z.index + 1, schritt: 'erfinden', optionen: [], wahlen: {} },
-        });
+        const weiter = { ...z, index, optionen: [], wahlen: {} };
+        // Neuer Block: erst schreiben die nächsten Schreiber, sonst das nächste Wort des Blocks.
+        if (index % Math.max(1, z.block) === 0) {
+          return erfolg(nachErfinden({ ...weiter, schritt: 'erfinden' }));
+        }
+        return erfolg(zumWaehlen(weiter));
       }
       default:
         return fehler('unbekannte-aktion');
@@ -334,12 +413,17 @@ export const erfundeneWahrheit: Minispiel<
     const teilnehmer = z.teilnehmer.filter((id) => id !== spieler);
     const wahlen = { ...z.wahlen };
     delete wahlen[spieler];
-    // Spätere Begriffe dieses Erfinders übernimmt der Nächste.
-    const erfinder = z.erfinder.map((id, i) =>
-      id === spieler && i > z.index ? (teilnehmer[i % Math.max(1, teilnehmer.length)] ?? id) : id,
-    );
+    // Wörter dieses Schreibers in späteren Blöcken übernimmt, wer in dem Block noch nicht schreibt.
+    const aktBlock = Math.floor(z.index / Math.max(1, z.block));
+    const erfinder = [...z.erfinder];
+    erfinder.forEach((id, i) => {
+      if (id !== spieler || Math.floor(i / Math.max(1, z.block)) <= aktBlock) return;
+      const imBlock = new Set(blockIndizes(z, i).map((j) => erfinder[j]));
+      const frei = teilnehmer.find((t) => !imBlock.has(t));
+      if (frei) erfinder[i] = frei;
+    });
     const neu: ErfundeneWahrheitZustand = { ...z, teilnehmer, wahlen, erfinder };
-    if (z.schritt === 'erfinden' && erfinderVon(z) === spieler) return zumWaehlen(neu, null);
+    if (z.schritt === 'erfinden') return nachErfinden(neu);
     return pruefeEnde(neu);
   },
 
@@ -355,18 +439,19 @@ export const erfundeneWahrheit: Minispiel<
   oeffentlich: ansicht,
 
   privat(z, spieler) {
-    const begriff = aktuell(z);
-    // Nur der Erfinder kennt beim Erfinden die wahre Bedeutung.
-    if (z.schritt === 'erfinden' && spieler === erfinderVon(z) && begriff) {
-      return { wahreBedeutung: begriff.antwort };
+    // Beim Schreiben kennt jeder Schreiber nur die wahre Bedeutung seines eigenen Worts.
+    if (z.schritt === 'erfinden' && offeneSchreiber(z).includes(spieler)) {
+      const j = wortVon(z, spieler);
+      const begriff = j === null ? undefined : z.begriffe[j];
+      if (begriff) return { begriff: begriff.begriff, wahreBedeutung: begriff.antwort };
     }
     if (z.schritt === 'waehlen' && spieler in z.wahlen) return { meineWahl: z.wahlen[spieler] };
     return {};
   },
 
-  /** Lobby: Der Erfinder schreibt am eigenen Handy, danach wählen alle anderen gleichzeitig. */
+  /** Lobby: Alle Schreiber schreiben gleichzeitig am eigenen Handy, danach wählen alle anderen. */
   zug(z, spieler) {
-    if (z.schritt === 'erfinden' && spieler === erfinderVon(z)) {
+    if (z.schritt === 'erfinden' && offeneSchreiber(z).includes(spieler)) {
       return { name: `erfinden-${z.index}`, timerMs: EW.erfindenMs };
     }
     if (z.schritt === 'waehlen' && offeneSpieler(waehler(z), z.wahlen).includes(spieler)) {
@@ -376,33 +461,47 @@ export const erfundeneWahrheit: Minispiel<
   },
 
   /**
-   * Lobby: Die wahre Bedeutung bekommt nur der Erfinder, und nur solange er schreibt. Beim Wählen
-   * gehen die drei Texte ohne Herkunft raus (der Erfinder erkennt nur seinen eigenen wieder), von
-   * den Wahlen bleibt die eigene. Erst die Auflösung bringt Herkunft, Wahlen und Erklärung.
+   * Lobby: Beim Schreiben bekommt jeder nur sein eigenes Wort, die wahre Bedeutung nur, solange er
+   * schreibt. Beim Wählen gehen die drei Texte ohne Herkunft raus (der Schreiber erkennt nur seinen
+   * eigenen wieder), von den Wahlen bleibt die eigene, von den Erfindungen die eigenen. Erst die
+   * Auflösung bringt Herkunft, Wahlen und Erklärung. Wörter, die noch nicht dran sind, bleiben leer.
    */
   lokal(z, spieler) {
     const vorbei = z.schritt === 'aufloesung' || z.schritt === 'fertig';
+    const schreiben = z.schritt === 'erfinden';
     const erfinder = erfinderVon(z);
-    const begriff = aktuell(z);
-    const leer = (b: Begriff): Begriff => ({
+    const offen = schreiben ? offeneWoerter(z) : [];
+    const leer = (b: Begriff, mitName: boolean): Begriff => ({
       ...b,
+      begriff: mitName ? b.begriff : '',
       antwort: '',
       aliase: [],
       koeder: ['', ''],
       erklaerung: '',
     });
-    const schreibt = z.schritt === 'erfinden' && spieler !== null && spieler === erfinder;
-    const sichtbar = !begriff
-      ? undefined
-      : schreibt
-        ? { ...leer(begriff), antwort: begriff.antwort, aliase: begriff.aliase }
-        : vorbei
-          ? { ...leer(begriff), erklaerung: begriff.erklaerung }
-          : leer(begriff);
+    const begriffe = z.begriffe.map((b, j) => {
+      const eigenes = spieler !== null && z.erfinder[j] === spieler;
+      if (schreiben && eigenes && blockIndizes(z).includes(j)) {
+        return offen.includes(j)
+          ? { ...leer(b, true), antwort: b.antwort, aliase: b.aliase }
+          : leer(b, true);
+      }
+      if (j < z.index) return leer(b, true);
+      if (j === z.index && !schreiben) {
+        return vorbei ? { ...leer(b, true), erklaerung: b.erklaerung } : leer(b, true);
+      }
+      return leer(b, false);
+    });
+    const erfindungen = Object.fromEntries(
+      Object.entries(z.erfindungen).filter(
+        ([j]) => spieler !== null && z.erfinder[Number(j)] === spieler,
+      ),
+    );
     return {
       ...z,
       teilnehmer: ichZuerst(z.teilnehmer, spieler),
-      begriffe: bisHier(z.begriffe.map(leer), z.index, sichtbar),
+      begriffe,
+      erfindungen,
       mischungen: z.mischungen.map(() => [0, 1, 2]),
       optionen: vorbei
         ? z.optionen
@@ -417,10 +516,17 @@ export const erfundeneWahrheit: Minispiel<
 
   zufallsAktion(z, _kontext, zufall) {
     if (z.schritt === 'erfinden') {
-      const spieler = erfinderVon(z) ?? '';
+      const spieler = offeneSchreiber(z)[0] ?? '';
+      const j = wortVon(z, spieler);
       const wurf = zufall.zahl();
       if (wurf < 0.1) return { typ: 'zeitAbgelaufen', spieler };
-      if (wurf < 0.2) return { typ: 'erfinden', spieler, text: aktuell(z)?.antwort ?? '' };
+      if (wurf < 0.2) {
+        return {
+          typ: 'erfinden',
+          spieler,
+          text: (j === null ? undefined : z.begriffe[j]?.antwort) ?? '',
+        };
+      }
       return {
         typ: 'erfinden',
         spieler,

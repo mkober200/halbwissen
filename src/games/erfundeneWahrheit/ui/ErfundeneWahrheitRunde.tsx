@@ -41,6 +41,7 @@ import {
   erfundeneWahrheit,
   type ErfundeneWahrheitAktion,
   type ErfundeneWahrheitZustand,
+  wortVon,
   zuNah,
 } from '../logic';
 
@@ -49,10 +50,11 @@ type Props = RundenProps<ErfundeneWahrheitZustand, ErfundeneWahrheitAktion>;
 const BUCHSTABEN = ['A', 'B', 'C'] as const;
 
 /**
- * Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: Fachbegriff, eine Erfindung,
- * ein Köder“): Erst bekommt der Erfinder das Handy verdeckt, dann wählen die anderen reihum
- * verdeckt eine der drei Bedeutungen. Danach die Auflösung für alle. In der Lobby schreibt der
- * Erfinder am eigenen Handy, und die anderen wählen gleichzeitig.
+ * Erfundene Wahrheit (SPEC 6.8, DECISIONS.md „Erfundene Wahrheit: jeder erfindet zu seinem
+ * Wort“): Erst bekommen die Schreiber das Handy reihum verdeckt, jeder erfindet zu seinem eigenen
+ * Wort. Dann geht man die Wörter durch: Die anderen wählen reihum verdeckt eine der drei
+ * Bedeutungen, danach die Auflösung für alle. In der Lobby schreiben alle gleichzeitig am eigenen
+ * Handy, und gewählt wird gleichzeitig.
  */
 export function ErfundeneWahrheitRunde(props: Props) {
   const { zustand: z, spieler, pausiert, senden } = props;
@@ -90,14 +92,14 @@ export function ErfundeneWahrheitRunde(props: Props) {
   return null;
 }
 
-/** Kopf mit dem Begriff. */
-function Kopf({ zustand: z, oben }: Props & { oben: string }) {
+/** Kopf mit dem Wort; ohne `wort` das Wort, das gerade durchgegangen wird. */
+function Kopf({ zustand: z, oben, wort }: Props & { oben: string; wort?: string }) {
   const offen = ansicht(z);
   return (
     <BandBlock>
       <Schrift art="etikett">{oben}</Schrift>
       <Schrift art="ueberschrift" testID="ew-begriff">
-        {offen.begriff}
+        {wort ?? offen.begriff}
       </Schrift>
     </BandBlock>
   );
@@ -111,7 +113,9 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   const lobby = useLobbyZug();
   const [text, setText] = useState('');
   const [zuNahHinweis, setZuNahHinweis] = useState(false);
-  const begriff = z.begriffe[z.index];
+  // Jeder Schreiber erfindet zu seinem eigenen Wort.
+  const j = wortVon(z, wer);
+  const begriff = j === null ? undefined : z.begriffe[j];
   const abgeben = (): boolean => {
     if (!begriff || text.trim() === '') return false;
     if (zuNah(text, begriff)) {
@@ -125,7 +129,7 @@ function Erfinden(props: Props & { wer: SpielerId }) {
   if (!begriff) return null;
   return (
     <Block eng>
-      <Kopf {...props} oben={t('erfundeneWahrheit.duErfindest')} />
+      <Kopf {...props} oben={t('erfundeneWahrheit.duErfindest')} wort={begriff.begriff} />
       <View
         style={[
           styles.wahr,

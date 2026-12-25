@@ -112,3 +112,64 @@ describe('Erfundene Wahrheit: Zeit läuft beim Erfinden ab', () => {
     expect(senden).not.toHaveBeenCalledWith(expect.objectContaining({ typ: 'zeitAbgelaufen' }));
   });
 });
+
+/** DECISIONS.md „Erfundene Wahrheit: jeder erfindet zu seinem Wort“. */
+describe('Erfundene Wahrheit: jeder erfindet zu seinem eigenen Wort', () => {
+  const ZWEITER: Begriff = {
+    ...BEGRIFF,
+    id: 'ew-test2',
+    begriff: 'Schlamassel',
+    antwort: 'Eine verfahrene, unangenehme Lage.',
+  };
+
+  it('gibt das Handy reihum, und jeder sieht nur sein eigenes Wort mit seiner Wahrheit', async () => {
+    let z = erfundeneWahrheit.start(
+      { spieler: SPIELER, modus: 'einHandy' },
+      [BEGRIFF, ZWEITER],
+      new Zufall(1),
+    );
+    // Das Handy geht in der Sitzreihenfolge reihum, jeder zu seinem eigenen Wort.
+    const [erster, zweiter] = erfundeneWahrheit.schritt(z).offen as [string, string];
+    const wortVon = (id: string) => [BEGRIFF, ZWEITER][z.erfinder.indexOf(id)]!;
+    const [w1, w2] = [wortVon(erster), wortVon(zweiter)];
+    const senden = jest.fn();
+    await render(
+      <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={senden} />,
+    );
+    expect(screen.getByTestId('weitergabe')).toHaveTextContent(
+      new RegExp(`Spieler ${erster.toUpperCase()}`),
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await vor(700);
+    expect(screen.getByTestId('ew-begriff')).toHaveTextContent(w1.begriff);
+    expect(screen.getByTestId('ew-wahr')).toHaveTextContent(w1.antwort);
+    expect(screen.queryByText(new RegExp(w2.begriff))).toBeNull();
+    await fireEvent.changeText(screen.getByTestId('ew-eingabe'), 'Ein Hut für Kutscher');
+    await fireEvent(screen.getByTestId('ew-abgeben'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({
+      typ: 'erfinden',
+      spieler: erster,
+      text: 'Ein Hut für Kutscher',
+    });
+    await screen.unmount();
+
+    const r = erfundeneWahrheit.reduce(z, senden.mock.calls[0]![0], {
+      spieler: SPIELER,
+      chips: {},
+    });
+    if (!r.ok) throw new Error(r.grund);
+    z = r.wert.zustand;
+    await render(
+      <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={senden} />,
+    );
+    expect(screen.getByTestId('weitergabe')).toHaveTextContent(
+      new RegExp(`Spieler ${zweiter.toUpperCase()}`),
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await vor(700);
+    expect(screen.getByTestId('ew-begriff')).toHaveTextContent(w2.begriff);
+    expect(screen.getByTestId('ew-wahr')).toHaveTextContent(w2.antwort);
+    expect(screen.queryByText(new RegExp(w1.begriff))).toBeNull();
+    expect(screen.queryByText(/Kutscher/)).toBeNull();
+  });
+});

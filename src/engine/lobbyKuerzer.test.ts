@@ -62,11 +62,27 @@ describe('Lobby: kürzere Spiele', () => {
         // Ich trau mir das zu: Geboten wird reihum und geliefert 90 Sekunden lang (Wunsch des
         // Nutzers), bei vielen Spielern bis etwa 5,5 Minuten.
         // Summen: Mit mehr Spielern summen mehr, mit 5 Summern à 30 s etwa 5 Minuten.
-        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : id === 'summen' ? 300 : 240;
+        // Erfundene Wahrheit: Jeder erfindet zu seinem eigenen Wort, und alle Wörter werden
+        // durchgegangen (Wunsch des Nutzers 25.12.2026), zu zwölft etwa 9 Minuten.
+        const hoechstens =
+          id === 'ichTrauMirDasZu'
+            ? 330
+            : id === 'summen'
+              ? 300
+              : id === 'erfundeneWahrheit'
+                ? 45 + n * 40 + 30
+                : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
-      const reihum = ['topZehn', 'knappDaneben', 'reaktion', 'ichTrauMirDasZu', 'summen'];
+      const reihum = [
+        'topZehn',
+        'knappDaneben',
+        'reaktion',
+        'ichTrauMirDasZu',
+        'summen',
+        'erfundeneWahrheit',
+      ];
       // Einer Meinung hat ab 6 Spielern nur 2 Fragen (DECISIONS.md „Einer Meinung: Lobby ab 6
       // Spielern 2 Fragen“), wird mit mehr Spielern also kürzer.
       if (id === 'einerMeinung') {

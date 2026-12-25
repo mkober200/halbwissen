@@ -54,7 +54,7 @@ describe('Warten in der Lobby', () => {
     await screen.unmount();
     expect(LOBBY_RUNDEN.exot?.taetigkeit?.({ schritt: 'pruefen' })).toBe('stimmtAb');
     expect(LOBBY_RUNDEN.exot?.taetigkeit?.({ schritt: 'schreiben' })).toBe('schreibt');
-    expect(LOBBY_RUNDEN.erfundeneWahrheit?.amZug?.({ schritt: 'erfinden' })).toBe(true);
+    expect(LOBBY_RUNDEN.erfundeneWahrheit?.taetigkeit?.({ schritt: 'erfinden' })).toBe('schreibt');
     expect(LOBBY_RUNDEN.erfundeneWahrheit?.taetigkeit?.({ schritt: 'waehlen' })).toBe('stimmtAb');
     // Jedes Spiel sagt, was die anderen tun; „überlegen“ bleibt nur, wo nichts Besseres passt.
     for (const [id, eintrag] of Object.entries(LOBBY_RUNDEN)) {

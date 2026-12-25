@@ -106,10 +106,11 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   // Reihum antippen: grob 8 Kacheln aufgedeckt und jeder einmal ausgestiegen, je 8 s.
   knappDaneben: (n) => (8 + n) * 8 + AUFLOESUNG,
   // Pro Aufgabe: alle schreiben (am einen Handy reihum), dann aufdecken und ggf. prüfen.
-  // Pro Begriff: einer erfindet (~30 s), die anderen wählen (am einen Handy reihum), Auflösung.
+  // Erst schreiben alle Schreiber (am einen Handy reihum je ~40 s, in der Lobby gleichzeitig
+  // ~45 s), dann pro Wort: die anderen wählen (am einen Handy reihum), Auflösung.
   erfundeneWahrheit: (n, m) =>
-    begriffeAnzahl(n, m) *
-      (30 + (m === 'einHandy' ? WEITERGEBEN + (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
+    (m === 'einHandy' ? begriffeAnzahl(n, m) * (WEITERGEBEN + 40) : 45) +
+    begriffeAnzahl(n, m) * ((m === 'einHandy' ? (n - 1) * (WEITERGEBEN + 8) : 15) + 25) +
     AUFLOESUNG,
   // Pro Frage: alle schreiben (am einen Handy reihum), zusammenlegen (~12 s), Auflösung.
   einerMeinung: (n, m) =>

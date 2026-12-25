@@ -4240,3 +4240,21 @@ Format pro Eintrag:
 - **Betrifft:** „Lösungen ansehen“ am einen Handy (DECISIONS „Finale: Lösungen am einen Handy“).
 - **Entscheidung:** Unter jeder Frage steht „Richtig beantwortet: A: …“ oder „Falsch beantwortet. Lösung: A: …“ statt „Richtig: Lösung: A: …“.
 - **Begründung:** Beim Fotografieren für den Bericht zu 10e aufgefallen, las sich doppelt.
+
+## 2026-12-25 · Erfundene Wahrheit: jeder erfindet zu seinem Wort
+
+- **Betrifft:** SPEC 6.8 „Erfundene Wahrheit“; ersetzt in DECISIONS „Erfundene Wahrheit: Fachbegriff, eine Erfindung, ein Köder“ den Ablauf (ein Erfinder pro Begriff) und „Erfundene Wahrheit in der Lobby“ (2 Begriffe, einer schreibt); ändert „Chip-Balance: gute Runde etwa 150“ (wahre Bedeutung +75); `ERFUNDENE_WAHRHEIT` in `src/engine/scoring.ts`.
+- **Entscheidung:**
+  - **Ablauf:** Jeder Schreiber bekommt ein eigenes Wort und sieht nur dessen wahre Bedeutung. Er schreibt geheim genau eine falsche Bedeutung. Haben alle geschrieben, geht man die Wörter nacheinander durch: Alle außer dem Schreiber wählen geheim aus drei Bedeutungen (wahr, Erfindung, Köder der App). Die Auflösung zeigt bei jedem Wort, was wahr war, was der Schreiber erfunden hat und welcher Köder von der App kam, und wer was gewählt hat.
+  - **Wer schreibt:** In der Lobby alle gleichzeitig am eigenen Handy (Anzahl Wörter = Spielerzahl). Am einen Handy höchstens 4 pro Auftritt, das Handy geht verdeckt reihum (in der Sitzreihenfolge). Wer nicht schreibt, rät mit. Wer schreibt, wird zufällig gelost. Läuft das Spiel am Stück über mehrere Runden, schreiben im nächsten Block die Nächsten aus derselben gemischten Reihe: Erst wenn jeder einmal geschrieben hat, ist jemand ein zweites Mal dran. Über getrennte Auftritte hinweg merkt sich die App das nicht (selbst entschieden: das Spiel kommt in einer Partie in der Regel nur einmal).
+  - **Chips:** Immer +50 pro richtigem Tipp und +50 für den Schreiber pro Spieler, der auf seine Erfindung tippt, ohne Obergrenze. Köder: niemand bekommt etwas. In großen Gruppen werden es viele Chips: Zu zwölft in der Lobby bringen allein die Tipps bis zu 11 × 50 = 550, dazu bis zu 550 fürs eigene Wort, wenn alle 11 anderen darauf hereinfallen.
+  - **Dauer:** In der Lobby wird das Spiel mit der Spielerzahl länger, zu zwölft etwa 9 Minuten (vorher etwa 3).
+  - **Ohne Erfindung** (Zeit um oder „Mir fällt nichts ein“) legt die App bei diesem Wort zwei Köder aus, wie bisher. Verlässt ein Schreiber die Partie, bevor er geschrieben hat, ebenso. Seine Wörter in späteren Blöcken übernimmt, wer im Block noch nicht schreibt.
+  - **Zeit:** 120 s zum Schreiben (am einen Handy je Schreiber, in der Lobby für alle zugleich), 40 s zum Wählen.
+  - **Erklärvideo** ausgeblendet, bis es nach dem 16.01.2027 neu vertont ist (`VERALTETE_VIDEOS`); bis dahin nur „Anleitung lesen“.
+  - Spielkarte „Erfundene Wahrheit“:
+    - Prinzip: Erfinde eine Erklärung, die echt klingt.
+    - 1. Jeder bekommt ein eigenes seltenes, echtes Wort. Nur er sieht, was es wirklich heißt. Am einen Handy schreiben höchstens 4, das Handy geht verdeckt reihum. 2. Jeder schreibt geheim eine falsche Erklärung zu seinem Wort, die echt klingt. 3. Dann geht ihr die Wörter nacheinander durch. Die anderen sehen drei Erklärungen: die wahre, die erfundene und einen Köder der App. Jeder tippt geheim auf die, die er für wahr hält.
+    - Chips: Richtig getippt: +50. Wer das Wort hatte: +50 für jeden, der auf seine Erklärung tippt. Köder: nichts.
+  - In der Lobby („Erfundene Wahrheit“): Schritt 1: Jeder bekommt ein eigenes seltenes, echtes Wort. Nur er sieht, was es wirklich heißt.; Schritt 2: Alle schreiben gleichzeitig auf dem eigenen Handy eine falsche Erklärung zu ihrem Wort, die echt klingt.
+- **Begründung:** Wunsch des Nutzers (25.12.2026): „Bei erfundene Wahrheit sollte jeder 1 schreiben und am Ende geht man dann durch und man sollte auch die Antwort des Computers sehen den Köder“ und „Bis 4 Leute am Handy und immer 50 für jeden“. Die nötigen Wörter (512) liegen schon in `/content`.

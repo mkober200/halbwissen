@@ -800,8 +800,19 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     koeder: ['Das Knistern von Laub unter den Füßen', 'Der Glanz von Tau auf einem Spinnennetz'],
     erklaerung: 'Aus dem Griechischen: Stein und Götterblut.',
   };
+  /** Ein Wort je Spieler; das erste ist Petrichor. */
+  const WOERTER: Begriff[] = [
+    BEGRIFF,
+    ...[2, 3, 4].map((n) => ({
+      ...BEGRIFF,
+      id: `ew-00000${n}`,
+      begriff: `Wort${n}`,
+      antwort: `Die wahre Bedeutung von Wort ${n} ist Nummer${n}`,
+      aliase: [],
+    })),
+  ];
   const ERFINDUNG = 'Ein Stein, der im Dunkeln leuchtet';
-  const start = () => erfundeneWahrheit.start(START, [BEGRIFF, BEGRIFF], new Zufall(1));
+  const start = () => erfundeneWahrheit.start(START, WOERTER, new Zufall(1));
   const tu = (
     z: ErfundeneWahrheitZustand,
     aktion: Parameters<typeof erfundeneWahrheit.reduce>[1],
@@ -810,7 +821,16 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     if (!neu.ok) throw new Error(neu.grund);
     return neu.wert.zustand;
   };
-  const erfinderVon = (z: ErfundeneWahrheitZustand) => erfundenAnsicht(z).erfinderId!;
+  /** Wer zu Petrichor schreibt. */
+  const erfinderVon = (z: ErfundeneWahrheitZustand) => z.erfinder[0]!;
+  /** Alle anderen Schreiber geben ab, der von Petrichor zuerst. */
+  const alleSchreiben = (z: ErfundeneWahrheitZustand) => {
+    z = tu(z, { typ: 'erfinden', spieler: erfinderVon(z), text: ERFINDUNG });
+    z.erfinder.slice(1).forEach((id, n) => {
+      z = tu(z, { typ: 'erfinden', spieler: id, text: `${ERFINDUNG} ${n}` });
+    });
+    return z;
+  };
   const wartet = (z: ErfundeneWahrheitZustand, ich: string, zuschauer = false) =>
     render(
       <ErfundenWartet
@@ -821,7 +841,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
       />,
     );
 
-  it('lässt den Erfinder am eigenen Handy schreiben, ohne Weitergabe', async () => {
+  it('lässt jeden am eigenen Handy zu seinem eigenen Wort schreiben, ohne Weitergabe', async () => {
     const z = start();
     const e = erfinderVon(z);
     const { senden } = await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, e), e);
@@ -836,9 +856,16 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     await fireEvent.changeText(screen.getByTestId('ew-eingabe'), ERFINDUNG);
     await fireEvent(screen.getByTestId('ew-abgeben'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'erfinden', spieler: e, text: ERFINDUNG });
+    await screen.unmount();
+
+    // Gleichzeitig schreibt ein anderer zu seinem Wort.
+    const anderer = z.erfinder[1]!;
+    await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, anderer), anderer);
+    expect(screen.getByTestId('ew-begriff')).toHaveTextContent('Wort2');
+    expect(screen.queryByText(/Petrichor|Geruch/)).toBeNull();
   });
 
-  it('zeigt dem Erfinder seine Uhr direkt am Textfeld, nur einmal', async () => {
+  it('zeigt dem Schreiber seine Uhr direkt am Textfeld, nur einmal', async () => {
     const z = start();
     const e = erfinderVon(z);
     const frist = {
@@ -860,26 +887,33 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     expect(screen.getAllByTestId('eingabe-timer')).toHaveLength(1);
   });
 
-  it('zeigt den anderen beim Erfinden den Begriff, aber nicht die Bedeutung', async () => {
-    const z = start();
+  it('zeigt beim Warten aufs Schreiben die eigene Erfindung, Zuschauern kein Wort', async () => {
+    let z = start();
     const e = erfinderVon(z);
-    const anderer = SPIELER.find((s) => s.id !== e)!;
-    await wartet(z, anderer.id);
+    z = tu(z, { typ: 'erfinden', spieler: e, text: ERFINDUNG });
+    await wartet(z, e);
     expect(screen.getByText('Petrichor')).toBeOnTheScreen();
-    expect(screen.getByTestId('erfunden-erfindet')).toHaveTextContent(
-      `Spieler ${e.toUpperCase()} denkt sich eine falsche Bedeutung aus. Überlege schon einmal, was das Wort heißen könnte.`,
+    expect(screen.getByTestId('erfunden-eigenes')).toHaveTextContent(
+      `Deine Erfindung: ${ERFINDUNG}`,
     );
-    expect(screen.queryByText(/Geruch/)).toBeNull();
+    expect(screen.getByText('Die anderen schreiben noch.')).toBeOnTheScreen();
+    await screen.unmount();
+    await wartet(z, 'zuschauer', true);
+    expect(screen.getByTestId('erfunden-erfindet')).toHaveTextContent(
+      /Jeder denkt sich zu seinem eigenen Wort eine falsche Bedeutung aus\./,
+    );
+    expect(screen.queryByText(/Petrichor|Wort2/)).toBeNull();
   });
 
   it('lässt alle anderen gleichzeitig wählen und zeigt danach nur die eigene Wahl', async () => {
-    let z = start();
+    let z = alleSchreiben(start());
     const e = erfinderVon(z);
+    expect(z.schritt).toBe('waehlen');
     const [a, b] = SPIELER.map((s) => s.id).filter((id) => id !== e) as [string, string];
-    z = tu(z, { typ: 'erfinden', spieler: e, text: ERFINDUNG });
     // B wählt, obwohl A noch nicht gewählt hat.
     const { senden } = await zeige(ErfundeneWahrheitRunde, erfundeneWahrheit.lokal!(z, b), b);
     expect(screen.queryByTestId('weitergabe')).toBeNull();
+    expect(screen.getByTestId('ew-begriff')).toHaveTextContent('Petrichor');
     for (const o of z.optionen) expect(screen.getByText(o.text)).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('ew-option-2'), 'press');
     expect(senden).toHaveBeenCalledWith({ typ: 'waehlen', spieler: b, option: 2 });
@@ -893,7 +927,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     expect(screen.queryByText(z.optionen[0]!.text)).toBeNull();
     await screen.unmount();
 
-    // Der Erfinder sieht währenddessen seine Erfindung, Zuschauer nur den Begriff.
+    // Der Schreiber sieht währenddessen seine Erfindung, Zuschauer nur das Wort.
     await wartet(z, e);
     expect(screen.getByTestId('erfunden-eigenes')).toHaveTextContent(
       `Deine Erfindung: ${ERFINDUNG}`,
@@ -905,10 +939,13 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     expect(screen.queryByTestId('erfunden-eigenes')).toBeNull();
   });
 
-  it('sagt dem Erfinder, wenn ihm nichts eingefallen ist, und zeigt allen die Auflösung', async () => {
+  it('sagt dem Schreiber, wenn ihm nichts eingefallen ist, und zeigt allen die Auflösung', async () => {
     let z = start();
     const e = erfinderVon(z);
     z = tu(z, { typ: 'zeitAbgelaufen', spieler: e });
+    z.erfinder.slice(1).forEach((id, n) => {
+      z = tu(z, { typ: 'erfinden', spieler: id, text: `${ERFINDUNG} ${n}` });
+    });
     await wartet(z, e);
     expect(screen.getByTestId('erfunden-eigenes')).toHaveTextContent(
       'Dir ist nichts eingefallen. Die App legt zwei Köder aus.',

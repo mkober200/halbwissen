@@ -18,6 +18,7 @@ import type { MitId, SpielId, SpielerId } from '../engine/typen';
 import { Zufall } from '../engine/zufall';
 import { mitErstemSpiel } from '../net/testwelt';
 import { MINISPIELE, SPIEL_IDS } from '.';
+import { offeneSchreiber, type ErfundeneWahrheitZustand } from './erfundeneWahrheit/logic';
 
 const MIT_LOKAL = SPIEL_IDS.filter((id) => MINISPIELE[id].lokal);
 
@@ -273,8 +274,9 @@ function eingeweiht(id: SpielId, z: PartieZustand, spieler: SpielerId): boolean 
     const zuege = (z.runde!.zustand as { zuege?: { fuer: SpielerId[] }[] }).zuege ?? [];
     return zuege.some((zug) => zug.fuer.includes(spieler));
   }
+  // Erfundene Wahrheit: Jeder Schreiber kennt die Wahrheit seines eigenen Worts, solange er schreibt.
   if (id === 'erfundeneWahrheit') {
-    return zustand.schritt === 'erfinden' && zustand.erfinder?.[zustand.index ?? 0] === spieler;
+    return offeneSchreiber(z.runde!.zustand as ErfundeneWahrheitZustand).includes(spieler);
   }
   // Fünf Hinweise in der Lobby: Wer geraten hat, bekommt die Lösung (DECISIONS.md „Fünf Hinweise
   // ohne Abzug“).
@@ -413,7 +415,10 @@ function verfremde(id: SpielId, roh: unknown, laufend = false): unknown {
         geaendert = true;
       }
     }
-    for (let i = z.index + 1; i < z.begriffe.length; i += 1) {
+    // Beim Schreiben gehören die Wörter des laufenden Blocks schon ihren Schreibern.
+    const ab =
+      z.schritt === 'erfinden' ? (Math.floor(z.index / z.block) + 1) * z.block : z.index + 1;
+    for (let i = ab; i < z.begriffe.length; i += 1) {
       z.begriffe[i].begriff = `Anderswort ${i}`;
       z.begriffe[i].antwort = 'Etwas völlig anderes als vorher';
       z.begriffe[i].koeder = [...z.begriffe[i].koeder].reverse();
