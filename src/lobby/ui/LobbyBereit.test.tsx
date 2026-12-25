@@ -55,6 +55,9 @@ async function zeige(sicht: LobbySicht) {
     await act(async () => {
       jest.advanceTimersByTime(1_000);
     });
+    // Vor einem neuen Spiel mit Video zuerst die Wahl (DECISIONS.md „Vor dem Spiel: Video oder Anleitung“).
+    const anleitung = screen.queryByTestId('wahl-anleitung');
+    if (anleitung) await fireEvent.press(anleitung);
   }
 }
 

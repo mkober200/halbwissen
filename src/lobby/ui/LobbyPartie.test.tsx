@@ -62,6 +62,9 @@ describe('Partie auf dem eigenen Handy', () => {
       expect(screen.queryByTestId('partie-weiter')).toBeNull();
       // Auf der Spielkarte gibt es kein „Los geht’s“, sondern „Ich bin bereit“; wer bereit ist,
       // sieht, auf wen alle warten (DECISIONS.md „Lobby: Ich bin bereit vor jeder Runde“).
+      // Vor einem neuen Spiel mit Video steht zuerst die Wahl „Video ansehen“ / „Anleitung lesen“
+      // (DECISIONS.md „Vor dem Spiel: Video oder Anleitung“), seit dem 25.12. auch im Finale.
+      if (screen.queryByTestId('wahl-anleitung')) wartet += 1;
       if (screen.queryByTestId('spielkarte-los')) {
         wartet += 1;
         expect(screen.getByTestId('spielkarte-los')).toHaveTextContent('Ich bin bereit');
@@ -76,6 +79,7 @@ describe('Partie auf dem eigenen Handy', () => {
       }
     });
     // Meist läuft noch die Walze, wenn geprüft wird; im Finale gibt es keine.
+    // Dort kommt die Wahl oder die Spielkarte.
     expect(wartet).toBeGreaterThan(0);
   }, 30_000); // Zeigt jede Lage einer ganzen Partie, dauert unter Last länger als 5 s.
 

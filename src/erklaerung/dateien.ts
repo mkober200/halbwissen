@@ -72,11 +72,10 @@ export const ERKLAER_DATEIEN: Record<string, { ton: number; bilder: number[] }> 
     ton: require('../../assets/erklaerungen/finale/ton.mp3'),
     bilder: [
       require('../../assets/erklaerungen/finale/1-karte.jpg'),
-      require('../../assets/erklaerungen/finale/2-thema.jpg'),
-      require('../../assets/erklaerungen/finale/3-setzen.jpg'),
-      require('../../assets/erklaerungen/finale/4-frage.jpg'),
-      require('../../assets/erklaerungen/finale/5-aufloesung.jpg'),
-      require('../../assets/erklaerungen/finale/6-chips.jpg'),
+      require('../../assets/erklaerungen/finale/2-wahl.jpg'),
+      require('../../assets/erklaerungen/finale/3-frage.jpg'),
+      require('../../assets/erklaerungen/finale/4-aufdecken.jpg'),
+      require('../../assets/erklaerungen/finale/5-chips.jpg'),
     ],
   },
   fuenfHinweise: {

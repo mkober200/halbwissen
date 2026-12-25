@@ -90,7 +90,7 @@
         },
         {
           "bild": "3-vorlesen.jpg",
-          "text": "Er liest dann einen fertigen Satz vor, der immer mit „Es stimmt, dass“ beginnt. Dafür hat er dreißig Sekunden. Ist die Behauptung Unsinn, muss er lügen, ohne sich etwas anmerken zu lassen."
+          "text": "Er liest dann einen fertigen Satz vor, der immer mit „Es stimmt, dass“ beginnt. Ist die Behauptung Unsinn, muss er lügen, ohne sich etwas anmerken zu lassen."
         },
         {
           "bild": "4-wette.jpg",
@@ -138,7 +138,7 @@
         },
         {
           "bild": "3-frage.jpg",
-          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl und 25 Sekunden pro Frage."
+          "text": "Dann beantwortest du geheim drei Fragen dazu, mit jeweils vier Antworten zur Wahl."
         },
         {
           "bild": "4-aufloesung.jpg",
@@ -370,7 +370,7 @@
         },
         {
           "bild": "3-raten.jpg",
-          "text": "Dann macht er das Geräusch 30 Sekunden lang nach. Er darf seine Stimme und seine Hände benutzen, aber keine Wörter. Alle rufen laut, was sie hören, und er tippt an, wer es zuerst erraten hat. Pro Runde sind bis zu drei von euch dran, in der Lobby bis zu zwei."
+          "text": "Er darf seine Stimme und seine Hände benutzen, aber keine Wörter. Alle rufen laut, was sie hören, und er tippt an, wer es zuerst erraten hat. Pro Runde sind bis zu drei von euch dran, in der Lobby bis zu zwei."
         },
         {
           "bild": "4-chips.jpg",
@@ -446,7 +446,7 @@
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Du schreibst geheim eine Antwort und hast dafür 45 Sekunden. Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
+          "text": "Du schreibst geheim eine Antwort Am einen Handy geht es verdeckt reihum, in der Lobby schreiben alle gleichzeitig."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -466,7 +466,7 @@
         },
         {
           "bild": "2-erfinden.jpg",
-          "text": "Nur der Erfinder sieht, was der Begriff wirklich bedeutet. Er schreibt geheim eine falsche Bedeutung, die möglichst echt klingt, und hat dafür 90 Sekunden."
+          "text": "Nur der Erfinder sieht, was der Begriff wirklich bedeutet. Er schreibt geheim eine falsche Bedeutung, die möglichst echt klingt."
         },
         {
           "bild": "3-waehlen.jpg",
@@ -490,7 +490,7 @@
         },
         {
           "bild": "2-schreiben.jpg",
-          "text": "Du liest die Frage und schreibst geheim eine kurze Antwort, dafür hast du 45 Sekunden."
+          "text": "Du liest die Frage und schreibst geheim eine kurze Antwort."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -598,27 +598,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Alles auf eine Karte. Das ist das Finale, die letzte Frage der Partie."
+          "text": "Alles auf eine Karte. Das ist das Finale, das letzte Spiel der Partie."
         },
         {
-          "bild": "2-thema.jpg",
-          "text": "Zuerst erscheint nur das Thema der Frage."
+          "bild": "2-wahl.jpg",
+          "text": "Zuerst wählt jeder geheim seine Stufe: Leicht, Mittel oder Schwer. Und er setzt so viele Chips, wie er will. Der Rest ist sicher."
         },
         {
-          "bild": "3-setzen.jpg",
-          "text": "Dann setzt jeder geheim so viele Chips, wie er will, auch alles."
+          "bild": "3-frage.jpg",
+          "text": "Dann bekommt jeder drei eigene Fragen in seiner Stufe."
         },
         {
-          "bild": "4-frage.jpg",
-          "text": "Jetzt kommt die Frage, und jeder tippt geheim seine Antwort."
+          "bild": "4-aufdecken.jpg",
+          "text": "Am Ende wird aufgedeckt, vom Letzten zum Ersten."
         },
         {
-          "bild": "5-aufloesung.jpg",
-          "text": "Dann wird die richtige Antwort aufgedeckt."
-        },
-        {
-          "bild": "6-chips.jpg",
-          "text": "Richtig verdoppelt deinen Einsatz. Falsch oder gar keine Antwort heißt: Einsatz weg. Danach steht fest, wer gewinnt."
+          "bild": "5-chips.jpg",
+          "text": "Jede richtige Antwort bringt einen Teil deines Einsatzes dazu: bei Leicht zwanzig Prozent, bei Mittel vierzig, bei Schwer sechzig. Jede falsche kostet genauso viel. Mehr als deinen Einsatz verlierst du nie."
         }
       ]
     }

@@ -24,9 +24,9 @@ const zeiten = erklaerZeiten.parse(zeitenJson);
 
 /**
  * Videos, deren Sprechtext nicht mehr zu den Regeln passt und die bis zur Neuvertonung nicht
- * laufen: das Finale seit „Finale: Einsatz, Schwierigkeit, drei Fragen“ (DECISIONS.md).
+ * laufen. Das Finale ist seit dem 25.12.2026 neu vertont (DECISIONS.md „Finale-Video neu“).
  */
-export const VERALTETE_VIDEOS: ReadonlySet<string> = new Set(['finale']);
+export const VERALTETE_VIDEOS: ReadonlySet<string> = new Set<string>();
 
 /** Das Erklärvideo eines Spiels oder null, solange es noch keins gibt (oder es veraltet ist). */
 export function erklaervideo(id: string): Erklaervideo | null {

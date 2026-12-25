@@ -67,15 +67,15 @@ describe('Erklärvideos: Daten', () => {
   });
 
   it('liefert jedes vertonte Spiel als fertiges Video', () => {
-    // Veraltete Videos laufen bis zur Neuvertonung nicht (DECISIONS.md „Finale: Einsatz,
-    // Schwierigkeit, drei Fragen“).
+    // Veraltete Videos laufen bis zur Neuvertonung nicht (DECISIONS.md „Finale-Video neu“).
     const aktuell = (id: string) => id in KARTEN && !VERALTETE_VIDEOS.has(id);
     expect([...spieleMitVideo()].sort()).toEqual(Object.keys(zeiten).filter(aktuell).sort());
     // Reihenfolge wie in den Skripten (so stehen sie auch in der Anleitung).
     expect(spieleMitVideo()).toEqual(Object.keys(skripte.spiele).filter(aktuell));
     // Seit der Freigabe des Beispiels hat jedes Spiel samt Finale eine Erklärung.
     expect([...spieleMitVideo()].sort()).toEqual(Object.keys(KARTEN).filter(aktuell).sort());
-    expect(erklaervideo('finale')).toBeNull();
+    // Das Finale ist mit den Regeln vom 25.12.2026 neu vertont.
+    expect(erklaervideo('finale')?.szenen.at(-1)?.text).toContain('bei Schwer sechzig');
     const video = erklaervideo('schaetzWette')!;
     expect(video.szenen[0]!.ab).toBe(0);
     expect(video.szenen.map((s) => s.text)).toEqual(
