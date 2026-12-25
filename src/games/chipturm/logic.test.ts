@@ -83,7 +83,7 @@ describe('Chipturm (DECISIONS.md)', () => {
 
   it('wettet erst geheim, dann baut einer nach dem anderen', () => {
     let z = start();
-    expect(chipturm.schritt(z)).toMatchObject({ name: 'wetten', geheim: true, timerMs: 30_000 });
+    expect(chipturm.schritt(z)).toMatchObject({ name: 'wetten', geheim: true, timerMs: 40_000 });
     z = spieleRunde(chipturm, z, spieler, keineWetten).zustand;
     expect(chipturm.schritt(z)).toMatchObject({
       name: 'bauen',

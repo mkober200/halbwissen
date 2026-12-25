@@ -157,7 +157,7 @@ export function FinaleFrageAnsicht({
 /** Ab so vielen Spielern deckt die App die Ergebnisse von selbst auf (Lars 24.12.2026). */
 export const FINALE_SELBST_AB = 7;
 /** Abstand zwischen zwei Ergebnissen beim Aufdecken von selbst. */
-export const FINALE_AUFDECKEN_MS = 1_000;
+export const FINALE_AUFDECKEN_MS = 1_500;
 
 /**
  * Ergebnisse nacheinander aufdecken, vom Letzten zum Ersten (SPEC 7 Schritt 4): Stufe, Einsatz,

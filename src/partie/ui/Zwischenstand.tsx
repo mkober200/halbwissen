@@ -160,6 +160,7 @@ export function Zwischenstand({
         <Fortschritt key={z.rundeIndex} dauerMs={dauerMs} farbe={band.basis} />
       ) : null}
       <WeiterKnopf
+        sofort
         titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}
         // Ein Tipp während der Szene springt zur Aufdeckung, statt sie zu überspringen: Sonst
         // sähe niemand, wer wen bestohlen hat (Durchspieltest 10b). Erst der nächste geht weiter.

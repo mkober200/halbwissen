@@ -61,8 +61,8 @@ describe('Lobby: kürzere Spiele', () => {
       for (const n of [3, 6, 12]) {
         // Ich trau mir das zu: Geboten wird reihum und geliefert 90 Sekunden lang (Wunsch des
         // Nutzers), bei vielen Spielern bis etwa 5,5 Minuten.
-        // Summen: Mit mehr Spielern summen mehr, mit 5 Summern etwa 4,5 Minuten.
-        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : id === 'summen' ? 270 : 240;
+        // Summen: Mit mehr Spielern summen mehr, mit 5 Summern à 30 s etwa 5 Minuten.
+        const hoechstens = id === 'ichTrauMirDasZu' ? 330 : id === 'summen' ? 300 : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
@@ -83,8 +83,9 @@ describe('Lobby: kürzere Spiele', () => {
         prognoseMinuten(l, 'lobby', n, LOBBY_SPIELE),
       );
       // Geschätzt, nicht gemessen: Mit jedem neuen Spiel verschiebt sich der Schnitt etwas.
-      // Seit 22.12.2026 Kurz 6, Normal 8, Lang 10 Runden (Lars).
-      expect(lobby[0]).toBe(15);
+      // Seit 22.12.2026 Kurz 6, Normal 8, Lang 10 Runden (Lars). Seit dem neuen Finale mit drei
+      // Fragen und der Zeitliste 10e etwa 5 Minuten mehr.
+      expect([15, 20]).toContain(lobby[0]);
       expect([20, 25]).toContain(lobby[1]);
       expect([25, 30]).toContain(lobby[2]);
       expect(prognoseMinuten('normal', 'einHandy', n)).toBeGreaterThan(lobby[1]!);

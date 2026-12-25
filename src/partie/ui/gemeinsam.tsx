@@ -46,7 +46,7 @@ import { useBewegungReduziert, useSchriftFaktor } from '@/ui/zugang';
 import { HalbiertZeile, useHalbiertVon, useJokerWirkung } from './JokerKontext';
 import { usePosten } from './PostenKontext';
 import { useLobbyZug } from './LobbyZugKontext';
-import { useWartenAuf } from './WeiterKontext';
+import { LOBBY_WEITER_SPERRE_MS, useLobbyHostWeiter, useWartenAuf } from './WeiterKontext';
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
 import { FLACH_AB, FlachProvider, ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
@@ -694,7 +694,32 @@ export function Zeilen({ children }: { children: ReactNode }) {
 }
 
 /** Weiter-Knopf am Ende einer Anzeige. */
-export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: string }) {
+/** Restsekunden der Sperre von „Weiter“ beim Lobby-Host; 0, wenn frei. */
+function useHostSperre(aktiv: boolean): number {
+  const [rest, setRest] = useState(aktiv ? Math.ceil(LOBBY_WEITER_SPERRE_MS / 1000) : 0);
+  useEffect(() => {
+    if (!aktiv) return;
+    const ende = Date.now() + LOBBY_WEITER_SPERRE_MS;
+    const uhr = setInterval(() => {
+      const r = Math.max(0, Math.ceil((ende - Date.now()) / 1000));
+      setRest(r);
+      if (r === 0) clearInterval(uhr);
+    }, 250);
+    return () => clearInterval(uhr);
+  }, [aktiv]);
+  return aktiv ? rest : 0;
+}
+
+export function WeiterKnopf({
+  onPress,
+  titel,
+  sofort = false,
+}: {
+  onPress: () => void;
+  titel?: string;
+  /** Ohne die Sperre des Hosts in der Lobby, z. B. im Zwischenstand, der ohnehin von selbst weitergeht. */
+  sofort?: boolean;
+}) {
   const { t } = useTranslation();
   // Kurz nach dem Erscheinen zählt kein Tipp: Ein Doppeltipp auf das vorige „Weiter“ soll
   // nicht gleich diesen Bildschirm überspringen.
@@ -702,6 +727,8 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   useEffect(() => {
     seit.current = Date.now();
   }, []);
+  // Lobby-Host: Nach einer Auflösung erst nach 5 s, damit alle sie lesen können.
+  const gesperrt = useHostSperre(useLobbyHostWeiter() && !sofort);
   const druecke = () => {
     if (Date.now() - seit.current < WEITER_SPERRE_MS) return;
     onPress();
@@ -732,7 +759,16 @@ export function WeiterKnopf({ onPress, titel }: { onPress: () => void; titel?: s
   return (
     <View style={styles.weiter}>
       {erklaerung}
-      <Knopf titel={titel ?? t('partie.weiter')} onPress={druecke} testID="partie-weiter" />
+      <Knopf
+        titel={
+          gesperrt > 0
+            ? t('partie.weiterIn', { titel: titel ?? t('partie.weiter'), sekunden: gesperrt })
+            : (titel ?? t('partie.weiter'))
+        }
+        onPress={druecke}
+        deaktiviert={gesperrt > 0}
+        testID="partie-weiter"
+      />
     </View>
   );
 }

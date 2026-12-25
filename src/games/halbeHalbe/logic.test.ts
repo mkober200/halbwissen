@@ -127,17 +127,17 @@ describe('Halbe-halbe: Wertung (Teilen oder Nehmen)', () => {
 });
 
 describe('Halbe-halbe: Ablauf', () => {
-  it('erst verhandeln (45 s), dann aufteilen (30 s, offen), dann verdeckt reihum wählen (30 s)', () => {
+  it('erst verhandeln (60 s), dann aufteilen (40 s, offen), dann verdeckt reihum wählen (40 s)', () => {
     const z = neu();
-    expect(spiel.schritt(z)).toMatchObject({ timerMs: 45_000, offen: [] });
+    expect(spiel.schritt(z)).toMatchObject({ timerMs: 60_000, offen: [] });
     const a = tu(z, { typ: 'verhandelt' }).zustand;
     expect(a.schritt).toBe('aufteilen');
-    expect(spiel.schritt(a)).toMatchObject({ geheim: false, timerMs: 30_000 });
+    expect(spiel.schritt(a)).toMatchObject({ geheim: false, timerMs: 40_000 });
     expect(spiel.schritt(a).offen).toHaveLength(1);
     expect(tu(z, { typ: 'zeitAbgelaufen', spieler: '' }).zustand.schritt).toBe('aufteilen');
     const f = gleich(a);
     expect(f.schritt).toBe('waehlen');
-    expect(spiel.schritt(f)).toMatchObject({ geheim: true, timerMs: 30_000 });
+    expect(spiel.schritt(f)).toMatchObject({ geheim: true, timerMs: 40_000 });
     expect(spiel.schritt(f).offen).toHaveLength(1);
   });
 

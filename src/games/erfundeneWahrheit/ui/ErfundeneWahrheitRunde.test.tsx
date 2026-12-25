@@ -49,8 +49,8 @@ describe('Erfundene Wahrheit: Zeit läuft beim Erfinden ab', () => {
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await vor(700);
     await fireEvent.changeText(screen.getByTestId('ew-eingabe'), 'Ein Hut für Kutscher');
-    // 90 Sekunden zum Erfinden.
-    await vor(89_000);
+    // 120 Sekunden zum Erfinden.
+    await vor(119_000);
     expect(senden).not.toHaveBeenCalled();
     await vor(1_500);
     expect(senden).toHaveBeenCalledTimes(1);
@@ -80,7 +80,7 @@ describe('Erfundene Wahrheit: Zeit läuft beim Erfinden ab', () => {
     );
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await vor(700);
-    await vor(91_000);
+    await vor(121_000);
     expect(senden).toHaveBeenCalledWith({ typ: 'zeitAbgelaufen', spieler: wer });
   });
 

@@ -47,7 +47,7 @@ import { MERK_SYMBOLE } from './symbolset';
 import { Taste } from '@/ui/Taste';
 
 /** So lange bleibt die Lösung stehen, wenn die Aufgabe verloren ist. */
-const LOESUNG_MS = 1800;
+const LOESUNG_MS = 2_500;
 
 type Props = RundenProps<MerkDirDasZustand, MerkDirDasAktion>;
 

@@ -147,13 +147,16 @@ export function dauerSekunden(id: SpielId, modus: Modus, spielerzahl: number): n
   return Math.round(SCHAETZUNG[id](spielerzahl, modus));
 }
 
-/** Pro Runde dazu: Walze, Spielkarte, Zwischenstand. */
-const PRO_RUNDE = 40;
+/** Pro Runde dazu: Walze, Spielkarte, Zwischenstand (seit der Zeitliste 10e 1 s länger). */
+const PRO_RUNDE = 41;
 /** Einmal pro Partie: Joker ziehen, Podium, Ehrungen. */
 const RAHMEN = 120;
-/** Finale: Einsatz und Antwort von jedem, dann die Auflösung. */
+/**
+ * Finale: Einsatz und Stufe (etwa 15 s), drei Fragen (je etwa 10 s), am einen Handy reihum; dann
+ * das Aufdecken, Spieler für Spieler (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“).
+ */
 const finaleSekunden = (n: number, modus: Modus) =>
-  (modus === 'einHandy' ? n * (WEITERGEBEN + 20) : 45) + AUFLOESUNG;
+  (modus === 'einHandy' ? n * (WEITERGEBEN + 45) : 75) + n * 3 + AUFLOESUNG;
 
 /**
  * Prognose für eine ganze Partie in Minuten (Länge oder eigene Rundenzahl), auf 5 gerundet (mindestens 5): Mittel der

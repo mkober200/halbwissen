@@ -103,7 +103,7 @@ describe('Reaktion (SPEC 6.15, DECISIONS.md)', () => {
     expect(d.wettende).toHaveLength(2);
     expect(d.wettende).not.toContain(d.a);
     expect(d.wettende).not.toContain(d.b);
-    expect(reaktion.schritt(z)).toMatchObject({ name: 'wetten', geheim: true, timerMs: 30_000 });
+    expect(reaktion.schritt(z)).toMatchObject({ name: 'wetten', geheim: true, timerMs: 40_000 });
     const falsch = reaktion.reduce(
       z,
       { typ: 'wette', spieler: d.a, auf: d.b, einsatz: 50 },

@@ -1,28 +1,30 @@
-/** Standard-Timer in Millisekunden (SPEC 4.8, Tempo-Faktor 1,0; die Hausregel „Tempo“ rechnet `mitTempo`). */
+/**
+ * Standard-Timer in Millisekunden (SPEC 4.8, Tempo-Faktor 1,0; die Hausregel „Tempo“ rechnet
+ * `mitTempo`). Zeitliste 10e (DECISIONS.md „Mehr Zeit beim Wählen und nach Auflösungen“): die
+ * meisten Wahl- und Eingabezeiten 10 bis 15 s länger; die Kommentare nennen den früheren Stand.
+ */
 export const TIMER_MS = {
-  zahlEingeben: 30_000,
-  /** 30 s statt 20 s (SPEC 4.8), Wunsch des Nutzers (DECISIONS.md). */
-  wetten: 30_000,
-  /** 30 s statt 20 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
-  abstimmen: 30_000,
-  /** Finale: 30 s statt 20 s (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“). */
-  finaleEinsatz: 30_000,
-  /** Eine der drei Finale-Fragen, so lange wie eine Fachgebiet-Frage (DECISIONS.md „Finale: Einsatz, Schwierigkeit, drei Fragen“). */
-  finaleAntwort: 25_000,
-  /** Glaubst du mir?: Der Sprecher liest Lösung und Erklärung und legt fest, was er sagt (30 s). */
-  sprecher: 30_000,
-  /** Fachgebiet: eine Frage mit 4 Antworten (DECISIONS.md). */
-  /** 25 s statt 15 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
-  fachfrage: 25_000,
-  /** Kennst du mich?: Die Person im Mittelpunkt wählt ihre Antwort (DECISIONS.md). */
-  mittelpunkt: 30_000,
-  /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer (SPEC 4.8). */
-  /** 15 s statt 10 s (DECISIONS.md „Mehr Zeit nach der Testrunde“). */
-  jaNein: 15_000,
-  /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (DECISIONS.md). */
-  ersteGebot: 20_000,
-  /** Am einen Handy kürzer: Einer hält das Handy und tippt (Wahl des Nutzers 23.12.2026). */
-  ersteGebotEinHandy: 15_000,
+  zahlEingeben: 40_000,
+  /** 40 s (SPEC 4.8: 20 s; Wunsch des Nutzers, zuletzt 30 s). */
+  wetten: 40_000,
+  /** 40 s (vorher 30 s, davor 20 s). */
+  abstimmen: 40_000,
+  /** Finale: Einsatz und Stufe wählen, 45 s (vorher 30 s). */
+  finaleEinsatz: 45_000,
+  /** Eine der drei Finale-Fragen, so lange wie eine Fachgebiet-Frage (30 s, vorher 25 s). */
+  finaleAntwort: 30_000,
+  /** Glaubst du mir?: Der Sprecher liest Lösung und Erklärung und legt fest, was er sagt (45 s, vorher 30 s). */
+  sprecher: 45_000,
+  /** Fachgebiet: eine Frage mit 4 Antworten, 30 s (vorher 25 s, davor 15 s). */
+  fachfrage: 30_000,
+  /** Kennst du mich?: Die Person im Mittelpunkt wählt ihre Antwort, 45 s (vorher 30 s). */
+  mittelpunkt: 45_000,
+  /** Ja/Nein-Entscheidung, z. B. Höher oder tiefer, 20 s (vorher 15 s, SPEC 4.8: 10 s). */
+  jaNein: 20_000,
+  /** Wundertüte: so lange bis zum ersten Gebot, sonst bleibt die Tüte zu (25 s, vorher 20 s). */
+  ersteGebot: 25_000,
+  /** Am einen Handy kürzer: Einer hält das Handy und tippt (20 s, vorher 15 s). */
+  ersteGebotEinHandy: 20_000,
   /** Wundertüte: Countdown nach jedem Gebot, „Zum Ersten, zum Zweiten, zum Dritten“ (DECISIONS.md). */
   zuschlag: 6_000,
   /** Wundertüte: So lange steht „Verkauft!“ nach dem Zuschlag (Wunsch des Nutzers 23.12.2026). */
@@ -30,13 +32,13 @@ export const TIMER_MS = {
 } as const;
 
 /** Der Zwischenstand geht nach so vielen Millisekunden von selbst weiter (SPEC 4.4). */
-export const ZWISCHENSTAND_MS = 5_000;
+export const ZWISCHENSTAND_MS = 6_000;
 
 /**
  * In der Lobby länger: Jeder schaut auf sein eigenes Handy und sucht sich erst (Lars 24.12.2026,
  * DECISIONS.md „Entscheidungen nach dem Lobby-Test“).
  */
-export const ZWISCHENSTAND_LOBBY_MS = 7_000;
+export const ZWISCHENSTAND_LOBBY_MS = 8_000;
 
 /** Ankündigung der Chaos-Runde: So lange nach dem Start erscheint der Text der Regel. */
 export const CHAOS_TEXT_MS = 3_300;

@@ -65,8 +65,8 @@ describe('Hausregel Tempo (SPEC 4.8, 15.2)', () => {
     const normal = losGehts(lobby(['buchstabensalat']));
     const gemuetlich = losGehts(lobby(['buchstabensalat'], { tempo: 1.5 }));
     // Wette: verlängert
-    expect(zugVon(gemuetlich, 's1')?.timerMs).toBe(45_000);
-    expect(zugVon(normal, 's1')?.timerMs).toBe(30_000);
+    expect(zugVon(gemuetlich, 's1')?.timerMs).toBe(60_000);
+    expect(zugVon(normal, 's1')?.timerMs).toBe(40_000);
   });
 
   it('rechnet auch gemeinsame Countdowns um (Halbe-halbe: Verhandeln)', () => {

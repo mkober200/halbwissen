@@ -56,8 +56,8 @@ describe('Glaubst du mir?: Vorlesen (DECISIONS.md „Rückmeldungen aus der Test
       `„Es stimmt, dass ${zustand.runden[0]!.behauptung.dass}.“`,
     );
     expect(screen.queryByText(/stimmt nicht/)).toBeNull();
-    // Zum Vorlesen gibt es wieder volle 30 Sekunden.
-    await warte(25_000);
+    // Zum Vorlesen gibt es wieder volle 45 Sekunden.
+    await warte(40_000);
     expect(gesendet).toEqual([]);
     await warte(6_000);
     expect(gesendet).toEqual([{ typ: 'aussage', spieler: sprecher, stimmt: true }]);

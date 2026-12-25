@@ -4050,3 +4050,25 @@ Format pro Eintrag:
   - Der Zusatz verlässt in der Lobby den Host erst mit der Auflösung (bzw. beim Zeitstrahl, wenn das Jahr für alle aufgedeckt ist), weil er die Lösung verraten kann. `lokal.test.ts` spielt dazu Partien mit verschiedenen Zusätzen und prüft, dass vorher kein Handy einen Unterschied sieht.
   - Geprüft: Schätz & Wette zeigt `zusatzfakt` auch in der Lobby auf jedem Handy (neuer Test `SchaetzWetteLobby.test.tsx`), jetzt mit „Gut zu wissen:“ davor. Glaubst du mir? zeigt die Erklärung in der Auflösung auf allen Handys, das Finale in der Lobby nach dem Aufdecken bei den eigenen Fragen. Erfundene Wahrheit ließ die Erklärung bei sehr vollem Bildschirm (viele Spieler) weg; jetzt steht sie immer da.
 - **Begründung:** Die Texte schreibt ein eigener Thread. Der Lobby-Stand wächst höchstens um einige Tausend Zeichen (Zeitstrahl: bis zu 8 Ereignisse je Handy), weit unter der Grenze.
+
+## 2026-12-25 · Mehr Zeit beim Wählen und nach Auflösungen
+
+- **Betrifft:** Uhren fast aller Spiele, `src/engine/timer.ts`, `src/engine/scoring.ts`, Lobby (Lars nach dem Spieleabend mit 10c: zu wenig Zeit beim Wählen, für den Ausgewählten und nach Auflösungen; Zeitliste von der Koordinatorin freigegeben).
+- **Entscheidung (alt → neu, Sekunden):**
+  - Allgemein: Wetten 30 → 40, Abstimmen 30 → 40, Zahl eingeben 30 → 40, Ja/Nein (Höher oder tiefer) 15 → 20.
+  - Glaubst du mir? Sprecher 30 → 45. Kennst du mich? Person im Mittelpunkt 30 → 45. Fachgebiet je Frage 25 → 30.
+  - Finale: Einsatz und Stufe 30 → 45, je Frage 25 → 30.
+  - Wundertüte bis zum ersten Gebot 20 → 25 (am einen Handy 15 → 20).
+  - Summen: Lied wählen 30 → 45, Summen 20 → 30. Geräuschemacher: wählen 30 → 45, vormachen 30 → 40.
+  - Umrisse & Flaggen am einen Handy 30 → 40, Lösung in der Lobby 6 → 8.
+  - Top 10, Zeitstrahl und Knapp daneben je Zug 30 → 40.
+  - Exot und Einer Meinung schreiben 45 → 60, Einer Meinung zusammenlegen 30 → 45.
+  - Erfundene Wahrheit: erfinden 90 → 120, wählen 30 → 40. Fünf Hinweise Eingabe 30 → 40.
+  - Ich trau mir das zu: bieten und wetten 30 → 40. Halbe-halbe: verhandeln 45 → 60, aufteilen und wählen 30 → 40. Der Topf einzahlen 30 → 40.
+  - Rückmeldung nach dem Tipp (grün/rot) 1,2 → 2. Merk dir das Lösung 1,8 → 2,5. Aufdecken im Finale 1 → 1,5 je Spieler.
+  - Zwischenstand 5 → 6, in der Lobby 7 → 8.
+  - Neu: In der Lobby ist „Weiter“ beim Host nach einer Auflösung 5 Sekunden gesperrt und zählt sichtbar herunter („Weiter (3)“), damit alle sie auf ihrem Handy lesen können (`LOBBY_WEITER_SPERRE_MS`). Nicht im Zwischenstand und im Stechen, die gehen ohnehin von selbst weiter.
+  - Unverändert: Reaktion, Chipturm, Ruhige Hand, Innere Uhr (30 s bis „Start“, auch in der Probierrunde der Einführung), Was fehlt? (Merk dir das) je Aufgabe, Buchstabensalat, Ich trau mir das zu liefern, Umrisse in der Lobby 15, Fünf Hinweise alle 15 s ein Hinweis, Wundertüte Zuschlag 6.
+  - Die Fristen der Lobby, „Zeit halbieren“ und die Hausregel „Tempo“ rechnen mit denselben Werten, die Texte in Spielen und Anleitung nennen die neuen Zahlen. Die Prognose der Partiedauer steigt nur wenig (meist +5 Minuten, vor allem durch das neue Finale), weil die meisten Spieler früher fertig sind als die Uhr.
+  - Erklärvideos nennen in einigen Spielen noch die alten Sekunden (Stimme), bis sie neu vertont sind.
+- **Begründung:** Lars' Rückmeldung vom 24.12.2026.

@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { BONUS, STARTCHIPS } from '@/engine/scoring';
-import { TIMER_MS } from '@/engine/timer';
-import { zieheZielzeit } from '@/games/innereUhr/logic';
+import { START_FRIST_MS, zieheZielzeit } from '@/games/innereUhr/logic';
 import { Messung } from '@/games/innereUhr/ui/InnereUhrRunde';
 import { ErgebnisKopf } from '@/partie/ui/gemeinsam';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
@@ -68,7 +67,7 @@ export function ProbierRunde({ onFertig }: { onFertig: () => void }) {
           <View style={styles.timer} onLayout={(e) => setTimerHoehe(e.nativeEvent.layout.height)}>
             <Timer
               key={versuch}
-              dauerMs={TIMER_MS.wetten}
+              dauerMs={START_FRIST_MS}
               laeuft
               groesse={72}
               onAbgelaufen={() => ergebnis(null)}

@@ -284,7 +284,7 @@ export const ZEITSTRAHL = {
   /** Die Runde (Lobby) bzw. der eigene Zug (Ein Handy) endet, sobald jemand so viele Ereignisse liegen hat (Start-Ereignis zählt mit). */
   ziel: 6,
   /** Zeit pro Ereignis. */
-  zugMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
+  zugMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Ein Handy: so viele Züge pro Spieler, bei jeder Spielerzahl (Lars 24.12.: „jeder mit 5“). */
   zuegeProSpieler: 5,
   /** Lobby: höchstens so viele gemeinsame Ereignisse (gut 2 Minuten bei 20 s). */
@@ -311,9 +311,9 @@ export const SUMMEN = {
   /** So oft darf jeder Summer „Neue Vorschläge“ holen (Wunsch des Nutzers, 21.12.2026). */
   neueMax: 5,
   /** Zeit zum Wählen des Songs. */
-  waehlenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
+  waehlenMs: 45_000, // Zeitliste 10e (vorher 30_000)
   /** Zeit zum Summen. */
-  summenMs: 20_000,
+  summenMs: 30_000, // Zeitliste 10e (vorher 20_000)
   /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
   werMs: 30_000,
 } as const;
@@ -331,7 +331,7 @@ export const UMRISSE_FLAGGEN = {
   /** Bilder pro Auftritt, die Schwierigkeit steigt. */
   bilder: 8,
   /** So lange darf geraten werden, dann deckt die App von selbst auf. */
-  ratenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
+  ratenMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Danach so lange Zeit, um anzutippen, wer zuerst richtig gerufen hat. */
   werMs: 30_000,
   /** Lobby: Bilder pro Auftritt (DECISIONS.md „Umrisse & Flaggen in der Lobby“). */
@@ -345,7 +345,7 @@ export const UMRISSE_FLAGGEN = {
   /** Lobby: Tempobonus höchstens, linear nach der Zeit, die noch übrig war (20 statt 50). */
   lobbyTempo: 20,
   /** Lobby: So lange steht die Lösung, bevor das nächste Bild von selbst kommt. */
-  lobbyLoesungMs: 6_000,
+  lobbyLoesungMs: 8_000, // Zeitliste 10e (vorher 6_000)
 } as const;
 
 /**
@@ -364,7 +364,7 @@ export const TOP_ZEHN = {
   proRang: [30, 30, 30, 60, 60, 60, 90, 90, 120, 120] as readonly number[],
   // Keine Obergrenze pro Spieler mehr (DECISIONS.md „Keine versteckten Obergrenzen mehr“).
   /** Zeit zum Eintippen (SPEC 6.4: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 20 s). */
-  nennenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
+  nennenMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Zeit für „Zählt das?“ bei einer unsicheren Eingabe. */
   pruefenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
 } as const;
@@ -385,7 +385,7 @@ export const EXOT = {
   aufgaben: 3,
   aufgabenViele: 2,
   /** Zeit zum geheimen Aufschreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
-  schreibenMs: 45_000, // Mehr Zeit nach der Testrunde (vorher 30_000)
+  schreibenMs: 60_000, // Zeitliste 10e (vorher 45_000)
   /** Zeit für „Zählt das?“ bei einer Antwort, die nicht in der Liste steht. */
   pruefenMs: 30_000, // Mehr Zeit nach der Testrunde (vorher 20_000)
 } as const;
@@ -403,9 +403,9 @@ export const ERFUNDENE_WAHRHEIT = {
   /** In der Lobby immer so viele (DECISIONS.md „Erfundene Wahrheit in der Lobby“). */
   begriffeLobby: 2,
   /** Zeit zum Erfinden (SPEC 4.8: 45 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 90 s). */
-  erfindenMs: 90_000,
+  erfindenMs: 120_000, // Zeitliste 10e (vorher 90_000)
   /** Zeit zum Wählen (drei Bedeutungen lesen). */
-  waehlenMs: 30_000,
+  waehlenMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Längste Erfindung. */
   maxZeichen: 80,
 } as const;
@@ -423,9 +423,9 @@ export const EINER_MEINUNG = {
   fragen: 3,
   fragenViele: 2,
   /** Zeit zum Schreiben (SPEC 4.8: 20 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
-  schreibenMs: 45_000, // Mehr Zeit nach der Testrunde (vorher 30_000)
+  schreibenMs: 60_000, // Zeitliste 10e (vorher 45_000)
   /** Zeit zum Zusammenlegen (SPEC 6.13: 15 s; DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“: 30 s). */
-  zusammenlegenMs: 30_000,
+  zusammenlegenMs: 45_000, // Zeitliste 10e (vorher 30_000)
   /** Längste Antwort. */
   maxZeichen: 30,
 } as const;
@@ -441,7 +441,7 @@ export const FUENF_HINWEISE = {
   /** Zeit pro Hinweis. */
   hinweisMs: 15_000, // Mehr Zeit nach der Testrunde (vorher 10_000)
   /** Am einen Handy: Zeit zum Eintippen nach „Stopp“. */
-  eingabeMs: 30_000,
+  eingabeMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Längste Eingabe. */
   maxZeichen: 40,
 } as const;
@@ -461,8 +461,8 @@ export const ICH_TRAU = {
   /** Themen pro Auftritt. */
   themen: 2,
   /** Zeit pro Gebot und für die Wette. */
-  bietenMs: 30_000,
-  wetteMs: 30_000,
+  bietenMs: 40_000, // Zeitliste 10e (vorher 30_000)
+  wetteMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Zeit zum Liefern (Lars 21.12.: erst 60, dann 90 Sekunden; 22.12. wieder 60). */
   liefernMs: 60_000,
   /** „Zählt das?“ pro Antwort. */
@@ -480,16 +480,16 @@ export const HALBE_HALBE = {
   /** Die ausgehandelte Aufteilung geht in Zehnerschritten. */
   aufteilenSchritt: 10,
   /** Zeit, um die Aufteilung einzustellen (am einen Handy pro Gruppe). */
-  aufteilenMs: 30_000,
+  aufteilenMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /**
    * Runden pro Auftritt, jedes Mal neue Gruppen (Lars 22.12.2026 spät: 2, weil der Topf wieder 200
    * pro Paar hat; davor 3).
    */
   runden: 2,
   /** Laut verhandeln. */
-  verhandelnMs: 45_000,
+  verhandelnMs: 60_000, // Zeitliste 10e (vorher 45_000)
   /** Verdeckt Teilen oder Nehmen wählen. Keine Obergrenze pro Auftritt (Wunsch des Nutzers 21.12.). */
-  waehlenMs: 30_000,
+  waehlenMs: 40_000, // Zeitliste 10e (vorher 30_000)
 } as const;
 
 /** Der Topf (DECISIONS.md „Der Topf: Ablauf und Sonderfälle“). */
@@ -508,7 +508,7 @@ export const DER_TOPF = {
    */
   abrunden: 5,
   /** Geheim einzahlen. */
-  einzahlenMs: 30_000,
+  einzahlenMs: 40_000, // Zeitliste 10e (vorher 30_000)
 } as const;
 
 /**
@@ -527,7 +527,7 @@ export const KNAPP_DANEBEN = {
   /** Ab so vielen Spielern zwei Tische mit je eigener Liste, die abwechselnd dran sind. */
   zweiListenAb: 7,
   /** Zeit pro Zug (Kachel antippen oder aussteigen). Läuft sie ab, steigt der Spieler aus. */
-  zugMs: 30_000,
+  zugMs: 40_000, // Zeitliste 10e (vorher 30_000)
 } as const;
 
 /** Geräuschemacher (DECISIONS.md „Geräuschemacher: Ablauf und Sonderfälle“). */
@@ -545,9 +545,9 @@ export const GERAEUSCHEMACHER = {
   /** So oft darf jeder „Neue Vorschläge“ holen. */
   neueMax: 3,
   /** Zeit zum Wählen des Geräuschs. */
-  waehlenMs: 30_000,
+  waehlenMs: 45_000, // Zeitliste 10e (vorher 30_000)
   /** Zeit zum Nachmachen und Raten. */
-  ratenMs: 30_000,
+  ratenMs: 40_000, // Zeitliste 10e (vorher 30_000)
   /** Danach so lange Zeit, um anzutippen, wer es erraten hat. */
   werMs: 30_000,
 } as const;

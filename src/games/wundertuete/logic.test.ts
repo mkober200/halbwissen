@@ -50,7 +50,7 @@ describe('Wundertüte (DECISIONS.md)', () => {
 
   it('lässt in der Lobby nach dem letzten Gebot noch Zeit für „Verkauft!“', () => {
     const z = start();
-    expect(wundertuete.ablauf?.(z)?.timerMs).toBe(20_000);
+    expect(wundertuete.ablauf?.(z)?.timerMs).toBe(25_000);
     const mitGebot = { ...z, gebote: [{ spieler: 's1', betrag: 50 }] };
     expect(wundertuete.ablauf?.(mitGebot)?.timerMs).toBe(6_000 + 1_500);
   });

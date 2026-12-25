@@ -23,7 +23,7 @@ import { Taste } from '@/ui/Taste';
  * bleibt die Frage stehen, die richtige Antwort grün, ein falscher Tipp rot. Erst danach wird
  * der Tipp abgegeben; der Timer steht so lange.
  */
-export const RUECKMELDUNG_MS = 1200;
+export const RUECKMELDUNG_MS = 2_000;
 
 /**
  * Merkt sich den Tipp während der Rückmeldung und gibt ihn danach ab. `fuer(schluessel)` liefert

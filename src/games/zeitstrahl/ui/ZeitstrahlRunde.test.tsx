@@ -86,7 +86,7 @@ describe('Zeitstrahl: Zug (DECISIONS.md)', () => {
     const wer = zeitstrahl.schritt(nachWetten()).offen[0]!;
     const gesendet: (ZeitstrahlAktion | { typ: string })[] = [];
     await zeichne((a) => gesendet.push(a));
-    await warte(30_000);
+    await warte(40_000);
     expect(screen.getByTestId('zs-rueckmeldung')).toHaveTextContent(/^Zeit um!/);
     expect(gesendet).toEqual([]);
     await warte(RUECKMELDUNG_MS);

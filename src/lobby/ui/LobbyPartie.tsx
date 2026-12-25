@@ -487,7 +487,9 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
             {/* Hausregel „Tempo“: Fristen vom Host sind schon umgerechnet, die Anzeigen für
                 Wartende rechnen hier (SPEC 4.8, 15.2). */}
             <TempoKontext.Provider value={partie.tempo ?? 1}>
-              <WeiterKontext.Provider value={istHost ? null : { wartenAuf: host?.name ?? '' }}>
+              <WeiterKontext.Provider
+                value={istHost ? { wartenAuf: null } : { wartenAuf: host?.name ?? '' }}
+              >
                 {partie.phase === 'spielkarte' && plan ? (
                   <View
                     style={[

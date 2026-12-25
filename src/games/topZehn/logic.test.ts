@@ -208,10 +208,10 @@ describe('Top-10-Liste in der Lobby (SPEC 6.4, DECISIONS.md „Top-10-Liste in d
     return z;
   };
 
-  it('lässt nur den Spieler am Zug tippen, mit 30 Sekunden', () => {
+  it('lässt nur den Spieler am Zug tippen, mit 40 Sekunden', () => {
     const z = lobby();
-    expect(topZehn.schritt(z)).toMatchObject({ name: 'nennen-0', offen: ['s1'], timerMs: 30_000 });
-    expect(topZehn.zug?.(z, 's1')).toEqual({ name: 'nennen-0', timerMs: 30_000 });
+    expect(topZehn.schritt(z)).toMatchObject({ name: 'nennen-0', offen: ['s1'], timerMs: 40_000 });
+    expect(topZehn.zug?.(z, 's1')).toEqual({ name: 'nennen-0', timerMs: 40_000 });
     expect(topZehn.zug?.(z, 's2')).toBeNull();
     expect(ansicht(z).offen).toEqual(['s1']);
     expect(topZehn.reduce(z, { typ: 'nennen', spieler: 's2', text: 'Berlin' }, kl)).toEqual({

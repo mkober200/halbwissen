@@ -319,11 +319,11 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     await insSpiel(w, host);
     const [a, b] = gaeste as [Handy, Handy];
 
-    // Jeder hat seine eigene Frist: 30 Sekunden ab jetzt, mit der eigenen Uhr gerechnet.
+    // Jeder hat seine eigene Frist: 40 Sekunden ab jetzt, mit der eigenen Uhr gerechnet.
     for (const handy of [host, a, b]) {
       const frist = handy.verbindung.sicht().frist;
-      expect(frist).toMatchObject({ dauerMs: 30_000, endet: w.uhr.jetzt() + 30_000 });
-      expect(handy.verbindung.sicht().privat?.zug).toEqual({ name: 'abstimmen', timerMs: 30_000 });
+      expect(frist).toMatchObject({ dauerMs: 40_000, endet: w.uhr.jetzt() + 40_000 });
+      expect(handy.verbindung.sicht().privat?.zug).toEqual({ name: 'abstimmen', timerMs: 40_000 });
     }
     a.verbindung.sende(runde({ typ: 'abgabe', spieler: a.ich, stimme: b.ich, einsatz: 0 }));
     await w.setze();
@@ -332,7 +332,7 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(b.verbindung.sicht().frist).not.toBeNull();
 
     // Kurz vor Ablauf (mit Kulanz für knappe Eingaben) ist noch nichts entschieden.
-    await w.vor(30_000 + KULANZ_MS - 1);
+    await w.vor(40_000 + KULANZ_MS - 1);
     expect(host.verbindung.sicht().partie?.runde?.ansicht).toMatchObject({ schritt: 'abstimmen' });
     await w.vor(1);
     const ansicht = host.verbindung.sicht().partie?.runde?.ansicht as {
@@ -358,15 +358,15 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(a.verbindung.sicht().frist).toBeNull();
     for (const handy of [host, a, b]) {
       expect(handy.verbindung.sicht().uhr).toMatchObject({
-        dauerMs: 30_000,
-        endet: w.uhr.jetzt() + 20_000,
+        dauerMs: 40_000,
+        endet: w.uhr.jetzt() + 30_000,
       });
     }
 
     // In der Pause steht auch diese Uhr.
     host.verbindung.sende({ typ: 'pause' });
     await w.setze();
-    expect(a.verbindung.sicht().uhr).toMatchObject({ endet: null, restMs: 20_000 });
+    expect(a.verbindung.sicht().uhr).toMatchObject({ endet: null, restMs: 30_000 });
     host.verbindung.sende({ typ: 'fortsetzen' });
     await w.setze();
 
@@ -406,16 +406,16 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     host.verbindung.sende({ typ: 'pause' });
     await w.setze();
     expect(a.verbindung.sicht().partie?.pausiert).toBe(true);
-    expect(a.verbindung.sicht().frist).toMatchObject({ endet: null, restMs: 20_000 });
-    expect(host.verbindung.sicht().frist).toMatchObject({ endet: null, restMs: 20_000 });
+    expect(a.verbindung.sicht().frist).toMatchObject({ endet: null, restMs: 30_000 });
+    expect(host.verbindung.sicht().frist).toMatchObject({ endet: null, restMs: 30_000 });
 
-    await w.vor(120_000);
+    await w.vor(130_000);
     expect(host.verbindung.sicht().partie?.runde?.ansicht).toMatchObject({ schritt: 'abstimmen' });
 
     host.verbindung.sende({ typ: 'fortsetzen' });
     await w.setze();
-    expect(a.verbindung.sicht().frist).toMatchObject({ endet: w.uhr.jetzt() + 20_000 });
-    await w.vor(20_000 + KULANZ_MS);
+    expect(a.verbindung.sicht().frist).toMatchObject({ endet: w.uhr.jetzt() + 30_000 });
+    await w.vor(30_000 + KULANZ_MS);
     expect(host.verbindung.sicht().partie?.runde?.ansicht).toMatchObject({ schritt: 'aufloesung' });
   });
 

@@ -62,7 +62,7 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
             );
           })}
         </View>
-        <WeiterKnopf titel={t('stechen.los')} onPress={() => senden({ typ: 'weiter' })} />
+        <WeiterKnopf sofort titel={t('stechen.los')} onPress={() => senden({ typ: 'weiter' })} />
       </Block>
     );
   }

@@ -47,8 +47,8 @@ describe('Exot am einen Handy (DECISIONS.md „Zweite Testrunde“)', () => {
     expect(screen.getByTestId('weitergabe')).toHaveTextContent(/Ben/);
     await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
     await warte(700);
-    // Der Zweite hat wieder die vollen 45 Sekunden: Nach 40 ist noch nichts abgelaufen.
-    await warte(40_000);
+    // Der Zweite hat wieder die vollen 60 Sekunden: Nach 55 ist noch nichts abgelaufen.
+    await warte(55_000);
     expect(senden).not.toHaveBeenCalled();
     await warte(6_000);
     expect(senden).toHaveBeenCalledWith({ typ: 'zeitAbgelaufen', spieler: 's2' });

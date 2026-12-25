@@ -187,8 +187,8 @@ describe('Wer von uns …? (SPEC 6.11)', () => {
 });
 
 describe('Wer von uns: Zeit für einen Zug', () => {
-  it('gibt 30 s für den einen Bildschirm mit Stimme und Einsatz', () => {
-    expect(TIMER_MS.wetten).toBe(30_000);
+  it('gibt 40 s für den einen Bildschirm mit Stimme und Einsatz', () => {
+    expect(TIMER_MS.wetten).toBe(40_000);
     expect(werVonUns.schritt(start()).timerMs).toBe(TIMER_MS.wetten);
   });
 });

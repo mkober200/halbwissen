@@ -230,7 +230,7 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
       geheim: false,
       timerMs: null,
     });
-    expect(umrisseFlaggen.ablauf?.(z)).toEqual({ name: 'loesung-0', timerMs: 6_000 });
+    expect(umrisseFlaggen.ablauf?.(z)).toEqual({ name: 'loesung-0', timerMs: 8_000 });
     const sicht = umrisseFlaggen.oeffentlich(z) as { aktuell: { loesung: string | null } };
     expect(sicht.aktuell.loesung).toBe(z.bilder[0]!.loesung);
   });
