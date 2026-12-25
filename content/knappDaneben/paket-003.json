@@ -1338,5 +1338,943 @@
         "antwort": "Alexander III."
       }
     ]
+  },
+  {
+    "id": "kd-000130",
+    "spiel": "knappDaneben",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Italienische Grundzahlwörter",
+    "stand": 2026,
+    "titel": "Die Zahlen von eins bis zehn auf Italienisch",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "uno"
+      },
+      {
+        "rang": 2,
+        "antwort": "due"
+      },
+      {
+        "rang": 3,
+        "antwort": "tre"
+      },
+      {
+        "rang": 4,
+        "antwort": "quattro"
+      },
+      {
+        "rang": 5,
+        "antwort": "cinque"
+      },
+      {
+        "rang": 6,
+        "antwort": "sei"
+      },
+      {
+        "rang": 7,
+        "antwort": "sette"
+      },
+      {
+        "rang": 8,
+        "antwort": "otto"
+      },
+      {
+        "rang": 9,
+        "antwort": "nove"
+      },
+      {
+        "rang": 10,
+        "antwort": "dieci"
+      },
+      {
+        "rang": 11,
+        "antwort": "undici"
+      },
+      {
+        "rang": 12,
+        "antwort": "dodici"
+      },
+      {
+        "rang": 13,
+        "antwort": "tredici"
+      }
+    ]
+  },
+  {
+    "id": "kd-000131",
+    "spiel": "knappDaneben",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Spanische Grundzahlwörter",
+    "stand": 2026,
+    "titel": "Auf Spanisch gezählt: die Grundzahlen von 1 bis 10",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "uno"
+      },
+      {
+        "rang": 2,
+        "antwort": "dos"
+      },
+      {
+        "rang": 3,
+        "antwort": "tres"
+      },
+      {
+        "rang": 4,
+        "antwort": "cuatro"
+      },
+      {
+        "rang": 5,
+        "antwort": "cinco"
+      },
+      {
+        "rang": 6,
+        "antwort": "seis"
+      },
+      {
+        "rang": 7,
+        "antwort": "siete"
+      },
+      {
+        "rang": 8,
+        "antwort": "ocho"
+      },
+      {
+        "rang": 9,
+        "antwort": "nueve"
+      },
+      {
+        "rang": 10,
+        "antwort": "diez"
+      },
+      {
+        "rang": 11,
+        "antwort": "once"
+      },
+      {
+        "rang": 12,
+        "antwort": "doce"
+      },
+      {
+        "rang": 13,
+        "antwort": "trece"
+      }
+    ]
+  },
+  {
+    "id": "kd-000132",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Breiten der Hauptstädte (Bolivien: Regierungssitz La Paz)",
+    "stand": 2026,
+    "titel": "Die 10 nördlichsten Hauptstädte Südamerikas (mit Cayenne, Bolivien: La Paz)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Caracas"
+      },
+      {
+        "rang": 2,
+        "antwort": "Georgetown"
+      },
+      {
+        "rang": 3,
+        "antwort": "Paramaribo"
+      },
+      {
+        "rang": 4,
+        "antwort": "Cayenne"
+      },
+      {
+        "rang": 5,
+        "antwort": "Bogotá"
+      },
+      {
+        "rang": 6,
+        "antwort": "Quito"
+      },
+      {
+        "rang": 7,
+        "antwort": "Lima"
+      },
+      {
+        "rang": 8,
+        "antwort": "Brasília"
+      },
+      {
+        "rang": 9,
+        "antwort": "La Paz"
+      },
+      {
+        "rang": 10,
+        "antwort": "Asunción"
+      },
+      {
+        "rang": 11,
+        "antwort": "Santiago de Chile"
+      },
+      {
+        "rang": 12,
+        "antwort": "Buenos Aires"
+      },
+      {
+        "rang": 13,
+        "antwort": "Montevideo"
+      }
+    ]
+  },
+  {
+    "id": "kd-000133",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "INSEE, populations légales der Gemeinden (veröffentlicht Dezember 2026; Toulouse erstmals vor Lyon)",
+    "stand": 2025,
+    "titel": "Die 10 größten Städte Frankreichs nach Einwohnern (INSEE, Dezember 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Paris"
+      },
+      {
+        "rang": 2,
+        "antwort": "Marseille"
+      },
+      {
+        "rang": 3,
+        "antwort": "Toulouse"
+      },
+      {
+        "rang": 4,
+        "antwort": "Lyon"
+      },
+      {
+        "rang": 5,
+        "antwort": "Nizza"
+      },
+      {
+        "rang": 6,
+        "antwort": "Nantes"
+      },
+      {
+        "rang": 7,
+        "antwort": "Montpellier"
+      },
+      {
+        "rang": 8,
+        "antwort": "Straßburg"
+      },
+      {
+        "rang": 9,
+        "antwort": "Bordeaux"
+      },
+      {
+        "rang": 10,
+        "antwort": "Lille"
+      },
+      {
+        "rang": 11,
+        "antwort": "Rennes"
+      },
+      {
+        "rang": 12,
+        "antwort": "Reims"
+      },
+      {
+        "rang": 13,
+        "antwort": "Toulon"
+      }
+    ]
+  },
+  {
+    "id": "kd-000134",
+    "spiel": "knappDaneben",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Walt Disney Animation Studios, Liste der Meisterwerke (Nr. 50 bis 62)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Disney-Meisterwerke ab „Rapunzel“ (2010), nach Kinostart",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rapunzel"
+      },
+      {
+        "rang": 2,
+        "antwort": "Winnie Puuh"
+      },
+      {
+        "rang": 3,
+        "antwort": "Ralph reichts"
+      },
+      {
+        "rang": 4,
+        "antwort": "Die Eiskönigin"
+      },
+      {
+        "rang": 5,
+        "antwort": "Baymax"
+      },
+      {
+        "rang": 6,
+        "antwort": "Zoomania"
+      },
+      {
+        "rang": 7,
+        "antwort": "Vaiana"
+      },
+      {
+        "rang": 8,
+        "antwort": "Chaos im Netz"
+      },
+      {
+        "rang": 9,
+        "antwort": "Die Eiskönigin 2"
+      },
+      {
+        "rang": 10,
+        "antwort": "Raya und der letzte Drache"
+      },
+      {
+        "rang": 11,
+        "antwort": "Encanto"
+      },
+      {
+        "rang": 12,
+        "antwort": "Strange World"
+      },
+      {
+        "rang": 13,
+        "antwort": "Wish"
+      }
+    ]
+  },
+  {
+    "id": "kd-000135",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 1,
+    "altersstufe": "familie",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "U.S. Census Bureau, Census 2020, Einwohner der Städte (city proper)",
+    "stand": 2020,
+    "titel": "Die 10 größten Städte der USA nach Einwohnern (Volkszählung 2020)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "New York"
+      },
+      {
+        "rang": 2,
+        "antwort": "Los Angeles"
+      },
+      {
+        "rang": 3,
+        "antwort": "Chicago"
+      },
+      {
+        "rang": 4,
+        "antwort": "Houston"
+      },
+      {
+        "rang": 5,
+        "antwort": "Phoenix"
+      },
+      {
+        "rang": 6,
+        "antwort": "Philadelphia"
+      },
+      {
+        "rang": 7,
+        "antwort": "San Antonio"
+      },
+      {
+        "rang": 8,
+        "antwort": "San Diego"
+      },
+      {
+        "rang": 9,
+        "antwort": "Dallas"
+      },
+      {
+        "rang": 10,
+        "antwort": "San Jose"
+      },
+      {
+        "rang": 11,
+        "antwort": "Austin"
+      },
+      {
+        "rang": 12,
+        "antwort": "Jacksonville"
+      },
+      {
+        "rang": 13,
+        "antwort": "Fort Worth"
+      }
+    ]
+  },
+  {
+    "id": "kd-000136",
+    "spiel": "knappDaneben",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Diskografie der Red Hot Chili Peppers",
+    "stand": 2026,
+    "titel": "Die ersten 10 Studioalben der Red Hot Chili Peppers, nach Erscheinen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "The Red Hot Chili Peppers"
+      },
+      {
+        "rang": 2,
+        "antwort": "Freaky Styley"
+      },
+      {
+        "rang": 3,
+        "antwort": "The Uplift Mofo Party Plan"
+      },
+      {
+        "rang": 4,
+        "antwort": "Mother’s Milk"
+      },
+      {
+        "rang": 5,
+        "antwort": "Blood Sugar Sex Magik"
+      },
+      {
+        "rang": 6,
+        "antwort": "One Hot Minute"
+      },
+      {
+        "rang": 7,
+        "antwort": "Californication"
+      },
+      {
+        "rang": 8,
+        "antwort": "By the Way"
+      },
+      {
+        "rang": 9,
+        "antwort": "Stadium Arcadium"
+      },
+      {
+        "rang": 10,
+        "antwort": "I’m with You"
+      },
+      {
+        "rang": 11,
+        "antwort": "The Getaway"
+      },
+      {
+        "rang": 12,
+        "antwort": "Unlimited Love"
+      },
+      {
+        "rang": 13,
+        "antwort": "Return of the Dream Canteen"
+      }
+    ]
+  },
+  {
+    "id": "kd-000137",
+    "spiel": "knappDaneben",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Diskografie von Die Ärzte (ohne Live-Alben und Sammlungen)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Studioalben von Die Ärzte, nach Erscheinen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Debil"
+      },
+      {
+        "rang": 2,
+        "antwort": "Im Schatten der Ärzte"
+      },
+      {
+        "rang": 3,
+        "antwort": "Die Ärzte"
+      },
+      {
+        "rang": 4,
+        "antwort": "Das ist nicht die ganze Wahrheit …"
+      },
+      {
+        "rang": 5,
+        "antwort": "Die Bestie in Menschengestalt"
+      },
+      {
+        "rang": 6,
+        "antwort": "Planet Punk"
+      },
+      {
+        "rang": 7,
+        "antwort": "Le Frisur"
+      },
+      {
+        "rang": 8,
+        "antwort": "13"
+      },
+      {
+        "rang": 9,
+        "antwort": "Runter mit den Spendierhosen …"
+      },
+      {
+        "rang": 10,
+        "antwort": "Geräusch"
+      },
+      {
+        "rang": 11,
+        "antwort": "Jazz ist anders"
+      },
+      {
+        "rang": 12,
+        "antwort": "auch"
+      },
+      {
+        "rang": 13,
+        "antwort": "Hell"
+      }
+    ]
+  },
+  {
+    "id": "kd-000138",
+    "spiel": "knappDaneben",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "The Beatles, „Abbey Road“, Titelliste der Original-LP",
+    "stand": 1969,
+    "titel": "Die ersten 10 Lieder auf dem Beatles-Album „Abbey Road“ (1969), in Abspielfolge",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Come Together"
+      },
+      {
+        "rang": 2,
+        "antwort": "Something"
+      },
+      {
+        "rang": 3,
+        "antwort": "Maxwell’s Silver Hammer"
+      },
+      {
+        "rang": 4,
+        "antwort": "Oh! Darling"
+      },
+      {
+        "rang": 5,
+        "antwort": "Octopus’s Garden"
+      },
+      {
+        "rang": 6,
+        "antwort": "I Want You (She’s So Heavy)"
+      },
+      {
+        "rang": 7,
+        "antwort": "Here Comes the Sun"
+      },
+      {
+        "rang": 8,
+        "antwort": "Because"
+      },
+      {
+        "rang": 9,
+        "antwort": "You Never Give Me Your Money"
+      },
+      {
+        "rang": 10,
+        "antwort": "Sun King"
+      },
+      {
+        "rang": 11,
+        "antwort": "Mean Mr. Mustard"
+      },
+      {
+        "rang": 12,
+        "antwort": "Polythene Pam"
+      },
+      {
+        "rang": 13,
+        "antwort": "She Came In Through the Bathroom Window"
+      }
+    ]
+  },
+  {
+    "id": "kd-000139",
+    "spiel": "knappDaneben",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Filmografie von DreamWorks Animation (US-Kinostarts 1998–2006)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Kinofilme von DreamWorks Animation (mit Aardman-Filmen), nach Start",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Antz"
+      },
+      {
+        "rang": 2,
+        "antwort": "Der Prinz von Ägypten"
+      },
+      {
+        "rang": 3,
+        "antwort": "Der Weg nach El Dorado"
+      },
+      {
+        "rang": 4,
+        "antwort": "Chicken Run"
+      },
+      {
+        "rang": 5,
+        "antwort": "Shrek"
+      },
+      {
+        "rang": 6,
+        "antwort": "Spirit – Der wilde Mustang"
+      },
+      {
+        "rang": 7,
+        "antwort": "Sinbad"
+      },
+      {
+        "rang": 8,
+        "antwort": "Shrek 2"
+      },
+      {
+        "rang": 9,
+        "antwort": "Große Haie – Kleine Fische"
+      },
+      {
+        "rang": 10,
+        "antwort": "Madagascar"
+      },
+      {
+        "rang": 11,
+        "antwort": "Wallace & Gromit"
+      },
+      {
+        "rang": 12,
+        "antwort": "Ab durch die Hecke"
+      },
+      {
+        "rang": 13,
+        "antwort": "Flutsch und weg"
+      }
+    ]
+  },
+  {
+    "id": "kd-000140",
+    "spiel": "knappDaneben",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB, Liste der DFB-Pokalsieger",
+    "stand": 2026,
+    "titel": "Die 10 Vereine mit dem jüngsten DFB-Pokalsieg (Stand: Finale 2026)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "FC Bayern München"
+      },
+      {
+        "rang": 2,
+        "antwort": "VfB Stuttgart"
+      },
+      {
+        "rang": 3,
+        "antwort": "Bayer Leverkusen"
+      },
+      {
+        "rang": 4,
+        "antwort": "RB Leipzig"
+      },
+      {
+        "rang": 5,
+        "antwort": "Borussia Dortmund"
+      },
+      {
+        "rang": 6,
+        "antwort": "Eintracht Frankfurt"
+      },
+      {
+        "rang": 7,
+        "antwort": "VfL Wolfsburg"
+      },
+      {
+        "rang": 8,
+        "antwort": "FC Schalke 04"
+      },
+      {
+        "rang": 9,
+        "antwort": "Werder Bremen"
+      },
+      {
+        "rang": 10,
+        "antwort": "1. FC Nürnberg"
+      },
+      {
+        "rang": 11,
+        "antwort": "1. FC Kaiserslautern"
+      },
+      {
+        "rang": 12,
+        "antwort": "Borussia Mönchengladbach"
+      },
+      {
+        "rang": 13,
+        "antwort": "Hannover 96"
+      }
+    ]
+  },
+  {
+    "id": "kd-000141",
+    "spiel": "knappDaneben",
+    "kategorie": "Kurioses",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Lange Skala der Zahlnamen im Deutschen (Duden)",
+    "stand": 2026,
+    "titel": "Die 10 kleinsten Zahlwörter ab einer Million (deutsche Zählweise)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Million"
+      },
+      {
+        "rang": 2,
+        "antwort": "Milliarde"
+      },
+      {
+        "rang": 3,
+        "antwort": "Billion"
+      },
+      {
+        "rang": 4,
+        "antwort": "Billiarde"
+      },
+      {
+        "rang": 5,
+        "antwort": "Trillion"
+      },
+      {
+        "rang": 6,
+        "antwort": "Trilliarde"
+      },
+      {
+        "rang": 7,
+        "antwort": "Quadrillion"
+      },
+      {
+        "rang": 8,
+        "antwort": "Quadrilliarde"
+      },
+      {
+        "rang": 9,
+        "antwort": "Quintillion"
+      },
+      {
+        "rang": 10,
+        "antwort": "Quintilliarde"
+      },
+      {
+        "rang": 11,
+        "antwort": "Sextillion"
+      },
+      {
+        "rang": 12,
+        "antwort": "Sextilliarde"
+      },
+      {
+        "rang": 13,
+        "antwort": "Septillion"
+      }
+    ]
+  },
+  {
+    "id": "kd-000142",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Geografische Längen der Hauptstädte der EU-Mitgliedstaaten",
+    "stand": 2026,
+    "titel": "Die 10 östlichsten Hauptstädte der EU, nach Längengrad",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Nikosia"
+      },
+      {
+        "rang": 2,
+        "antwort": "Bukarest"
+      },
+      {
+        "rang": 3,
+        "antwort": "Vilnius"
+      },
+      {
+        "rang": 4,
+        "antwort": "Helsinki"
+      },
+      {
+        "rang": 5,
+        "antwort": "Tallinn"
+      },
+      {
+        "rang": 6,
+        "antwort": "Riga"
+      },
+      {
+        "rang": 7,
+        "antwort": "Athen"
+      },
+      {
+        "rang": 8,
+        "antwort": "Sofia"
+      },
+      {
+        "rang": 9,
+        "antwort": "Warschau"
+      },
+      {
+        "rang": 10,
+        "antwort": "Budapest"
+      },
+      {
+        "rang": 11,
+        "antwort": "Stockholm"
+      },
+      {
+        "rang": 12,
+        "antwort": "Bratislava"
+      },
+      {
+        "rang": 13,
+        "antwort": "Wien"
+      }
+    ]
+  },
+  {
+    "id": "kd-000143",
+    "spiel": "knappDaneben",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Statistisches Bundesamt, Tabelle „Inseln in Nord- und Ostsee“ (Stand 31.12.2006, mit Nordstrand)",
+    "stand": 2006,
+    "titel": "Die 10 größten deutschen Inseln laut Destatis (Usedom nur deutscher Teil)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Rügen"
+      },
+      {
+        "rang": 2,
+        "antwort": "Usedom"
+      },
+      {
+        "rang": 3,
+        "antwort": "Fehmarn"
+      },
+      {
+        "rang": 4,
+        "antwort": "Sylt"
+      },
+      {
+        "rang": 5,
+        "antwort": "Föhr"
+      },
+      {
+        "rang": 6,
+        "antwort": "Nordstrand"
+      },
+      {
+        "rang": 7,
+        "antwort": "Pellworm"
+      },
+      {
+        "rang": 8,
+        "antwort": "Poel"
+      },
+      {
+        "rang": 9,
+        "antwort": "Borkum"
+      },
+      {
+        "rang": 10,
+        "antwort": "Norderney"
+      },
+      {
+        "rang": 11,
+        "antwort": "Amrum"
+      },
+      {
+        "rang": 12,
+        "antwort": "Langeoog"
+      },
+      {
+        "rang": 13,
+        "antwort": "Ummanz"
+      }
+    ]
   }
 ]

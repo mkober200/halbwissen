@@ -193,5 +193,720 @@
         "aliase": ["It Was Just an Accident", "Un simple accident"]
       }
     ]
+  },
+  {
+    "id": "top-000304",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "UEFA, Liste der Europameister 1960–2024",
+    "stand": 2024,
+    "titel": "Die 10 verschiedenen Fußball-Europameister der Männer, nach ihrem ersten Titel",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sowjetunion",
+        "aliase": ["UdSSR"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Spanien",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Italien",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Deutschland",
+        "aliase": ["BRD", "Westdeutschland", "Bundesrepublik"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Tschechoslowakei",
+        "aliase": ["ČSSR", "CSSR"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Frankreich",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Niederlande",
+        "aliase": ["Holland"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Dänemark",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Griechenland",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Portugal",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000305",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "World Athletics, Wettkampfregeln Mehrkampf (Zehnkampf der Männer)",
+    "stand": 2026,
+    "titel": "Die 10 Disziplinen des Zehnkampfs in der Reihenfolge des Wettkampfs",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "100 m",
+        "aliase": ["100-Meter-Lauf", "100 Meter", "100m"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Weitsprung",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Kugelstoßen",
+        "aliase": ["Kugel"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Hochsprung",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "400 m",
+        "aliase": ["400-Meter-Lauf", "400 Meter", "400m"]
+      },
+      {
+        "rang": 6,
+        "antwort": "110 m Hürden",
+        "aliase": ["110-Meter-Hürden", "Hürdenlauf", "Hürden"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Diskuswurf",
+        "aliase": ["Diskus"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Stabhochsprung",
+        "aliase": ["Stab"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Speerwurf",
+        "aliase": ["Speer"]
+      },
+      {
+        "rang": 10,
+        "antwort": "1500 m",
+        "aliase": ["1500-Meter-Lauf", "1500 Meter", "1500m"]
+      }
+    ]
+  },
+  {
+    "id": "top-000306",
+    "spiel": "topZehn",
+    "kategorie": "Sport",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "DFB, Liste der Bundestrainer und Teamchefs",
+    "stand": 2026,
+    "titel": "Die ersten 10 Trainer der deutschen Fußball-Nationalmannschaft ab Sepp Herberger",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Sepp Herberger",
+        "aliase": ["Herberger"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Helmut Schön",
+        "aliase": ["Schön"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Jupp Derwall",
+        "aliase": ["Derwall"]
+      },
+      {
+        "rang": 4,
+        "antwort": "Franz Beckenbauer",
+        "aliase": ["Beckenbauer"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Berti Vogts",
+        "aliase": ["Vogts"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Erich Ribbeck",
+        "aliase": ["Ribbeck"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Rudi Völler",
+        "aliase": ["Völler"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Jürgen Klinsmann",
+        "aliase": ["Klinsmann"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Joachim Löw",
+        "aliase": ["Löw", "Jogi Löw"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Hansi Flick",
+        "aliase": ["Flick"]
+      }
+    ]
+  },
+  {
+    "id": "top-000307",
+    "spiel": "topZehn",
+    "kategorie": "Film & Fernsehen",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Filmografie Quentin Tarantino (Kill Bill als zwei Filme gezählt)",
+    "stand": 2026,
+    "titel": "Die 10 Kinofilme von Quentin Tarantino, nach Erscheinen (Kill Bill zählt doppelt)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Reservoir Dogs",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Pulp Fiction",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Jackie Brown",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Kill Bill: Volume 1",
+        "aliase": ["Kill Bill 1", "Kill Bill Vol. 1", "Kill Bill"]
+      },
+      {
+        "rang": 5,
+        "antwort": "Kill Bill: Volume 2",
+        "aliase": ["Kill Bill 2", "Kill Bill Vol. 2"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Death Proof",
+        "aliase": ["Death Proof – Todsicher"]
+      },
+      {
+        "rang": 7,
+        "antwort": "Inglourious Basterds",
+        "aliase": ["Inglorious Basterds"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Django Unchained",
+        "aliase": ["Django"]
+      },
+      {
+        "rang": 9,
+        "antwort": "The Hateful Eight",
+        "aliase": ["Hateful Eight", "Hateful 8"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Once Upon a Time in Hollywood",
+        "aliase": ["Once Upon a Time … in Hollywood"]
+      }
+    ]
+  },
+  {
+    "id": "top-000308",
+    "spiel": "topZehn",
+    "kategorie": "Musik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Diskografie Taylor Swift (ohne Neuaufnahmen „Taylor’s Version“)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Studioalben von Taylor Swift, nach Erscheinen",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Taylor Swift",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Fearless",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Speak Now",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Red",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "1989",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Reputation",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Lover",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Folklore",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Evermore",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Midnights",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000309",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Bundesamt für Statistik (BFS), ständige Wohnbevölkerung der Gemeinden 2023",
+    "stand": 2023,
+    "titel": "Die 10 größten Städte der Schweiz nach Einwohnern (Ende 2023)",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Zürich",
+        "aliase": ["Zurich"]
+      },
+      {
+        "rang": 2,
+        "antwort": "Genf",
+        "aliase": ["Genève", "Geneve"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Basel",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Lausanne",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Bern",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Winterthur",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Luzern",
+        "aliase": ["Lucerne"]
+      },
+      {
+        "rang": 8,
+        "antwort": "St. Gallen",
+        "aliase": ["Sankt Gallen", "St Gallen"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Lugano",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Biel",
+        "aliase": ["Biel/Bienne", "Bienne"]
+      }
+    ]
+  },
+  {
+    "id": "top-000310",
+    "spiel": "topZehn",
+    "kategorie": "Geografie",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Internationale Kommission zum Schutz der Donau (ICPDR), Donau-Anrainerstaaten",
+    "stand": 2026,
+    "titel": "Die 10 Länder an der Donau in Fließrichtung, von der Quelle bis zur Mündung",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Deutschland",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Österreich",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Slowakei",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Ungarn",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Kroatien",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Serbien",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Rumänien",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Bulgarien",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Moldau",
+        "aliase": ["Moldawien", "Republik Moldau"]
+      },
+      {
+        "rang": 10,
+        "antwort": "Ukraine",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000311",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Mathematische Definition der Fibonacci-Folge (jede Zahl ist die Summe der beiden vorherigen)",
+    "stand": 2026,
+    "titel": "Die ersten 10 Zahlen der Fibonacci-Folge, beginnend mit 1 und 2",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "1",
+        "aliase": ["eins"]
+      },
+      {
+        "rang": 2,
+        "antwort": "2",
+        "aliase": ["zwei"]
+      },
+      {
+        "rang": 3,
+        "antwort": "3",
+        "aliase": ["drei"]
+      },
+      {
+        "rang": 4,
+        "antwort": "5",
+        "aliase": ["fünf"]
+      },
+      {
+        "rang": 5,
+        "antwort": "8",
+        "aliase": ["acht"]
+      },
+      {
+        "rang": 6,
+        "antwort": "13",
+        "aliase": ["dreizehn"]
+      },
+      {
+        "rang": 7,
+        "antwort": "21",
+        "aliase": ["einundzwanzig"]
+      },
+      {
+        "rang": 8,
+        "antwort": "34",
+        "aliase": ["vierunddreißig"]
+      },
+      {
+        "rang": 9,
+        "antwort": "55",
+        "aliase": ["fünfundfünfzig"]
+      },
+      {
+        "rang": 10,
+        "antwort": "89",
+        "aliase": ["neunundachtzig"]
+      }
+    ]
+  },
+  {
+    "id": "top-000312",
+    "spiel": "topZehn",
+    "kategorie": "Wissenschaft & Technik",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "IUPAC-Nomenklatur der Alkane (C1 bis C10)",
+    "stand": 2026,
+    "titel": "Die ersten 10 unverzweigten Alkane, nach Zahl der Kohlenstoffatome",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Methan",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Ethan",
+        "aliase": ["Äthan"]
+      },
+      {
+        "rang": 3,
+        "antwort": "Propan",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "Butan",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Pentan",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "Hexan",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Heptan",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "Octan",
+        "aliase": ["Oktan"]
+      },
+      {
+        "rang": 9,
+        "antwort": "Nonan",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Decan",
+        "aliase": ["Dekan"]
+      }
+    ]
+  },
+  {
+    "id": "top-000313",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "ICAO/NATO-Buchstabieralphabet",
+    "stand": 2026,
+    "titel": "Das internationale Buchstabieralphabet (NATO) von K bis T",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "Kilo",
+        "aliase": []
+      },
+      {
+        "rang": 2,
+        "antwort": "Lima",
+        "aliase": []
+      },
+      {
+        "rang": 3,
+        "antwort": "Mike",
+        "aliase": []
+      },
+      {
+        "rang": 4,
+        "antwort": "November",
+        "aliase": []
+      },
+      {
+        "rang": 5,
+        "antwort": "Oscar",
+        "aliase": ["Oskar"]
+      },
+      {
+        "rang": 6,
+        "antwort": "Papa",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "Quebec",
+        "aliase": ["Québec"]
+      },
+      {
+        "rang": 8,
+        "antwort": "Romeo",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "Sierra",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "Tango",
+        "aliase": []
+      }
+    ]
+  },
+  {
+    "id": "top-000314",
+    "spiel": "topZehn",
+    "kategorie": "Sprache & Wörter",
+    "schwierigkeit": 2,
+    "altersstufe": "standard",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "quelle": "Lateinische Grundzahlwörter (Kardinalzahlen)",
+    "stand": 2026,
+    "titel": "Die Zahlen von eins bis zehn auf Latein",
+    "eintraege": [
+      {
+        "rang": 1,
+        "antwort": "unus",
+        "aliase": ["una", "unum"]
+      },
+      {
+        "rang": 2,
+        "antwort": "duo",
+        "aliase": ["duae"]
+      },
+      {
+        "rang": 3,
+        "antwort": "tres",
+        "aliase": ["tria"]
+      },
+      {
+        "rang": 4,
+        "antwort": "quattuor",
+        "aliase": ["quatuor"]
+      },
+      {
+        "rang": 5,
+        "antwort": "quinque",
+        "aliase": []
+      },
+      {
+        "rang": 6,
+        "antwort": "sex",
+        "aliase": []
+      },
+      {
+        "rang": 7,
+        "antwort": "septem",
+        "aliase": []
+      },
+      {
+        "rang": 8,
+        "antwort": "octo",
+        "aliase": []
+      },
+      {
+        "rang": 9,
+        "antwort": "novem",
+        "aliase": []
+      },
+      {
+        "rang": 10,
+        "antwort": "decem",
+        "aliase": []
+      }
+    ]
   }
 ]
