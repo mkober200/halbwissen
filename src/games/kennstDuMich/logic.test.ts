@@ -33,18 +33,46 @@ const tipp = (s: string, wahl: number, einsatz = 0): KennstDuMichAktion => ({
 });
 
 describe('Kennst du mich? (DECISIONS.md)', () => {
-  it('hat 3 verschiedene Personen, im Ein-Handy-Modus ab 6 Spielern 2', () => {
+  it('stellt jeden einmal in den Mittelpunkt, am einen Handy höchstens 4 (Lars 25.12.2026)', () => {
     const z = start();
-    expect(new Set(z.runden.map((r) => r.person)).size).toBe(3);
-    expect([3, 6, 9, 12].map((n) => personenAnzahl(n, 'einHandy'))).toEqual([3, 2, 2, 2]);
-    // Lobby: immer 2 (DECISIONS.md „Lobby: kürzere Spiele“).
-    expect([3, 5, 12].map((n) => personenAnzahl(n, 'lobby'))).toEqual([2, 2, 2]);
+    expect(new Set(z.runden.map((r) => r.person)).size).toBe(z.runden.length);
+    expect([3, 4, 6, 9, 12].map((n) => personenAnzahl(n, 'einHandy'))).toEqual([3, 4, 4, 4, 4]);
+    expect([3, 5, 12].map((n) => personenAnzahl(n, 'lobby'))).toEqual([3, 5, 12]);
     expect(kennstDuMich.schritt(z)).toEqual({
       name: 'waehlen',
       offen: [person(z)],
       geheim: true,
       timerMs: TIMER_MS.mittelpunkt,
     });
+  });
+
+  it('lässt am Stück erst alle einmal dran, bevor jemand zum zweiten Mal kommt', () => {
+    const viele: EntwederOder[] = Array.from({ length: 8 }, (_, i) => ({
+      id: `kdm-v${i}`,
+      frage: `Frage ${i}`,
+      optionen: ['A', 'B'],
+    }));
+    const z = kennstDuMich.start(
+      { spieler: spielerListe(6), modus: 'einHandy', serie: 2 },
+      viele,
+      new Zufall(5),
+    );
+    const personen = z.runden.map((r) => r.person);
+    expect(personen).toHaveLength(8);
+    expect(new Set(personen.slice(0, 6)).size).toBe(6);
+    for (let i = 1; i < personen.length; i += 1) expect(personen[i]).not.toBe(personen[i - 1]);
+    // Lobby: zu zwölft zwölf Personen.
+    const zwoelf: EntwederOder[] = Array.from({ length: 12 }, (_, i) => ({
+      id: `kdm-z${i}`,
+      frage: `Frage ${i}`,
+      optionen: ['A', 'B'],
+    }));
+    const l = kennstDuMich.start(
+      { spieler: spielerListe(12), modus: 'lobby' },
+      zwoelf,
+      new Zufall(1),
+    );
+    expect(new Set(l.runden.map((r) => r.person)).size).toBe(12);
   });
 
   it('lässt erst die Person wählen, dann alle anderen geheim tippen', () => {

@@ -57,6 +57,10 @@ export function HalbeHalbeRunde(props: Props) {
     const wer = lobby ? lobby.ich : (schritt.offen[0] ?? null);
     if (!wer || !schritt.offen.includes(wer))
       return <Verhandeln key={schritt.name} {...props} warten />;
+    // Einer stellt ein, die anderen der Gruppe segnen ab (Lars 25.12.2026).
+    const gruppe = ansicht(z).gruppen.find((g) => g.spieler.includes(wer));
+    if (gruppe?.vorgeschlagen && gruppe.einsteller !== wer)
+      return <Absegnen key={schritt.name} {...props} wer={wer} />;
     return <Aufteilen key={schritt.name} {...props} wer={wer} />;
   }
   if (z.schritt === 'waehlen') {
@@ -233,9 +237,10 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
   const ids = gruppe?.spieler ?? [wer];
   const ganz = gruppe?.topf ?? HALBE_HALBE.proKopf * 2;
   const schrittweite = HALBE_HALBE.aufteilenSchritt;
-  // Alle außer dem Letzten haben einen Regler; der Letzte bekommt, was übrig ist.
+  // Alle außer dem Letzten haben einen Regler; der Letzte bekommt, was übrig ist. Nach „Ändern“
+  // stehen die zuletzt eingestellten Werte da.
   const [werte, setWerte] = useState<number[]>(() =>
-    ids.slice(0, -1).map(() => HALBE_HALBE.proKopf),
+    ids.slice(0, -1).map((id) => gruppe?.anteile[id] ?? HALBE_HALBE.proKopf),
   );
   const vergeben = werte.reduce((n, w) => n + w, 0);
   const anteile: Record<SpielerId, number> = Object.fromEntries(
@@ -248,7 +253,9 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="etikett">{ids.map(name).join(' · ')}</Schrift>
-            <Schrift art="ueberschrift">{t('halbeHalbe.aufteilenFrage')}</Schrift>
+            <Schrift art="ueberschrift">
+              {t('halbeHalbe.einstellenFrage', { name: name(wer) })}
+            </Schrift>
           </View>
           {schritt.timerMs !== null ? (
             <Timer
@@ -266,7 +273,7 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
         </View>
       </BandBlock>
       <Schrift art="klein" gedaempft mittig>
-        {t('halbeHalbe.aufteilenHinweis', { betrag: formatiereZahl(ganz) })}
+        {t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
       </Schrift>
       {werte.map((wert, i) => {
         const id = ids[i]!;
@@ -323,10 +330,77 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
         </Schrift>
       </View>
       <Knopf
-        titel={t('halbeHalbe.festlegen')}
+        titel={t(ids.length > 1 ? 'halbeHalbe.vorschlagen' : 'halbeHalbe.festlegen')}
         deaktiviert={pausiert}
         onPress={() => senden({ typ: 'aufteilen', spieler: wer, anteile })}
         testID="hh-festlegen"
+      />
+    </Block>
+  );
+}
+
+/**
+ * Die anderen der Gruppe sehen, was der Einsteller eingestellt hat, und tippen „Passt“ oder
+ * „Ändern“ (Lars 25.12.2026). Erst wenn alle zustimmen, steht die Aufteilung.
+ */
+function Absegnen(props: Props & { wer: SpielerId }) {
+  const { zustand: z, spieler, pausiert, senden, wer } = props;
+  const { t } = useTranslation();
+  const lobby = useLobbyZug();
+  const schritt = halbeHalbe.schritt(z);
+  const gruppe = ansicht(z).gruppen.find((g) => g.spieler.includes(wer));
+  if (!gruppe) return null;
+  const name = (id: SpielerId) => spielerMitId(spieler, id).name;
+  return (
+    <Block eng testID="hh-absegnen">
+      <BandBlock>
+        <View style={styles.kopf}>
+          <View style={styles.flex}>
+            <Schrift art="etikett">{gruppe.spieler.map(name).join(' · ')}</Schrift>
+            <Schrift art="ueberschrift">
+              {t('halbeHalbe.absegnenFrage', { name: name(wer) })}
+            </Schrift>
+          </View>
+          {schritt.timerMs !== null ? (
+            <Timer
+              key={schritt.name}
+              dauerMs={schritt.timerMs}
+              laeuft={!pausiert}
+              onAbgelaufen={
+                lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })
+              }
+              groesse={56}
+              gefuellt
+              testID="hh-timer"
+            />
+          ) : null}
+        </View>
+      </BandBlock>
+      <Schrift art="klein" gedaempft mittig>
+        {t('halbeHalbe.absegnenHinweis', { name: name(gruppe.einsteller) })}
+      </Schrift>
+      {gruppe.spieler.map((id) => (
+        <View key={id} style={styles.zeile}>
+          <Schrift art="textFett" style={styles.flex}>
+            {t('halbeHalbe.bekommt', { name: name(id) })}
+          </Schrift>
+          <Schrift art="textFett" testID={`hh-vorschlag-${id}`}>
+            {formatiereZahl(gruppe.anteile[id] ?? 0)}
+          </Schrift>
+        </View>
+      ))}
+      <Knopf
+        titel={t('halbeHalbe.passt')}
+        deaktiviert={pausiert}
+        onPress={() => senden({ typ: 'absegnen', spieler: wer, ok: true })}
+        testID="hh-passt"
+      />
+      <Knopf
+        art="zweit"
+        titel={t('halbeHalbe.aendern')}
+        deaktiviert={pausiert}
+        onPress={() => senden({ typ: 'absegnen', spieler: wer, ok: false })}
+        testID="hh-aendern"
       />
     </Block>
   );

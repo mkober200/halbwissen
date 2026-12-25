@@ -24,7 +24,8 @@ describe('Lobby: kürzere Spiele', () => {
     for (const n of [3, 5, 8, 12]) {
       expect(durchgaenge(n, 'lobby')).toBe(1);
       expect(fragenAnzahl(n, 'lobby')).toBe(2);
-      expect(personenAnzahl(n, 'lobby')).toBe(2);
+      // Kennst du mich?: jeder einmal im Mittelpunkt (Lars 25.12.2026).
+      expect(personenAnzahl(n, 'lobby')).toBe(n);
       // Schätz & Wette hat immer 3 Fragen (DECISIONS.md „Schätz & Wette: wieder 3 Fragen …“),
       // Fachgebiet 3 Fragen pro Spieler.
       expect(schaetzFragen(n, 'lobby')).toBe(3);
@@ -64,6 +65,7 @@ describe('Lobby: kürzere Spiele', () => {
         // Summen: Mit mehr Spielern summen mehr, mit 5 Summern à 30 s etwa 5 Minuten.
         // Erfundene Wahrheit: Jeder erfindet zu seinem eigenen Wort, und alle Wörter werden
         // durchgegangen (Wunsch des Nutzers 25.12.2026), zu zwölft etwa 9 Minuten.
+        // Kennst du mich?: Jeder steht einmal im Mittelpunkt (Lars 25.12.2026).
         const hoechstens =
           id === 'ichTrauMirDasZu'
             ? 330
@@ -71,7 +73,9 @@ describe('Lobby: kürzere Spiele', () => {
               ? 300
               : id === 'erfundeneWahrheit'
                 ? 45 + n * 40 + 30
-                : 240;
+                : id === 'kennstDuMich'
+                  ? n * 40 + 30
+                  : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
@@ -82,6 +86,7 @@ describe('Lobby: kürzere Spiele', () => {
         'ichTrauMirDasZu',
         'summen',
         'erfundeneWahrheit',
+        'kennstDuMich',
       ];
       // Einer Meinung hat ab 6 Spielern nur 2 Fragen (DECISIONS.md „Einer Meinung: Lobby ab 6
       // Spielern 2 Fragen“), wird mit mehr Spielern also kürzer.

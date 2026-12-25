@@ -3,6 +3,7 @@
  * wählt geheim eine von zwei Antworten über sich, z. B. „Strand oder Berge?“. Alle anderen
  * tippen geheim, was sie gewählt hat, und setzen 0–300 Chips darauf: richtig doppelt, falsch
  * weg. Die Person im Mittelpunkt bekommt +50 für jeden, der richtig tippt, höchstens 300.
+ * Jeder kommt einmal in den Mittelpunkt, am einen Handy höchstens 4 pro Auftritt (Lars 25.12.2026).
  */
 import {
   bisHier,
@@ -13,11 +14,11 @@ import {
   type Schrittergebnis,
   durchgangAus,
   serieVon,
-  spielerInBloecken,
 } from '../../engine/minispiel';
 import {
   BONUS,
   BONUS_PRO_AUFTRITT_MAX,
+  KENNST_DU_MICH,
   pruefeEinsatz,
   WETT_MAX,
   werteWetten,
@@ -31,6 +32,7 @@ import {
 import { addiere, zufallsEinsatz } from '../../engine/siegerwette';
 import { TIMER_MS } from '../../engine/timer';
 import { type ChipAenderung, erfolg, fehler, type Modus, type SpielerId } from '../../engine/typen';
+import type { Zufall } from '../../engine/zufall';
 import type { EntwederOder } from './inhalt';
 
 /** Ein Tipp auf die Antwort der Person im Mittelpunkt. null = keine Eingabe (SPEC 4.7). */
@@ -67,10 +69,25 @@ export type KennstDuMichAktion =
   | { typ: 'antwort'; spieler: SpielerId; wahl: number }
   | { typ: 'tipp'; spieler: SpielerId; wahl: number; einsatz: number };
 
-/** 3 Personen pro Auftritt; im Ein-Handy-Modus ab 6 Spielern 2 (DECISIONS.md „Ein Handy: kürzere Spiele“). */
+/**
+ * Personen im Mittelpunkt pro Auftritt (Lars 25.12.2026, wie bei Erfundene Wahrheit): in der Lobby
+ * jeder, am einen Handy höchstens 4.
+ */
 export function personenAnzahl(spielerzahl: number, modus: Modus): number {
-  // Lobby: immer 2 Personen (DECISIONS.md „Lobby: kürzere Spiele“).
-  return modus === 'lobby' || spielerzahl >= 6 ? 2 : 3;
+  return modus === 'lobby' ? spielerzahl : Math.min(KENNST_DU_MICH.personenEinHandy, spielerzahl);
+}
+
+/**
+ * Personen reihum aus einer gemischten Reihe: Block für Block die Nächsten, so kommt jeder einmal
+ * dran, bevor jemand ein zweites Mal im Mittelpunkt steht. Nie zweimal direkt hintereinander.
+ */
+export function verteilePersonen(
+  teilnehmer: readonly SpielerId[],
+  anzahl: number,
+  zufall: Zufall,
+): SpielerId[] {
+  const reihe = zufall.mischen([...teilnehmer]);
+  return Array.from({ length: anzahl }, (_, i) => reihe[i % Math.max(1, reihe.length)] ?? '');
 }
 
 function runde(z: KennstDuMichZustand) {
@@ -174,9 +191,10 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
     const anzahl = personenAnzahl(teilnehmer.length, kontext.modus);
-    const personen = spielerInBloecken(teilnehmer, anzahl, serieVon(kontext), zufall).slice(
-      0,
-      inhalte.length,
+    const personen = verteilePersonen(
+      teilnehmer,
+      Math.min(anzahl * serieVon(kontext), inhalte.length),
+      zufall,
     );
     const runden = personen.map((id, i) => ({ person: id, frage: inhalte[i] as EntwederOder }));
     return naechste(

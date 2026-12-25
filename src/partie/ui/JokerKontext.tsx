@@ -13,6 +13,11 @@ export type JokerWirkung = {
   halbiertVon?: ReadonlyMap<SpielerId, string>;
   /** Wessen Gewinne und Verluste doppelt zählen. */
   doppelt: ReadonlySet<SpielerId>;
+  /**
+   * Chaos-Runde „Sicherheitsnetz“ läuft: Verluste dieser Runde kommen am Ende zurück. Die
+   * Auflösungen zeigen sie darum als „−300 · Netz“ (Lars 25.12.2026).
+   */
+  netz?: boolean;
 };
 
 const LEER: JokerWirkung = { halbiert: new Set(), halbiertVon: new Map(), doppelt: new Set() };

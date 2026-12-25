@@ -14,19 +14,24 @@ import { abstand } from '@/ui/tokens';
 /**
  * Vor einem Spiel mit voller Spielkarte (DECISIONS.md „Vor dem Spiel: Video oder Anleitung“):
  * zwei große Knöpfe „Video ansehen“ und „Anleitung lesen“. Am einen Handy wählen alle gemeinsam,
- * in der Lobby jeder für sich. Beides führt danach zur Spielkarte.
+ * in der Lobby jeder für sich. Beides führt danach zur Spielkarte. Darunter „Direkt zum Spiel“
+ * für alle, die das Spiel schon kennen (Lars 25.12.2026, DECISIONS.md „Rückmeldungen vom
+ * 25.12.: Direkt zum Spiel …“): Am einen Handy startet die Runde, in der Lobby ist man bereit.
  */
 export function VideoOderAnleitung({
   id,
   lobby = false,
   onVideo,
   onAnleitung,
+  onDirekt,
   unten,
 }: {
   id: RundenId;
   lobby?: boolean;
   onVideo: () => void;
   onAnleitung: () => void;
+  /** Ohne Video und Spielkarte los. */
+  onDirekt: () => void;
   /** Lobby: z. B. wer schon bereit ist, damit man sieht, dass die anderen warten. */
   unten?: ReactNode;
 }) {
@@ -60,6 +65,13 @@ export function VideoOderAnleitung({
         symbol={symbol.anleitung}
         onPress={onAnleitung}
         testID="wahl-anleitung"
+      />
+      <Knopf
+        art="text"
+        titel={t('vorDemSpiel.direkt')}
+        symbol={symbol.weiter}
+        onPress={onDirekt}
+        testID="wahl-direkt"
       />
       {unten}
     </View>

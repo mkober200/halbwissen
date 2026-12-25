@@ -351,7 +351,7 @@ export function ChipDelta({
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
-  const { doppelt } = useJokerWirkung();
+  const { doppelt, netz } = useJokerWirkung();
   const wissen = usePosten();
   // Jeder Gewinn zählt doppelt, Verluste einfach (DECISIONS.md „Doppelter Einsatz: jeder Gewinn
   // doppelt“), genau wie `verdopple` in der Engine; was ein Gewinn ist, sagen die Posten.
@@ -376,20 +376,33 @@ export function ChipDelta({
     );
   }
   const zahl = betrag > 0 ? `+${formatiereZahl(betrag)}` : formatiereZahl(betrag);
-  const text = verdoppelt ? t('joker.doppelt', { betrag: zahl }) : zahl;
+  // Sicherheitsnetz: Der Verlust kommt am Ende der Runde zurück; die Pille sagt das und steht grau
+  // statt rot da (Lars 25.12.2026: „man sieht −300, aber die Verteilung war richtig“).
+  const aufgefangen = !!netz && betrag < 0;
+  const text = verdoppelt
+    ? t('joker.doppelt', { betrag: zahl })
+    : aufgefangen
+      ? t('chaos.netzDelta', { betrag: zahl })
+      : zahl;
   return (
     <View
       style={[
         styles.delta,
         flach && styles.deltaFlach,
-        { backgroundColor: betrag > 0 ? plusFlaeche : minusFlaeche },
+        {
+          backgroundColor: aufgefangen ? farben.linien : betrag > 0 ? plusFlaeche : minusFlaeche,
+        },
       ]}
     >
       <Schrift
         art={flach ? 'klein' : 'textFett'}
         style={flach ? styles.fett : undefined}
-        farbe={textAufFlaeche}
-        accessibilityLabel={t('partie.deltaBeschriftung', { betrag: text })}
+        farbe={aufgefangen ? farben.text : textAufFlaeche}
+        accessibilityLabel={
+          aufgefangen
+            ? t('chaos.netzBeschriftung', { betrag: zahl })
+            : t('partie.deltaBeschriftung', { betrag: text })
+        }
         testID={testID}
       >
         {text}

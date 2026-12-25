@@ -95,6 +95,7 @@ import { MitPosten } from '@/partie/ui/PostenKontext';
 import { MusikKnopf } from '@/partie/ui/MusikKnopf';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ChaosVorZwischenstand } from '@/partie/ui/ChaosRunde';
+import { PartieFortschritt, partieAnteil } from '@/partie/ui/PartieFortschritt';
 import { RundenStart } from '@/partie/ui/RundenStart';
 import { useHintergrundmusik } from '@/ui/musik';
 import { StechenAnsicht } from '@/partie/ui/StechenAnsicht';
@@ -160,6 +161,8 @@ export default function Partie() {
 
   // Joker dieser Runde für Timer und Chip-Anzeigen (SPEC 8).
   const jokerRunde = z?.joker.runde;
+  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· Netz“ (Lars 25.12.2026).
+  const netz = z?.phase === 'spiel' && chaosDerRunde(z)?.regel === 'sicherheitsnetz';
   const jokerSpieler = z?.spieler;
   const jokerWirkung = useMemo(
     () => ({
@@ -171,8 +174,9 @@ export default function Partie() {
         ]),
       ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
+      netz,
     }),
-    [jokerRunde, jokerSpieler],
+    [jokerRunde, jokerSpieler, netz],
   );
 
   if (!z) return null;
@@ -491,6 +495,15 @@ function Rahmen({
                 />
               ) : null}
             </View>
+            {/* Wie weit die Partie ist, unauffällig unten im Band (Lars 25.12.2026). */}
+            <PartieFortschritt
+              anteil={partieAnteil({
+                phase: z.phase,
+                rundeIndex: z.rundeIndex,
+                planLaenge: z.plan.length,
+                durchgang: durchgangDerRunde(z),
+              })}
+            />
           </View>
           {spielkarte ? (
             <View

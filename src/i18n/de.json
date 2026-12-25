@@ -373,10 +373,13 @@
     "kennstDuMich": {
       "name": "Kennst du mich?",
       "prinzip": "Wie gut kennt ihr euch?",
-      "schritt1": "Einer wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge.",
+      "schritt1": "Reihum kommt jeder einmal dran und wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge. Am einen Handy sind es höchstens vier.",
       "schritt2": "Alle anderen tippen geheim, was er gewählt hat, und setzen Chips darauf.",
       "schritt3": "Dann seht ihr, was er gewählt hat.",
-      "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat, bekommt +50 für jeden richtigen Tipp, höchstens 300."
+      "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat, bekommt +50 für jeden richtigen Tipp, höchstens 300.",
+      "lobby": {
+        "schritt1": "Reihum kommt jeder einmal dran und wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge."
+      }
     },
     "hoeherOderTiefer": {
       "name": "Höher oder tiefer",
@@ -587,11 +590,11 @@
       "schritt1Gerade": "Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.",
       "schritt1Ungerade": "Ihr spielt zu zweit, eine Gruppe zu dritt. Ein Paar hat 200 Chips im Topf, die Dreiergruppe 300.",
       "schritt1Drei": "Ihr spielt alle drei zusammen. Im Topf liegen 300 Chips.",
-      "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder geheim: Teilen oder Nehmen.",
+      "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen.",
       "schritt3": "Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.",
       "chips": "Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
+        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -809,7 +812,7 @@
       "p2": "Dann wählt ihr die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden), jeweils mit Finale. Darunter steht, wie lange es ungefähr dauert.",
       "p3": "Der Schalter 18+ bringt frechere Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und ein paar Fragen über Party und Alkohol. Das bestätigt ihr in jeder Partie neu.",
       "p4": "Jede Runde ist ein Minispiel. Eine Walze lost es aus. Danach erklärt eine Spielkarte, wie es geht.",
-      "p5": "Vor einem neuen Spiel wählt ihr: „Video ansehen“ oder „Anleitung lesen“. Beides endet auf der Spielkarte. Kennen es alle, reicht meist ein kurzes Banner.",
+      "p5": "Vor einem neuen Spiel wählt ihr: „Video ansehen“ oder „Anleitung lesen“. Beides endet auf der Spielkarte. Mit „Direkt zum Spiel“ geht es ohne beides los. Kennen es alle, reicht meist ein kurzes Banner. Der dünne Balken oben zeigt, wie weit die Partie ist.",
       "p6": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand. Das „?“ oben zeigt jederzeit diese Anleitung.",
       "p7": "Uhr: In den letzten 5 Sekunden vibriert das Handy. Ist die Zeit beim Wetten um, setzt du nichts, darfst aber noch antworten.",
       "p8": "Hausregeln: Beim Einrichten unter „Hausregeln ändern“ könnt ihr zum Beispiel Joker ausschalten, Spiele abwählen, mehr oder weniger Zeit geben, die Startchips ändern, Chaos-Runden einstellen und einen Schimpfwort-Filter einschalten. Das Handy merkt sich alles. In der Lobby stellt der Host sie ein.",
@@ -844,7 +847,7 @@
       "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale. Es kommt immer eine Regel, die zum Spiel passt.",
       "p2": "Wie viele Chaos-Runden es gibt, stellt ihr in den Hausregeln ein: Aus, Auto oder 1 bis 5. Auto heißt: bei 6 Runden eine, bei 8 oder 10 Runden zwei, bei mehr Runden mehr.",
       "p3": "Alles doppelt (nur in Spielen mit Wette): Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
-      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Niemand verliert Chips.",
+      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Niemand verliert Chips. Verluste stehen während der Runde mit „Netz“ da und kommen am Ende der Runde zurück.",
       "p5": "Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne doppelt. Verlorene Wetten zählen nur einfach.",
       "p6": "Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 dazu. Bei Gleichstand wird geteilt.",
       "p7": "Der Taschendieb rechnet zum Schluss, also mit allem, was die Chaos-Runde gebracht hat."
@@ -878,7 +881,7 @@
       "p4": "Fünf Hinweise: Alle 15 Sekunden kommt ein neuer Hinweis. Die Lösung kommt nach dem fünften Hinweis oder sobald alle geraten haben.",
       "p5": "Ganz ehrlich: Chips für die Schätzung gibt es erst, wenn mindestens 3 geantwortet haben.",
       "p6": "Glaubst du mir?: Tippt der Sprecher nicht rechtzeitig weiter, fällt der Durchgang weg, und niemand setzt.",
-      "p7": "Halbe-halbe: Teilen beide, bekommt jeder seinen Teil. Nimmt einer, bekommt er alles. Nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
+      "p7": "Halbe-halbe: Einer pro Gruppe stellt die ausgemachte Aufteilung ein, die anderen tippen auf „Passt“ oder „Ändern“. Ohne Einigung wird gleich geteilt. Teilen beide, bekommt jeder seinen Teil. Nimmt einer, bekommt er alles. Nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, bekommt nichts.",
       "p8": "Bei ungerader Spielerzahl gibt es eine Dreiergruppe mit 300 Chips im Topf. Zum Verhandeln habt ihr 60 Sekunden. Stellt ihr nichts ein, wird gleich geteilt.",
       "p9": "Ich trau mir das zu: Der Erste muss bieten. Kennt die App eine Antwort nicht, entscheidet ihr, ob sie zählt.",
       "p10": "Innere Uhr: Du hast 30 Sekunden, um auf „Start“ zu tippen. Sonst hast du diesmal keine Zeit gestoppt.",
@@ -891,10 +894,10 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“ und 2 Geräuschemacher. Bei Erfundene Wahrheit schreiben dagegen alle gleichzeitig, jeder zu seinem eigenen Wort.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, 2 Sprecher bei „Glaubst du mir?“ und 2 Geräuschemacher. Bei „Kennst du mich?“ kommt dagegen jeder einmal dran, und bei Erfundene Wahrheit schreiben alle gleichzeitig, jeder zu seinem eigenen Wort.",
       "p2": "Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo.",
       "p3": "Der Host führt durch die Partie. Tippt er auf „Weiter“, gehen alle Handys mit.",
-      "p4": "Vor jedem Spiel wählt jeder an seinem Handy „Video ansehen“ oder „Anleitung lesen“, liest die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
+      "p4": "Vor jedem Spiel wählt jeder an seinem Handy „Video ansehen“ oder „Anleitung lesen“, liest die Spielkarte und tippt auf „Ich bin bereit“. Wer das Spiel kennt, tippt gleich auf „Direkt zum Spiel“ und ist damit bereit. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
       "p5": "Pause: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren.",
       "p6": "Verliert das Handy des Hosts die Verbindung, hält das Spiel an. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung. Alle Chips bleiben. Verlässt der Host den Raum, geht das schneller.",
       "p7": "Ist ein Handy 10 Sekunden ohne Verbindung, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Wären sonst weniger als 3 Spieler übrig, bleibt er dabei.",
@@ -1083,6 +1086,8 @@
     "weiterIn": "{{titel}} ({{sekunden}})",
     "quelle": "Quelle: {{quelle}}",
     "gutZuWissen": "Gut zu wissen: {{text}}",
+    "gutZuWissenTitel": "Gut zu wissen",
+    "gutZuWissenKnopf": "Gut zu wissen lesen",
     "keineEingabe": "keine Eingabe",
     "platz": "Platz {{platz}}",
     "zwischenstand": "Zwischenstand",
@@ -1640,6 +1645,8 @@
     "wirkungPlus": "{{name}} bekommt {{betrag}} Chips dazu.",
     "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
     "nichts": "Diesmal hat sie nichts verändert.",
+    "netzDelta": "{{betrag}} · Netz",
+    "netzBeschriftung": "{{betrag}} Chips. Das Sicherheitsnetz gibt am Ende der Runde zurück, was du in dieser Runde verlierst.",
     "imKopf": "Chaos",
     "welche": "Welche Regel gilt diesmal?"
   },
@@ -2031,13 +2038,20 @@
     "zeileNehmen": "nimmt",
     "zeileOhneKarte": "keine Karte",
     "verhandelnHinweis": "Sprecht ab, wer wie viel bekommt, wenn alle teilen. Danach stellt jede Gruppe ihre Aufteilung ein.",
-    "aufteilenFrage": "Wie teilt ihr auf?",
-    "aufteilenHinweis": "Stellt ein, was jeder von den {{betrag}} bekommt, wenn alle teilen. Ohne Einstellung wird gleich geteilt.",
     "anteilVon": "Anteil von {{name}}",
     "bekommt": "{{name}} bekommt",
     "bekommtRest": "{{name}} bekommt den Rest",
     "reglerRest": "Höchstens {{rest}}: So viel bleibt nach dem Anteil von {{namen}}.",
     "festlegen": "Aufteilung festlegen",
+    "einstellenFrage": "{{name}}, stelle ein, wie ihr teilt",
+    "einstellenHinweis": "Stelle ein, was jeder von den {{betrag}} bekommt, wenn alle teilen, so wie ihr es ausgemacht habt. Danach sagen die anderen, ob es passt. Ohne Einigung wird gleich geteilt.",
+    "vorschlagen": "Weiter zum Absegnen",
+    "absegnenFrage": "{{name}}, passt das so?",
+    "absegnenHinweis": "So hat {{name}} es eingestellt. Ist es so, wie ihr es ausgemacht habt?",
+    "passt": "Passt",
+    "aendern": "Ändern",
+    "stelltEin": "{{name}} stellt eure Aufteilung ein",
+    "segnetAb": "Warte auf das Okay von {{namen}}",
     "aufteilenWarten": "Die anderen Gruppen teilen noch auf",
     "aufteilenWartenZuschauer": "Die Gruppen teilen noch auf"
   },
@@ -2139,7 +2153,8 @@
     "frageIhr": "Wie wollt ihr das Spiel kennenlernen?",
     "frageDu": "Wie willst du das Spiel kennenlernen?",
     "video": "Video ansehen",
-    "anleitung": "Anleitung lesen"
+    "anleitung": "Anleitung lesen",
+    "direkt": "Direkt zum Spiel"
   },
   "melden": {
     "titel": "Melden",

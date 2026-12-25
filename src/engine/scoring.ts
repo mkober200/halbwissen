@@ -418,6 +418,15 @@ export const ERFUNDENE_WAHRHEIT = {
   maxZeichen: 80,
 } as const;
 
+/**
+ * Kennst du mich? (Lars 25.12.2026, DECISIONS.md „Rückmeldungen vom 25.12.“): Jeder steht einmal im
+ * Mittelpunkt, wie bei Erfundene Wahrheit. Am einen Handy höchstens so viele pro Auftritt, die
+ * anderen beim nächsten Mal; in der Lobby jeder.
+ */
+export const KENNST_DU_MICH = {
+  personenEinHandy: 4,
+} as const;
+
 /** Einer Meinung (SPEC 6.13, DECISIONS.md „Einer Meinung: Ablauf und Sonderfälle“). */
 export const EINER_MEINUNG = {
   /** Pro anderem Spieler mit derselben Antwort (DECISIONS.md „Chip-Balance: gute Runde etwa 150“: 50, vorher 30). */

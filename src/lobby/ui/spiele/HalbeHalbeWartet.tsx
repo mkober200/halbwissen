@@ -19,19 +19,29 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
   const { t } = useTranslation();
   const a = ansicht as ReturnType<typeof halbeAnsicht>;
   if (a.schritt === 'aufteilen') {
-    // Die eigene Gruppe hat schon festgelegt; die anderen stellen noch ein.
+    // Die eigene Gruppe hat schon festgelegt, oder einer aus ihr stellt noch ein oder segnet ab
+    // (Lars 25.12.2026); sonst stellen die anderen Gruppen noch ein.
+    const eigene = a.gruppen.find((g) => g.spieler.includes(ich));
+    const name = (id: string) => spieler.find((s) => s.id === id)?.name ?? '';
+    const titel =
+      zustand === null
+        ? t('halbeHalbe.aufteilenWartenZuschauer')
+        : eigene && !eigene.festgelegt && !eigene.vorgeschlagen && eigene.einsteller !== ich
+          ? t('halbeHalbe.stelltEin', { name: name(eigene.einsteller) })
+          : eigene && !eigene.festgelegt && eigene.vorgeschlagen
+            ? t('halbeHalbe.segnetAb', {
+                namen: eigene.spieler
+                  .filter((id) => id !== eigene.einsteller)
+                  .map(name)
+                  .join(' und '),
+              })
+            : t('halbeHalbe.aufteilenWarten');
     return (
       <Block eng testID="hh-wartet">
         <BandBlock>
           <View style={styles.kopf}>
             <View style={styles.flex}>
-              <Schrift art="ueberschrift">
-                {t(
-                  zustand === null
-                    ? 'halbeHalbe.aufteilenWartenZuschauer'
-                    : 'halbeHalbe.aufteilenWarten',
-                )}
-              </Schrift>
+              <Schrift art="ueberschrift">{titel}</Schrift>
             </View>
           </View>
         </BandBlock>

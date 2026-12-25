@@ -28,6 +28,7 @@ import {
 import { FuenfHinweiseRunde } from '@/games/fuenfHinweise/ui/FuenfHinweiseRunde';
 import {
   ansicht as halbeAnsicht,
+  einstellerDer,
   halbeHalbe,
   type HalbeHalbeZustand,
 } from '@/games/halbeHalbe/logic';
@@ -1421,22 +1422,33 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     expect(host.senden).toHaveBeenCalledWith({ typ: 'verhandelt' });
   });
 
-  it('jede Gruppe stellt am eigenen Handy ihre Aufteilung ein; Wartende sehen sie', async () => {
+  it('einer pro Gruppe stellt am eigenen Handy ein, der andere segnet ab (Lars 25.12.2026)', async () => {
     const z = tu(start(), { typ: 'weiter' });
     expect(z.schritt).toBe('aufteilen');
     const gruppe = z.gruppen[0]!.find((g) => g.includes('c'))!;
-    const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, 'c'), 'c');
+    const ich = einstellerDer(z, gruppe);
+    const andere = gruppe.find((id) => id !== ich)!;
+    const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, ich), ich);
     expect(screen.getByTestId('hh-aufteilen')).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('hh-festlegen'), 'press');
     expect(senden).toHaveBeenCalledWith({
       typ: 'aufteilen',
-      spieler: 'c',
+      spieler: ich,
       anteile: Object.fromEntries(gruppe.map((id) => [id, 100])),
     });
     await screen.unmount();
-    const ich = gruppe.includes('c') ? 'c' : gruppe[0]!;
-    const andere = gruppe.find((id) => id !== ich)!;
-    const fest = tu(z, {
+    // Der andere wartet, bis eingestellt ist.
+    await render(
+      <HalbeHalbeWartet
+        ansicht={halbeAnsicht(z)}
+        zustand={halbeHalbe.lokal!(z, andere)}
+        ich={andere}
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('hh-wartet')).toHaveTextContent(/stellt eure Aufteilung ein/);
+    await screen.unmount();
+    const vorgeschlagen = tu(z, {
       typ: 'aufteilen',
       spieler: ich,
       anteile: {
@@ -1447,6 +1459,26 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
         ),
       },
     });
+    // Der andere sieht die Aufteilung und sagt „Passt“.
+    const zweit = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(vorgeschlagen, andere), andere);
+    expect(screen.getByTestId('hh-absegnen')).toHaveTextContent(/110/);
+    await fireEvent(screen.getByTestId('hh-passt'), 'press');
+    expect(zweit.senden).toHaveBeenCalledWith({ typ: 'absegnen', spieler: andere, ok: true });
+    await screen.unmount();
+    // Der Einsteller wartet auf das Okay.
+    await render(
+      <HalbeHalbeWartet
+        ansicht={halbeAnsicht(vorgeschlagen)}
+        zustand={halbeHalbe.lokal!(vorgeschlagen, ich)}
+        ich={ich}
+        spieler={SPIELER}
+      />,
+    );
+    expect(screen.getByTestId('hh-wartet')).toHaveTextContent(/Okay von/);
+    await screen.unmount();
+    let fest = vorgeschlagen;
+    for (const id of gruppe.filter((x) => x !== ich))
+      fest = tu(fest, { typ: 'absegnen', spieler: id, ok: true });
     await render(
       <HalbeHalbeWartet
         ansicht={halbeAnsicht(fest)}

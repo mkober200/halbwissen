@@ -331,6 +331,9 @@ describe('Halbe-halbe: Aufteilung aushandeln', () => {
       spieler: g1[0]!,
       anteile: { [g1[0]!]: 90, [g1[1]!]: 110 },
     }).zustand;
+    // Der andere segnet ab (Lars 25.12.2026).
+    expect(spiel.schritt(z).offen).toEqual([g1[1]]);
+    z = tu(z, { typ: 'absegnen', spieler: g1[1]!, ok: true }).zustand;
     expect(z.schritt).toBe('aufteilen');
     expect(spiel.schritt(z).offen).toEqual([g2[0]]);
     expect(ansicht(z).gruppen[0]).toMatchObject({
@@ -356,26 +359,107 @@ describe('Halbe-halbe: Aufteilung aushandeln', () => {
       spieler: g1[0]!,
       anteile: { [g1[0]!]: 0, [g1[1]!]: 200 },
     }).zustand;
+    z = tu(z, { typ: 'absegnen', spieler: g1[1]!, ok: true }).zustand;
     const r = allesWaehlen(gleich(z));
     expect(r.chips?.[g1[0]!]).toBeUndefined();
     expect(r.chips?.[g1[1]!]).toBe(200);
   });
 
-  it('Lobby: alle Gruppen gleichzeitig, jedes Mitglied darf für seine Gruppe festlegen', () => {
+  it('Lobby: alle Gruppen gleichzeitig, je einer stellt ein, der andere segnet ab', () => {
     let z = tu(neu(4, 'lobby'), { typ: 'weiter' }).zustand;
     expect(z.schritt).toBe('aufteilen');
     const [g1, g2] = z.gruppen[0] as [string[], string[]];
-    expect([...spiel.schritt(z).offen].sort()).toEqual([...g1, ...g2].sort());
+    expect([...spiel.schritt(z).offen].sort()).toEqual([g1[0]!, g2[0]!].sort());
+    // Nur der Einsteller darf einstellen, der andere noch nicht absegnen.
+    expect(
+      spiel.reduce(
+        z,
+        { typ: 'aufteilen', spieler: g1[1]!, anteile: { [g1[0]!]: 120, [g1[1]!]: 80 } },
+        k4,
+      ).ok,
+    ).toBe(false);
+    expect(spiel.reduce(z, { typ: 'absegnen', spieler: g1[1]!, ok: true }, k4).ok).toBe(false);
+    const vorher = spiel.schritt(z).name;
     z = tu(z, {
       typ: 'aufteilen',
-      spieler: g1[1]!,
+      spieler: g1[0]!,
       anteile: { [g1[0]!]: 120, [g1[1]!]: 80 },
     }).zustand;
-    expect([...spiel.schritt(z).offen].sort()).toEqual([...g2].sort());
+    // Frische Uhr für den, der absegnet.
+    expect(spiel.schritt(z).name).not.toBe(vorher);
+    expect([...spiel.schritt(z).offen].sort()).toEqual([g1[1]!, g2[0]!].sort());
     // Die Aufteilung ist für alle sichtbar, auch in der Sicht eines anderen Handys.
     expect(spiel.lokal!(z, g2[0]!).anteile).toMatchObject({ [g1[0]!]: 120, [g1[1]!]: 80 });
-    z = tu(z, { typ: 'zeitAbgelaufen', spieler: g2[1]! }).zustand;
+    expect(ansicht(spiel.lokal!(z, g1[1]!) as HalbeHalbeZustand).gruppen).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ einsteller: g1[0], vorgeschlagen: true, festgelegt: false }),
+      ]),
+    );
+    z = tu(z, { typ: 'absegnen', spieler: g1[1]!, ok: true }).zustand;
+    expect(spiel.schritt(z).offen).toEqual([g2[0]]);
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: g2[0]! }).zustand;
     expect(z.schritt).toBe('waehlen');
+    expect(ansicht(z).gruppen.find((g) => g.spieler.includes(g1[0]!))?.anteile).toEqual({
+      [g1[0]!]: 120,
+      [g1[1]!]: 80,
+    });
+  });
+
+  it('„Ändern“ schickt die Aufteilung zurück an den Einsteller; ohne Absegnen wird gleich geteilt', () => {
+    let z = tu(neu(), { typ: 'verhandelt' }).zustand;
+    const [g1] = z.gruppen[0] as [string[]];
+    z = tu(z, {
+      typ: 'aufteilen',
+      spieler: g1[0]!,
+      anteile: { [g1[0]!]: 150, [g1[1]!]: 50 },
+    }).zustand;
+    z = tu(z, { typ: 'absegnen', spieler: g1[1]!, ok: false }).zustand;
+    expect(spiel.schritt(z).offen).toEqual([g1[0]]);
+    // Die alten Werte bleiben als Ausgangspunkt stehen, festgelegt ist nichts.
+    expect(ansicht(z).gruppen[0]).toMatchObject({
+      festgelegt: false,
+      vorgeschlagen: false,
+      anteile: { [g1[0]!]: 150, [g1[1]!]: 50 },
+    });
+    z = tu(z, {
+      typ: 'aufteilen',
+      spieler: g1[0]!,
+      anteile: { [g1[0]!]: 110, [g1[1]!]: 90 },
+    }).zustand;
+    // Zeit um beim Absegnen: keine Einigung, gleich verteilt.
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: g1[1]! }).zustand;
+    expect(ansicht(z).gruppen[0]).toMatchObject({
+      festgelegt: true,
+      anteile: { [g1[0]!]: 100, [g1[1]!]: 100 },
+    });
+  });
+
+  it('Dreiergruppe: beide anderen müssen absegnen', () => {
+    let z = tu(neu(3), { typ: 'verhandelt' }).zustand;
+    const [g] = z.gruppen[0] as [string[]];
+    z = tu(z, {
+      typ: 'aufteilen',
+      spieler: g[0]!,
+      anteile: { [g[0]!]: 100, [g[1]!]: 100, [g[2]!]: 100 },
+    }).zustand;
+    expect(spiel.schritt(z).offen).toEqual([g[1]]);
+    z = tu(z, { typ: 'absegnen', spieler: g[1]!, ok: true }).zustand;
+    expect(spiel.schritt(z).offen).toEqual([g[2]]);
+    z = tu(z, { typ: 'absegnen', spieler: g[2]!, ok: true }).zustand;
+    expect(z.schritt).toBe('waehlen');
+  });
+
+  it('geht der Einsteller, stellt der Nächste der Gruppe ein', () => {
+    let z = tu(neu(6, 'lobby'), { typ: 'weiter' }).zustand;
+    const [g1] = z.gruppen[0] as [string[]];
+    z = tu(z, {
+      typ: 'aufteilen',
+      spieler: g1[0]!,
+      anteile: { [g1[0]!]: 150, [g1[1]!]: 50 },
+    }).zustand;
+    z = spiel.spielerEntfernt!(z, g1[0]!, k4).zustand;
+    expect(spiel.schritt(z).offen).toContain(g1[1]);
+    expect(ansicht(z).gruppen.find((g) => g.spieler.includes(g1[1]!))?.einsteller).toBe(g1[1]);
   });
 
   it('Spieler geht beim Aufteilen: Rest der Gruppe teilt gleich, das Spiel geht weiter', () => {

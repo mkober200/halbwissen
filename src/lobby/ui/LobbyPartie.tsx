@@ -38,6 +38,7 @@ import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
 import { VetoAnsage, vetoDieserRunde } from '@/partie/ui/VetoAnsage';
 import { VideoOderAnleitung } from '@/partie/ui/VideoOderAnleitung';
+import { PartieFortschritt, partieAnteil } from '@/partie/ui/PartieFortschritt';
 import { erklaervideo } from '@/erklaerung/videos';
 import { KARTEN } from '@/games/karten';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
@@ -159,6 +160,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 
   // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
   const jokerRunde = partie?.joker.runde;
+  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· Netz“ (Lars 25.12.2026).
+  const netz = partie?.phase === 'spiel' && chaosDerRunde(partie)?.regel === 'sicherheitsnetz';
   const jokerSpieler = partie?.spieler;
   // Wer mir die Zeit halbiert hat, steht bis zur Auflösung nur in meiner eigenen Sicht: Das Ziel
   // ist für alle anderen verdeckt (Durchspieltest 9z).
@@ -176,8 +179,9 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
         [...von].map(([ziel, wer]) => [ziel, jokerSpieler?.find((s) => s.id === wer)?.name ?? '']),
       ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
+      netz,
     };
-  }, [jokerRunde, jokerSpieler, meineId, meinHalbierer]);
+  }, [jokerRunde, jokerSpieler, meineId, meinHalbierer, netz]);
 
   // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
   // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.
@@ -420,6 +424,15 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                 </Taste>
               ) : null}
             </View>
+            {/* Wie weit die Partie ist, unauffällig unten im Band (Lars 25.12.2026). */}
+            <PartieFortschritt
+              anteil={partieAnteil({
+                phase: partie.phase,
+                rundeIndex: partie.rundeIndex,
+                planLaenge: partie.plan.length,
+                durchgang,
+              })}
+            />
             {!sicht.verbunden || sicht.hostFehlt ? (
               <View style={styles.hinweis}>
                 <Banner
@@ -856,7 +869,22 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
           lobby
           onVideo={() => setWahl('video')}
           onAnleitung={() => setWahl('karte')}
-          unten={bereitStand}
+          onDirekt={() => sendeLobby({ typ: 'bereit', spieler: ich })}
+          unten={
+            <>
+              {lobbyJokerKnopfDa(z, privat) ? (
+                <LobbyJokerLeiste
+                  zustand={z}
+                  privat={privat}
+                  ich={ich}
+                  spieler={partie.spieler}
+                  senden={sendeLobby}
+                  teil="knopf"
+                />
+              ) : null}
+              {bereitStand}
+            </>
+          }
         />
       </>
     );

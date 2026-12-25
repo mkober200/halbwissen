@@ -1,4 +1,4 @@
-import { type ComponentProps, type ReactNode, useEffect, useRef } from 'react';
+import { type ComponentProps, type ReactNode, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -25,6 +25,7 @@ import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useZweiSpalten } from '@/partie/ui/zweiSpalten';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { istGleichstand } from '@/engine/siegerwette';
+import { Dialog } from '@/ui/Dialog';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { KURZ_UNTER } from '@/ui/enge';
@@ -303,9 +304,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const sehrEng = useSehrEng();
   // Auf kleinen Handys reicht selbst die knappste Fassung mit „Gut zu wissen“ oft nicht (Gegenprüfung
   // 25.12.: 360×640 mit 5 Spielern scrollte 110 pt). Dort fällt der Zusatz weg, die Spieler gehen
-  // vor (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“).
+  // vor (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“). Die Sätze stehen dann hinter
+  // einem Knopf statt ganz zu fehlen (Lars 25.12.2026: „bei Android keine Fakten“).
   const nutzhoehe = useNutzhoehe();
   const ohneZusatz = sehrEng && nutzhoehe < KURZ_UNTER;
+  const [zusatzOffen, setZusatzOffen] = useState(false);
   const e = z.ergebnis;
   if (!e || !z.thema) return null;
   const fragen = z.thema.fragen.slice(0, z.anzahl);
@@ -346,6 +349,26 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
           </View>
         ))}
       </View>
+      {ohneZusatz && fragen.some((f) => f.zusatz) ? (
+        <>
+          <Knopf
+            art="text"
+            titel={t('partie.gutZuWissenKnopf')}
+            onPress={() => setZusatzOffen(true)}
+            testID="fg-zusatz-knopf"
+          />
+          <Dialog
+            sichtbar={zusatzOffen}
+            titel={t('partie.gutZuWissenTitel')}
+            text={fragen
+              .flatMap((f, i) => (f.zusatz ? [`${i + 1}. ${f.zusatz}`] : []))
+              .join('\n\n')}
+            haupt={{ titel: t('partie.schliessen'), onPress: () => setZusatzOffen(false) }}
+            onSchliessen={() => setZusatzOffen(false)}
+            testID="fg-zusatz-fenster"
+          />
+        </>
+      ) : null}
       <Zeilen>
         {reihenfolge.map((id) => {
           const s = spielerMitId(spieler, id);

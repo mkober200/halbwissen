@@ -242,7 +242,8 @@ async function schritt(): Promise<void> {
       return druecke('partie-weiter');
     case 'halbeHalbe':
       if (name?.startsWith('verhandeln-')) return druecke('hh-verhandelt');
-      if (name?.startsWith('aufteilen-')) return druecke('hh-festlegen');
+      if (name?.startsWith('aufteilen-'))
+        return druecke(screen.queryByTestId('hh-passt') ? 'hh-passt' : 'hh-festlegen');
       if (name?.startsWith('waehlen-')) {
         await druecke('hh-teilen');
         return druecke('hh-ablegen');
@@ -844,6 +845,18 @@ describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
     await druecke('wahl-anleitung');
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
     expect(screen.queryByTestId('erklaervideo')).toBeNull();
+  });
+
+  it('„Direkt zum Spiel“ startet die Runde ohne Video und Spielkarte (Lars 25.12.2026)', async () => {
+    await allesBekannt(1);
+    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    await render(<Partie />);
+    await zurSpielkarte(false);
+    expect(screen.getByTestId('wahl-direkt')).toHaveTextContent('Direkt zum Spiel');
+    await druecke('wahl-direkt');
+    expect(screen.queryByTestId('erklaervideo')).toBeNull();
+    expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+    expect(usePartieStore.getState().zustand?.phase).toBe('spiel');
   });
 
   it('hält das Banner an, wenn jemand einen Joker einsetzen will', async () => {

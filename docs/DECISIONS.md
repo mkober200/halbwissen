@@ -4267,3 +4267,26 @@ Format pro Eintrag:
   - Summen, Top-10 und Halbe-halbe sind ohne Sekundenangaben neu gesprochen. Halbe-halbe sagt jetzt auch, dass nur leer ausgeht, wer keine Karte legt.
   - Bleibt ein Video einmal veraltet, weil das Sprach-Guthaben fehlt, läuft lieber das alte weiter, als nur die Anleitung anzubieten.
 - **Begründung:** Wunsch des Nutzers (25.12.2026): „Mach so viel du kannst neu und vertone es“ und „sonst nehme auch die alten Videos zum anschauen und gebe nicht nur die Anleitungen zu Verfügung“. Es reichte für alle vier Videos.
+
+## 2026-12-25 · Rückmeldungen vom 25.12.: Direkt zum Spiel, Fortschrittsbalken, Kennst du mich?, Halbe-halbe, Sicherheitsnetz, Gut zu wissen
+
+- **Betrifft:** DECISIONS „Vor dem Spiel: Video oder Anleitung“, „Lobby: kürzere Spiele“ und „Ein Handy: kürzere Spiele“ (Kennst du mich?), „Halbe-halbe: Aufteilung aushandeln“, „Chaos-Runde“, „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“; `KENNST_DU_MICH` in `src/engine/scoring.ts`, `src/partie/ui/PartieFortschritt.tsx`.
+- **Entscheidung:**
+  - **Direkt zum Spiel:** Unter „Video ansehen“ und „Anleitung lesen“ steht ein dritter, leiser Knopf „Direkt zum Spiel“. Am einen Handy startet die Runde sofort, ohne Spielkarte. In der Lobby ist man damit bereit. Den Joker-Knopf gibt es auf diesem Bildschirm auch, damit niemand seinen Joker verpasst.
+  - **Fortschrittsbalken:** Ein dünner, blasser Balken unten im Kopfband zeigt, wie weit die Partie ist (Ein Handy und Lobby). Jede Runde zählt gleich viel, im Spiel rückt er mit „Frage 2 von 3“ weiter, im Zwischenstand ist die Runde voll. Er nimmt keinen Platz weg.
+  - **Kennst du mich?:** Wie bei Erfundene Wahrheit kommt jeder einmal in den Mittelpunkt: in der Lobby alle (zu zwölft etwa 8 Minuten, nacheinander), am einen Handy höchstens 4 pro Auftritt. Am Stück über mehrere Runden kommen erst alle einmal dran, bevor jemand zum zweiten Mal kommt. Chips bleiben: +50 je richtigem Tipp für die Person im Mittelpunkt, höchstens 300; Tipps doppelt oder nichts. Weil jetzt jeder seine Chance auf die +50 bekommt, bleibt es fair; das Spiel bringt in großen Gruppen nur insgesamt mehr Chips.
+  - **Halbe-halbe:** Pro Gruppe stellt einer die ausgemachte Aufteilung ein (zufällig gelost). Die anderen der Gruppe sehen sie und tippen auf „Passt“ oder „Ändern“. „Ändern“ schickt sie mit den alten Werten zurück an den Einsteller. Erst wenn alle anderen „Passt“ sagen, gilt sie. Läuft die Zeit beim Einstellen oder beim Absegnen ab, wird gleich geteilt. Jeder Schritt hat eine frische Uhr (40 s). Geht der Einsteller, stellt der Nächste der Gruppe ein.
+  - **Sicherheitsnetz:** In der Chaos-Runde „Sicherheitsnetz“ zeigen die Auflösungen Verluste grau als „−300 · Netz“ statt rot als „−300“. Die Rechnung ist unverändert (Verlust der Runde kommt am Ende zurück).
+  - **Gut zu wissen auf kleinen Bildschirmen:** Bei Fachgebiet stehen die Sätze dort nicht mehr gar nicht da, sondern hinter dem Knopf „Gut zu wissen lesen“ in einem Fenster.
+  - Spielkarte „Kennst du mich?“:
+    - Prinzip: Wie gut kennt ihr euch?
+    - 1. Reihum kommt jeder einmal dran und wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge. Am einen Handy sind es höchstens vier. 2. Alle anderen tippen geheim, was er gewählt hat, und setzen Chips darauf. 3. Dann seht ihr, was er gewählt hat.
+    - Chips: Tipps: richtig doppelt, falsch weg. Wer gewählt hat, bekommt +50 für jeden richtigen Tipp, höchstens 300.
+  - In der Lobby („Kennst du mich?“): Schritt 1: Reihum kommt jeder einmal dran und wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilen oder alles nehmen?
+    - 1. Ihr spielt zu zweit, bei ungerader Zahl einmal zu dritt. Im Topf liegen 200 Chips, zu dritt 300 Chips. 2. Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen. 3. Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.
+    - Chips: Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.
+  - In der Lobby („Halbe-halbe“): Schritt 2: Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen.
+  - Die Erklärvideos von Kennst du mich? und Halbe-halbe bleiben (keine neue Sprachausgabe). Sie widersprechen den neuen Regeln nicht, erwähnen aber „jeder einmal“ und das Absegnen nicht.
+- **Begründung:** Wünsche des Nutzers nach dem Spielen am 25.12.2026: „Direkt zum Spiel sollte es einen Button geben“, „wie weit die Partie ist als Balken, aber unauffällig, als Add-on, nicht als Video“, „bei Kennst du mich so wie bei [Erfundene Wahrheit], dass jeder mal was sagt, außer bei Handy, da nur bis bestimmten Personen“, „Nur eine Person sollte einstellen bei Halbe-halbe in Absprache, der andere muss absegnen“, „Man sieht bei der Chaos-Runde Sicherheitsnetz −300, aber die Verteilung ist richtig gewesen“ und „bei Android keine Fakten gewesen“ (Ursache nicht sicher; Fachgebiet ließ die Sätze auf kleineren Bildschirmen weg, das trifft viele Android-Handys).

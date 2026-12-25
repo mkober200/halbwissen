@@ -103,6 +103,8 @@ export function RundenStart({
           id={plan.id}
           onVideo={() => setWahl('video')}
           onAnleitung={() => setWahl('karte')}
+          onDirekt={losGehts}
+          unten={jokerKnopfDa(z) ? jokerTeil('knopf') : null}
         />
       );
     }
