@@ -18,7 +18,8 @@
       "Er gilt als Tiroler Freiheitsheld.",
       "Das Lied „Zu Mantua in Banden“ über ihn ist die Landeshymne Tirols.",
       "Der Gastwirt aus dem Passeiertal ist der berühmteste Volksheld Tirols."
-    ]
+    ],
+    "zusatz": "Sein Grab befindet sich heute in der Innsbrucker Hofkirche."
   },
   {
     "id": "fh-000902",
@@ -39,7 +40,8 @@
       "2015 sprengten Terroristen dort einen großen Tempel.",
       "Die berühmte antike Ruinenstadt liegt mitten in der syrischen Wüste.",
       "Ihr Name erinnert an die Bäume, die in Oasen wachsen und Datteln tragen."
-    ]
+    ],
+    "zusatz": "Ihr einheimischer Name lautet Tadmor."
   },
   {
     "id": "fh-000903",
@@ -60,7 +62,8 @@
       "Seine Skulptur „Der Kuss“ zeigt ein Liebespaar aus Marmor.",
       "Der französische Bildhauer schuf „Der Denker“.",
       "Seine Figur eines nackten Mannes, der grübelnd das Kinn auf die Hand stützt, kennt jeder."
-    ]
+    ],
+    "zusatz": "In Paris zeigt das Musée Rodin seine Werke in einem Stadtpalais mit Garten."
   },
   {
     "id": "fh-000904",
@@ -81,7 +84,8 @@
       "Eine bekannte deutsche Forschungsgesellschaft mit vielen Instituten trägt seinen Namen.",
       "Eine winzige Naturkonstante, das „Wirkungsquantum“, ist nach ihm benannt.",
       "Ein Weltraumteleskop der ESA und rund 80 Forschungsinstitute tragen den Namen dieses Physikers."
-    ]
+    ],
+    "zusatz": "Er war auch ein begabter Pianist und überlegte als junger Mann, Musik zu studieren."
   },
   {
     "id": "fh-000905",
@@ -102,7 +106,8 @@
       "Es kann seine Spieße nicht verschießen, aber sie bleiben leicht in der Haut stecken.",
       "Das Nagetier ist mit langen, spitzen, schwarz-weiß gestreiften Spießen bedeckt.",
       "Der Name des Nagers verbindet seine spitzen Spieße mit einem Bauernhoftier, das grunzt."
-    ]
+    ],
+    "zusatz": "Stachelschweine sind vor allem nachts unterwegs und fressen Wurzeln, Knollen und Früchte."
   },
   {
     "id": "fh-000906",
@@ -123,7 +128,8 @@
       "Ein britischer Schlagersänger lieh sich später seinen Namen.",
       "Seine Oper über zwei Geschwister bei der Hexe im Wald wird zu Weihnachten oft gespielt.",
       "Der Komponist aus Siegburg teilt seinen vollen Namen mit dem Sänger von „Release Me“."
-    ]
+    ],
+    "zusatz": "Die Uraufführung von „Hänsel und Gretel“ dirigierte 1893 Richard Strauss in Weimar."
   },
   {
     "id": "fh-000907",
@@ -144,7 +150,8 @@
       "1955 erhielt sie den Oscar als beste Hauptdarstellerin.",
       "Die Hollywood-Schauspielerin wurde 1956 Fürstin von Monaco.",
       "Die Fürstin von Monaco und Mutter von Fürst Albert II. starb 1982 nach einem Autounfall."
-    ]
+    ],
+    "zusatz": "Ihre Hochzeit mit Fürst Rainier III. im Jahr 1956 wurde live im Fernsehen übertragen."
   },
   {
     "id": "fh-000908",
@@ -165,7 +172,8 @@
       "Bei seinem Abschiedskampf lief „Time to Say Goodbye“ und wurde dadurch ein Hit.",
       "Der Boxer war Weltmeister im Halbschwergewicht und löste in den 1990ern einen Boxboom aus.",
       "Der „Gentleman“ unter den deutschen Boxern trägt einen Nachnamen, den man auch im Karneval aufsetzt."
-    ]
+    ],
+    "zusatz": "2007 kehrte er nach über zehn Jahren Pause zurück und gewann den Rückkampf gegen Virgil Hill."
   },
   {
     "id": "fh-000909",
@@ -186,7 +194,8 @@
       "Traditionell tropft man eiskaltes Wasser über einen Zuckerwürfel auf einem Lochlöffel in das Glas.",
       "Der hochprozentige grüne Schnaps wird mit Wermutkraut hergestellt.",
       "Der grüne Kräuterschnaps aus Wermut war um 1900 in Paris das Kultgetränk der Künstler."
-    ]
+    ],
+    "zusatz": "Als Heimat des Absinths gilt das Val-de-Travers im Schweizer Jura."
   },
   {
     "id": "fh-000910",
@@ -207,7 +216,8 @@
       "Für eine einzige Blumenzwiebel wurden zeitweise Preise wie für ein Haus genannt.",
       "So nennt man den Rausch, in dem die Holländer verrückt nach bestimmten Frühlingsblumen waren.",
       "Gemeint ist die verrückte Jagd nach den bunten Frühlingsblumen, für die Holland bis heute berühmt ist."
-    ]
+    ],
+    "zusatz": "Die begehrteste Sorte hieß „Semper Augustus“ und hatte rot-weiß geflammte Blüten."
   },
   {
     "id": "fh-000911",
@@ -228,7 +238,8 @@
       "Die Marke gibt es bis heute in jeder Drogerie.",
       "Das bekannte Mundwasser steckt in einer weißen Flasche mit schrägem Hals.",
       "Das berühmte Mundwasser aus Dresden hat einen kurzen Markennamen aus nur vier Buchstaben."
-    ]
+    ],
+    "zusatz": "Die Rezeptur stammt vom Chemiker Richard Seifert, groß vermarktet hat sie Karl August Lingner."
   },
   {
     "id": "fh-000912",
@@ -249,7 +260,8 @@
       "Rockbands wie Motörhead setzen ihn nur zur Zierde ein.",
       "So nennt man die Buchstaben ä, ö und ü.",
       "Man erkennt ihn an zwei kleinen Punkten über einem Vokal, wie in „Bär“ oder „Tür“."
-    ]
+    ],
+    "zusatz": "Die zwei Punkte entstanden aus einem kleinen e, das man früher über den Buchstaben schrieb."
   },
   {
     "id": "fh-000913",
@@ -270,7 +282,8 @@
       "Er gilt als Nationalheld der Schweiz.",
       "Der Sage nach musste er mit der Armbrust einen Apfel vom Kopf seines Sohnes schießen.",
       "Die Ouvertüre von Rossinis Oper über ihn kennen viele als galoppierende Westernmusik."
-    ]
+    ],
+    "zusatz": "Ob es Wilhelm Tell wirklich gab, ist unter Historikern sehr umstritten."
   },
   {
     "id": "fh-000914",
@@ -291,7 +304,8 @@
       "Die berühmte antike Ruinenstadt liegt an der Westküste der Türkei, südlich von Izmir.",
       "Ein Brief des Apostels Paulus im Neuen Testament richtet sich an die Gemeinde dieser Stadt.",
       "Die berühmteste antike Ruinenstadt der Türkei liegt bei Selçuk, nicht weit vom Badeort Kuşadası."
-    ]
+    ],
+    "zusatz": "Die Ruinen liegen heute nicht mehr am Meer, weil der alte Hafen verlandet ist."
   },
   {
     "id": "fh-000915",
@@ -312,7 +326,8 @@
       "Sein Porträt des breitbeinig stehenden Heinrich VIII. ist das bekannteste Bild dieses Königs.",
       "Der Maler der Renaissance aus Augsburg schuf die berühmtesten Bildnisse der Tudor-Zeit.",
       "Sein Vater, ein gleichnamiger Augsburger Maler, wird zur Unterscheidung „der Ältere“ genannt."
-    ]
+    ],
+    "zusatz": "Sein Gemälde „Die Gesandten“ mit einem verzerrt gemalten Totenschädel hängt in der National Gallery in London."
   },
   {
     "id": "fh-000916",
@@ -333,7 +348,8 @@
       "Ihre Erfindung gilt als Vorläufer von WLAN und Bluetooth.",
       "Die Hollywood-Schauspielerin aus Wien war zugleich eine bedeutende Erfinderin.",
       "An ihrem Geburtstag, dem 9. November, feiert man in Deutschland, Österreich und der Schweiz den Tag der Erfinder."
-    ]
+    ],
+    "zusatz": "Geboren wurde sie 1914 unter dem Namen Hedwig Kiesler."
   },
   {
     "id": "fh-000917",
@@ -354,7 +370,8 @@
       "Der eiszeitliche Jäger hatte zwei riesige, dolchartige Fänge im Oberkiefer.",
       "In den „Ice Age“-Filmen heißt eine eiszeitliche Raubkatze dieser Art Diego.",
       "Die ausgestorbene Raubkatze ist nach ihren langen, gebogenen Eckzähnen benannt, die wie Klingen aussahen."
-    ]
+    ],
+    "zusatz": "Trotz seines Namens war er mit dem heutigen Tiger nicht näher verwandt."
   },
   {
     "id": "fh-000918",
@@ -375,7 +392,8 @@
       "Er komponierte die Oper „Der Freischütz“ mit dem berühmten Jägerchor.",
       "Er starb in London, kurz nach der Premiere seines „Oberon“.",
       "Sein Nachname ist auch ein alter Handwerksberuf, bei dem man Stoffe herstellt."
-    ]
+    ],
+    "zusatz": "Er wurde 1786 in Eutin in Holstein geboren."
   },
   {
     "id": "fh-000919",
@@ -396,7 +414,8 @@
       "„Die Ehe der Maria Braun“ war sein größter Erfolg.",
       "Der berühmte Regisseur des Neuen Deutschen Films starb 1982 mit nur 37 Jahren.",
       "Sein Nachname bezeichnet einen alten Handwerker, der Behälter für Wein und Bier aus Holzdauben baut."
-    ]
+    ],
+    "zusatz": "Für „Die Sehnsucht der Veronika Voss“ gewann er 1982 den Goldenen Bären der Berlinale."
   },
   {
     "id": "fh-000920",
@@ -417,7 +436,8 @@
       "1988 wurde er in Seoul Olympiasieger.",
       "Der Ukrainer beherrschte den Stabhochsprung rund zwei Jahrzehnte lang.",
       "Der ukrainische Stabhochsprung-Star der 1980er- und 1990er-Jahre war sechsfacher Weltmeister."
-    ]
+    ],
+    "zusatz": "Sein Freiluft-Weltrekord von 6,14 Metern hielt von 1994 bis 2020."
   },
   {
     "id": "fh-000921",
@@ -438,7 +458,8 @@
       "Die kalte spanische Suppe besteht vor allem aus Tomaten, Gurken und Paprika.",
       "Die kalte Tomatensuppe aus Spanien wird oft im Glas serviert.",
       "Sie ist die berühmteste kalte Suppe der Welt und kommt aus Spanien."
-    ]
+    ],
+    "zusatz": "Eine dickere Verwandte aus Córdoba heißt Salmorejo."
   },
   {
     "id": "fh-000922",
@@ -459,7 +480,8 @@
       "Ein bekannter Discohit von Boney M. trägt seinen Namen.",
       "Der Wanderprediger aus Sibirien hatte großen Einfluss auf die letzte Zarenfamilie Russlands.",
       "Boney M. besangen ihn als „Russia’s greatest love machine“."
-    ]
+    ],
+    "zusatz": "Seine Tochter Maria arbeitete später als Löwenbändigerin im Zirkus."
   },
   {
     "id": "fh-000923",
@@ -480,7 +502,8 @@
       "Jedes Heft endet mit einem Hochruf auf die Schuhmarke Salamander.",
       "Der schwarze Salamander mit gelben Flecken ist eine bekannte deutsche Comicfigur.",
       "Seine Hefte enden mit dem Vers: „Lange schallt’s im Walde noch: Salamander lebe hoch!“"
-    ]
+    ],
+    "zusatz": "Die Schuhfirma Salamander hatte ihren Sitz in Kornwestheim bei Stuttgart."
   },
   {
     "id": "fh-000924",
@@ -501,7 +524,8 @@
       "Mit diesen Zeichen und Haken kann man fast so schnell schreiben, wie jemand spricht.",
       "Sekretärinnen in alten Filmen kritzeln damit Diktate in ihren Block.",
       "Ihre kleinen Zeichen stehen für ganze Silben und Wörter, damit man beim Mitschreiben nicht zurückfällt."
-    ]
+    ],
+    "zusatz": "Der Name kommt aus dem Griechischen und bedeutet „enge Schrift“."
   },
   {
     "id": "fh-000925",
@@ -522,7 +546,8 @@
       "Trotz zugesicherten freien Geleits wurde er 1415 in Konstanz verbrannt.",
       "Der böhmische Reformator wirkte rund hundert Jahre vor Martin Luther.",
       "Der tschechische Reformator, der beim Konzil in Konstanz starb, ist ein Nationalheld Tschechiens."
-    ]
+    ],
+    "zusatz": "Seine Anhänger nannte man nach ihm Hussiten."
   },
   {
     "id": "fh-000926",
@@ -543,7 +568,8 @@
       "Ein Tor der Burg wird von zwei steinernen Löwen bewacht.",
       "Die antike Burg auf der Peloponnes war der Sage nach Sitz von König Agamemnon.",
       "Die „Maske des Agamemnon“ stammt aus dieser Burg auf der Peloponnes, die Schliemann ausgrub."
-    ]
+    ],
+    "zusatz": "Die goldene Maske ist heute im Archäologischen Nationalmuseum in Athen zu sehen."
   },
   {
     "id": "fh-000927",
@@ -564,7 +590,8 @@
       "Im runden Spiegel seiner „Arnolfini-Hochzeit“ ist wohl auch der Maler selbst winzig zu sehen.",
       "Der flämische Meister gilt als Pionier der Ölmalerei.",
       "Der flämische Maler des 15. Jahrhunderts schuf die „Arnolfini-Hochzeit“ und den Genter Altar."
-    ]
+    ],
+    "zusatz": "Die „Arnolfini-Hochzeit“ hängt heute in der National Gallery in London."
   },
   {
     "id": "fh-000928",
@@ -585,7 +612,8 @@
       "Im Ersten Weltkrieg leitete er den Einsatz von Giftgas.",
       "Für das Jahr 1918 erhielt er den Nobelpreis für Chemie.",
       "Ein bekanntes Verfahren der Chemie trägt seinen Namen und den von Carl Bosch."
-    ]
+    ],
+    "zusatz": "Sein Institut in Berlin-Dahlem heißt heute Fritz-Haber-Institut der Max-Planck-Gesellschaft."
   },
   {
     "id": "fh-000929",
@@ -606,7 +634,8 @@
       "Mit über drei Metern Spannweite gehört er zu den größten flugfähigen Vögeln.",
       "Der riesige Geier kreist hoch über den Bergen Südamerikas.",
       "Ein berühmtes Panflötenlied aus den Anden, das auch Simon & Garfunkel sangen, trägt seinen Namen."
-    ]
+    ],
+    "zusatz": "Er kann stundenlang segeln und schlägt dabei kaum mit den Flügeln."
   },
   {
     "id": "fh-000930",
@@ -627,7 +656,8 @@
       "Bei vielen Hochzeiten erklingt sein berühmter Hochzeitsmarsch.",
       "Der Leipziger Komponist der Romantik schrieb den Marsch, zu dem viele Brautpaare aus der Kirche ziehen.",
       "Der Komponist des bekanntesten Hochzeitsmarschs hatte eine Schwester namens Fanny."
-    ]
+    ],
+    "zusatz": "1843 gründete er in Leipzig das erste Konservatorium Deutschlands."
   },
   {
     "id": "fh-000931",
@@ -648,7 +678,8 @@
       "Er spielte einen der bekanntesten Bösewichte der James-Bond-Reihe.",
       "Er spielte in „James Bond 007 – Goldfinger“ die Titelrolle.",
       "Der deutsche Schauspieler war der goldverliebte Bond-Gegner, der 007 mit einem Laser bedroht."
-    ]
+    ],
+    "zusatz": "In „Tschitti Tschitti Bäng Bäng“ spielte er den Baron Bomburst."
   },
   {
     "id": "fh-000932",
@@ -669,7 +700,8 @@
       "Nach dem Sport wurde er ein Hollywoodstar.",
       "Er spielte in zwölf Filmen den Dschungelhelden Tarzan.",
       "Sein berühmter Tarzanschrei aus den 1930er-Jahren wird bis heute nachgeahmt."
-    ]
+    ],
+    "zusatz": "Er gewann seine Goldmedaillen bei den Spielen 1924 in Paris und 1928 in Amsterdam."
   },
   {
     "id": "fh-000933",
@@ -690,7 +722,8 @@
       "Er wächst fast nur in den Zederbergen in Südafrika.",
       "Der rötliche Tee aus Südafrika ist eine beliebte koffeinfreie Alternative.",
       "Auf Deutsch heißt der Tee aus Südafrika auch nach seiner roten Farbe und der strauchigen Pflanze."
-    ]
+    ],
+    "zusatz": "Es gibt auch „grünen“ Rooibos, dessen Blätter nicht fermentiert werden."
   },
   {
     "id": "fh-000934",
@@ -711,7 +744,8 @@
       "Später entlarvte er angebliche Geisterbeschwörer als Betrüger.",
       "Er gilt als berühmtester Entfesselungskünstler aller Zeiten.",
       "Der berühmte Entfesselungskünstler starb 1926 ausgerechnet an Halloween."
-    ]
+    ],
+    "zusatz": "Seinen Künstlernamen wählte er nach dem französischen Zauberkünstler Robert-Houdin."
   },
   {
     "id": "fh-000935",
@@ -732,7 +766,8 @@
       "Er hat die Form eines Halbkreises und ist mit Kerzen besetzt.",
       "Der Lichterschmuck in Halbkreisform steht im Advent in vielen Fenstern.",
       "Neben Nussknacker und Räuchermann ist er das bekannteste Stück erzgebirgischer Weihnachtskunst."
-    ]
+    ],
+    "zusatz": "Der älteste bekannte Schwibbogen entstand 1740 in Johanngeorgenstadt."
   },
   {
     "id": "fh-000936",
@@ -753,7 +788,8 @@
       "Es gibt sogar eine Übersetzung von Shakespeares „Hamlet“ in diese Sprache.",
       "In dieser Sprache reden kriegerische Außerirdische in „Star Trek“.",
       "Die erfundene Sprache gehört zu Worf und seinem Kriegervolk aus „Star Trek“."
-    ]
+    ],
+    "zusatz": "Der bekannte Ausruf „Qapla’“ bedeutet auf Klingonisch „Erfolg“."
   },
   {
     "id": "fh-000937",
@@ -774,7 +810,8 @@
       "1717 eroberte er Belgrad.",
       "Ein bekanntes Soldatenlied nennt ihn „den edlen Ritter“.",
       "Der berühmteste Feldherr der Habsburger wurde in Paris geboren und trug einen Fürstentitel vor dem Vornamen."
-    ]
+    ],
+    "zusatz": "In seinem Schloss Belvedere hängt heute Gustav Klimts berühmtes Gemälde „Der Kuss“."
   },
   {
     "id": "fh-000938",
@@ -795,7 +832,8 @@
       "In den 1960er-Jahren wurden die Tempel in Blöcke zersägt und weiter oben neu aufgebaut.",
       "Die Felsentempel ließ Pharao Ramses II. im Süden Ägyptens errichten.",
       "Die berühmten Felsentempel am Nassersee sind das bekannteste Bauwerk von Ramses II."
-    ]
+    ],
+    "zusatz": "Der Schweizer Johann Ludwig Burckhardt entdeckte die Tempel 1813 für Europa wieder."
   },
   {
     "id": "fh-000939",
@@ -816,7 +854,8 @@
       "Sein Hauptwerk „Las Meninas“ hängt im Prado in Madrid.",
       "Der Barockmaler aus Sevilla malte die kleine Infantin Margarita mit ihren Hofdamen.",
       "Der berühmteste Maler des spanischen Barock schuf das Bild „Las Meninas“, auf Deutsch „Die Hoffräulein“."
-    ]
+    ],
+    "zusatz": "In „Las Meninas“ hat er sich selbst mit Pinsel und Palette gemalt."
   },
   {
     "id": "fh-000940",
@@ -837,7 +876,8 @@
       "Der berühmte Berliner Arzt gilt als Begründer der modernen Pathologie.",
       "Ein Klinikum der Berliner Charité trägt seinen Namen.",
       "Der große Charité-Campus im Berliner Wedding ist nach diesem Pathologen benannt."
-    ]
+    ],
+    "zusatz": "Er war auch begeisterter Archäologe und grub mit Heinrich Schliemann in Troja."
   },
   {
     "id": "fh-000941",
@@ -858,7 +898,8 @@
       "Sein dichtes Fell ist hellgrau mit dunklen Flecken.",
       "Die scheue Großkatze lebt hoch oben im kalten Gebirge.",
       "Die gefleckte Großkatze aus Asiens Hochgebirgen ist mit ihrem grauen Fell zwischen Felsen kaum zu sehen."
-    ]
+    ],
+    "zusatz": "Seine breiten, behaarten Pfoten wirken im Schnee wie Schneeschuhe."
   },
   {
     "id": "fh-000942",
@@ -879,7 +920,8 @@
       "Er komponierte den „Karneval der Tiere“ mit dem berühmten „Schwan“.",
       "In seinem „Karneval der Tiere“ treten Löwe, Elefant, Schildkröten und Kängurus auf.",
       "Der französische Komponist schrieb den „Karneval der Tiere“ und den „Totentanz“."
-    ]
+    ],
+    "zusatz": "Zu Lebzeiten ließ er den „Karneval der Tiere“ nicht veröffentlichen, nur den „Schwan“."
   },
   {
     "id": "fh-000943",
@@ -900,7 +942,8 @@
       "Er sang „Auf der Reeperbahn nachts um halb eins“.",
       "Der Hamburger Volksschauspieler sang „La Paloma“ und „Flieger, grüß mir die Sonne“.",
       "Auf St. Pauli erinnert ein Platz mit Statue an den singenden Hamburger Volksschauspieler."
-    ]
+    ],
+    "zusatz": "Sein Spitzname war „der blonde Hans“."
   },
   {
     "id": "fh-000944",
@@ -921,7 +964,8 @@
       "Die berühmte Show-Basketballmannschaft aus den USA tourt seit Jahrzehnten um die Welt.",
       "Jahrzehntelang spielten sie fast immer gegen dieselbe Mannschaft, die fast immer verlor.",
       "Ihr Name nennt ein New Yorker Viertel und Menschen, die ständig die Welt bereisen."
-    ]
+    ],
+    "zusatz": "Der spätere NBA-Star Wilt Chamberlain spielte ein Jahr lang für sie."
   },
   {
     "id": "fh-000945",
@@ -942,7 +986,8 @@
       "Für die bekannteste Art braucht man Weißwein und oft einen Schuss Kirschwasser.",
       "Bei diesem Gericht tunkt man Brotwürfel auf langen Gabeln in geschmolzenen Käse.",
       "An Silvester ist es neben Raclette eines der beliebtesten Gerichte für eine große Tischrunde."
-    ]
+    ],
+    "zusatz": "Der Name kommt vom französischen Wort „fondre“, das „schmelzen“ bedeutet."
   },
   {
     "id": "fh-000946",
@@ -963,7 +1008,8 @@
       "Es ist ein harmloser Streich, der an einem bestimmten Frühlingstag erlaubt ist.",
       "Wer darauf hereinfällt, wird nach einer Redensart in einen Monat „geschickt“.",
       "So nennt man einen Streich, mit dem man jemanden am ersten Tag des vierten Monats hereinlegt."
-    ]
+    ],
+    "zusatz": "In Frankreich kleben Kinder anderen an diesem Tag heimlich einen Papierfisch auf den Rücken."
   },
   {
     "id": "fh-000947",
@@ -984,7 +1030,8 @@
       "In ihrer Autostadt holen Kunden ihren Neuwagen ab.",
       "Die Stadt ist der Hauptsitz von Volkswagen und hat ein riesiges Autowerk.",
       "Die niedersächsische VW-Stadt trägt ein Raubtier im Namen, das im Märchen Rotkäppchen frisst."
-    ]
+    ],
+    "zusatz": "Das Wissenschaftsmuseum Phaeno in Wolfsburg entwarf die Architektin Zaha Hadid."
   },
   {
     "id": "fh-000948",
@@ -1005,7 +1052,8 @@
       "Auch Wörter wie „Beamer“ und „Public Viewing“ werden oft dazugezählt.",
       "So nennt man Deutsch, das mit vielen Wörtern aus der Sprache Shakespeares vermischt ist.",
       "Das Wort selbst ist schon eine Mischung aus den Namen zweier Sprachen."
-    ]
+    ],
+    "zusatz": "Auch „Oldtimer“ und „Smoking“ bedeuten im Englischen etwas anderes als bei uns."
   },
   {
     "id": "fh-000949",
@@ -1026,7 +1074,8 @@
       "Der berühmte Hunnenkönig fiel im 5. Jahrhundert in Gallien und Italien ein.",
       "Im Nibelungenlied heiratet er unter anderem Namen die Witwe Kriemhild.",
       "Er ist der bekannteste Herrscher der Hunnen, und sein Name ist in Ungarn bis heute ein beliebter Vorname."
-    ]
+    ],
+    "zusatz": "Der Name Attila stammt wohl aus dem Gotischen und bedeutet „Väterchen“."
   },
   {
     "id": "fh-000950",
@@ -1047,7 +1096,8 @@
       "Ihr Feldherr Hannibal zog mit Elefanten über die Alpen.",
       "Ein römischer Politiker beendete jede Rede mit der Forderung, sie zu zerstören.",
       "Hannibals Heimatstadt in Nordafrika war die große Rivalin des alten Roms."
-    ]
+    ],
+    "zusatz": "Ihr phönizischer Name bedeutet „neue Stadt“."
   },
   {
     "id": "fh-000951",
@@ -1068,7 +1118,8 @@
       "Er malte einen Bücherwurm auf einer hohen Bibliotheksleiter.",
       "Sein „Armer Poet“ liegt mit Schirm unter dem undichten Dach im Bett.",
       "Der Münchner Maler des „Armen Poeten“ ist der bekannteste Künstler des Biedermeier."
-    ]
+    ],
+    "zusatz": "Sein „Armer Poet“ gehört zur Sammlung der Neuen Pinakothek in München."
   },
   {
     "id": "fh-000952",
@@ -1089,7 +1140,8 @@
       "Ein nach ihm benanntes Institut half entscheidend bei der Entwicklung des MP3-Formats.",
       "Eine große deutsche Forschungsgesellschaft für angewandte Forschung trägt seinen Namen.",
       "Die nach ihm benannte Gesellschaft gilt als größte Organisation für angewandte Forschung in Europa."
-    ]
+    ],
+    "zusatz": "Als Lehrling wurde er 1801 lebend aus einem eingestürzten Haus geborgen, der Kurfürst schenkte ihm Geld."
   },
   {
     "id": "fh-000953",
@@ -1110,7 +1162,8 @@
       "In der Mongolei war es ausgestorben und wurde mit Zootieren wieder angesiedelt.",
       "Es galt lange als letztes echtes Wildross der Welt, ein Verwandter unserer Reittiere.",
       "Das Wildross ist nach einem russischen Forscher mit schwer aussprechbarem Namen benannt."
-    ]
+    ],
+    "zusatz": "In der Sperrzone um Tschernobyl lebt heute eine wilde Herde dieser Pferde."
   },
   {
     "id": "fh-000954",
@@ -1131,7 +1184,8 @@
       "Sein Lied „Gute Nacht, Freunde“ singen viele am Ende eines Abends.",
       "Er singt seit Jahrzehnten nur mit Gitarre und Stimme.",
       "In seinem bekanntesten Lied muss die Freiheit „über den Wolken“ wohl grenzenlos sein."
-    ]
+    ],
+    "zusatz": "Unter dem Namen Alfons Yondraschek schrieb er „Gute Nacht, Freunde“ für das Duo Inga & Wolf."
   },
   {
     "id": "fh-000955",
@@ -1152,7 +1206,8 @@
       "Als Bösewicht Santer erschoss er in „Winnetou I“ Winnetous Schwester.",
       "Er gehört zu den bekanntesten Schauspielern des deutschen Nachkriegsfilms.",
       "Sein Vorname ist derselbe wie der des berühmten Klempners aus den Nintendo-Spielen."
-    ]
+    ],
+    "zusatz": "Er hat auch mehrere Bücher mit Erzählungen und Erinnerungen geschrieben."
   },
   {
     "id": "fh-000956",
@@ -1173,7 +1228,8 @@
       "Er war Kapitän der deutschen Mannschaft beim „Wunder von Bern“ 1954.",
       "Das Stadion auf dem Betzenberg trägt seinen Namen.",
       "Regenwetter heißt bei Fußballfans nach ihm, weil er bei Nässe am besten spielte."
-    ]
+    ],
+    "zusatz": "Sein Bruder Ottmar spielte im WM-Finale 1954 ebenfalls mit."
   },
   {
     "id": "fh-000957",
@@ -1194,7 +1250,8 @@
       "Die Schnecken daraus rollt man beim Essen gern ab.",
       "Die schwarze, zähe Süßigkeit wird aus Süßholzsaft hergestellt.",
       "Schwarze Schnecken, Stangen und Katzenpfötchen sind aus dieser Süßigkeit."
-    ]
+    ],
+    "zusatz": "Das Wort Lakritz geht auf ein griechisches Wort für „süße Wurzel“ zurück."
   },
   {
     "id": "fh-000958",
@@ -1215,7 +1272,8 @@
       "Dafür lässt sie eine Münze oder ein kleines Geschenk da.",
       "Das Fabelwesen sammelt nachts ein, was Kindern beim Wackeln ausgefallen ist.",
       "Sie holt die ersten ausgefallenen Beißerchen der Kinder ab und bringt eine kleine Belohnung."
-    ]
+    ],
+    "zusatz": "In manchen Ländern werfen Kinder ihre Milchzähne stattdessen aufs Dach."
   },
   {
     "id": "fh-000959",
@@ -1236,7 +1294,8 @@
       "Das Fahrzeug von Mercedes-Benz ist halb Traktor, halb Lastwagen.",
       "Der Alleskönner mit Stern am Kühler pflügt, räumt Schnee und zieht Anhänger.",
       "Sein Name ist eine Abkürzung für „Universal-Motor-Gerät“."
-    ]
+    ],
+    "zusatz": "Die ersten Unimog aus der Serienfertigung baute ab 1949 die Firma Boehringer in Göppingen."
   },
   {
     "id": "fh-000960",
@@ -1257,7 +1316,8 @@
       "Im Internet nennt man so etwas oft Nickname.",
       "Es ist ein ausgedachter Name, unter dem jemand auftritt oder schreibt.",
       "Musiker wie Lady Gaga oder Sido treten nicht unter ihrem echten Namen auf, sondern unter so einem."
-    ]
+    ],
+    "zusatz": "Das Wort kommt aus dem Griechischen und bedeutet „falscher Name“."
   },
   {
     "id": "fh-000961",
@@ -1278,7 +1338,8 @@
       "Sie gehörte zur Widerstandsgruppe „Weiße Rose“.",
       "Viele Schulen in Deutschland tragen den Namen der jungen Widerstandskämpferin.",
       "Sie ist die bekannteste Frau des deutschen Widerstands gegen die Nazis und wurde nur 21 Jahre alt."
-    ]
+    ],
+    "zusatz": "Sie wurde 1921 in Forchtenberg in Württemberg geboren."
   },
   {
     "id": "fh-000962",
@@ -1299,7 +1360,8 @@
       "Im Sommer feiern Gäste aus ganz Europa in riesigen Clubs.",
       "Die spanische Mittelmeerinsel gilt als Partyinsel Nummer eins in Europa.",
       "Die Vengaboys besangen die Partyinsel in ihrem Hit „We're Going to …“."
-    ]
+    ],
+    "zusatz": "Die Altstadt von Ibiza-Stadt und die Seegraswiesen vor der Küste gehören zum Welterbe der UNESCO."
   },
   {
     "id": "fh-000963",
@@ -1320,7 +1382,8 @@
       "Sein Buch „Oh, wie schön ist Panama“ wurde ein Klassiker.",
       "Der Kinderbuchautor erfand die gestreifte Tigerente auf Rädern.",
       "Seine gelb-schwarz gestreifte Ente auf Rädern ziert Tassen, Bettwäsche und Kinderzimmer."
-    ]
+    ],
+    "zusatz": "„Oh, wie schön ist Panama“ erhielt 1979 den Deutschen Jugendliteraturpreis."
   },
   {
     "id": "fh-000964",
@@ -1341,7 +1404,8 @@
       "Die Einheit des elektrischen Widerstands ist nach ihm benannt.",
       "Seine Einheit kürzt man mit dem griechischen Buchstaben Omega ab.",
       "Sein Nachname klingt wie die Silbe, die man beim Meditieren summt."
-    ]
+    ],
+    "zusatz": "Später erhielt er von der Londoner Royal Society die angesehene Copley-Medaille."
   },
   {
     "id": "fh-000965",
@@ -1362,7 +1426,8 @@
       "Das europäische Wildrind ist ein naher Verwandter des amerikanischen Bisons.",
       "Ab 2013 streifte jahrelang eine frei lebende Herde durch das Rothaargebirge.",
       "Das zottelige europäische Wildrind war fast ausgestorben und wird heute wieder ausgewildert."
-    ]
+    ],
+    "zusatz": "Der letzte frei lebende Wisent im Kaukasus wurde 1927 getötet."
   },
   {
     "id": "fh-000966",
@@ -1383,7 +1448,8 @@
       "Über drei Jahrzehnte leitete er die Berliner Philharmoniker.",
       "Der Österreicher gilt als einer der berühmtesten Dirigenten des 20. Jahrhunderts.",
       "Der österreichische Pultstar ist der bekannteste Chefdirigent, den die Berliner Philharmoniker je hatten."
-    ]
+    ],
+    "zusatz": "Er nahm alle neun Sinfonien Beethovens gleich mehrmals vollständig auf."
   },
   {
     "id": "fh-000967",
@@ -1404,7 +1470,8 @@
       "Sein Fernsehkommissar fluchte laut und ermittelte in Duisburg.",
       "Er spielte im „Tatort“ den Kult-Kommissar Horst Schimanski.",
       "„Schimmi“, der raue Kommissar aus dem Duisburger „Tatort“, war seine berühmteste Rolle."
-    ]
+    ],
+    "zusatz": "Für „Der Totmacher“ erhielt er 1995 in Venedig den Preis als bester Darsteller."
   },
   {
     "id": "fh-000968",
@@ -1425,7 +1492,8 @@
       "Als Bundestrainer führte er Deutschland beim „Sommermärchen“ 2006 auf Platz drei.",
       "Der Stürmer aus Schwaben wurde später Bundestrainer und lebte lange in Kalifornien.",
       "Bei der Heim-WM 2006 war er Bundestrainer, Joachim Löw war sein Assistent."
-    ]
+    ],
+    "zusatz": "Sein Sohn Jonathan wurde Torhüter und spielte unter anderem für Hertha BSC."
   },
   {
     "id": "fh-000969",
@@ -1446,7 +1514,8 @@
       "Manche Fluggesellschaften verbieten die Dosen im Gepäck.",
       "Der vergorene Hering aus Schweden gilt als eines der stinkendsten Lebensmittel der Welt.",
       "Der Name dieses schwedischen Stinke-Herings hat ein „ö“ und ein doppeltes „m“."
-    ]
+    ],
+    "zusatz": "In Schweden isst man ihn meist in dünnem Fladenbrot mit Kartoffeln und Zwiebeln."
   },
   {
     "id": "fh-000970",
@@ -1467,7 +1536,8 @@
       "An Silvester sieht man ihn auf Karten neben Glücksschwein und Hufeisen.",
       "Der Glücksbringer mit Zylinder holt den Ruß aus Rauchabzügen.",
       "Er prüft regelmäßig Heizungen und Öfen und macht die Rohre auf dem Dach sauber."
-    ]
+    ],
+    "zusatz": "In Süddeutschland sagt man auch Kaminkehrer, in Österreich Rauchfangkehrer."
   },
   {
     "id": "fh-000971",
@@ -1488,7 +1558,8 @@
       "Ihr Spitzname war „Knutschkugel“.",
       "Mit diesem Kleinstwagen überstand BMW die 1950er-Jahre.",
       "Das kugelige Kleinstauto von BMW mit Fronttür ist ein Kult-Oldtimer der Wirtschaftswunderzeit."
-    ]
+    ],
+    "zusatz": "BMW baute von der Isetta über 160.000 Stück."
   },
   {
     "id": "fh-000972",
@@ -1509,7 +1580,8 @@
       "Es entstand aus den zusammengezogenen lateinischen Buchstaben e und t.",
       "Gemeint ist der Name für das Symbol „&“.",
       "Gesucht ist der englische Fachbegriff für das Symbol „&“, wie in „Tom & Jerry“."
-    ]
+    ],
+    "zusatz": "Sein englischer Name kommt von „and per se and“, einem alten Merkspruch aus der Schule."
   },
   {
     "id": "fh-000973",
@@ -1530,7 +1602,8 @@
       "Johann Wolfgang von Goethe schrieb ein Drama über ihn.",
       "Ein derbes Zitat aus diesem Drama ist als „Schwäbischer Gruß“ bekannt.",
       "Wer „Leck mich …“ sagt, zitiert sinngemäß den Ritter mit der eisernen Hand."
-    ]
+    ],
+    "zusatz": "Er starb 1562 auf seiner Burg Hornberg am Neckar."
   },
   {
     "id": "fh-000974",
@@ -1551,7 +1624,8 @@
       "Die Wächter dort mit ihren altmodischen Uniformen nennt man „Beefeater“.",
       "In der Festung an der Themse werden die britischen Kronjuwelen aufbewahrt.",
       "Die mittelalterliche Festung steht gleich neben der berühmten Klappbrücke in der britischen Hauptstadt."
-    ]
+    ],
+    "zusatz": "Früher lebten in der Festung auch wilde Tiere wie Löwen und sogar ein Eisbär."
   },
   {
     "id": "fh-000975",
@@ -1572,7 +1646,8 @@
       "Sein berühmtestes Motiv sind blaue Pferde.",
       "Der Expressionist malte den „Turm der blauen Pferde“ und das Bild „Blaues Pferd I“.",
       "Der Maler der blauen Pferde teilt seinen Vornamen mit „Kaiser“ Beckenbauer."
-    ]
+    ],
+    "zusatz": "Sein Bild „Der Turm der blauen Pferde“ ist seit dem Zweiten Weltkrieg verschollen."
   },
   {
     "id": "fh-000976",
@@ -1593,7 +1668,8 @@
       "Bei seinem berühmten Versuch zogen 16 Pferde an zwei Halbkugeln ohne Luft darin.",
       "Die „Magdeburger Halbkugeln“ gehen auf ihn zurück.",
       "Die Universität in Magdeburg trägt seinen Namen."
-    ]
+    ],
+    "zusatz": "Er baute eine Schwefelkugel, mit der er durch Reiben Elektrizität erzeugte."
   },
   {
     "id": "fh-000977",
@@ -1614,7 +1690,8 @@
       "Er ist eines der wenigen Säugetiere, die Eier legen.",
       "Das stachelige Tier aus Australien hat eine lange Röhrenschnauze und frisst Termiten.",
       "Neben dem Schnabeltier gehört er zu den einzigen Säugetieren, die Eier legen."
-    ]
+    ],
+    "zusatz": "Ein junger Ameisenigel heißt auf Englisch „Puggle“ und kommt noch ohne Stacheln zur Welt."
   },
   {
     "id": "fh-000978",
@@ -1635,7 +1712,8 @@
       "Der Amerikaner komponierte das Musical „West Side Story“.",
       "Der amerikanische Dirigent und Komponist schrieb die Lieder „Maria“ und „America“.",
       "Sein Nachname ist auch das deutsche Wort für das goldgelbe, versteinerte Harz von der Ostsee."
-    ]
+    ],
+    "zusatz": "Für den Film „Die Faust im Nacken“ mit Marlon Brando schrieb er die Musik."
   },
   {
     "id": "fh-000979",
@@ -1656,7 +1734,8 @@
       "Sie drehte viele Filme mit Marcello Mastroianni.",
       "Sie gilt als die berühmteste italienische Filmdiva.",
       "Die Schauspielerin aus der Gegend von Neapel ist seit den 1950ern ein Weltstar des italienischen Kinos."
-    ]
+    ],
+    "zusatz": "Sie wurde als Sofia Villani Scicolone in Rom geboren."
   },
   {
     "id": "fh-000980",
@@ -1677,7 +1756,8 @@
       "Er war berühmt für lange Pässe aus der Tiefe des Raumes.",
       "Mit Gerhard Delling analysierte er jahrelang Länderspiele im Fernsehen.",
       "Der ARD-Experte an Dellings Seite war vorher Europameister 1972 und Weltmeister 1974."
-    ]
+    ],
+    "zusatz": "Als Manager des Hamburger SV erlebte er 1983 den Sieg im Europapokal der Landesmeister."
   },
   {
     "id": "fh-000981",
@@ -1698,7 +1778,8 @@
       "Man isst ihn mit Rüben und Kartoffeln, „neeps and tatties“.",
       "Er ist das Nationalgericht Schottlands.",
       "Am Burns-Abend wird die schottische Innereien-Spezialität mit Dudelsackmusik hereingetragen."
-    ]
+    ],
+    "zusatz": "Robert Burns schrieb das Gedicht „Address to a Haggis“, das beim Anschneiden vorgetragen wird."
   },
   {
     "id": "fh-000982",
@@ -1719,7 +1800,8 @@
       "In „Harry Potter“ ist Professor Lupin so ein Wesen.",
       "Bei Vollmond verwandelt er sich.",
       "In der Sage wird ein Mensch zu einem heulenden Raubtier mit Fell."
-    ]
+    ],
+    "zusatz": "Die Silbe „Wer“ ist ein altes Wort für „Mann“."
   },
   {
     "id": "fh-000983",
@@ -1740,7 +1822,8 @@
       "Sie gehört zur „Vogelserie“ mit Star, Sperber und Habicht.",
       "Der Kultroller aus der DDR ist nach einem Zugvogel benannt.",
       "Der DDR-Roller trägt den Namen des Vogels, von dem einer allein noch keinen Sommer macht."
-    ]
+    ],
+    "zusatz": "Ihre offizielle Typenbezeichnung lautete KR 51."
   },
   {
     "id": "fh-000984",
@@ -1761,7 +1844,8 @@
       "Man sieht sie auf alten Büchern, Bierflaschen und Kneipenschildern.",
       "Die verschnörkelte alte Druckschrift gilt im Ausland als typisch deutsch.",
       "Die gebrochene, eckige Druckschrift wird oft einfach „altdeutsche Schrift“ genannt."
-    ]
+    ],
+    "zusatz": "Der Name kommt aus dem Lateinischen und bedeutet „gebrochene Schrift“."
   },
   {
     "id": "fh-000985",
@@ -1782,7 +1866,8 @@
       "Am Bosporus gründete er eine neue Hauptstadt, die seinen Namen trug.",
       "Das heutige Istanbul war lange nach ihm benannt.",
       "Der Kaiser trägt denselben Beinamen wie Alexander, Karl und Friedrich: „der …“."
-    ]
+    ],
+    "zusatz": "Sein Vater Constantius Chlorus war ebenfalls römischer Kaiser."
   },
   {
     "id": "fh-000986",
@@ -1803,7 +1888,8 @@
       "Er war einst eines der größten Binnengewässer der Erde und ist heute fast verschwunden.",
       "Das geschrumpfte Gewässer liegt zwischen Kasachstan und Usbekistan.",
       "Das fast ausgetrocknete Binnenmeer in Zentralasien gilt als eine der größten Umweltkatastrophen."
-    ]
+    ],
+    "zusatz": "Ein Damm hat den nördlichen Teil seit 2005 wieder etwas wachsen lassen."
   },
   {
     "id": "fh-000987",
@@ -1824,7 +1910,8 @@
       "Er schrieb „Matilda“ und „Sophiechen und der Riese“.",
       "Er schrieb „Charlie und die Schokoladenfabrik“ mit dem Fabrikanten Willy Wonka.",
       "Auch „Hexen hexen“ und „Der fantastische Mr. Fox“ stammen von dem britischen Autor."
-    ]
+    ],
+    "zusatz": "Er wurde in Wales geboren, in der Nähe von Cardiff."
   },
   {
     "id": "fh-000988",
@@ -1845,7 +1932,8 @@
       "Seine Firma baute berühmte dreimotorige Flugzeuge mit Wellblechhaut.",
       "Die „Tante Ju“ stammt aus seiner Firma.",
       "Das Kürzel „Ju“ in „Ju 52“ steht für seinen Nachnamen."
-    ]
+    ],
+    "zusatz": "Sein erstes Ganzmetallflugzeug J 1 bekam den Spitznamen „Blechesel“."
   },
   {
     "id": "fh-000989",
@@ -1866,7 +1954,8 @@
       "Sein Kot ist würfelförmig.",
       "Das stämmige Beuteltier aus Australien gräbt Höhlen und sieht aus wie ein kleiner Bär.",
       "Das australische Beuteltier mit dem Würfel-Kot ist ein naher Verwandter des Koalas."
-    ]
+    ],
+    "zusatz": "Trotz seiner kurzen Beine kann ein Wombat erstaunlich schnell rennen."
   },
   {
     "id": "fh-000990",
@@ -1887,7 +1976,8 @@
       "Sie sangen „Veronika, der Lenz ist da“.",
       "Ihr bekanntester Hit ist „Mein kleiner grüner Kaktus“.",
       "Das berühmteste Gesangsensemble der Weimarer Republik sang auch „Wochenend und Sonnenschein“."
-    ]
+    ],
+    "zusatz": "Der Gründer der Gruppe hieß Harry Frommermann."
   },
   {
     "id": "fh-000991",
@@ -1908,7 +1998,8 @@
       "Er spielte den schrägen Reporter Horst Schlämmer.",
       "Sein Buch über den Jakobsweg wurde ein riesiger Bestseller.",
       "Er schrieb „Ich bin dann mal weg“."
-    ]
+    ],
+    "zusatz": "Er stammt aus Recklinghausen im Ruhrgebiet."
   },
   {
     "id": "fh-000992",
@@ -1929,7 +2020,8 @@
       "1976 in Innsbruck gewann sie zweimal Gold und einmal Silber.",
       "Die Bayerin war in den 1970ern die beliebteste Skifahrerin Deutschlands.",
       "Ganz Deutschland nannte die Olympiasiegerin von 1976 liebevoll beim Vornamen mit „Gold-“ davor."
-    ]
+    ],
+    "zusatz": "Aufgewachsen ist sie auf der Winklmoosalm bei Reit im Winkl."
   },
   {
     "id": "fh-000993",
@@ -1950,7 +2042,8 @@
       "Auf Jahrmärkten hängen große Herzen daraus an Bändern.",
       "Die Hexe in „Hänsel und Gretel“ wohnt in einem Haus daraus.",
       "Das würzige Weihnachtsgebäck aus Nürnberg ist weltberühmt."
-    ]
+    ],
+    "zusatz": "„Nürnberger Lebkuchen“ ist eine von der EU geschützte Herkunftsbezeichnung."
   },
   {
     "id": "fh-000994",
@@ -1971,7 +2064,8 @@
       "Der Pumuckl stammt der Geschichte nach von diesen Wesen ab.",
       "Er ist ein kleiner Schiffskobold aus alten Seefahrer-Geschichten.",
       "Im Seemannsgarn hilft der Kobold mit dem Hämmerchen den Matrosen und warnt vor dem Untergang."
-    ]
+    ],
+    "zusatz": "Sein Name hängt vermutlich mit dem Kalfatern zusammen, dem Abdichten von Schiffsplanken."
   },
   {
     "id": "fh-000995",
@@ -1992,7 +2086,8 @@
       "Er hängt in der Adventszeit leuchtend an Hauseingängen und hinter Fensterscheiben.",
       "Die leuchtende Zackenkugel zur Weihnachtszeit ist nach einem Ort der Brüdergemeine benannt.",
       "Der Leuchtschmuck mit vielen Spitzen gehört zu den bekanntesten Weihnachtssymbolen aus Sachsen."
-    ]
+    ],
+    "zusatz": "Die Papiersterne werden meist als Bausatz verkauft und zu Hause zusammengesteckt."
   },
   {
     "id": "fh-000996",
@@ -2013,7 +2108,8 @@
       "Viele Yoga-Übungen haben Namen in dieser Sprache.",
       "Sie ist die klassische Sprache des alten Indien.",
       "Die uralte Gelehrtensprache Indiens spielt dort eine ähnliche Rolle wie Latein in Europa."
-    ]
+    ],
+    "zusatz": "Sanskrit gehört bis heute zu den in Indiens Verfassung anerkannten Sprachen."
   },
   {
     "id": "fh-000997",
@@ -2034,7 +2130,8 @@
       "Er verteidigte mit seinen Kriegern den engen Pass bei den Thermopylen.",
       "Der Film „300“ erzählt seine Geschichte.",
       "Der Spartanerkönig fiel mit seinen 300 Männern im Kampf gegen die Perser."
-    ]
+    ],
+    "zusatz": "Auf die Forderung, die Waffen abzugeben, soll er „Komm und hol sie dir“ geantwortet haben."
   },
   {
     "id": "fh-000998",
@@ -2055,7 +2152,8 @@
       "Mit 5.642 Metern ist er der höchste Berg Russlands.",
       "Er gilt meist als höchster Berg Europas, noch vor dem Mont Blanc.",
       "Wer die „Seven Summits“ besteigt, steht in Europa meist auf diesem Gipfel im Kaukasus."
-    ]
+    ],
+    "zusatz": "Seine beiden Gipfel sind das ganze Jahr über mit Schnee und Gletschern bedeckt."
   },
   {
     "id": "fh-000999",
@@ -2076,7 +2174,8 @@
       "Er gilt als Hauptvertreter der Neuen Sachlichkeit.",
       "Der Maler aus Thüringen schuf das Triptychon „Großstadt“.",
       "Sein Nachname hat nur drei Buchstaben und endet auf „x“, sein Vorname liest sich rückwärts gleich."
-    ]
+    ],
+    "zusatz": "Die Nationalsozialisten beschlagnahmten seine Bilder als „entartete Kunst“."
   },
   {
     "id": "fh-001000",
@@ -2097,7 +2196,8 @@
       "Heute stecken Linsen seiner Firma in Brillen, Kameras und Planetarien.",
       "Ein weltbekannter Optikkonzern aus Jena und Oberkochen trägt seinen Namen.",
       "Sein Name steht auf vielen Brillengläsern, Ferngläsern und Kameraobjektiven."
-    ]
+    ],
+    "zusatz": "Auf dem Mond fotografierten die Apollo-Astronauten mit Objektiven von Zeiss."
   },
   {
     "id": "fh-001001",
@@ -2118,7 +2218,8 @@
       "Der orange-schwarze Schmetterling ist der bekannteste Wanderer Nordamerikas.",
       "Seine Raupen fressen giftige Seidenpflanzen und werden dadurch selbst giftig.",
       "Sein Name enthält ein anderes Wort für einen König oder Kaiser."
-    ]
+    ],
+    "zusatz": "Der Monarchfalter ist das offizielle Insekt mehrerer US-Bundesstaaten."
   },
   {
     "id": "fh-001002",
@@ -2139,7 +2240,8 @@
       "In der DDR sang sie den Hit „Du hast den Farbfilm vergessen“.",
       "Mit ihrer Band sang die „Mutter des deutschen Punk“ „Unbeschreiblich weiblich“.",
       "Angela Merkel wünschte sich zum Abschied ihren Hit „Du hast den Farbfilm vergessen“."
-    ]
+    ],
+    "zusatz": "Ihre Tochter Cosma Shiva Hagen ist ebenfalls Schauspielerin geworden."
   },
   {
     "id": "fh-001003",
@@ -2160,7 +2262,8 @@
       "Orson Welles spielt den Schwarzhändler Harry Lime.",
       "Die Zithermusik von Anton Karas begleitet den Schwarzweißfilm.",
       "Der Titel meint eine rätselhafte Person, die beim angeblichen Unfall von Harry Lime gesehen wurde."
-    ]
+    ],
+    "zusatz": "Die Szene im Riesenrad des Wiener Praters gehört zu den berühmtesten der Filmgeschichte."
   },
   {
     "id": "fh-001004",
@@ -2181,7 +2284,8 @@
       "1994 verunglückte er in Imola tödlich.",
       "Der Brasilianer gilt vielen als bester Rennfahrer aller Zeiten.",
       "Lewis Hamilton nennt den brasilianischen Rennfahrer sein großes Vorbild."
-    ]
+    ],
+    "zusatz": "Seine Schwester gründete nach seinem Tod eine Stiftung, die Kindern in Brasilien Bildung ermöglicht."
   },
   {
     "id": "fh-001005",
@@ -2202,7 +2306,8 @@
       "Ihr Name spielt auf eine Frisur an.",
       "Sie ist nach dem Dichter von „Wilhelm Tell“ und „Die Räuber“ benannt.",
       "Gebäck und Räucherfisch heißen wie die gedrehte Haarsträhne eines Dichters aus Marbach."
-    ]
+    ],
+    "zusatz": "Der Bauchlappen rollt sich beim Räuchern von selbst zu einer Locke ein."
   },
   {
     "id": "fh-001006",
@@ -2223,7 +2328,8 @@
       "Unerfahrene schickt man nachts zur Jagd auf das Wesen, um sie zu foppen.",
       "Das bayerische Fabeltier sieht aus wie ein Hase mit Geweih und Flügeln.",
       "Ausgestopft hängt das erfundene bayerische Mischwesen in Wirtshäusern und Museen."
-    ]
+    ],
+    "zusatz": "Ähnliche Fabeltiere gibt es auch anderswo, etwa den Rasselbock in Thüringen oder den Jackalope in den USA."
   },
   {
     "id": "fh-001007",
@@ -2244,7 +2350,8 @@
       "Kalte Güsse über Arme und Beine sind sein Markenzeichen.",
       "Nach ihm heißen Wasserkuren und eine bekannte Marke für Badezusätze.",
       "Wer im Kurpark durch ein kaltes Wasserbecken stapft, macht eine Kur nach seinem Namen."
-    ]
+    ],
+    "zusatz": "Sein Buch „Meine Wasserkur“ wurde ein Bestseller und in viele Sprachen übersetzt."
   },
   {
     "id": "fh-001008",
@@ -2265,7 +2372,8 @@
       "Er war der berühmteste Kriegsführer der Apachen.",
       "US-Fallschirmspringer rufen beim Sprung angeblich seinen Namen.",
       "Der berühmte Apachen-Anführer gab einem Ruf seinen Namen, den man beim Springen ruft."
-    ]
+    ],
+    "zusatz": "Sein eigentlicher Apachen-Name lautete Goyahkla, was „der Gähnende“ bedeutet."
   },
   {
     "id": "fh-001009",
@@ -2286,7 +2394,8 @@
       "Der Bibel nach strandete auf ihm die Arche Noah.",
       "Er ist der höchste Berg der Türkei.",
       "Expeditionen suchten auf seinem Gipfel immer wieder nach den Resten von Noahs Schiff."
-    ]
+    ],
+    "zusatz": "Von Armeniens Hauptstadt Jerewan aus sieht man den Berg bei klarem Wetter am Horizont."
   },
   {
     "id": "fh-001010",
@@ -2307,7 +2416,8 @@
       "Er gilt neben Klimt als bekanntester Maler der Wiener Moderne.",
       "Das Leopold Museum in Wien besitzt die größte Sammlung seiner Werke.",
       "Der Wiener Maler, ein Schützling von Klimt, wurde vor allem durch seine Selbstporträts berühmt."
-    ]
+    ],
+    "zusatz": "Er kam in Tulln an der Donau zur Welt, wo sein Vater Bahnhofsvorsteher war."
   },
   {
     "id": "fh-001011",
@@ -2328,7 +2438,8 @@
       "Nach ihm ist die Unschärferelation benannt.",
       "Der deutsche Physiker gilt als einer der Väter der Quantenmechanik.",
       "In der Serie „Breaking Bad“ gibt sich Walter White seinen Namen."
-    ]
+    ],
+    "zusatz": "Heisenberg war auch ein sehr guter Klavierspieler."
   },
   {
     "id": "fh-001012",
@@ -2349,7 +2460,8 @@
       "Er kann Beute bis zur Größe eines Rentiers reißen.",
       "Sein deutscher Name wird auch als Spottwort für gierige Esser benutzt.",
       "Ein Marvel-Held mit Krallen ist nach seinem englischen Namen benannt."
-    ]
+    ],
+    "zusatz": "Weil auf seinem Fell kaum Reif festfriert, nutzte man es gern für Kapuzenränder."
   },
   {
     "id": "fh-001013",
@@ -2370,7 +2482,8 @@
       "Es ist über drei Meter lang und liegt beim Spielen auf dem Boden auf.",
       "Das lange Blasinstrument aus Holz ist ein Symbol der Schweiz.",
       "Auf Schweizer Postkarten bläst ein Mann in Tracht in das meterlange Holzrohr."
-    ]
+    ],
+    "zusatz": "Für den Transport kann man ein modernes Alphorn meist in drei Teile zerlegen."
   },
   {
     "id": "fh-001014",
@@ -2391,7 +2504,8 @@
       "Peter Lorre spielt den Gejagten.",
       "In Fritz Langs Film trägt der Täter einen Kreidebuchstaben auf dem Mantel.",
       "Der Titel von Fritz Langs Krimi-Klassiker beginnt mit einem einzigen Buchstaben."
-    ]
+    ],
+    "zusatz": "Die Melodie pfiff im Film Fritz Lang selbst, weil Peter Lorre nicht pfeifen konnte."
   },
   {
     "id": "fh-001015",
@@ -2412,7 +2526,8 @@
       "Der Mittelstürmer ist die größte Legende des Hamburger SV.",
       "Vor dem Volksparkstadion steht eine riesige Bronzeskulptur seines rechten Fußes.",
       "Ganz Hamburg nannte den HSV-Stürmer liebevoll „Uns …“."
-    ]
+    ],
+    "zusatz": "Als einer der ersten Spieler überhaupt traf er bei vier Weltmeisterschaften."
   },
   {
     "id": "fh-001016",
@@ -2433,7 +2548,8 @@
       "Man serviert ihn warm mit Vanillesauce oder Sahne.",
       "Der österreichische Klassiker wird mit säuerlichem Kernobst gefüllt und eingerollt.",
       "Die gerollte österreichische Mehlspeise ist mit dem Obst gefüllt, das Newton auf den Kopf gefallen sein soll."
-    ]
+    ],
+    "zusatz": "Sein Name kommt vom Wirbel, denn im Anschnitt sieht er aus wie ein Wasserstrudel."
   },
   {
     "id": "fh-001017",
@@ -2454,7 +2570,8 @@
       "Rabbi Löw soll ihn in Prag aus Lehm geformt haben.",
       "Wischte man den ersten Buchstaben auf seiner Stirn weg, stand dort „tot“.",
       "Der Lehmriese ist die berühmteste Sagengestalt aus der Prager Altstadt."
-    ]
+    ],
+    "zusatz": "Der Sage nach liegen seine Reste bis heute auf dem Dachboden der Altneusynagoge in Prag."
   },
   {
     "id": "fh-001018",
@@ -2475,7 +2592,8 @@
       "Die Tiere ihrer Firma tragen einen „Knopf im Ohr“.",
       "Ihre Firma gilt als Erfinderin des Teddybären.",
       "Die Stofftierfirma aus Giengen an der Brenz trägt ihren Nachnamen."
-    ]
+    ],
+    "zusatz": "Der Name „Teddy“ geht auf den US-Präsidenten Theodore Roosevelt zurück."
   },
   {
     "id": "fh-001019",
@@ -2496,7 +2614,8 @@
       "Er war der Herrscher der Azteken, als die Spanier kamen.",
       "Eine scherzhafte Redewendung über Reisebeschwerden in Mexiko trägt seinen Namen.",
       "Der berühmteste Aztekenherrscher wurde von den Spaniern gefangen genommen und starb 1520."
-    ]
+    ],
+    "zusatz": "Seine Hauptstadt Tenochtitlan lag auf einer Insel in einem See, heute steht dort Mexiko-Stadt."
   },
   {
     "id": "fh-001020",
@@ -2517,7 +2636,8 @@
       "Sie gilt als ältestes Trockengebiet der Erde.",
       "Das Sandmeer an der Küste gab einem Staat im südlichen Afrika seinen Namen.",
       "Das Sandmeer am Atlantik heißt fast genau wie das Land, in dem sie liegt, nur zwei Buchstaben fehlen."
-    ]
+    ],
+    "zusatz": "Dort wächst die Welwitschia, eine Pflanze, die über 1.000 Jahre alt werden kann."
   },
   {
     "id": "fh-001021",
@@ -2538,7 +2658,8 @@
       "Er erfand den Räuber Hotzenplotz.",
       "In einem seiner Bücher fliegt eine 127 Jahre alte Hexe auf ihrem Besen.",
       "Der Kinderbuchautor erfand den Räuber Hotzenplotz und schrieb „Die kleine Hexe“."
-    ]
+    ],
+    "zusatz": "Die kleine Hexe hat einen sprechenden Raben als Freund, er heißt Abraxas."
   },
   {
     "id": "fh-001022",
@@ -2559,7 +2680,8 @@
       "Seine Firma verkauft heute Bohrmaschinen, Kühlschränke und Autoteile.",
       "Ein Krankenhaus in Stuttgart und eine große Stiftung tragen seinen Namen.",
       "Auf grünen Heimwerker- und blauen Profi-Bohrmaschinen steht sein Nachname."
-    ]
+    ],
+    "zusatz": "Seine Firma brachte 1978 das Antiblockiersystem ABS in Serie ins Auto."
   },
   {
     "id": "fh-001023",
@@ -2580,7 +2702,8 @@
       "In den Alpen war er ausgerottet und wurde wieder angesiedelt.",
       "Mit fast drei Metern Spannweite ist er einer der größten Vögel der Alpen.",
       "Der große Knochenfresser der Alpen hat dunkle Federborsten unter dem Schnabel wie Haare am Kinn."
-    ]
+    ],
+    "zusatz": "Seine rostrote Brust färbt er selbst, indem er in eisenhaltigem Schlamm badet."
   },
   {
     "id": "fh-001024",
@@ -2601,7 +2724,8 @@
       "Lisa Simpson spielt es.",
       "Es ist ein typisches Instrument im Jazz und hat einen nach oben gebogenen Schalltrichter.",
       "Das geschwungene, goldglänzende Instrument spielt das berühmte Solo in „Careless Whisper“."
-    ]
+    ],
+    "zusatz": "Sein Erfinder Adolphe Sax stammte aus Dinant, wo heute riesige Saxofone eine Brücke schmücken."
   },
   {
     "id": "fh-001025",
@@ -2622,7 +2746,8 @@
       "Die Hauptfigur nannte ihre Frau „dusselige Kuh“.",
       "Heinz Schubert spielte darin Alfred Tetzlaff, das „Ekel Alfred“.",
       "Die Kultserie mit „Ekel Alfred“ hat einen Titel, der eine innige Freundschaft beschreibt."
-    ]
+    ],
+    "zusatz": "Die Drehbücher schrieb Wolfgang Menge."
   },
   {
     "id": "fh-001026",
@@ -2643,7 +2768,8 @@
       "Es ist die berühmteste Segelregatta der Welt.",
       "Bei dieser Segeltrophäe treten Herausforderer gegen den letzten Sieger an.",
       "Die berühmte Segeltrophäe ist nach einem Schiff benannt, das wie ein Kontinent hieß."
-    ]
+    ],
+    "zusatz": "2003 gewann ihn mit der Schweiz erstmals ein Land ganz ohne Meeresküste."
   },
   {
     "id": "fh-001027",
@@ -2664,7 +2790,8 @@
       "Die Süßspeise ist besonders in Norddeutschland und Dänemark beliebt.",
       "Der Name des Nachtischs nennt seine Farbe und einen alten Brei.",
       "Der Beeren-Nachtisch aus dem Norden heißt nach seiner Farbe, der Farbe einer Ampel bei „Halt“."
-    ]
+    ],
+    "zusatz": "Auf Dänisch heißt sie „rødgrød med fløde“, ein berühmter Zungenbrecher."
   },
   {
     "id": "fh-001028",
@@ -2685,7 +2812,8 @@
       "Die dreiteilige Variante ist ein bekanntes Symbol Irlands.",
       "An Silvester steht es auf Glückwunschkarten neben Schwein und Schornsteinfeger.",
       "Die seltene Wiesenpflanze mit einem Teil mehr als üblich soll Gutes bringen."
-    ]
+    ],
+    "zusatz": "Der zu Silvester verkaufte „Glücksklee“ im Topf ist meist gar kein Klee, sondern ein Sauerklee."
   },
   {
     "id": "fh-001029",
@@ -2706,7 +2834,8 @@
       "Spöttisch nannte man ihn „Goebbelsschnauze“.",
       "Das billige Radiogerät stand in der NS-Zeit in Millionen Wohnzimmern.",
       "Wie beim Käfer sollte sich in der NS-Zeit jede Familie dieses billige Radio leisten können."
-    ]
+    ],
+    "zusatz": "Im Krieg war das Hören ausländischer Sender verboten und wurde hart bestraft."
   },
   {
     "id": "fh-001030",
@@ -2727,7 +2856,8 @@
       "Ein ganzer Doppelkontinent trägt seinen Vornamen.",
       "Der Kartograf Martin Waldseemüller benannte 1507 einen Kontinent nach ihm.",
       "Ohne ihn hießen die USA heute vielleicht anders, denn der Name des Kontinents stammt von ihm."
-    ]
+    ],
+    "zusatz": "Ein Segelschulschiff der italienischen Marine trägt heute seinen Namen."
   },
   {
     "id": "fh-001031",
@@ -2748,7 +2878,8 @@
       "König Ludwig II. ließ auf der Herreninsel ein Schloss nach dem Vorbild von Versailles bauen.",
       "Er ist das größte Gewässer, das ganz in Bayern liegt.",
       "Das große Gewässer liegt zwischen München und Salzburg am Rand der Alpen."
-    ]
+    ],
+    "zusatz": "Schloss Herrenchiemsee wurde nie fertig, viele Räume blieben bis heute leer."
   },
   {
     "id": "fh-001032",
@@ -2769,7 +2900,8 @@
       "Ihre „Fünf Freunde“ lösen mit Hund Timmy Kriminalfälle.",
       "Sie schrieb die Internatsgeschichten „Hanni und Nanni“.",
       "Die britische Autorin von „Fünf Freunde“ und „Hanni und Nanni“ ist eine der meistgelesenen Kinderbuchautorinnen."
-    ]
+    ],
+    "zusatz": "Viele „Hanni und Nanni“-Bände wurden in Deutschland später von anderen Autorinnen weitergeschrieben."
   },
   {
     "id": "fh-001033",
@@ -2790,7 +2922,8 @@
       "Nach ihm ist die Zahlenfolge 1, 1, 2, 3, 5, 8, 13 benannt.",
       "In seiner Zahlenfolge ist jede Zahl die Summe der beiden davor.",
       "Seine Zahlenfolge steckt angeblich in Sonnenblumen und Schneckenhäusern."
-    ]
+    ],
+    "zusatz": "Sein Name bedeutet eigentlich „Sohn des Bonacci“."
   },
   {
     "id": "fh-001034",
@@ -2811,7 +2944,8 @@
       "Er nistet in Hohlräumen von Gebäuden.",
       "Der sichelförmige Vogel saust im Sommer mit schrillen Rufen um Kirchtürme.",
       "Der schwalbenähnliche Dauerflieger verbringt fast sein ganzes Leben in der Luft."
-    ]
+    ],
+    "zusatz": "Trotz der Ähnlichkeit ist er mit den Schwalben gar nicht näher verwandt."
   },
   {
     "id": "fh-001035",
@@ -2832,7 +2966,8 @@
       "Er baute die berühmtesten Geigen der Welt.",
       "Weltstars spielen bis heute auf seinen über 300 Jahre alten Geigen.",
       "Seine Geigen nennt man nach seinem latinisierten Namen, sie gelten als die besten der Welt."
-    ]
+    ],
+    "zusatz": "Neben Geigen baute er auch Bratschen, Celli, Gitarren und Harfen."
   },
   {
     "id": "fh-001036",
@@ -2853,7 +2988,8 @@
       "Ihr lautes, herzliches Lachen wurde zu ihrem Markenzeichen.",
       "In der „Sesamstraße“ spielte sie jahrelang mit.",
       "In Billy Wilders „Eins, zwei, drei“ tanzte sie als Sekretärin auf dem Tisch."
-    ]
+    ],
+    "zusatz": "Ihre Fans nennen sie kurz „Lilo“."
   },
   {
     "id": "fh-001037",
@@ -2874,7 +3010,8 @@
       "In Ruhpolding und Oberhof finden fast jedes Jahr Weltcups statt.",
       "Die Wintersportart verbindet Skilanglauf mit Schießen.",
       "Magdalena Neuner und Laura Dahlmeier wurden in diesem Wintersport Olympiasiegerinnen."
-    ]
+    ],
+    "zusatz": "Die Zielscheiben stehen 50 Meter vom Schießstand entfernt."
   },
   {
     "id": "fh-001038",
@@ -2895,7 +3032,8 @@
       "In Deutschland gewinnt man das weiße, süße Pulver aus einer dicken Feldfrucht.",
       "Im Herbst fahren Traktoren die dicken hellen Wurzeln dafür in die Fabriken.",
       "Gesucht ist das Süße aus der Feldfrucht, aus der man im Rheinland auch dunklen Sirup kocht."
-    ]
+    ],
+    "zusatz": "Die Zuckerrübe wurde aus Futterrüben gezüchtet, bis sie immer mehr Zucker enthielt."
   },
   {
     "id": "fh-001039",
@@ -2916,7 +3054,8 @@
       "Das verborgene Paradies liegt in einem Tal im Himalaya.",
       "Eine chinesische Region benannte sich 2001 danach um.",
       "Der Name des sagenhaften Himalaya-Paradieses steht heute für jeden abgeschiedenen Ort voller Glück."
-    ]
+    ],
+    "zusatz": "Frank Capra verfilmte die Geschichte schon 1937 in Hollywood."
   },
   {
     "id": "fh-001040",
@@ -2937,7 +3076,8 @@
       "Wer alle Figuren auf einmal umwirft, schafft „alle Neune“.",
       "Man rollt eine schwere Kugel auf neun Figuren am Ende einer Bahn.",
       "Es ist der deutsche Gasthaus-Verwandte des Bowlings, nur mit neun statt zehn Figuren."
-    ]
+    ],
+    "zusatz": "Martin Luther soll ein begeisterter Kegler gewesen sein."
   },
   {
     "id": "fh-001041",
@@ -2958,7 +3098,8 @@
       "Der britische Seefahrer unternahm drei große Entdeckungsreisen durch den Pazifik.",
       "1779 wurde er auf Hawaii getötet.",
       "Eine Inselgruppe im Südpazifik und eine Meerenge in Neuseeland tragen seinen Nachnamen."
-    ]
+    ],
+    "zusatz": "Ein Raumschiff der NASA wurde nach seinem Schiff „Endeavour“ benannt."
   },
   {
     "id": "fh-001042",
@@ -2979,7 +3120,8 @@
       "Sie gilt als Geburtsort des Tangos.",
       "Sie ist die Hauptstadt Argentiniens.",
       "Die Tango-Metropole am Río de la Plata ist die Hauptstadt des Landes von Messi und Maradona."
-    ]
+    ],
+    "zusatz": "Der Name Buenos Aires bedeutet übersetzt „gute Lüfte“."
   },
   {
     "id": "fh-001043",
@@ -3000,7 +3142,8 @@
       "Sein Romanheld Grenouille hat keinen eigenen Körpergeruch.",
       "Er schrieb den Weltbestseller „Das Parfum“.",
       "Sein Roman „Das Parfum“ wurde 2006 von Tom Tykwer verfilmt."
-    ]
+    ],
+    "zusatz": "Zusammen mit Helmut Dietl schrieb er die Drehbücher zu „Monaco Franze“ und „Kir Royal“."
   },
   {
     "id": "fh-001044",
@@ -3021,7 +3164,8 @@
       "Eine berühmte Sportwagenmarke aus Stuttgart trägt seinen Namen.",
       "Der 911 der nach ihm benannten Firma ist einer der bekanntesten Sportwagen der Welt.",
       "Auf dem 911 und dem Cayenne der Autofirma aus Stuttgart steht sein Nachname."
-    ]
+    ],
+    "zusatz": "Sein Enkel Ferdinand Piëch leitete später den VW-Konzern."
   },
   {
     "id": "fh-001045",
@@ -3042,7 +3186,8 @@
       "Der schwarze Lurch mit gelben Flecken lebt in feuchten Laubwäldern.",
       "Nach Regen kriecht der schwarz-gelbe Lurch gern über Waldwege.",
       "Er ist das Vorbild für Lurchi, das Maskottchen einer bekannten Schuhmarke."
-    ]
+    ],
+    "zusatz": "Jedes Tier hat ein eigenes Fleckenmuster, an dem man es wiedererkennen kann."
   },
   {
     "id": "fh-001046",
@@ -3063,7 +3208,8 @@
       "Seine „Wilhelm Tell“-Ouvertüre kennt man aus Filmen und Werbung.",
       "Der Italiener komponierte die Oper „Der Barbier von Sevilla“.",
       "Der Komponist des „Barbier von Sevilla“ war Italiener und ein berühmter Feinschmecker."
-    ]
+    ],
+    "zusatz": "Die Uraufführung des „Barbiers“ 1816 in Rom war ein Reinfall, später wurde die Oper ein Welterfolg."
   },
   {
     "id": "fh-001047",
@@ -3084,7 +3230,8 @@
       "Teilnehmer fangen Kälber mit dem Lasso ein.",
       "Cowboys reiten dabei auf wild bockenden Pferden.",
       "Die Wildwest-Sportveranstaltung ist besonders in den USA beliebt."
-    ]
+    ],
+    "zusatz": "Das Wort „Rodeo“ kommt aus dem Spanischen und bedeutet ungefähr „Zusammentreiben“."
   },
   {
     "id": "fh-001048",
@@ -3105,7 +3252,8 @@
       "In Braunschweig ließ er eine bronzene Tierfigur aufstellen, bis heute das Wahrzeichen.",
       "Sein Beiname ist der König der Tiere.",
       "Der mittelalterliche Herzog trägt einen Königsnamen und den Beinamen einer großen Raubkatze."
-    ]
+    ],
+    "zusatz": "Nach seinem Sturz lebte er im Exil am Hof seines Schwiegervaters, des englischen Königs."
   },
   {
     "id": "fh-001049",
@@ -3126,7 +3274,8 @@
       "Hotels bauen dort Bungalows auf Stelzen über der türkisen Lagune.",
       "Die Südseeinsel nordwestlich von Tahiti gilt als Traumziel für Flitterwochen.",
       "Der Name der Südsee-Trauminsel besteht aus zwei gleichen Wörtern."
-    ]
+    ],
+    "zusatz": "Ein Korallenriff umschließt die Lagune, nur eine einzige Durchfahrt führt ins offene Meer."
   },
   {
     "id": "fh-001050",
@@ -3147,7 +3296,8 @@
       "Der katalanische Maler ist für seine verspielten, bunten Zeichen berühmt.",
       "Er entwarf das bunte Sonnen-Logo, mit dem Spanien für Urlaub wirbt.",
       "Eine Stiftung mit seinen Werken liegt in Barcelona, auf Mallorca hatte er sein Atelier."
-    ]
+    ],
+    "zusatz": "Für das UNESCO-Gebäude in Paris schuf er große Wände aus Keramik."
   },
   {
     "id": "fh-001051",
@@ -3168,7 +3318,8 @@
       "Er gilt als Erfinder des World Wide Web.",
       "Der britische Informatiker erfand 1989 das „www“ vor den Internetadressen.",
       "Bei der Eröffnung der Olympischen Spiele 2012 in London tippte er live „This is for everyone“."
-    ]
+    ],
+    "zusatz": "2004 schlug ihn Königin Elisabeth II. zum Ritter, seitdem ist er „Sir Tim“."
   },
   {
     "id": "fh-001052",
@@ -3189,7 +3340,8 @@
       "Im „Kleinen Prinzen“ drohen seine Wurzeln einen kleinen Planeten zu sprengen.",
       "Sein dicker Stamm prägt die Savannen Afrikas und Madagaskars.",
       "Er ist der berühmte dicke Wasserspeicher der afrikanischen Savanne, mit Ästen wie Wurzeln."
-    ]
+    ],
+    "zusatz": "Seine Früchte heißen „Affenbrot“, darum nennt man ihn auch Affenbrotbaum."
   },
   {
     "id": "fh-001053",
@@ -3210,7 +3362,8 @@
       "Seine Musik zu „Spiel mir das Lied vom Tod“ mit der Mundharmonika ist weltberühmt.",
       "Der Italiener gilt als berühmtester Komponist von Westernmusik.",
       "Er schrieb die Melodie zu „Zwei glorreiche Halunken“ und die Musik vieler Western von Sergio Leone."
-    ]
+    ],
+    "zusatz": "Er begann seine Laufbahn als Trompeter, wie schon sein Vater."
   },
   {
     "id": "fh-001054",
@@ -3231,7 +3384,8 @@
       "Der deutsche Fußball-Champion der höchsten Liga bekommt diese silberne Trophäe.",
       "Wegen ihrer flachen, runden Form wird sie oft mit Küchengeschirr verglichen.",
       "Die silberne Trophäe der höchsten deutschen Liga ist kein Pokal, sondern flach wie ein großer Teller."
-    ]
+    ],
+    "zusatz": "Die Kölner Goldschmiedin Elisabeth Treskow schuf sie 1949."
   },
   {
     "id": "fh-001055",
@@ -3252,7 +3406,8 @@
       "Er war der ungekrönte Herrscher von Florenz.",
       "Er ist das berühmteste Mitglied der Florentiner Bankiersfamilie, die die Renaissance förderte.",
       "Unter dem Bankier-Fürsten wurde die Stadt am Arno zum Zentrum der Renaissance."
-    ]
+    ],
+    "zusatz": "Man nannte ihn „il Magnifico“, „der Prächtige“."
   },
   {
     "id": "fh-001056",
@@ -3273,7 +3428,8 @@
       "Im Winter sieht man dort oft Polarlichter.",
       "In Rovaniemi am Polarkreis steht ein Dorf des Weihnachtsmanns.",
       "Die Region im hohen Norden Skandinaviens gilt als Heimat des Weihnachtsmanns."
-    ]
+    ],
+    "zusatz": "Im Hochsommer geht dort die Sonne wochenlang gar nicht unter."
   },
   {
     "id": "fh-001057",
@@ -3294,7 +3450,8 @@
       "Seine Skulptur einer jungen Tänzerin trägt ein echtes Tüllröckchen.",
       "Der Pariser Maler ist berühmt für seine Bilder von Balletttänzerinnen.",
       "Auf seinen bekanntesten Bildern proben Ballerinas in Tutus auf der Bühne."
-    ]
+    ],
+    "zusatz": "Die Tänzerin formte er aus Wachs, Abgüsse aus Bronze entstanden erst nach seinem Tod."
   },
   {
     "id": "fh-001058",
@@ -3315,7 +3472,8 @@
       "In seinem Motor dreht sich ein dreieckiger Kolben, statt auf und ab zu gehen.",
       "Er erfand den Kreiskolbenmotor, der seinen Namen trägt.",
       "Der Erfinder aus dem Schwarzwald gab dem Motor mit dem Drehkolben seinen Nachnamen."
-    ]
+    ],
+    "zusatz": "Den ersten Kreiskolbenmotor ließ er 1957 bei NSU in Neckarsulm laufen."
   },
   {
     "id": "fh-001059",
@@ -3336,7 +3494,8 @@
       "Sie verträgt Schnitt gut und ist eine beliebte Heckenpflanze.",
       "Der immergrüne Nadelbaum kann über 1.000 Jahre alt werden.",
       "Der dunkle, giftige Nadelbaum mit roten „Beeren“ steht oft in Parks und auf Friedhöfen."
-    ]
+    ],
+    "zusatz": "In Wäldern ist sie selten geworden und steht in Deutschland unter Schutz."
   },
   {
     "id": "fh-001060",
@@ -3357,7 +3516,8 @@
       "Er siegte 1066 in der Schlacht bei Hastings und wurde König von England.",
       "Am Weihnachtstag 1066 wurde er in Westminster Abbey gekrönt.",
       "Der Normanne, der 1066 England einnahm, hat denselben Vornamen wie der deutsche Kaiser von 1871."
-    ]
+    ],
+    "zusatz": "Er ließ in London den Bau des Towers beginnen."
   },
   {
     "id": "fh-001061",
@@ -3378,7 +3538,8 @@
       "Eine berühmte Hochalpenstraße ist nach ihm benannt.",
       "Mit 3.798 Metern ist er der höchste Berg Österreichs.",
       "Österreichs höchster Gipfel ist der bekannteste Berg der Alpenrepublik, fast 3.800 Meter hoch."
-    ]
+    ],
+    "zusatz": "Seinen Namen hat er vermutlich von seiner Form, die an eine Glocke erinnert."
   },
   {
     "id": "fh-001062",
@@ -3399,7 +3560,8 @@
       "Er gründete 1919 in Weimar das Bauhaus.",
       "Er entwarf das berühmte Bauhaus-Gebäude in Dessau.",
       "Der Gründer des Bauhauses ist einer der bekanntesten deutschen Architekten der Moderne."
-    ]
+    ],
+    "zusatz": "Nach ihm ist die Gropiusstadt benannt, ein großes Wohnviertel in Berlin."
   },
   {
     "id": "fh-001063",
@@ -3420,7 +3582,8 @@
       "Die Firma seines Sohnes Karl baute Motoren für Zeppeline.",
       "Eine Luxusautomarke von Mercedes trägt seinen Namen.",
       "Das doppelte „M“ im Logo der Luxuslimousinen stand ursprünglich für seinen Nachnamen und „Motorenbau“."
-    ]
+    ],
+    "zusatz": "In Frankreich nannte man ihn bewundernd den „König der Konstrukteure“."
   },
   {
     "id": "fh-001064",
@@ -3441,7 +3604,8 @@
       "Schon wenige ihrer glänzend schwarzen Beeren können für Kinder tödlich sein.",
       "Sie ist eine der bekanntesten Giftpflanzen Europas und wächst gern auf Waldlichtungen.",
       "Der Name der Giftpflanze klingt nach Verrücktheit und nach einem Steinobst."
-    ]
+    ],
+    "zusatz": "Sie gehört zu den Nachtschattengewächsen, genau wie Kartoffel und Tomate."
   },
   {
     "id": "fh-001065",
@@ -3462,7 +3626,8 @@
       "Er schrieb das Buch „Utopia“ über eine erfundene Insel mit idealem Staat.",
       "Der englische Staatsmann wurde 1535 hingerichtet und später heiliggesprochen.",
       "Das Wort „Utopie“ geht auf den Titel seines berühmtesten Buches zurück."
-    ]
+    ],
+    "zusatz": "Das Wort „Utopia“ ist griechisch und bedeutet ungefähr „Nicht-Ort“."
   },
   {
     "id": "fh-001066",
@@ -3483,7 +3648,8 @@
       "Im Spätsommer färbt sich die Landschaft lila.",
       "Das blühende Naturgebiet liegt zwischen Hamburg und Hannover.",
       "Die Landschaft in Niedersachsen ist nach einer alten Salzstadt benannt und blüht im August violett."
-    ]
+    ],
+    "zusatz": "Die Heide entstand erst durch den Menschen, der hier früher die Wälder abholzte."
   },
   {
     "id": "fh-001067",
@@ -3504,7 +3670,8 @@
       "Seine blauen Kirchenfenster leuchten in St. Stephan in Mainz.",
       "Der Maler lebte lange in Frankreich und ist für seine träumerischen, bunten Bilder berühmt.",
       "Der russisch-französische Maler der schwebenden Liebespaare starb 1985 mit 97 Jahren."
-    ]
+    ],
+    "zusatz": "Er bemalte auch die Kuppeldecke der Pariser Oper."
   },
   {
     "id": "fh-001068",
@@ -3525,7 +3692,8 @@
       "Seine Saturn-V-Rakete brachte Menschen zum Mond.",
       "Der deutsche Raketenpionier gilt als Vater der amerikanischen Mondrakete.",
       "Der Raketenforscher hat einen Nachnamen wie die Farbe von Schokolade und Erde."
-    ]
+    ],
+    "zusatz": "Ein Krater auf dem Mond ist nach ihm benannt."
   },
   {
     "id": "fh-001069",
@@ -3546,7 +3714,8 @@
       "Sie verglühen in rund 100 Kilometern Höhe in der Lufthülle der Erde.",
       "Man sieht nachts einen kurzen Lichtstreif am Himmel.",
       "Wer sie sieht, darf sich dem Brauch nach etwas wünschen."
-    ]
+    ],
+    "zusatz": "Die Perseiden stammen aus der Staubspur des Kometen Swift-Tuttle."
   },
   {
     "id": "fh-001070",
@@ -3567,7 +3736,8 @@
       "Sie war die einzige Frau, die als Herrscherin an der Spitze der Habsburger stand.",
       "Ihre Sommerresidenz war Schloss Schönbrunn in Wien.",
       "Die berühmteste Habsburger Herrscherin regierte im 18. Jahrhundert 40 Jahre lang von Wien aus."
-    ]
+    ],
+    "zusatz": "Kaiserin hieß sie nur als Frau des Kaisers, denn gekrönter Kaiser war ihr Mann Franz Stephan."
   },
   {
     "id": "fh-001071",
@@ -3588,7 +3758,8 @@
       "Der Sage nach fliegen dort Raben um den Berg.",
       "Im Gebirge liegt eine Höhle, benannt nach einem Stauferkaiser.",
       "Der Sage nach schläft hier Barbarossa, und sein Bart wächst durch den Tisch."
-    ]
+    ],
+    "zusatz": "In Bad Frankenhausen am Kyffhäuser zeigt ein Museum ein riesiges Rundgemälde zum Bauernkrieg."
   },
   {
     "id": "fh-001072",
@@ -3609,7 +3780,8 @@
       "Hier wurde der Cancan weltberühmt.",
       "Nicole Kidman spielte 2001 in einem Musicalfilm eine Tänzerin dieses Hauses.",
       "Das Pariser Varieté erkennt man an den sich drehenden Flügeln auf seinem Dach."
-    ]
+    ],
+    "zusatz": "Es eröffnete 1889, im selben Jahr wie der Eiffelturm."
   },
   {
     "id": "fh-001073",
@@ -3630,7 +3802,8 @@
       "Er führte die Einheit „Pferdestärke“ ein.",
       "Die Einheit der Leistung, die auf Glühbirnen und Föhnen steht, ist nach ihm benannt.",
       "Wer bei Elektrogeräten auf die Leistung achtet, liest seinen Nachnamen, abgekürzt mit „W“."
-    ]
+    ],
+    "zusatz": "Sein Bild war auf der britischen 50-Pfund-Note zu sehen."
   },
   {
     "id": "fh-001074",
@@ -3651,7 +3824,8 @@
       "Seeleute deuteten es als Zeichen ihres Schutzheiligen.",
       "Die Leuchterscheinung ist nach dem heiligen Erasmus benannt.",
       "Gesucht ist das bläuliche Leuchten auf Mastspitzen bei Gewitter, das Seeleute für ein Heiligenzeichen hielten."
-    ]
+    ],
+    "zusatz": "Es ist eine elektrische Entladung, es brennt dabei also gar nichts."
   },
   {
     "id": "fh-001075",
@@ -3672,7 +3846,8 @@
       "Er war um 1800 der berühmteste Räuberhauptmann im Hunsrück.",
       "Carl Zuckmayer schrieb über ihn ein Theaterstück, im Film spielte ihn Curd Jürgens.",
       "Er gilt als berühmtester Räuber der deutschen Geschichte, eine Art Robin Hood vom Hunsrück."
-    ]
+    ],
+    "zusatz": "Sein echter Name war Johannes Bückler."
   },
   {
     "id": "fh-001076",
@@ -3693,7 +3868,8 @@
       "Der Philosoph Immanuel Kant lebte fast sein ganzes Leben in dieser Stadt.",
       "Die russische Ostsee-Exklave trägt seit 1946 den Namen eines sowjetischen Politikers.",
       "Nach der Stadt sind die berühmten Klopse in weißer Kapernsoße benannt."
-    ]
+    ],
+    "zusatz": "Das Grab von Immanuel Kant liegt bis heute am Dom der Stadt."
   },
   {
     "id": "fh-001077",
@@ -3714,7 +3890,8 @@
       "Die Liebesgöttin steht nackt auf einer großen Muschel im Meer.",
       "Windgötter blasen die Göttin ans Ufer.",
       "Das Gemälde zeigt, wie die römische Liebesgöttin auf einer Muschel aus dem Meer ans Ufer kommt."
-    ]
+    ],
+    "zusatz": "Botticelli malte es auf Leinwand statt auf Holz, was damals in Florenz ungewöhnlich war."
   },
   {
     "id": "fh-001078",
@@ -3735,7 +3912,8 @@
       "Er schützt Häuser bei Gewitter.",
       "Die Stange auf dem Dach führt Einschläge sicher in den Boden.",
       "Ohne ihn könnte ein Einschlag bei Gewitter das Dach in Brand setzen."
-    ]
+    ],
+    "zusatz": "Franklin ließ ihn nicht patentieren, damit jeder ihn frei nutzen konnte."
   },
   {
     "id": "fh-001079",
@@ -3756,7 +3934,8 @@
       "Er hält bis zu acht Monate Winterschlaf.",
       "Ein Lostag am 27. Juni trägt seinen Namen, ist aber nicht nach ihm benannt.",
       "Das kleine Nagetier ist für seinen besonders langen Schlaf bekannt."
-    ]
+    ],
+    "zusatz": "Packt ein Feind ihn am Schwanz, reißt dort die Haut ab, und der Siebenschläfer kann entkommen."
   },
   {
     "id": "fh-001080",
@@ -3777,7 +3956,8 @@
       "Im selben Jahr wurde er in Berlin von Rechtsextremen ermordet.",
       "Viele Schulen und Straßen tragen den Namen des ermordeten Außenministers der Weimarer Republik.",
       "Der Außenminister der Weimarer Republik wurde 1922 in Berlin-Grunewald in seinem Auto erschossen."
-    ]
+    ],
+    "zusatz": "Er war auch ein viel gelesener Buchautor, etwa mit „Von kommenden Dingen“."
   },
   {
     "id": "fh-001081",
@@ -3798,7 +3978,8 @@
       "Der Tahrir-Platz im Zentrum wurde 2011 weltbekannt.",
       "Der Nil fließt mitten durch die Millionenstadt.",
       "Sie ist die Hauptstadt Ägyptens."
-    ]
+    ],
+    "zusatz": "Ihr arabischer Name al-Qahira bedeutet „die Siegreiche“."
   },
   {
     "id": "fh-001082",
@@ -3819,7 +4000,8 @@
       "Gemalt hat es der Norweger Edvard Munch.",
       "Eine Figur auf einer Brücke hält sich die Hände an den Kopf und reißt den Mund auf.",
       "Das Bild von Munch gilt als berühmtestes Symbol für Angst und Verzweiflung in der Kunst."
-    ]
+    ],
+    "zusatz": "Munch schrieb, er habe bei Sonnenuntergang einen „Schrei durch die Natur“ gespürt."
   },
   {
     "id": "fh-001083",
@@ -3840,7 +4022,8 @@
       "Ab 1910 eroberte der dunkle, harte Kunststoff die Welt.",
       "Sein belgischer Erfinder Leo Baekeland gab dem Stoff seinen Namen.",
       "Das schwarze Wählscheibentelefon bei Oma ist oft aus diesem frühen Kunststoff."
-    ]
+    ],
+    "zusatz": "Weil es Hitze verträgt und keinen Strom leitet, nutzte man es gern für Stecker und Schalter."
   },
   {
     "id": "fh-001084",
@@ -3861,7 +4044,8 @@
       "Er gilt als Vorbild für den sagenhaften Kraken.",
       "Das Tiefseetier mit zehn Armen kann über zehn Meter lang werden.",
       "Der gigantische Kopffüßer der Tiefsee wird von Pottwalen gejagt."
-    ]
+    ],
+    "zusatz": "Erst 2004 gelangen japanischen Forschern die ersten Fotos eines lebenden Riesenkalmars in der Tiefsee."
   },
   {
     "id": "fh-001085",
@@ -3882,7 +4066,8 @@
       "Als Einzeltäter verübte er ein Attentat auf Hitler.",
       "Er wurde im April 1945 im KZ Dachau ermordet.",
       "Der schwäbische Schreiner wollte 1939 ganz allein Hitler mit einer Bombe töten."
-    ]
+    ],
+    "zusatz": "Erst Jahrzehnte nach dem Krieg wurde er als Widerstandskämpfer anerkannt."
   },
   {
     "id": "fh-001086",
@@ -3903,7 +4088,8 @@
       "Hier stand einst ein riesiger Koloss, eines der sieben Weltwunder.",
       "Die griechische Ferieninsel liegt vor der Küste der Türkei.",
       "Der „Koloss von …“ machte die griechische Ferieninsel weltberühmt."
-    ]
+    ],
+    "zusatz": "Der Koloss stürzte schon wenige Jahrzehnte nach seinem Bau bei einem Erdbeben um."
   },
   {
     "id": "fh-001087",
@@ -3924,7 +4110,8 @@
       "Esel, Hund, Katze und Hahn ziehen gemeinsam los.",
       "Eine Bronzefigur der Tiere am Rathaus an der Weser soll Glück bringen.",
       "Die vier Tiere aus diesem Grimm-Märchen, die als Spielleute auftreten wollen, sind ein Wahrzeichen an der Weser."
-    ]
+    ],
+    "zusatz": "Die Bronzefigur am Rathaus schuf der Bildhauer Gerhard Marcks im Jahr 1953."
   },
   {
     "id": "fh-001088",
@@ -3945,7 +4132,8 @@
       "Für positive ganze Zahlen gilt: a hoch n plus b hoch n ist nie c hoch n, wenn n größer als 2 ist.",
       "Das berühmte Rätsel der Mathematik ist nach einem französischen Juristen benannt.",
       "Über 350 Jahre lang war die Randnotiz des Franzosen das berühmteste ungelöste Rätsel der Mathematik."
-    ]
+    ],
+    "zusatz": "Andrew Wiles lernte das Rätsel schon als Zehnjähriger kennen und wollte es seitdem lösen."
   },
   {
     "id": "fh-001089",
@@ -3966,7 +4154,8 @@
       "1955 weigerte sie sich, ihren Sitzplatz im Bus für einen Weißen zu räumen.",
       "Sie gilt als „Mutter der Bürgerrechtsbewegung“ der USA.",
       "Die Frau, die 1955 im Bus einfach sitzen blieb, ist eine Ikone der US-Bürgerrechtsbewegung."
-    ]
+    ],
+    "zusatz": "Nach ihrem Tod 2005 wurde sie als erste Frau im Kapitol in Washington aufgebahrt."
   },
   {
     "id": "fh-001090",
@@ -3987,7 +4176,8 @@
       "Sie ist die Hauptstadt eines Inselstaats südlich von Sizilien.",
       "Die von Festungsmauern umgebene Stadt ist die Hauptstadt Maltas.",
       "Fähren und Kreuzfahrtschiffe legen im Grand Harbour der maltesischen Hauptstadt an."
-    ]
+    ],
+    "zusatz": "Die ganze Altstadt gehört zum Weltkulturerbe der UNESCO."
   },
   {
     "id": "fh-001091",
@@ -4008,7 +4198,8 @@
       "Dem Daumenlutscher schneidet der Schneider die Daumen ab.",
       "Die Titelfigur des Kinderbuchs lässt sich Haare und Nägel nicht schneiden.",
       "Das Kinderbuch von Heinrich Hoffmann ist nach einem Jungen mit wirrem Haar benannt."
-    ]
+    ],
+    "zusatz": "Heinrich Hoffmann schrieb die Verse und zeichnete die Bilder selbst."
   },
   {
     "id": "fh-001092",
@@ -4029,7 +4220,8 @@
       "Detektoren dafür liegen tief unter der Erde oder im Eis der Antarktis.",
       "Das „kleine Neutrale“ ist ein fast masseloses Elementarteilchen.",
       "Gesucht ist das fast masselose, ungeladene Geisterteilchen, das Materie fast ungehindert durchdringt."
-    ]
+    ],
+    "zusatz": "Nachgewiesen wurde es erst 1956, über 25 Jahre nach der Vorhersage."
   },
   {
     "id": "fh-001093",
@@ -4050,7 +4242,8 @@
       "Der mutige englische Kreuzritter-König war der große Gegner von Saladin.",
       "In den Geschichten von Robin Hood kehrt er am Ende als guter König zurück.",
       "Sein Beiname sagt, er habe das Herz des Königs der Tiere gehabt."
-    ]
+    ],
+    "zusatz": "Seine Muttersprache war Französisch, Englisch sprach er wohl kaum."
   },
   {
     "id": "fh-001094",
@@ -4071,7 +4264,8 @@
       "Rund um die Stadt wachsen Teesträucher an steilen Hängen.",
       "Ein berühmter Schwarztee, der „Champagner der Tees“, trägt ihren Namen.",
       "Der gleichnamige Tee steht in fast jedem deutschen Supermarkt im Teeregal."
-    ]
+    ],
+    "zusatz": "Von dort sieht man den Kangchendzönga, den dritthöchsten Berg der Erde."
   },
   {
     "id": "fh-001095",
@@ -4092,7 +4286,8 @@
       "Die zweite Hälfte seines Lebens, 36 Jahre, verbrachte er in einem Turm am Neckar.",
       "Sein Gedicht „Hälfte des Lebens“ beginnt mit „Mit gelben Birnen hänget“.",
       "Der gelbe Turm in Tübingen, in dem der Dichter lebte, trägt heute seinen Namen."
-    ]
+    ],
+    "zusatz": "Er wurde im selben Jahr geboren wie Ludwig van Beethoven, nämlich 1770."
   },
   {
     "id": "fh-001096",
@@ -4113,7 +4308,8 @@
       "Sie war die berühmteste Fluchthelferin der „Underground Railroad“.",
       "Weil sie so viele Versklavte in die Freiheit führte, nannte man sie „Moses“.",
       "Die Afroamerikanerin gilt in den USA als große Heldin im Kampf gegen die Sklaverei."
-    ]
+    ],
+    "zusatz": "Sie sagte stolz, auf ihren Fluchten habe sie nie einen einzigen Menschen verloren."
   },
   {
     "id": "fh-001097",
@@ -4134,7 +4330,8 @@
       "Die Insel war jahrzehntelang die wichtigste Einwandererstation der USA.",
       "Von dort sieht man die Freiheitsstatue ganz aus der Nähe.",
       "Hier kamen früher Millionen Auswanderer aus Europa nach der Schiffsreise in Amerika an."
-    ]
+    ],
+    "zusatz": "Heute ist das alte Hauptgebäude ein Museum über die Einwanderung."
   },
   {
     "id": "fh-001098",
@@ -4155,7 +4352,8 @@
       "Seine Heimatstadt nannte er „die graue Stadt am Meer“.",
       "Sein bekanntestes Werk ist die Deichgrafen-Novelle „Der Schimmelreiter“.",
       "Von ihm stammt das Gedicht „Knecht Ruprecht“: „Von drauß’ vom Walde komm ich her“."
-    ]
+    ],
+    "zusatz": "Er schrieb auch die Novelle „Pole Poppenspäler“ über einen Puppenspieler."
   },
   {
     "id": "fh-001099",
@@ -4176,7 +4374,8 @@
       "Er war der letzte Deutsche Kaiser.",
       "Nach dem Ersten Weltkrieg dankte er ab und lebte im Exil in den Niederlanden.",
       "Sein Großvater, der erste Kaiser des Kaiserreichs von 1871, hatte denselben Vornamen."
-    ]
+    ],
+    "zusatz": "Er starb 1941 in Doorn und ist dort auch begraben."
   },
   {
     "id": "fh-001100",
@@ -4197,7 +4396,8 @@
       "Seine „Schachnovelle“ spielt auf einem Passagierschiff nach Buenos Aires.",
       "Im Exil schrieb er seine Erinnerungen „Die Welt von Gestern“.",
       "Sein Nachname ist auch das Wort für einen kleinen Ast am Baum."
-    ]
+    ],
+    "zusatz": "Viele Jahre lebte er in einem Haus auf dem Kapuzinerberg in Salzburg."
   },
   {
     "id": "fh-001101",
@@ -4218,7 +4418,8 @@
       "Seine Frau war die berühmte Kaiserin Elisabeth, genannt Sisi.",
       "In den „Sissi“-Filmen spielte ihn Karlheinz Böhm.",
       "In den „Sissi“-Filmen heiratet er die junge Prinzessin, die Romy Schneider spielt."
-    ]
+    ],
+    "zusatz": "Er schlief auf einem einfachen eisernen Feldbett."
   },
   {
     "id": "fh-001102",
@@ -4239,7 +4440,8 @@
       "In seinem Buch „Momo“ stehlen graue Herren den Menschen die Zeit.",
       "Er schrieb das Buch über Bastian, Atréju und den Glücksdrachen Fuchur.",
       "Der Autor von „Momo“ hat einen Nachnamen, der „Schluss“ bedeutet."
-    ]
+    ],
+    "zusatz": "„Die unendliche Geschichte“ ist abwechselnd in roter und grüner Schrift gedruckt."
   },
   {
     "id": "fh-001103",
@@ -4260,7 +4462,8 @@
       "Für diesen Pharao wurde die größte Pyramide von Gizeh gebaut.",
       "Sein Grabmal war fast 4.000 Jahre lang das höchste Bauwerk der Welt.",
       "Die „Große Pyramide“ bei Kairo, das letzte erhaltene antike Weltwunder, ist sein Grab."
-    ]
+    ],
+    "zusatz": "Ursprünglich war die Pyramide mit glatten, hellen Platten aus Kalkstein verkleidet."
   },
   {
     "id": "fh-001104",
@@ -4281,7 +4484,8 @@
       "Sie erfand Nils Holgersson, der auf einer Gans durch Schweden fliegt.",
       "In ihrem Buch reist ein geschrumpfter Junge mit dem Gänserich Martin bis nach Lappland.",
       "Die Zeichentrickserie über Nils und die Wildgänse beruht auf ihrem Roman."
-    ]
+    ],
+    "zusatz": "Sie war auch die erste Frau in der Schwedischen Akademie."
   },
   {
     "id": "fh-001105",
@@ -4302,7 +4506,8 @@
       "Er war im frühen 18. Jahrhundert Zar von Russland.",
       "Die Oper „Zar und Zimmermann“ erzählt von ihm als jungem Zaren auf einer Werft.",
       "Er gründete die Stadt an der Newa, die später Leningrad hieß."
-    ]
+    ],
+    "zusatz": "Die Kunstkammer in Sankt Petersburg, Russlands erstes Museum, geht auf ihn zurück."
   },
   {
     "id": "fh-001106",
@@ -4323,7 +4528,8 @@
       "Sein Stück „Nora oder Ein Puppenheim“ sorgte für großes Aufsehen.",
       "Er schrieb auch die Dramen „Die Wildente“ und „Hedda Gabler“.",
       "Der berühmteste Dramatiker Norwegens gilt als Vater des modernen Dramas."
-    ]
+    ],
+    "zusatz": "In seiner letzten Wohnung in Oslo ist heute ein Museum."
   },
   {
     "id": "fh-001107",
@@ -4344,7 +4550,8 @@
       "Sein Hauptwerk heißt „Auf der Suche nach der verlorenen Zeit“.",
       "Bei ihm weckt ein in Tee getauchtes Gebäck, eine Madeleine, Kindheitserinnerungen.",
       "Ein bekannter Fragebogen über Lieblingsdinge und Lebensfragen trägt seinen Namen."
-    ]
+    ],
+    "zusatz": "Für den zweiten Band bekam er 1919 den Prix Goncourt."
   },
   {
     "id": "fh-001108",
@@ -4365,7 +4572,8 @@
       "Sein Roman „Ulysses“ spielt an einem einzigen Tag in Dublin.",
       "Fans feiern jedes Jahr am 16. Juni den „Bloomsday“ nach seinem Roman.",
       "Der Autor des „Ulysses“ gilt als der berühmteste Romanautor Irlands."
-    ]
+    ],
+    "zusatz": "„Ulysses“ war in den USA mehr als zehn Jahre lang verboten."
   },
   {
     "id": "fh-001109",
@@ -4386,6 +4594,7 @@
       "Ein König von Uruk sucht darin vergeblich nach dem ewigen Leben.",
       "Die Dichtung aus Mesopotamien gilt als ältestes bekanntes großes Heldengedicht.",
       "Das uralte Heldengedicht ist nach seinem Helden benannt, dem König von Uruk."
-    ]
+    ],
+    "zusatz": "Der König Gilgamesch findet im Epos seinen besten Freund in Enkidu, einem wilden Mann aus der Steppe."
   }
 ]

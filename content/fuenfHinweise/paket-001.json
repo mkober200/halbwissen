@@ -18,7 +18,8 @@
       "Sein Fell ist mit großen braunen Flecken gemustert.",
       "Es ist das höchste Landtier der Welt und hat einen extrem langen Hals.",
       "Der Name dieses gefleckten Langhalses beginnt mit „G“."
-    ]
+    ],
+    "zusatz": "Giraffen bringen ihre Jungen im Stehen zur Welt, das Kleine plumpst dabei aus großer Höhe ins Gras."
   },
   {
     "id": "fh-000002",
@@ -39,7 +40,8 @@
       "Sein Name wird oft als Spitzname für besonders kluge Menschen benutzt.",
       "Von ihm stammen die Relativitätstheorie und die Formel E = mc².",
       "Sein Nachname beginnt mit „E“, er ist der wohl berühmteste Physiker der Welt."
-    ]
+    ],
+    "zusatz": "Seinen Nobelpreis bekam er nicht für die Relativitätstheorie, sondern für die Erklärung des photoelektrischen Effekts."
   },
   {
     "id": "fh-000003",
@@ -60,7 +62,8 @@
       "Hier steht ein berühmter Eisenturm, der 1889 eröffnet wurde.",
       "Sie ist die Hauptstadt Frankreichs.",
       "Die „Stadt der Liebe“ mit dem Eiffelturm beginnt mit „P“."
-    ]
+    ],
+    "zusatz": "Paris ist in 20 Stadtbezirke aufgeteilt, die man Arrondissements nennt."
   },
   {
     "id": "fh-000004",
@@ -81,7 +84,8 @@
       "Der flache Teigfladen wird mit Tomatensoße und Mozzarella belegt.",
       "Beim Italiener bestellt man sie zum Beispiel als „Margherita“ oder „Salami“.",
       "Den runden Teigfladen bringt der Lieferdienst oft im flachen Karton nach Hause."
-    ]
+    ],
+    "zusatz": "Die Pizza Margherita zeigt mit Tomate, Mozzarella und Basilikum die Farben der italienischen Flagge."
   },
   {
     "id": "fh-000005",
@@ -102,7 +106,8 @@
       "Nach ihm sind berühmte Kugeln aus Marzipan und Nougat benannt.",
       "Der Komponist aus Salzburg schrieb „Eine kleine Nachtmusik“.",
       "Der Nachname dieses Wunderkinds aus Salzburg beginnt mit „M“."
-    ]
+    ],
+    "zusatz": "Sein vollständiger Taufname lautete Joannes Chrysostomus Wolfgangus Theophilus Mozart."
   },
   {
     "id": "fh-000006",
@@ -123,7 +128,8 @@
       "Seine Hauptstadt heißt Reykjavík.",
       "Die Insel im Nordatlantik ist berühmt für Geysire, Gletscher und Vulkane.",
       "Der Name dieses Inselstaats zwischen Grönland und Norwegen beginnt mit „I“."
-    ]
+    ],
+    "zusatz": "Isländer sprechen sich meist mit Vornamen an, sogar das Telefonbuch ist nach Vornamen sortiert."
   },
   {
     "id": "fh-000007",
@@ -144,7 +150,8 @@
       "Strom erhitzt in ihr einen hauchdünnen Wolframdraht, bis er hell leuchtet.",
       "Sie hat einen Schraubsockel und wurde fast überall durch LEDs ersetzt.",
       "Wenn eine Comicfigur eine Idee hat, leuchtet sie über ihrem Kopf auf."
-    ]
+    ],
+    "zusatz": "In einer Feuerwache in Kalifornien brennt eine Glühbirne seit 1901 fast ohne Unterbrechung."
   },
   {
     "id": "fh-000008",
@@ -165,7 +172,8 @@
       "Ihre Freunde heißen Tommy und Annika, ihr Affe heißt Herr Nilsson.",
       "Das stärkste Mädchen der Welt mit roten Zöpfen, erfunden von Astrid Lindgren.",
       "In ihrem Lied heißt es: „Zwei mal drei macht vier, widdewiddewitt und drei macht neune“."
-    ]
+    ],
+    "zusatz": "Den Namen Pippi Langstrumpf dachte sich Astrid Lindgrens Tochter Karin aus."
   },
   {
     "id": "fh-000009",
@@ -186,7 +194,8 @@
       "Es gilt als Vorbild für das Dornröschen-Gebäude im Disneyland.",
       "König Ludwig II. ließ diesen weißen Prachtbau in Bayern errichten.",
       "Mit seinen weißen Türmchen sieht der Prachtbau aus wie aus einem Märchenfilm."
-    ]
+    ],
+    "zusatz": "Schon wenige Wochen nach dem Tod des Königs wurde das Schloss für Besucher geöffnet."
   },
   {
     "id": "fh-000010",
@@ -207,7 +216,8 @@
       "Ein Exemplar namens Paul sagte 2010 Ergebnisse der Fußball-WM voraus.",
       "Dieses Meerestier hat acht Arme mit Saugnäpfen.",
       "Im Zeichentrick hat er meist acht wackelnde Arme und einen runden Kopf."
-    ]
+    ],
+    "zusatz": "Ein Oktopus kann sich durch jede Öffnung zwängen, die größer ist als sein harter Schnabel."
   },
   {
     "id": "fh-000011",
@@ -228,7 +238,8 @@
       "Er spielte jahrelang für den FC Bayern München.",
       "Die deutsche Fußballlegende hatte den Spitznamen „der Kaiser“.",
       "Er führte die deutsche Nationalelf 1974 als Kapitän zum WM-Titel."
-    ]
+    ],
+    "zusatz": "1966 nahm er sogar ein Lied auf Schallplatte auf: „Gute Freunde kann niemand trennen“."
   },
   {
     "id": "fh-000012",
@@ -249,7 +260,8 @@
       "Der rote Felsen Uluru steht mitten in seinem Outback.",
       "Hier leben Kängurus und Koalas – es ist Land und Kontinent zugleich.",
       "Der Kontinent „Down Under“ beginnt mit „A“."
-    ]
+    ],
+    "zusatz": "Canberra wurde eigens als Hauptstadt geplant, weil sich Sydney und Melbourne nicht einigen konnten."
   },
   {
     "id": "fh-000013",
@@ -270,7 +282,8 @@
       "Es hat einen Lenker, einen Sattel und eine Kette.",
       "Man tritt in die Pedale, damit sich die zwei Räder drehen.",
       "Kinder lernen das Fahren damit oft zuerst mit Stützrädern."
-    ]
+    ],
+    "zusatz": "In der Schweiz sagt man „Velo“, nach dem französischen Wort „Vélocipède“."
   },
   {
     "id": "fh-000014",
@@ -291,7 +304,8 @@
       "Im Asterix-Band, der ihren Namen trägt, sollen die Gallier ihr einen Palast bauen helfen.",
       "Die berühmte Königin des alten Ägyptens soll durch einen Schlangenbiss gestorben sein.",
       "Ihr Name beginnt mit „K“, sie war die letzte Pharaonin Ägyptens."
-    ]
+    ],
+    "zusatz": "Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Cheops-Pyramide."
   },
   {
     "id": "fh-000015",
@@ -312,7 +326,8 @@
       "Aus ihr macht man Pommes, Püree und Reibekuchen.",
       "Diese Knolle wächst unter der Erde und ist ein Grundnahrungsmittel.",
       "Die Knolle gibt es als Brat-, Salz- und Pellvariante zum Mittagessen."
-    ]
+    ],
+    "zusatz": "Grüne Stellen und Keime enthalten das Gift Solanin und sollten großzügig weggeschnitten werden."
   },
   {
     "id": "fh-000016",
@@ -333,7 +348,8 @@
       "Hier kämpften Gladiatoren gegeneinander und gegen wilde Tiere.",
       "Die riesige antike Arena ist ein Wahrzeichen Roms.",
       "Sein Name beginnt mit „K“, und es ist das bekannteste Bauwerk des alten Rom."
-    ]
+    ],
+    "zusatz": "Sein eigentlicher Name lautete Amphitheatrum Flavium, nach dem Kaiserhaus der Flavier."
   },
   {
     "id": "fh-000017",
@@ -354,7 +370,8 @@
       "Seine besten Freunde heißen Ron und Hermine.",
       "Der Zauberschüler mit der blitzförmigen Narbe besucht Hogwarts.",
       "Seine Geschichte erzählt J. K. Rowling in sieben Bänden."
-    ]
+    ],
+    "zusatz": "Den ersten Band lehnten zunächst mehrere Verlage ab, bevor er doch gedruckt wurde."
   },
   {
     "id": "fh-000018",
@@ -375,7 +392,8 @@
       "Ein Kessel mit kochendem Wasser liefert ihre Kraft.",
       "Sie trieb früher Lokomotiven, Schiffe und Fabriken an.",
       "In Museumsbahnen zischt und pfeift sie, wenn die alte Lok losfährt."
-    ]
+    ],
+    "zusatz": "Nach James Watt ist die Einheit der Leistung benannt, das Watt."
   },
   {
     "id": "fh-000019",
@@ -396,7 +414,8 @@
       "Über den Canal Grande führt die Rialtobrücke.",
       "In der italienischen Lagunenstadt fährt man Gondel statt Auto.",
       "Die Stadt mit dem Markusplatz und unzähligen Kanälen beginnt mit „V“."
-    ]
+    ],
+    "zusatz": "Venedig besteht aus über 100 kleinen Inseln, die durch rund 400 Brücken verbunden sind."
   },
   {
     "id": "fh-000020",
@@ -417,7 +436,8 @@
       "Er sang „Billie Jean“ und „Beat It“.",
       "Er machte den Tanzschritt Moonwalk weltberühmt.",
       "Seine Schwester Janet ist auch ein Popstar, sein Vorname beginnt mit „M“."
-    ]
+    ],
+    "zusatz": "Er hielt sich einen Schimpansen namens Bubbles als Haustier."
   },
   {
     "id": "fh-000021",
@@ -438,7 +458,8 @@
       "An Land watschelt er, im Wasser ist er ein schneller Schwimmer.",
       "Der Vogel im „Frack“ kann nicht fliegen und lebt zum Beispiel in der Antarktis.",
       "Im Trickfilm „Happy Feet“ tanzt einer dieser Vögel Stepptanz."
-    ]
+    ],
+    "zusatz": "Kaiserpinguine können über 500 Meter tief tauchen."
   },
   {
     "id": "fh-000022",
@@ -459,7 +480,8 @@
       "Ein goldener Schrein in ihm soll die Gebeine der Heiligen Drei Könige enthalten.",
       "Der gotische Riesenbau mit zwei Türmen ist das Wahrzeichen der größten Stadt Nordrhein-Westfalens.",
       "Die riesige Kirche am Rhein gilt als meistbesuchte Sehenswürdigkeit Deutschlands."
-    ]
+    ],
+    "zusatz": "Seine Glocke „Decke Pitter“ gehört zu den größten frei schwingenden Glocken der Welt."
   },
   {
     "id": "fh-000023",
@@ -480,7 +502,8 @@
       "Er glaubte bis zuletzt, einen Seeweg nach Asien gefunden zu haben.",
       "Der Seefahrer aus Genua erreichte 1492 Amerika.",
       "Sein Nachname beginnt mit „K“, er gilt als „Entdecker Amerikas“."
-    ]
+    ],
+    "zusatz": "Der Kontinent Amerika ist nicht nach ihm benannt, sondern nach dem Seefahrer Amerigo Vespucci."
   },
   {
     "id": "fh-000024",
@@ -501,7 +524,8 @@
       "Er trägt meist eine rote Zipfelmütze und einen langen Bart.",
       "Die kleine Figur mit Zipfelmütze steht in vielen deutschen Vorgärten.",
       "Er sieht aus wie einer von Schneewittchens Freunden, steht aber im Blumenbeet."
-    ]
+    ],
+    "zusatz": "Auf der berühmten Chelsea Flower Show in London waren Gartenzwerge lange Zeit verboten."
   },
   {
     "id": "fh-000025",
@@ -522,7 +546,8 @@
       "Sie erstreckt sich über Länder wie Algerien, Libyen und Ägypten.",
       "Sie ist die größte Hitzewüste der Welt und liegt in Nordafrika.",
       "Die riesige Wüste mit Kamelen, Dünen und Oasen beginnt mit „S“."
-    ]
+    ],
+    "zusatz": "Die Sahara ist fast so groß wie die gesamten USA."
   },
   {
     "id": "fh-000026",
@@ -543,7 +568,8 @@
       "Er lebt in einem Dorf, das als einziges den Römern trotzt.",
       "Der kleine Gallier bekommt seine Kraft durch einen Zaubertrank.",
       "Er trägt einen Flügelhelm und ist mit dem Hinkelstein-Lieferanten Obelix befreundet."
-    ]
+    ],
+    "zusatz": "Frankreichs erster Satellit hieß 1965 „Astérix“."
   },
   {
     "id": "fh-000027",
@@ -564,7 +590,8 @@
       "Sie wird in Scheiben geschnitten und mit Soße übergossen.",
       "Der Imbiss-Klassiker kommt mit gewürzter Tomatensoße und oft mit Pommes.",
       "Man bestreut sie gern mit einem gelben Gewürzpulver aus Indien."
-    ]
+    ],
+    "zusatz": "Im Volkswagenwerk in Wolfsburg wird eine eigene Currywurst hergestellt, sie hat sogar eine Teilenummer."
   },
   {
     "id": "fh-000028",
@@ -585,7 +612,8 @@
       "Er liegt im Himalaya an der Grenze zwischen Nepal und China.",
       "Mit rund 8849 Metern ist er der höchste Berg der Erde.",
       "Der zweite Teil im Namen dieses höchsten Gipfels der Welt beginnt mit „E“."
-    ]
+    ],
+    "zusatz": "In Nepal heißt der Berg Sagarmatha, in Tibet Chomolungma."
   },
   {
     "id": "fh-000029",
@@ -606,7 +634,8 @@
       "Seine berühmteste Figur ist der Tramp.",
       "Der Stummfilmstar mit Melone, Spazierstock und Schnurrbart.",
       "Sein Vor- und sein Nachname beginnen beide mit „Ch“."
-    ]
+    ],
+    "zusatz": "Das bekannte Lied „Smile“ geht auf eine Melodie zurück, die er selbst für „Moderne Zeiten“ schrieb."
   },
   {
     "id": "fh-000030",
@@ -627,7 +656,8 @@
       "Ihr rätselhaftes Lächeln ist weltberühmt.",
       "Leonardo da Vinci malte dieses Porträt einer Frau.",
       "Das wohl berühmteste Gemälde der Welt zeigt eine Frau mit übereinandergelegten Händen."
-    ]
+    ],
+    "zusatz": "In Italien nennt man das Bild „La Gioconda“, in Frankreich „La Joconde“."
   },
   {
     "id": "fh-000031",
@@ -648,7 +678,8 @@
       "Er gilt oft als längster Fluss der Erde.",
       "An diesem Fluss bauten die alten Ägypter ihre Pyramiden und Tempel.",
       "Der große Fluss Ägyptens hat einen Namen mit nur drei Buchstaben."
-    ]
+    ],
+    "zusatz": "Der Nil fließt von Süden nach Norden, auf der Landkarte also nach oben."
   },
   {
     "id": "fh-000032",
@@ -669,7 +700,8 @@
       "Sie bekam als erster Mensch zwei Nobelpreise.",
       "Die berühmte Physikerin und Chemikerin erforschte die Radioaktivität.",
       "Sie war die erste Frau, die einen Nobelpreis bekam."
-    ]
+    ],
+    "zusatz": "Auch ihre Tochter Irène Joliot-Curie erhielt später einen Nobelpreis für Chemie."
   },
   {
     "id": "fh-000033",
@@ -690,7 +722,8 @@
       "Ihre Waben bestehen aus sechseckigen Zellen aus Wachs.",
       "Sie bestäubt Blüten und kann stechen.",
       "Dieses gelb-schwarze Insekt macht Honig."
-    ]
+    ],
+    "zusatz": "Bienen können die Farbe Rot nicht sehen, dafür aber ultraviolettes Licht."
   },
   {
     "id": "fh-000034",
@@ -711,7 +744,8 @@
       "Der Colorado River hat ihn über Millionen Jahre ausgegraben.",
       "Die berühmteste Schlucht der USA ist an manchen Stellen rund 1,8 Kilometer tief.",
       "Die beiden Wörter im Namen dieser Schlucht beginnen mit „G“ und „C“."
-    ]
+    ],
+    "zusatz": "In ein Dorf am Grund der Schlucht wird die Post bis heute mit Maultieren gebracht."
   },
   {
     "id": "fh-000035",
@@ -732,7 +766,8 @@
       "Sein berühmtestes Werk handelt von einem Gelehrten, der einen Pakt mit dem Teufel schließt.",
       "Der Dichter aus Frankfurt schrieb „Faust“ und war mit Schiller befreundet.",
       "Der wohl berühmteste deutsche Dichter hat einen Nachnamen, der mit „G“ beginnt."
-    ]
+    ],
+    "zusatz": "Seine letzten Worte sollen „Mehr Licht!“ gewesen sein."
   },
   {
     "id": "fh-000036",
@@ -753,7 +788,8 @@
       "Er besteht aus vielen kleinen Steinen in sechs Farben.",
       "Man dreht seine Ebenen, bis jede Seite nur noch eine Farbe zeigt.",
       "Das bunte Dreh-Rätsel, in den 1980ern ein Riesenhit, hat sechs Seiten mit je neun Feldern."
-    ]
+    ],
+    "zusatz": "Jede durcheinandergedrehte Stellung lässt sich mit höchstens 20 Drehungen lösen."
   },
   {
     "id": "fh-000037",
@@ -774,7 +810,8 @@
       "Er grenzt an Deutschland, Österreich und die Schweiz.",
       "Lindau, Konstanz und Bregenz liegen an seinem Ufer.",
       "Dieses große Gewässer im Süden Deutschlands beginnt mit „B“."
-    ]
+    ],
+    "zusatz": "Im Winter 1963 fror der Bodensee komplett zu, und Menschen liefen zu Fuß über das Eis."
   },
   {
     "id": "fh-000038",
@@ -795,7 +832,8 @@
       "Sein bester Freund ist ein rosa Seestern namens Patrick.",
       "Er lebt in einer Ananas tief unten im Meer.",
       "Die gelbe, viereckige Zeichentrickfigur mit großen Zähnen und kurzen Hosen."
-    ]
+    ],
+    "zusatz": "Sein Erfinder Stephen Hillenburg war Meeresbiologe und unterrichtete Kinder über das Leben im Meer."
   },
   {
     "id": "fh-000039",
@@ -816,7 +854,8 @@
       "Er richtet sich nach dem Magnetfeld der Erde aus.",
       "Mit ihm findet man ohne Handy heraus, wo Norden ist.",
       "Auf ihm stehen die Buchstaben N, O, S und W."
-    ]
+    ],
+    "zusatz": "Der magnetische Nordpol liegt nicht genau am geografischen Nordpol und wandert ständig."
   },
   {
     "id": "fh-000040",
@@ -837,7 +876,8 @@
       "Im Jahr 79 nach Christus begrub ein Vulkanausbruch sie unter Asche.",
       "Die römische Stadt am Fuß des Vesuvs ist eine der bekanntesten Ausgrabungen.",
       "Der Name dieser verschütteten Römerstadt beginnt mit „P“."
-    ]
+    ],
+    "zusatz": "An den Hauswänden der Stadt fand man viele alte Kritzeleien, etwa Wahlwerbung und Grüße."
   },
   {
     "id": "fh-000041",
@@ -858,7 +898,8 @@
       "Er jubelte gern in der Pose eines Bogenschützen.",
       "Der Sprinter aus Jamaika gilt als schnellster Mensch aller Zeiten.",
       "Sein Nachname hat nur vier Buchstaben und beginnt mit „B“."
-    ]
+    ],
+    "zusatz": "Bei den Spielen in Peking 2008 aß er nach eigenen Angaben vor allem Chicken Nuggets."
   },
   {
     "id": "fh-000042",
@@ -879,7 +920,8 @@
       "Aus Glasflaschen kommt es oft erst nach kräftigem Klopfen heraus.",
       "Die rote Soße gehört für viele auf Pommes und Würstchen.",
       "Man drückt diese Soße aus der Plastikflasche, oft gleich neben die Mayo."
-    ]
+    ],
+    "zusatz": "Früher gab es Ketchup auch aus Pilzen oder Walnüssen statt aus Tomaten."
   },
   {
     "id": "fh-000043",
@@ -900,7 +942,8 @@
       "Das prächtige Grabmal besteht aus weißem Marmor.",
       "Es ist das berühmteste Bauwerk Indiens.",
       "Der Name dieses weißen Kuppelbaus in Indien beginnt mit „T“."
-    ]
+    ],
+    "zusatz": "Seit 1983 gehört das Bauwerk zum Welterbe der UNESCO."
   },
   {
     "id": "fh-000044",
@@ -921,7 +964,8 @@
       "Er starb in der Verbannung auf der Insel St. Helena.",
       "Der französische Kaiser setzte sich 1804 die Krone selbst auf.",
       "Der Feldherr mit dem Zweispitz-Hut trägt einen Vornamen, der mit „N“ beginnt."
-    ]
+    ],
+    "zusatz": "Den Bau des Triumphbogens in Paris gab er 1806 in Auftrag."
   },
   {
     "id": "fh-000045",
@@ -942,7 +986,8 @@
       "Es hängt kopfüber an Ästen im Regenwald Mittel- und Südamerikas.",
       "Dieses Tier gilt als langsamstes Säugetier und ist berühmt fürs Nichtstun.",
       "Im Film „Zoomania“ arbeitet eines im Amt und ist quälend langsam."
-    ]
+    ],
+    "zusatz": "Dreifinger-Faultiere können ihren Kopf um bis zu 270 Grad drehen."
   },
   {
     "id": "fh-000046",
@@ -963,7 +1008,8 @@
       "Es steht am Pariser Platz am Ende der Straße Unter den Linden.",
       "Das Bauwerk mit zwölf Säulen ist das Wahrzeichen Berlins.",
       "Es ist auf den deutschen 10-, 20- und 50-Cent-Münzen abgebildet."
-    ]
+    ],
+    "zusatz": "Das Tor wurde 1791 fertig und ist dem Eingangstor der Akropolis in Athen nachempfunden."
   },
   {
     "id": "fh-000047",
@@ -984,7 +1030,8 @@
       "Sie wundert sich über große Ohren, große Augen und ein großes Maul.",
       "Im Märchen der Brüder Grimm frisst der Wolf erst die Großmutter und dann sie.",
       "Das Mädchen ist nach der Mütze benannt, die es immer trägt."
-    ]
+    ],
+    "zusatz": "Bei den Brüdern Grimm holt ein Jäger sie und die Großmutter wieder heil aus dem Bauch des Wolfs."
   },
   {
     "id": "fh-000048",
@@ -1005,7 +1052,8 @@
       "Ein berühmtes frühes Werk ist eine Bibel mit 42 Zeilen pro Seite.",
       "Johannes Gutenberg brachte diese Technik nach Europa.",
       "Dank dieser Erfindung mussten Mönche Texte nicht mehr mit der Hand abschreiben."
-    ]
+    ],
+    "zusatz": "Von der berühmten Gutenberg-Bibel sind heute nur noch rund 49 Exemplare erhalten."
   },
   {
     "id": "fh-000049",
@@ -1026,7 +1074,8 @@
       "Roald Amundsen erreichte 1911 als Erster ihren Pol.",
       "Der eisige Kontinent am unteren Ende der Erde ist Heimat vieler Pinguine.",
       "Der Südpol liegt auf diesem Kontinent."
-    ]
+    ],
+    "zusatz": "Eisbären gibt es in der Antarktis nicht, sie leben nur rund um den Nordpol."
   },
   {
     "id": "fh-000050",
@@ -1047,7 +1096,8 @@
       "Seine 9. Sinfonie endet mit der „Ode an die Freude“.",
       "Er komponierte „Für Elise“ und die „Mondscheinsonate“.",
       "Sein Nachname beginnt mit „B“, er ist der berühmteste Sohn der Stadt Bonn."
-    ]
+    ],
+    "zusatz": "Seine 3. Sinfonie wollte er Napoleon widmen, strich die Widmung aber, als dieser sich zum Kaiser machte."
   },
   {
     "id": "fh-000051",
@@ -1068,7 +1118,8 @@
       "Kleine gelbe Figuren mit Greifhänden gehören dazu.",
       "Mit diesen bunten Klemmbausteinen kann man fast alles bauen.",
       "Barfuß auf einen dieser kleinen Steine zu treten, tut höllisch weh."
-    ]
+    ],
+    "zusatz": "Der Stammsitz der Firma liegt im dänischen Billund, wo auch das erste Legoland eröffnete."
   },
   {
     "id": "fh-000052",
@@ -1089,7 +1140,8 @@
       "Hier wurden die „Herr der Ringe“-Filme gedreht.",
       "Der Inselstaat hat eine Nord- und eine Südinsel, sein Nationalvogel ist der Kiwi.",
       "Das Land liegt rund 2000 Kilometer südöstlich von Australien."
-    ]
+    ],
+    "zusatz": "In Neuseeland gibt es an Land keine Schlangen."
   },
   {
     "id": "fh-000053",
@@ -1110,7 +1162,8 @@
       "Sein Freund und Begleiter heißt Dr. Watson.",
       "Der berühmte Meisterdetektiv aus den Geschichten von Arthur Conan Doyle.",
       "Dem Detektiv mit Lupe und karierter Mütze wird der Satz „Elementar, mein lieber Watson“ zugeschrieben."
-    ]
+    ],
+    "zusatz": "Den Satz „Elementar, mein lieber Watson“ sagt er in den Originalgeschichten nie."
   },
   {
     "id": "fh-000054",
@@ -1131,7 +1184,8 @@
       "Bei Gefahr zieht sie Kopf und Beine ein.",
       "Dieses langsame Reptil trägt sein Haus als Panzer auf dem Rücken.",
       "In Michael Endes Buch „Momo“ hilft ein solches Tier namens Kassiopeia."
-    ]
+    ],
+    "zusatz": "Schildkröten gab es schon zur Zeit der Dinosaurier."
   },
   {
     "id": "fh-000055",
@@ -1152,7 +1206,8 @@
       "Viele Besucher wandern auf einem alten Pfad der Inka dorthin.",
       "Die berühmte Ruinenstadt der Inka thront hoch oben in den Anden.",
       "Das berühmteste Postkartenmotiv Perus zeigt Ruinen vor einem spitzen grünen Gipfel."
-    ]
+    ],
+    "zusatz": "Der Name Machu Picchu bedeutet in der Sprache Quechua „alter Berg“."
   },
   {
     "id": "fh-000056",
@@ -1173,7 +1228,8 @@
       "Er formulierte das Gravitationsgesetz und die Bewegungsgesetze.",
       "Ein fallender Apfel soll ihn auf die Idee der Schwerkraft gebracht haben.",
       "Der englische Physiker aus der Apfel-Geschichte hat einen Nachnamen mit „N“."
-    ]
+    ],
+    "zusatz": "Er beschäftigte sich auch viele Jahre lang mit Alchemie."
   },
   {
     "id": "fh-000057",
@@ -1194,7 +1250,8 @@
       "Auf dem Oktoberfest isst man sie gern zur Weißwurst.",
       "Das salzige Gebäck hat verschlungene Ärmchen und einen dicken Bauch.",
       "Das Laugengebäck mit grobem Salz bekommt man bei fast jedem Bäcker."
-    ]
+    ],
+    "zusatz": "In Bayern sagt man zur Brezel meist „Brezn“."
   },
   {
     "id": "fh-000058",
@@ -1215,7 +1272,8 @@
       "Seine Hauptstadt ist Ottawa, seine größte Stadt Toronto.",
       "Ein rotes Ahornblatt ziert die Flagge des zweitgrößten Landes der Erde.",
       "Das Land liegt nördlich der USA und beginnt mit „K“."
-    ]
+    ],
+    "zusatz": "Kanada hat zwei Nationalsportarten: Eishockey im Winter und Lacrosse im Sommer."
   },
   {
     "id": "fh-000059",
@@ -1236,7 +1294,8 @@
       "Sein Hund heißt Pluto, sein bester Freund ist Goofy.",
       "Die berühmteste Disney-Figur hat große runde Ohren und rote Hosen.",
       "Die schwarze Zeichentrickfigur mit weißen Handschuhen ist das Symbol des Disney-Konzerns."
-    ]
+    ],
+    "zusatz": "Ursprünglich sollte er Mortimer heißen, doch Walt Disneys Frau Lillian schlug den Namen Mickey vor."
   },
   {
     "id": "fh-000060",
@@ -1257,7 +1316,8 @@
       "2007 stellte Steve Jobs ein besonders berühmtes Modell vor.",
       "Viele Menschen schauen täglich unzählige Male auf dieses Gerät aus der Hosentasche.",
       "Mit diesem Gerät ruft man Freunde an, macht Fotos und schreibt Nachrichten."
-    ]
+    ],
+    "zusatz": "Ein modernes Smartphone rechnet viel schneller als die Computer der Apollo-Mondflüge."
   },
   {
     "id": "fh-000061",
@@ -1278,7 +1338,8 @@
       "In der erhobenen rechten Hand hält sie eine Fackel.",
       "Sie begrüßt seit 1886 die Schiffe im Hafen von New York.",
       "Die grüne Dame mit Krone auf einer kleinen Insel ist das Wahrzeichen New Yorks."
-    ]
+    ],
+    "zusatz": "Sie wurde in Einzelteile zerlegt und in Kisten verpackt per Schiff nach New York gebracht."
   },
   {
     "id": "fh-000062",
@@ -1299,7 +1360,8 @@
       "Sein Bruder Wilhelm gründete die Universität in Berlin.",
       "Der Naturforscher aus Berlin schrieb das Werk „Kosmos“.",
       "Nach ihm und seinem Bruder ist die Universität Unter den Linden in Berlin benannt."
-    ]
+    ],
+    "zusatz": "Charles Darwin nahm Humboldts Reisebericht als Vorbild mit auf seine Weltreise."
   },
   {
     "id": "fh-000063",
@@ -1320,7 +1382,8 @@
       "Es klettert mit zangenartigen Füßen und einem Greifschwanz.",
       "Diese Echse ist berühmt dafür, ihre Farbe zu wechseln.",
       "Wer ständig seine Meinung ändert, wird manchmal mit diesem Tier verglichen."
-    ]
+    ],
+    "zusatz": "Chamäleons wechseln ihre Farbe vor allem, um Stimmungen zu zeigen, und weniger zur Tarnung."
   },
   {
     "id": "fh-000064",
@@ -1341,7 +1404,8 @@
       "Sie ist eine der beliebtesten Urlaubsinseln der Deutschen.",
       "Sie ist die größte spanische Insel und liegt im Mittelmeer.",
       "Am „Ballermann“ dieser Insel feiern viele deutsche Urlauber."
-    ]
+    ],
+    "zusatz": "Auf Mallorca spricht man neben Spanisch auch Mallorquinisch, eine Form des Katalanischen."
   },
   {
     "id": "fh-000065",
@@ -1362,7 +1426,8 @@
       "Sein Vater ist der Holzschnitzer Geppetto.",
       "Die Holzpuppe, deren Nase beim Lügen wächst.",
       "Die Holzpuppe wünscht sich, ein echter Junge zu werden."
-    ]
+    ],
+    "zusatz": "Der Name Pinocchio bedeutet auf Italienisch ungefähr „Pinienkern“."
   },
   {
     "id": "fh-000066",
@@ -1383,7 +1448,8 @@
       "Bei Jeans sitzt er meist vorne am Hosenschlitz.",
       "Man zieht ihn hoch, um eine Jacke zu schließen.",
       "Wenn er klemmt, bekommt man die Jacke kaum noch auf oder zu."
-    ]
+    ],
+    "zusatz": "Das englische Wort „Zipper“ war ursprünglich der Markenname von Gummistiefeln mit Reißverschluss."
   },
   {
     "id": "fh-000067",
@@ -1404,7 +1470,8 @@
       "An seinen Ufern liegen Köln, Düsseldorf und Bonn.",
       "Am Loreley-Felsen ist er besonders eng; er ist Deutschlands bekanntester Strom.",
       "Der Fluss beginnt mit „R“ und fließt mitten durch Köln."
-    ]
+    ],
+    "zusatz": "Der Rhein gehört zu den meistbefahrenen Wasserstraßen der Welt."
   },
   {
     "id": "fh-000068",
@@ -1425,7 +1492,8 @@
       "Er sang „We Are the Champions“ und „Don't Stop Me Now“.",
       "Der Sänger von Queen schrieb „Bohemian Rhapsody“.",
       "Im Film „Bohemian Rhapsody“ spielte Rami Malek diesen Sänger."
-    ]
+    ],
+    "zusatz": "Sein eigentlicher Name war Farrokh Bulsara."
   },
   {
     "id": "fh-000069",
@@ -1446,7 +1514,8 @@
       "Es gibt sie klassisch in Rot, Gelb, Grün, Orange und Weiß.",
       "Die kleinen Fruchttierchen aus der Tüte sehen aus wie Teddys.",
       "Der Werbespruch dazu lautet: „Haribo macht Kinder froh und Erwachsene ebenso“."
-    ]
+    ],
+    "zusatz": "Der Firmenname Haribo setzt sich aus „Hans Riegel Bonn“ zusammen."
   },
   {
     "id": "fh-000070",
@@ -1467,7 +1536,8 @@
       "Sumo-Ringen ist hier ein traditioneller Nationalsport.",
       "Das „Land der aufgehenden Sonne“ hat die Hauptstadt Tokio.",
       "Die Flagge dieses Landes zeigt einen roten Kreis auf weißem Grund."
-    ]
+    ],
+    "zusatz": "In Japan fahren die Autos auf der linken Straßenseite."
   },
   {
     "id": "fh-000071",
@@ -1488,7 +1558,8 @@
       "Sein Satz „Ich bin dein Vater“ ist legendär.",
       "Der Bösewicht aus „Star Wars“ trägt eine schwarze Maske und atmet schwer.",
       "Er kämpft mit einem roten Lichtschwert und dient dem Imperator."
-    ]
+    ],
+    "zusatz": "Sein Geburtsname ist Anakin Skywalker."
   },
   {
     "id": "fh-000072",
@@ -1509,7 +1580,8 @@
       "Es lebt in Australien an Flüssen und Bächen.",
       "Sein Maul sieht aus wie das einer Ente, sein Schwanz wie der eines Bibers.",
       "Das seltsame Tier aus Australien sieht aus, als hätte man Ente und Biber gemischt."
-    ]
+    ],
+    "zusatz": "Mit seinem Schnabel spürt es die schwachen elektrischen Signale seiner Beute im Wasser."
   },
   {
     "id": "fh-000073",
@@ -1530,7 +1602,8 @@
       "Man trifft dort Figuren wie Goofy, Donald Duck und Minnie.",
       "Der berühmte Freizeitpark hat eine Maus als Maskottchen.",
       "Der Freizeitpark trägt den Namen des Mannes, der Micky Maus erfand."
-    ]
+    ],
+    "zusatz": "Das Schloss im Disneyland Paris ist Dornröschen gewidmet."
   },
   {
     "id": "fh-000074",
@@ -1551,7 +1624,8 @@
       "Er sprach vom „kleinen Schritt für einen Menschen“.",
       "Er war 1969 der erste Mensch auf dem Mond.",
       "Sein Nachname beginnt mit „A“ wie Apollo."
-    ]
+    ],
+    "zusatz": "Seine Fußabdrücke sind vermutlich bis heute zu sehen, weil auf dem Mond kein Wind weht."
   },
   {
     "id": "fh-000075",
@@ -1572,7 +1646,8 @@
       "Es gibt Bauern, Türme, Springer und Läufer.",
       "Wer den gegnerischen König matt setzt, gewinnt.",
       "Man spielt es auf einem Brett mit 64 schwarzen und weißen Feldern."
-    ]
+    ],
+    "zusatz": "„Schachmatt“ stammt aus dem Persischen und bedeutet etwa „der König ist hilflos“."
   },
   {
     "id": "fh-000076",
@@ -1593,7 +1668,8 @@
       "Sie liegt bei Garmisch-Partenkirchen im Wettersteingebirge.",
       "Mit 2962 Metern ist sie der höchste Berg Deutschlands.",
       "Der Name dieses Gipfels beginnt mit „Z“."
-    ]
+    ],
+    "zusatz": "Auf dem Zugspitzplatt liegt das höchstgelegene Skigebiet Deutschlands."
   },
   {
     "id": "fh-000077",
@@ -1614,7 +1690,8 @@
       "Die Zeichnung des „Vitruvianischen Menschen“ stammt von ihm.",
       "Der Künstler der Renaissance malte die Mona Lisa.",
       "Einer der Teenage Mutant Ninja Turtles ist nach ihm benannt."
-    ]
+    ],
+    "zusatz": "Er war Linkshänder."
   },
   {
     "id": "fh-000078",
@@ -1635,7 +1712,8 @@
       "Man kommt per WLAN, Kabel oder Mobilfunk hinein.",
       "Hier surfen, streamen und chatten Milliarden Menschen.",
       "Wer online ist, ist mit ihm verbunden."
-    ]
+    ],
+    "zusatz": "Die erste Nachricht über das ARPANET war nur „LO“, weil der Rechner nach zwei Buchstaben abstürzte."
   },
   {
     "id": "fh-000079",
@@ -1656,7 +1734,8 @@
       "Die Reeperbahn liegt im Stadtteil St. Pauli.",
       "Die Hansestadt an der Elbe ist die zweitgrößte Stadt Deutschlands.",
       "Der Name der Stadt klingt wie ein beliebtes Brötchen mit Fleischscheibe."
-    ]
+    ],
+    "zusatz": "Hamburg ist zugleich Stadt und eigenes Bundesland."
   },
   {
     "id": "fh-000080",
@@ -1677,7 +1756,8 @@
       "Sie ist mit dem Tennisspieler Andre Agassi verheiratet.",
       "Die deutsche Tennislegende gewann 1988 alle vier Grand-Slam-Turniere und Olympia-Gold.",
       "Zusammen mit Boris Becker löste sie in Deutschland einen Tennis-Boom aus."
-    ]
+    ],
+    "zusatz": "Ihr Vater Peter Graf war auch ihr erster Trainer."
   },
   {
     "id": "fh-000081",
@@ -1698,7 +1778,8 @@
       "Sie wird aus den Bohnen des Kakaobaums gemacht.",
       "Es gibt sie als Tafel, zum Beispiel in Vollmilch und Zartbitter.",
       "Zu Ostern gibt es Hasen daraus, zu Weihnachten Nikoläuse."
-    ]
+    ],
+    "zusatz": "Weiße Schokolade enthält gar keine Kakaomasse, sondern nur Kakaobutter."
   },
   {
     "id": "fh-000082",
@@ -1719,7 +1800,8 @@
       "Es steht in der Ebene von Salisbury in Südengland.",
       "Der berühmte Kreis aus riesigen Steinblöcken steht in England.",
       "Zur Sonnenwende feiern dort jedes Jahr viele Menschen zwischen den uralten Steinen."
-    ]
+    ],
+    "zusatz": "Wie die tonnenschweren Steine transportiert wurden, ist bis heute nicht sicher geklärt."
   },
   {
     "id": "fh-000083",
@@ -1740,7 +1822,8 @@
       "Sie lebt beim Großvater, dem Alm-Öhi.",
       "Das Waisenmädchen liebt die Schweizer Berge über alles.",
       "Im Titellied der Zeichentrickserie heißt es: „Deine Welt sind die Berge“."
-    ]
+    ],
+    "zusatz": "Heidi ist eine Koseform von Adelheid, so heißt sie im Buch eigentlich."
   },
   {
     "id": "fh-000084",
@@ -1761,7 +1844,8 @@
       "Er ist ein Säugetier und atmet durch ein Blasloch.",
       "Er ist das größte Tier, das jemals gelebt hat.",
       "Der Riese der Meere ist nach seiner Farbe benannt."
-    ]
+    ],
+    "zusatz": "Ein neugeborenes Blauwal-Kalb ist schon etwa sieben Meter lang."
   },
   {
     "id": "fh-000085",
@@ -1782,7 +1866,8 @@
       "Seine Hauptstadt ist Rom.",
       "Auf der Landkarte sieht es aus wie ein Stiefel.",
       "Aus diesem Land kommen Pizza, Pasta und Gelato."
-    ]
+    ],
+    "zusatz": "Der Vesuv bei Neapel begrub im Jahr 79 die römische Stadt Pompeji unter Asche."
   },
   {
     "id": "fh-000086",
@@ -1803,7 +1888,8 @@
       "Er wurde an den Iden des März im Senat erstochen.",
       "Der römische Feldherr sagte angeblich: „Auch du, mein Sohn Brutus?“",
       "Das deutsche Wort „Kaiser“ geht auf seinen Namen zurück."
-    ]
+    ],
+    "zusatz": "Der Monat Juli ist nach ihm benannt."
   },
   {
     "id": "fh-000087",
@@ -1824,7 +1910,8 @@
       "Er wurde nach einem US-Präsidenten benannt, der bei der Jagd ein Tier verschonte.",
       "Kinder nehmen ihn gern mit ins Bett.",
       "Das kuschelige Plüschtier mit runden Ohren ist ein Klassiker im Kinderzimmer."
-    ]
+    ],
+    "zusatz": "Der Präsident hieß Theodore Roosevelt und wurde „Teddy“ genannt."
   },
   {
     "id": "fh-000088",
@@ -1845,7 +1932,8 @@
       "Ihr Haupttempel war der Göttin Athene geweiht.",
       "Der Burgberg mit antiken Tempeln überragt die griechische Hauptstadt.",
       "Sie ist das bekannteste Wahrzeichen Athens."
-    ]
+    ],
+    "zusatz": "Akropolis bedeutet übersetzt „Oberstadt“."
   },
   {
     "id": "fh-000089",
@@ -1866,7 +1954,8 @@
       "Er schrieb „Über die Entstehung der Arten“.",
       "Er begründete die Evolutionstheorie.",
       "Sein Nachname beginnt mit „D“, und eine Stadt in Australien heißt genauso."
-    ]
+    ],
+    "zusatz": "Er wurde am selben Tag geboren wie Abraham Lincoln, am 12. Februar 1809."
   },
   {
     "id": "fh-000090",
@@ -1887,7 +1976,8 @@
       "Wenn es klingelt, meldet man sich mit „Hallo?“.",
       "Mit diesem Gerät spricht man mit Menschen, die weit weg sind.",
       "Früher stand es mit Hörer und Kabel auf dem Flurschränkchen."
-    ]
+    ],
+    "zusatz": "Philipp Reis übertrug den berühmten Satz „Das Pferd frisst keinen Gurkensalat“."
   },
   {
     "id": "fh-000091",
@@ -1908,7 +1998,8 @@
       "Seine Hauptstadt heißt Nuuk.",
       "Es ist die größte Insel der Welt.",
       "Die riesige Eisinsel liegt zwischen Kanada und Island."
-    ]
+    ],
+    "zusatz": "Grönland ist rund sechsmal so groß wie Deutschland."
   },
   {
     "id": "fh-000092",
@@ -1929,7 +2020,8 @@
       "Er lebt am liebsten allein in seinem Sumpf.",
       "Der grüne Oger ist Held einer erfolgreichen Animationsfilm-Reihe.",
       "Im Kino trat der grüne Oger zusammen mit dem Gestiefelten Kater auf."
-    ]
+    ],
+    "zusatz": "Das Wort „Shrek“ kommt aus dem Jiddischen und bedeutet „Schreck“."
   },
   {
     "id": "fh-000093",
@@ -1950,7 +2042,8 @@
       "Espresso, Cappuccino und Latte macchiato sind Varianten.",
       "Viele trinken dieses schwarze, koffeinhaltige Getränk morgens zum Wachwerden.",
       "Man trinkt ihn schwarz oder mit Milch und Zucker aus der Tasse."
-    ]
+    ],
+    "zusatz": "Finnland gehört zu den Ländern mit dem höchsten Kaffeeverbrauch pro Kopf."
   },
   {
     "id": "fh-000094",
@@ -1971,7 +2064,8 @@
       "Er fließt quer durch Brasilien in den Atlantik.",
       "Der riesige Fluss durchquert den größten Regenwald der Erde.",
       "Ein großer Onlinehändler ist nach diesem Fluss benannt."
-    ]
+    ],
+    "zusatz": "Seine Quellen liegen hoch oben in den Anden von Peru."
   },
   {
     "id": "fh-000095",
@@ -1992,7 +2086,8 @@
       "Sie schrieb auch „Michel aus Lönneberga“ und „Ronja Räubertochter“.",
       "Die schwedische Autorin erfand Pippi Langstrumpf.",
       "Ihr Vorname beginnt mit „A“, sie ist die berühmteste Kinderbuchautorin Schwedens."
-    ]
+    ],
+    "zusatz": "Nach ihr ist einer der wichtigsten internationalen Preise für Kinder- und Jugendliteratur benannt."
   },
   {
     "id": "fh-000096",
@@ -2013,7 +2108,8 @@
       "Es gibt afrikanische und asiatische Arten.",
       "Er hat einen langen Rüssel.",
       "Er ist das größte Landtier der Welt und hat riesige Ohren."
-    ]
+    ],
+    "zusatz": "Elefanten spüren mit ihren Füßen Erschütterungen im Boden, die von weit her kommen."
   },
   {
     "id": "fh-000097",
@@ -2034,7 +2130,8 @@
       "Hier stehen Schloss Schönbrunn und der Stephansdom.",
       "Die Hauptstadt Österreichs liegt an der Donau.",
       "Die Stadt beginnt mit „W“ und ist bekannt für ihren Opernball."
-    ]
+    ],
+    "zusatz": "Die Wiener Philharmoniker spielen jedes Jahr am 1. Januar das Neujahrskonzert."
   },
   {
     "id": "fh-000098",
@@ -2055,7 +2152,8 @@
       "Sean Connery und Daniel Craig haben ihn gespielt.",
       "Der britische Geheimagent hat die Lizenz zum Töten.",
       "Er stellt sich gern so vor: erst den Nachnamen, dann den ganzen Namen."
-    ]
+    ],
+    "zusatz": "Ian Fleming arbeitete selbst für den Geheimdienst der britischen Marine."
   },
   {
     "id": "fh-000099",
@@ -2076,7 +2174,8 @@
       "Zu jeder vollen Stunde öffnet sich ein Türchen.",
       "Ein kleiner Holzvogel kommt heraus und ruft seinen eigenen Namen.",
       "An der Wand hängt das geschnitzte Holzhäuschen, aus dem es zur vollen Stunde ruft."
-    ]
+    ],
+    "zusatz": "Echte Kuckucke legen ihre Eier in fremde Nester und lassen andere Vögel brüten."
   },
   {
     "id": "fh-000100",
@@ -2097,6 +2196,7 @@
       "28 Jahre lang teilte eine Mauer die Stadt.",
       "Hier steht das Brandenburger Tor.",
       "Sie ist die Hauptstadt und größte Stadt Deutschlands."
-    ]
+    ],
+    "zusatz": "Berlin ist von der Fläche her rund achtmal so groß wie Paris."
   }
 ]
