@@ -16,6 +16,7 @@ import de from 'i18n-iso-countries/langs/de.json';
 import en from 'i18n-iso-countries/langs/en.json';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
+import { RUHEND_TAG } from '../src/content/ruhend';
 
 countries.registerLocale(de);
 countries.registerLocale(en);
@@ -233,23 +234,28 @@ function namen(code: string): { loesung: string; aliase: string[] } | null {
   return { loesung, aliase };
 }
 
-const basis = (schwierigkeit: 1 | 2 | 3) => ({
-  spiel: 'umrisseFlaggen' as const,
-  kategorie: 'Geografie' as const,
-  schwierigkeit,
-  altersstufe: schwierigkeit <= 2 ? ('familie' as const) : ('standard' as const),
-  sprache: 'de' as const,
-  tags: [] as string[],
-  version: 1 as const,
-});
+/** „ruhend“ = Bild nur für Kenner: bleibt im Paket, kommt aber nicht mehr dran (src/content/ruhend.ts). */
+type Stufe = 1 | 2 | 3 | 'ruhend';
+const basis = (st: Stufe) => {
+  const schwierigkeit = st === 'ruhend' ? 3 : st;
+  return {
+    spiel: 'umrisseFlaggen' as const,
+    kategorie: 'Geografie' as const,
+    schwierigkeit,
+    altersstufe: schwierigkeit <= 2 ? ('familie' as const) : ('standard' as const),
+    sprache: 'de' as const,
+    tags: st === 'ruhend' ? [RUHEND_TAG] : ([] as string[]),
+    version: 1 as const,
+  };
+};
 /**
  * Schwierigkeit je Motiv und Kürzel aus der Neueinstufung (DECISIONS „Schwierigkeit Leicht, Mittel,
  * Schwer“). Fehlt ein Bild dort, gilt die alte Einteilung nach LEICHT und MITTEL.
  */
 const STUFEN = JSON.parse(
   readFileSync(join(WURZEL, 'data', 'umrisse', 'stufen.json'), 'utf8'),
-) as Record<string, 1 | 2 | 3>;
-const stufe = (motiv: Eintrag['motiv'], code: string, sonst: 1 | 2 | 3): 1 | 2 | 3 =>
+) as Record<string, Stufe>;
+const stufe = (motiv: Eintrag['motiv'], code: string, sonst: 1 | 2 | 3): Stufe =>
   STUFEN[`${motiv}:${code}`] ?? sonst;
 const alteStufe = (code: string): 1 | 2 | 3 => (LEICHT.has(code) ? 1 : MITTEL.has(code) ? 2 : 3);
 
