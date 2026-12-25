@@ -246,6 +246,7 @@ export const zeitstrahl: Minispiel<ZeitstrahlZustand, ZeitstrahlAktion, Ereignis
   // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
   langsam: false,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['wetten', 'stapel'],
 
   posten(z) {

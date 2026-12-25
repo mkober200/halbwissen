@@ -384,6 +384,7 @@ export const ichTrauMirDasZu: Minispiel<IchTrauZustand, IchTrauAktion, Thema> = 
   langsam: false,
   amStueck: true,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['themen', 'wetten'],
 
   inhaltsbedarf: () => ICH_TRAU.themen,

@@ -232,6 +232,7 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
   langsam: false,
   amStueck: true,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['runden', 'wahr', 'erklaerung'],
 
   posten(z) {

@@ -4162,3 +4162,21 @@ Format pro Eintrag:
     - 1. Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher. 2. Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage. 3. Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.
     - Chips: Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +900.
 - **Begründung:** Lars wollte alle Karten so einfach, dass sie jeder versteht (24.12.2026).
+
+## 2026-12-25 · Finale: Lösungen am einen Handy
+
+- **Betrifft:** Finale am einen Handy (Lars nach dem Spieleabend: man will sehen, was richtig gewesen wäre).
+- **Entscheidung:** Nach dem Aufdecken steht über „Weiter“ der Knopf „Lösungen ansehen“. Er zeigt die drei Fragen eines Spielers knapp mit der richtigen Antwort und „Richtig:“ oder „Falsch:“, ohne Erklärung, damit es auch zu zwölft ohne Scrollen passt. Oben wählt man den Spieler (zuerst der Erste der Partie), „Zurück zum Ergebnis“ führt zur Aufdeckung zurück, die dabei stehen bleibt. In der Lobby sieht weiter jeder seine eigenen Fragen mit Erklärung.
+- **Begründung:** Wunsch von Lars; zu zwölft würde eine Liste aller 36 Fragen zu lang.
+
+## 2026-12-25 · Joker und Chaos nur in passenden Spielen
+
+- **Betrifft:** Joker „Doppelter Einsatz“, Chaos-Regeln, Anleitung (SPEC 4.4, DECISIONS „Joker“, „Chaos-Runde“).
+- **Entscheidung:** „Doppelter Einsatz“ geht nur in den 14 Spielen mit Wette (Minispiel-Feld `wette`): Schätz & Wette, Wer von uns …?, Innere Uhr, Glaubst du mir?, Fachgebiet, Kennst du mich?, Höher oder tiefer, Chipturm, Reaktion, Buchstabensalat, Ruhige Hand, Zeitstrahl, Merk dir das, Ich trau mir das zu. Sonst ist der Knopf gesperrt mit „in diesem Spiel gibt es keine Wette“. Bringt ein Veto nach „Doppelter Einsatz“ ein Spiel ohne Wette, bekommt der Spieler den Joker zurück (wie bei „Zeit halbieren“). Chaos-Regeln: „Alles doppelt“ nur in den 14, „Sicherheitsnetz“ dort und in Wundertüte und Der Topf, „Aufholjagd“ und „Jackpot“ überall. Gelost wird nur aus den Regeln, die zum Spiel der Runde passen, möglichst jede Regel nur einmal pro Partie. Bringt ein Veto (oder ein früher beendetes Spiel am Stück) ein Spiel, zu dem die Regel nicht passt, wird für diese Runde neu gelost, möglichst eine Regel, die in der Partie noch nicht vorkommt. Anleitung und Joker-Text nennen die Einschränkung.
+- **Begründung:** Lars' Spielabend 24.12.: In Spielen ohne Wette verdoppelt „Doppelter Einsatz“ nur zufällige Gewinne und „Alles doppelt“ läuft ins Leere. Freigegeben von der Koordinatorin am 25.12. wie vorgeschlagen.
+
+## 2026-12-25 · Wundertüte: kurze Sperre nach jedem Gebot
+
+- **Betrifft:** Wundertüte (DECISIONS „Wundertüte: Niemand kennt den Inhalt“), Lobby-Host.
+- **Entscheidung:** Nach jedem Gebot ist Bieten 1 Sekunde für alle gesperrt (`WUNDERTUETE.gebotSperreMs`). Am einen Handy sind alle Namen so lange gesperrt, darüber steht „Kurz warten …“. In der Lobby entscheidet der Host: Ein Gebot, das in der Sperre ankommt, verfällt (Minispiel-Feld `aktionsSperre`, gilt auch für das Host-Handy). Der eigene Knopf zeigt die Pause mit „Kurz warten …“. Der Countdown bis zum Zuschlag beginnt wie bisher mit jedem Gebot neu (6 s), nach der Sperre bleiben also immer gut 5 Sekunden zum Überbieten. Die Spielkarte erwähnt die Sperre nicht, der Knopf zeigt sie.
+- **Begründung:** Lars 25.12.: „Bau bei wundertüte cooldown ein das man nicht wenn man 2 gleichzeitig tippt es direkt springt also so 1 Sekunde“.

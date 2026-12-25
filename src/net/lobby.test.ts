@@ -1,3 +1,4 @@
+import { WUNDERTUETE } from '../engine/scoring';
 import { chaosAnkuendigen, type PartieAktion, rundenlogik } from '../engine/partie';
 import { oeffentlicheSicht, privateSicht } from '../engine/sicht';
 import { ok } from '../engine/testhilfen';
@@ -468,6 +469,36 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     });
     await w.vor(1);
     expect(gaeste[0]!.verbindung.sicht().partie?.rundeIndex).toBe(runde0 + 1);
+  });
+
+  it('nimmt in der Wundertüte 1 s nach einem Gebot kein weiteres an (DECISIONS.md)', async () => {
+    const w = testwelt(3, { erstesSpiel: 'wundertuete', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const [a, b] = gaeste as [Handy, Handy];
+    const ansicht = () => b.verbindung.sicht().partie?.runde?.ansicht;
+    // Zwei tippen fast gleichzeitig: Nur das erste Gebot zählt.
+    a.verbindung.sende(runde({ typ: 'gebot', spieler: a.ich }));
+    b.verbindung.sende(runde({ typ: 'gebot', spieler: b.ich }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({ gebotszahl: 1, hoechstesGebot: { spieler: a.ich } });
+    // Auch der Host wartet die Sperre ab.
+    await w.vor(WUNDERTUETE.gebotSperreMs - 1);
+    host.verbindung.sende(runde({ typ: 'gebot', spieler: host.ich }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({ gebotszahl: 1 });
+    // Danach geht es wieder, und der Countdown beginnt mit dem neuen Gebot von vorn.
+    await w.vor(1);
+    b.verbindung.sende(runde({ typ: 'gebot', spieler: b.ich }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({
+      gebotszahl: 2,
+      hoechstesGebot: { spieler: b.ich, betrag: 100 },
+    });
+    await w.vor(TIMER_MS.zuschlag - 500);
+    a.verbindung.sende(runde({ typ: 'gebot', spieler: a.ich }));
+    await w.setze();
+    expect(ansicht()).toMatchObject({ schritt: 'versteigerung', gebotszahl: 3 });
   });
 
   it('lässt den Countdown der Wundertüte beim Host ablaufen, für alle Handys', async () => {

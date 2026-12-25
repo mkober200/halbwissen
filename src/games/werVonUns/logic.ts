@@ -188,6 +188,7 @@ export const werVonUns: Minispiel<WerVonUnsZustand, WerVonUnsAktion, WerVonUnsFr
   langsam: true,
   amStueck: true,
   einstieg: true,
+  wette: true,
   geheimeSchluessel: ['abgaben', 'stimme'],
 
   posten(z) {

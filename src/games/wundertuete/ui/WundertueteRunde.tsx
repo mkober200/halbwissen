@@ -115,6 +115,24 @@ function Ansage({
   );
 }
 
+/**
+ * Nach jedem neuen Gebot ist Bieten kurz gesperrt (DECISIONS.md „Wundertüte: kurze Sperre nach
+ * jedem Gebot“). In der Lobby entscheidet der Host; der Knopf zeigt die Pause nur an.
+ */
+export function useGebotSperre(gebotszahl: number): boolean {
+  const [gesperrt, setGesperrt] = useState(false);
+  const vorher = useRef(gebotszahl);
+  useEffect(() => {
+    const neu = gebotszahl > vorher.current;
+    vorher.current = gebotszahl;
+    if (!neu) return;
+    setGesperrt(true);
+    const zeit = setTimeout(() => setGesperrt(false), WUNDERTUETE.gebotSperreMs);
+    return () => clearTimeout(zeit);
+  }, [gebotszahl]);
+  return gesperrt;
+}
+
 /** Das Handy liegt in der Mitte: Wer laut bietet, wird angetippt. */
 function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
   const { t } = useTranslation();
@@ -151,8 +169,11 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
     }, TIMER_MS.verkauft);
     return () => clearTimeout(zeit);
   }, [verkauft, lobby]);
+  const kurzGesperrt = useGebotSperre(z.gebote.length);
   const gesperrt = new Set(
-    teilnehmer.filter((s) => verkauft || gebotSperre(z, s.id, s.chips) !== null).map((s) => s.id),
+    teilnehmer
+      .filter((s) => verkauft || kurzGesperrt || gebotSperre(z, s.id, s.chips) !== null)
+      .map((s) => s.id),
   );
   if (!bereit && halter) {
     return (
@@ -237,7 +258,9 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
             beschriftung={
               naechstes > WUNDERTUETE.gebotMax
                 ? t('wundertuete.maxErreicht')
-                : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
+                : kurzGesperrt
+                  ? t('wundertuete.kurzWarten')
+                  : t('wundertuete.werBietet', { betrag: formatiereZahl(naechstes) })
             }
             gesperrt={gesperrt}
             zusatz={(s) =>
@@ -245,8 +268,9 @@ function Versteigerung({ zustand: z, spieler, pausiert, senden }: Props) {
                 ? t('wundertuete.bietetGerade')
                 : naechstes > WUNDERTUETE.gebotMax
                   ? t('wundertuete.maxErreicht')
-                  : // Nach „Verkauft!“ sind alle gesperrt, aber nicht wegen zu weniger Chips (10b).
-                    !verkauft && gesperrt.has(s.id)
+                  : // Nach „Verkauft!“ und in der kurzen Sperre sind alle gesperrt, aber nicht
+                    // wegen zu weniger Chips (10b).
+                    !verkauft && !kurzGesperrt && gesperrt.has(s.id)
                     ? t('wundertuete.zuWenig')
                     : t('wundertuete.chipsStand', { betrag: formatiereZahl(s.chips) })
             }
@@ -277,6 +301,7 @@ function EigenesGebot({
 }: Pick<Props, 'zustand' | 'spieler' | 'senden'> & { ich: string | null; verkauft: boolean }) {
   const { t } = useTranslation();
   const selbst = spieler.find((s) => s.id === ich);
+  const kurzGesperrt = useGebotSperre(z.gebote.length);
   if (!selbst || !z.teilnehmer.includes(selbst.id)) return null;
   const sperre = gebotSperre(z, selbst.id, selbst.chips);
   const betrag = formatiereZahl(naechstesGebot(z));
@@ -287,12 +312,14 @@ function EigenesGebot({
         ? t('wundertuete.maxErreicht')
         : sperre === 'zu-wenig-chips'
           ? t('wundertuete.lobbyZuWenig', { betrag })
-          : t('wundertuete.lobbyBieten', { betrag });
+          : kurzGesperrt
+            ? t('wundertuete.kurzWarten')
+            : t('wundertuete.lobbyBieten', { betrag });
   return (
     <Knopf
       titel={titel}
       onPress={() => senden({ typ: 'gebot', spieler: selbst.id })}
-      deaktiviert={verkauft || sperre !== null}
+      deaktiviert={verkauft || sperre !== null || kurzGesperrt}
       testID="wt-bieten"
     />
   );

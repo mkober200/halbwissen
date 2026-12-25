@@ -204,6 +204,7 @@ export const buchstabensalat: Minispiel<BuchstabensalatZustand, BuchstabensalatA
   // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
   langsam: false,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['wort', 'wetten'],
 
   posten(z) {

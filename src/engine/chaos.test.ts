@@ -1,3 +1,4 @@
+import { MINISPIELE } from '../games';
 import type { SchaetzWetteZustand } from '../games/schaetzWette/logic';
 import { schaetzWette } from '../games/schaetzWette/logic';
 import {
@@ -7,6 +8,8 @@ import {
   type ChaosRegel,
   chaosWirkung,
   loseChaos,
+  passeChaosAn,
+  regelPasst,
 } from './chaos';
 import type { JokerTyp } from './joker';
 import {
@@ -380,7 +383,14 @@ describe('Mehr Chaos-Runden bei mehr Runden', () => {
         expect(z.plan[r]!.id).not.toBe('finale');
         if (i > 0) expect(r - runden[i - 1]!).toBeGreaterThan(1);
       }
-      expect(new Set(z.chaosRunden!.map((c) => c.regel)).size).toBe(3);
+      // Jede Regel passt zum Spiel ihrer Runde; wo überall gewettet wird, sind alle verschieden.
+      const wette = (id: string) => MINISPIELE[id as SpielId].wette === true;
+      for (const c of z.chaosRunden!) {
+        const id = z.plan[c.runde]!.id;
+        expect(regelPasst(c.regel, id, wette(id))).toBe(true);
+      }
+      if (z.chaosRunden!.every((c) => wette(z.plan[c.runde]!.id)))
+        expect(new Set(z.chaosRunden!.map((c) => c.regel)).size).toBe(3);
     }
   });
 
@@ -413,5 +423,43 @@ describe('Mehr Chaos-Runden bei mehr Runden', () => {
     const spaeter = { ...z, rundeIndex: 2, phase: 'spielkarte' as const };
     expect(chaosAnkuendigen(spaeter)).toBe(true);
     expect(oeffentlicherZustand(spaeter).chaosRunden).toEqual(z.chaosRunden);
+  });
+});
+
+describe('Chaos-Regeln passen zum Spiel (DECISIONS.md „Joker und Chaos nur in passenden Spielen“)', () => {
+  const wette = (id: string) =>
+    (MINISPIELE as Record<string, { wette?: boolean }>)[id]?.wette === true;
+
+  it('„Alles doppelt“ nur mit Wette, „Sicherheitsnetz“ dazu in Wundertüte und Der Topf', () => {
+    expect(regelPasst('allesDoppelt', 'schaetzWette', true)).toBe(true);
+    expect(regelPasst('allesDoppelt', 'wundertuete', false)).toBe(false);
+    expect(regelPasst('sicherheitsnetz', 'wundertuete', false)).toBe(true);
+    expect(regelPasst('sicherheitsnetz', 'derTopf', false)).toBe(true);
+    expect(regelPasst('sicherheitsnetz', 'umrisse', false)).toBe(false);
+    for (const r of ['aufholjagd', 'jackpot'] as const)
+      expect(regelPasst(r, 'umrisse', false)).toBe(true);
+  });
+
+  it('lost nur passende Regeln, in vielen Partien', () => {
+    for (let seed = 1; seed <= 300; seed += 1) {
+      const z = partie(3, seed);
+      for (const c of z.chaosRunden!) {
+        const id = z.plan[c.runde]!.id;
+        expect([id, c.regel, regelPasst(c.regel, id, wette(id))]).toEqual([id, c.regel, true]);
+      }
+    }
+  });
+
+  it('lost nach einem Veto neu, wenn die Regel nicht mehr passt, sonst bleibt sie', () => {
+    const plan = [{ id: 'schaetzWette' }, { id: 'umrisse' }, { id: 'fachgebiet' }];
+    const chaos = [
+      { runde: 1, regel: 'allesDoppelt' as const },
+      { runde: 2, regel: 'sicherheitsnetz' as const },
+    ];
+    const neu = passeChaosAn(chaos, plan as never, 7, wette);
+    expect(['aufholjagd', 'jackpot']).toContain(neu[0]!.regel);
+    expect(neu[1]).toBe(chaos[1]);
+    // Gleicher Seed, gleiche Regel.
+    expect(passeChaosAn(chaos, plan as never, 7, wette)).toEqual(neu);
   });
 });

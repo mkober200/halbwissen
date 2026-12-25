@@ -833,16 +833,16 @@
       "p1": "Jeder zieht am Anfang eine Joker-Karte. Du setzt sie einmal pro Partie ein: vor einer Runde auf „Joker einsetzen“ tippen. Im Finale geht das nicht.",
       "p2": "Zeit halbieren: Ein Gegner hat nur die halbe Zeit. Das geht nur bei Schätz & Wette, Fachgebiet und Höher oder tiefer.",
       "p3": "Taschendieb: Du nimmst einem Gegner die Hälfte von dem weg, was er in der Runde gewinnt, höchstens 300.",
-      "p4": "Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste nur einfach.",
+      "p4": "Doppelter Einsatz: Deine Gewinne der Runde zählen doppelt, Verluste nur einfach. Das geht nur in Spielen mit Wette.",
       "p5": "Veto: Das angesagte Spiel wird gegen ein anderes getauscht.",
       "p6": "Ohne Joker spielen: in den Hausregeln ausschalten."
     },
     "chaos": {
       "titel": "Chaos-Runden",
-      "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale.",
+      "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale. Es kommt immer eine Regel, die zum Spiel passt.",
       "p2": "Wie viele Chaos-Runden es gibt, stellt ihr in den Hausregeln ein: Aus, Auto oder 1 bis 5. Auto heißt: bei 6 Runden eine, bei 8 oder 10 Runden zwei, bei mehr Runden mehr.",
-      "p3": "Alles doppelt: Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
-      "p4": "Sicherheitsnetz: Niemand verliert Chips.",
+      "p3": "Alles doppelt (nur in Spielen mit Wette): Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
+      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Niemand verliert Chips.",
       "p5": "Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne doppelt. Verlorene Wetten zählen nur einfach.",
       "p6": "Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 dazu. Bei Gleichstand wird geteilt.",
       "p7": "Der Taschendieb rechnet zum Schluss, also mit allem, was die Chaos-Runde gebracht hat."
@@ -1187,6 +1187,10 @@
     "aufgedecktNichts": "{{stufe}} · nichts gesetzt · {{richtig}} von {{von}} richtig",
     "naechster": "Aufdecken: {{name}}",
     "deineFragen": "Deine Fragen",
+    "loesungenAnsehen": "Lösungen ansehen",
+    "loesungenTitel": "Lösungen",
+    "loesungenWer": "Wessen Fragen?",
+    "loesungenZurueck": "Zurück zum Ergebnis",
     "loesungRichtig": "Richtig:",
     "loesungFalsch": "Falsch:",
     "loesungIst": "Lösung: {{antwort}}."
@@ -1380,6 +1384,7 @@
     "naechsteTuete": "Nächste Tüte",
     "maxErreicht": "Höchstgebot 500 erreicht",
     "lobbyBieten": "Ich biete {{betrag}}",
+    "kurzWarten": "Kurz warten …",
     "lobbyVorn": "Du liegst vorn",
     "lobbyZuWenig": "Zu wenig Chips für {{betrag}}",
     "lobbyAnleitung": "Jedes Gebot liegt 50 Chips höher, höchstens 500. Wer am Ende am meisten bietet, zahlt und bekommt die Tüte."
@@ -1557,6 +1562,7 @@
     "abbrechen": "Abbrechen",
     "benutzt": "schon eingesetzt",
     "nichtHier": "nicht in diesem Spiel",
+    "keineWette": "in diesem Spiel gibt es keine Wette",
     "keinErsatz": "kein Spiel mehr übrig",
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",
@@ -1580,7 +1586,7 @@
       },
       "doppelterEinsatz": {
         "name": "Doppelter Einsatz",
-        "wirkung": "Deine Gewinne dieser Runde zählen doppelt, Verluste nur einfach.",
+        "wirkung": "Deine Gewinne dieser Runde zählen doppelt, Verluste nur einfach. Geht nur in Spielen mit Wette.",
         "ansage": "{{name}} spielt mit doppeltem Einsatz!",
         "ansageOhneZiel": "{{name}} spielt mit doppeltem Einsatz!"
       },

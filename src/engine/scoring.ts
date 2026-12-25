@@ -96,6 +96,11 @@ export const WUNDERTUETE = {
   gebotSchritt: 50,
   /** Mehr als 500 kann nicht drin sein, darum ist bei 500 Schluss (Wunsch des Nutzers). */
   gebotMax: 500,
+  /**
+   * Nach jedem Gebot ist Bieten so lange für alle gesperrt (Wunsch des Nutzers 25.12.: tippen zwei
+   * fast gleichzeitig, springt das Gebot sonst gleich zweimal).
+   */
+  gebotSperreMs: 1_000,
 } as const;
 
 /**

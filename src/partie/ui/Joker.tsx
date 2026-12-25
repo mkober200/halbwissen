@@ -386,11 +386,13 @@ function JokerWahl({
         ? t('joker.benutzt')
         : sperre === 'joker-nicht-hier'
           ? t('joker.nichtHier')
-          : sperre === 'kein-ersatz'
-            ? t('joker.keinErsatz')
-            : sperre === 'schon-veto'
-              ? t('joker.schonVeto')
-              : null;
+          : sperre === 'keine-wette'
+            ? t('joker.keineWette')
+            : sperre === 'kein-ersatz'
+              ? t('joker.keinErsatz')
+              : sperre === 'schon-veto'
+                ? t('joker.schonVeto')
+                : null;
     return grund ? `${name} · ${grund}` : name;
   };
 

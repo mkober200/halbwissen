@@ -194,6 +194,17 @@ export interface Minispiel<Z, A extends { typ: string }, I = never> extends Rund
    */
   zeitHalbieren?: boolean;
   /**
+   * Lobby: Nach einer angenommenen Aktion dieses Typs nimmt der Host so lange keine weitere an
+   * (DECISIONS.md „Wundertüte: kurze Sperre nach jedem Gebot“). Die Engine selbst kennt keine Uhr.
+   */
+  aktionsSperre?: { typ: string; ms: number };
+  /**
+   * Im Spiel wird gewettet (Siegerwette oder Tipp mit Einsatz). Nur dann gibt es den Joker
+   * „Doppelter Einsatz“ und die Chaos-Regel „Alles doppelt“ (DECISIONS.md „Joker und Chaos nur in
+   * passenden Spielen“); ohne Angabe nicht.
+   */
+  wette?: boolean;
+  /**
    * Kann über mehrere Runden am Stück laufen: `start` versteht `serie` und spielt dann so viele
    * Blöcke seiner Durchgänge (DECISIONS.md „Ein Spiel am Stück über mehrere Runden“).
    */

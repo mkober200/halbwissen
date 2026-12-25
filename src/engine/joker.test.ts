@@ -628,6 +628,71 @@ describe('Veto', () => {
   });
 });
 
+describe('Doppelter Einsatz nur, wo gewettet wird (DECISIONS.md)', () => {
+  const MIT_WETTE = [
+    'schaetzWette',
+    'werVonUns',
+    'innereUhr',
+    'glaubstDuMir',
+    'fachgebiet',
+    'kennstDuMich',
+    'hoeherOderTiefer',
+    'chipturm',
+    'reaktion',
+    'buchstabensalat',
+    'ruhigeHand',
+    'zeitstrahl',
+    'merkDirDas',
+    'ichTrauMirDasZu',
+  ];
+
+  it('geht genau in den 14 Spielen mit Wette, sonst „keine Wette“', () => {
+    for (const id of SPIEL_IDS) {
+      const z = mitSpiel(mitKarte(partie(6, 'kurz', 4), 'doppelterEinsatz'), id);
+      expect([id, jokerSperre(z, 's1')]).toEqual([
+        id,
+        MIT_WETTE.includes(id) ? null : 'keine-wette',
+      ]);
+    }
+  });
+
+  it('gibt „Doppelter Einsatz“ zurück, wenn ein Veto ein Spiel ohne Wette bringt', () => {
+    let z = mitKarte(mitKarte(partie(6, 'kurz', 4), 'doppelterEinsatz'), 'veto', 's2');
+    z = mitSpiel(z, 'schaetzWette');
+    const wt = [...z.plan, ...z.reserve].find((p) => p.id === 'wundertuete')!;
+    z = {
+      ...z,
+      plan: z.plan.map((p) => (p.id === 'wundertuete' ? z.reserve[0]! : p)),
+      reserve: [wt],
+    };
+    z = tu(z, { typ: 'joker', spieler: 's1' }, { typ: 'joker', spieler: 's2' });
+    expect(aktuellerPlan(z)?.id).toBe('wundertuete');
+    expect(z.joker.karten['s1']).toEqual({ typ: 'doppelterEinsatz', benutzt: false });
+    expect(z.joker.runde.map((e) => e.typ)).toEqual(['veto']);
+  });
+
+  it('lost die Chaos-Regel neu, wenn ein Veto ein unpassendes Spiel bringt', () => {
+    let z = mitKarte(partie(6, 'kurz', 4), 'veto', 's2');
+    z = mitSpiel(z, 'schaetzWette');
+    const ohne = [...z.plan.slice(z.rundeIndex + 1), ...z.reserve].find(
+      (p) =>
+        p.id !== 'finale' &&
+        !['wundertuete', 'derTopf'].includes(p.id) &&
+        MINISPIELE[p.id].wette !== true,
+    )!;
+    const tausch = z.reserve.find((p) => p !== ohne) ?? z.plan[z.rundeIndex]!;
+    z = {
+      ...z,
+      plan: z.plan.map((p) => (p === ohne ? tausch : p)),
+      reserve: [ohne],
+      chaosRunden: [{ runde: z.rundeIndex, regel: 'allesDoppelt' }],
+    };
+    z = tu(z, { typ: 'joker', spieler: 's2' });
+    expect(aktuellerPlan(z)?.id).toBe(ohne.id);
+    expect(['aufholjagd', 'jackpot']).toContain(z.chaosRunden![0]!.regel);
+  });
+});
+
 describe('Wundertüte (DECISIONS.md)', () => {
   it('erlaubt dort kein „Zeit halbieren“, weil niemand einen eigenen Timer hat', () => {
     const z = mitSpiel(mitKarte(partie(6, 'kurz', 4), 'zeitHalbieren'), 'wundertuete');

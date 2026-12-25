@@ -245,6 +245,7 @@ export const schaetzWette: Minispiel<SchaetzWetteZustand, SchaetzWetteAktion, Sc
   // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
   zeitHalbieren: true,
   einstieg: true,
+  wette: true,
   geheimeSchluessel: ['schaetzungen', 'wetten'],
 
   posten(z) {

@@ -1,10 +1,10 @@
 import '@/i18n';
 
+import { WUNDERTUETE, REAKTION } from '@/engine/scoring';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { ComponentType } from 'react';
 
 import { LOBBY_BEREIT_MS } from '@/engine/minispiel';
-import { REAKTION } from '@/engine/scoring';
 import { TIMER_MS } from '@/engine/timer';
 import type { Spieler } from '@/engine/typen';
 import { Zufall } from '@/engine/zufall';
@@ -137,6 +137,20 @@ describe('Wundertüte auf dem eigenen Handy', () => {
     // Den Zuschlag erteilt der Host von selbst, nicht dieses Handy.
     await vor(TIMER_MS.ersteGebot + 5_000);
     expect(senden).toHaveBeenCalledTimes(1);
+  });
+
+  it('zeigt nach jedem neuen Gebot 1 s „Kurz warten …“ und sperrt den Knopf', async () => {
+    const { senden, neu } = await zeige(WundertueteRunde, start(), 'b');
+    const mitGebot = wundertuete.reduce(start(), { typ: 'gebot', spieler: 'c' }, KONTEXT);
+    if (!mitGebot.ok) throw new Error(mitGebot.grund);
+    await neu(mitGebot.wert.zustand);
+    expect(screen.getByText('Kurz warten …')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('wt-bieten'), 'pressIn');
+    expect(senden).not.toHaveBeenCalled();
+    await vor(WUNDERTUETE.gebotSperreMs);
+    expect(screen.getByText('Ich biete 100')).toBeOnTheScreen();
+    await fireEvent(screen.getByTestId('wt-bieten'), 'pressIn');
+    expect(senden).toHaveBeenCalledWith({ typ: 'gebot', spieler: 'b' });
   });
 
   it('sperrt den Knopf für den, der vorn liegt, und zeigt Zuschauern keinen', async () => {

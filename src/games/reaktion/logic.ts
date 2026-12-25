@@ -253,6 +253,7 @@ export const reaktion: Minispiel<ReaktionZustand, ReaktionAktion> = {
   langsam: false,
   amStueck: true,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['wetten', 'wartezeiten'],
 
   posten(z) {

@@ -12,6 +12,23 @@ import { Zufall } from './zufall';
 export const CHAOS_REGELN = ['allesDoppelt', 'sicherheitsnetz', 'aufholjagd', 'jackpot'] as const;
 export type ChaosRegel = (typeof CHAOS_REGELN)[number];
 
+/** Spiele ohne Wette, in denen man trotzdem Chips verlieren kann: Dort greift „Sicherheitsnetz“. */
+const NETZ_OHNE_WETTE: ReadonlySet<string> = new Set(['wundertuete', 'derTopf']);
+
+/**
+ * Passt die Regel zum Spiel (DECISIONS.md „Joker und Chaos nur in passenden Spielen“)? „Alles
+ * doppelt“ nur, wo gewettet wird; „Sicherheitsnetz“ dort und in Wundertüte und Der Topf;
+ * „Aufholjagd“ und „Jackpot“ überall.
+ */
+export function regelPasst(regel: ChaosRegel, id: string, mitWette: boolean): boolean {
+  if (regel === 'allesDoppelt') return mitWette;
+  if (regel === 'sicherheitsnetz') return mitWette || NETZ_OHNE_WETTE.has(id);
+  return true;
+}
+
+/** Ob in einem Spiel gewettet wird; die Partie fragt das bei den Minispielen nach. */
+export type MitWette = (id: string) => boolean;
+
 export type ChaosZustand = {
   /** In dieser Runde (Index im Plan) gilt die Regel. */
   runde: number;
@@ -48,7 +65,12 @@ export function chaosAnzahl(einstellung: ChaosEinstellung, runden: number): numb
  * Passen nicht so viele in die Partie, gibt es weniger. Der Zufall hängt nur am Seed der Partie,
  * damit das Auslosen alles andere unverändert lässt. Sortiert nach Runde.
  */
-export function loseChaos(plan: readonly Planeintrag[], seed: number, anzahl = 1): ChaosZustand[] {
+export function loseChaos(
+  plan: readonly Planeintrag[],
+  seed: number,
+  anzahl = 1,
+  mitWette: MitWette = () => true,
+): ChaosZustand[] {
   const moeglich = (ab: number) =>
     plan.flatMap((p, i) => (i >= ab && p.id !== 'finale' ? [i] : []));
   const kandidaten = moeglich(CHAOS.abRunde - 1);
@@ -68,12 +90,42 @@ export function loseChaos(plan: readonly Planeintrag[], seed: number, anzahl = 1
     const auswahl = fern.length > 0 ? fern : abseits.length > 0 ? abseits : frei;
     if (auswahl.length === 0) break;
     const runde = zufall.waehle(auswahl);
-    const regel = zufall.waehle(regeln);
+    // Nur Regeln, die zum Spiel der Runde passen; sonst eine passende von vorn.
+    const id = plan[runde]!.id;
+    const passt = (r: ChaosRegel) => regelPasst(r, id, mitWette(id));
+    const benutzt = gewaehlt.map((c) => c.regel);
+    const offen = regeln.filter(passt);
+    const unbenutzt = CHAOS_REGELN.filter((r) => passt(r) && !benutzt.includes(r));
+    const regel = zufall.waehle(
+      offen.length > 0 ? offen : unbenutzt.length > 0 ? unbenutzt : CHAOS_REGELN.filter(passt),
+    );
     regeln = regeln.filter((r) => r !== regel);
     if (regeln.length === 0) regeln = [...CHAOS_REGELN];
     gewaehlt.push({ runde, regel });
   }
   return gewaehlt.sort((a, b) => a.runde - b.runde);
+}
+
+/**
+ * Bringt ein Veto oder ein früher beendetes Spiel am Stück ein anderes Spiel in eine Chaos-Runde und
+ * passt ihre Regel nicht dazu, wird für diese Runde neu gelost, möglichst eine Regel, die sonst in
+ * der Partie nicht vorkommt. Hängt nur am Seed und an der Runde.
+ */
+export function passeChaosAn(
+  chaos: readonly ChaosZustand[],
+  plan: readonly Planeintrag[],
+  seed: number,
+  mitWette: MitWette,
+): ChaosZustand[] {
+  return chaos.map((c) => {
+    const id = plan[c.runde]?.id;
+    if (!id || c.wirkung || regelPasst(c.regel, id, mitWette(id))) return c;
+    const passend = CHAOS_REGELN.filter((r) => regelPasst(r, id, mitWette(id)));
+    const andere = chaos.filter((x) => x !== c).map((x) => x.regel);
+    const frisch = passend.filter((r) => !andere.includes(r));
+    const zufall = new Zufall((seed ^ 0x76657430 ^ (c.runde * 2654435761)) >>> 0);
+    return { ...c, regel: zufall.waehle(frisch.length > 0 ? frisch : passend) };
+  });
 }
 
 /**

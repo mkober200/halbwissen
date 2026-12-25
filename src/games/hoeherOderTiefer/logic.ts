@@ -352,6 +352,7 @@ export const hoeherOderTiefer: Minispiel<
   // Man muss unter Zeitdruck eine Antwort treffen: Zeit halbieren ist erlaubt.
   zeitHalbieren: true,
   einstieg: true,
+  wette: true,
   // `vergleiche` und `wert` enthalten die Lösungen; aufgedeckt heißen die Werte `werte`.
   geheimeSchluessel: ['wetten', 'vergleiche', 'wert'],
 

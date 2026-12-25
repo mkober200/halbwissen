@@ -205,6 +205,7 @@ export const innereUhr: Minispiel<InnereUhrZustand, InnereUhrAktion> = {
   langsam: false,
   amStueck: true,
   einstieg: true,
+  wette: true,
   geheimeSchluessel: ['wetten'],
 
   posten(z) {

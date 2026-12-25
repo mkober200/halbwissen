@@ -160,6 +160,7 @@ export const ruhigeHand: Minispiel<RuhigeHandZustand, RuhigeHandAktion> = {
   // Joker „Ergebnis klauen“ (DECISIONS.md „Joker: Ergebnis klauen statt Antwort klauen“).
   langsam: false,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['wetten'],
 
   posten(z) {

@@ -5,6 +5,7 @@
  * Snapshot an den Server, alle 5 Sekunden ein Herzschlag.
  */
 import {
+  aktionsSperreMs,
   aktuellerSchritt,
   chaosAnkuendigen,
   type PartieAktion,
@@ -135,6 +136,8 @@ export class HostSitzung implements Sitzung {
   private snapshotReihe: Promise<void> = Promise.resolve();
   private snapshotWartet: Snapshot | null = null;
   private zwischenspeicher: LobbySicht | null = null;
+  /** Wann zuletzt eine Aktion mit kurzer Sperre angenommen wurde (Wundertüte: Gebot). */
+  private gesperrtBis = Number.NEGATIVE_INFINITY;
 
   constructor(o: HostOptionen) {
     this.dienst = o.dienst;
@@ -619,8 +622,13 @@ export class HostSitzung implements Sitzung {
       // Unsinn von einem anderen Handy: wie nicht erlaubt.
     }
     if (!erlaubt) return ablehnen('nicht-erlaubt');
+    // Kurze Sperre nach einem Gebot (DECISIONS.md „Wundertüte: kurze Sperre nach jedem Gebot“):
+    // Was in dieser Zeit ankommt, verfällt; der Knopf zeigt die Pause auf jedem Handy.
+    const sperre = aktionsSperreMs(z, aktion);
+    if (sperre !== null && this.uhr.jetzt() < this.gesperrtBis) return ablehnen('gesperrt');
     const ergebnis = this.wende(aktion);
-    if (!ergebnis.ok) ablehnen(ergebnis.grund);
+    if (!ergebnis.ok) return ablehnen(ergebnis.grund);
+    if (sperre !== null) this.gesperrtBis = this.uhr.jetzt() + sperre;
   }
 
   /** Führt eine Aktion in der Engine aus. Ungültiges ändert nichts. */

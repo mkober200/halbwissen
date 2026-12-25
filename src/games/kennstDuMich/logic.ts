@@ -161,6 +161,7 @@ export const kennstDuMich: Minispiel<KennstDuMichZustand, KennstDuMichAktion, En
   langsam: false,
   amStueck: true,
   einstieg: false,
+  wette: true,
   geheimeSchluessel: ['antwort', 'tipps'],
 
   posten(z) {

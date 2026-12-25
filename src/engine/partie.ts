@@ -72,6 +72,7 @@ import {
   chaosWirkung,
   type ChaosZustand,
   loseChaos,
+  passeChaosAn,
 } from './chaos';
 import { filtereText } from './wortfilter';
 import { Zufall } from './zufall';
@@ -432,7 +433,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
     wortfilter: e.wortfilter ?? false,
     schwierigkeit: e.schwierigkeit ?? 2,
   };
-  const chaosRunden = loseChaos(plan, e.seed, chaosAnzahl(e.chaos ?? 'aus', plan.length));
+  const chaosRunden = loseChaos(plan, e.seed, chaosAnzahl(e.chaos ?? 'aus', plan.length), mitWette);
   if (chaosRunden.length > 0) start.chaosRunden = chaosRunden;
   return erfolg({ ...start, vorspann: vorspannFuer(start) });
 }
@@ -486,6 +487,18 @@ function fuegeStatistikHinzu(
 }
 
 /** Die aktuelle Runde laut Plan. */
+/**
+ * Lobby: Wie lange der Host nach dieser Aktion keine gleiche mehr annimmt (Minispiel-Feld
+ * `aktionsSperre`, z. B. Wundertüte 1 s nach jedem Gebot); null, wenn es keine Sperre gibt.
+ */
+export function aktionsSperreMs(z: PartieZustand, aktion: PartieAktion): number | null {
+  if (aktion.typ !== 'runde' || z.phase !== 'spiel') return null;
+  const id = aktuellerPlan(z)?.id;
+  if (!id || id === 'finale') return null;
+  const sperre = MINISPIELE[id].aktionsSperre;
+  return sperre && sperre.typ === aktion.aktion.typ ? sperre.ms : null;
+}
+
 export function aktuellerPlan(z: PartieZustand): RundenPlan | null {
   return z.plan[z.rundeIndex] ?? null;
 }
@@ -619,7 +632,7 @@ function chaosNachKuerzung(
     neu.push({ ...c, runde });
   }
   neu.sort((a, b) => a.runde - b.runde);
-  return neu.length > 0 ? { chaosRunden: neu } : {};
+  return neu.length > 0 ? { chaosRunden: passeChaosAn(neu, plan, z.zufall, mitWette) } : {};
 }
 
 /**
@@ -937,6 +950,11 @@ function starteRunde(z: PartieZustand): PartieZustand {
   return logik.fertig(zustand) ? rundeBeendet(neu) : neu;
 }
 
+/** Wird in diesem Spiel gewettet? (Doppelter Einsatz, Chaos-Regeln) */
+function mitWette(id: string): boolean {
+  return id !== 'finale' && MINISPIELE[id as SpielId]?.wette === true;
+}
+
 /** Ist gerade das Joker-Fenster offen (SPEC 4.4)? Auf der Spielkarte, nie vor dem Finale. */
 export function jokerFensterOffen(z: PartieZustand): boolean {
   const plan = aktuellerPlan(z);
@@ -976,6 +994,9 @@ export function jokerSperre(z: PartieZustand, spieler: SpielerId): string | null
       if (plan.id !== 'finale' && MINISPIELE[plan.id].zeitHalbieren !== true)
         return 'joker-nicht-hier';
       return jokerZiele(z, spieler).length > 0 ? null : 'kein-ziel';
+    case 'doppelterEinsatz':
+      // Nur wo gewettet wird (DECISIONS.md „Joker und Chaos nur in passenden Spielen“).
+      return mitWette(plan.id) ? null : 'keine-wette';
     default:
       return null;
   }
@@ -1085,17 +1106,23 @@ function setzeJoker(
   ];
   // Joker, die im neuen Spiel nicht erlaubt sind, gehen an ihre Besitzer zurück (DECISIONS.md).
   const passt = (e: JokerEinsatz) =>
-    e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true;
+    (e.typ !== 'zeitHalbieren' || MINISPIELE[neuId].zeitHalbieren === true) &&
+    (e.typ !== 'doppelterEinsatz' || mitWette(neuId));
   for (const e of z.joker.runde) {
     if (!passt(e)) karten[e.spieler] = { typ: e.typ, benutzt: false };
   }
   const runde = [...z.joker.runde.filter(passt), { ...einsatz, vorher: alt.id, nachher: neuId }];
+  // Passt die Chaos-Regel dieser Runde nicht zum neuen Spiel, wird sie neu gelost.
+  const chaosRunden = z.chaosRunden
+    ? passeChaosAn(z.chaosRunden, plan, zufall.seed, mitWette)
+    : undefined;
   return erfolg({
     ...z,
     zufall: zufall.seed,
     plan,
     reserve,
     joker: { ...z.joker, karten, runde },
+    ...(chaosRunden ? { chaosRunden } : {}),
   });
 }
 
