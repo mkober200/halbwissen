@@ -617,6 +617,8 @@ describe('Partie im Ein-Handy-Modus', () => {
   it('erklärt zu Beginn die Joker, lässt jeden ziehen und einen einsetzen', async () => {
     // Fester Vorrat wie oben: Sonst bestimmen neue oder ruhende Inhalte das erste Spiel mit, und
     // bei einem Spiel ohne Einsatz (etwa Umrisse & Flaggen) lässt sich „Doppelter Einsatz“ nicht spielen.
+    // Auch der Verlauf der Partien aus den Tests davor bestimmt den Plan mit, deshalb leer starten.
+    usePartieStore.setState({ verlauf: { letzte: [], vorletzte: [] } });
     const echtePools = holeDienste().pools;
     setzeDienste({ pools: () => festerVorrat as unknown as Pools });
     try {
