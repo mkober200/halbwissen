@@ -11,7 +11,6 @@ import { fragenAnzahl as einerMeinungFragen } from './einerMeinung/logic';
 import { begriffeAnzahl } from './erfundeneWahrheit/logic';
 import { aufgabenAnzahl } from './exot/logic';
 import { sprecherAnzahl } from './glaubstDuMir/logic';
-import { summerAnzahl } from './summen/logic';
 import { personenAnzahl } from './kennstDuMich/logic';
 import { fragenAnzahl as werVonUnsFragen } from './werVonUns/logic';
 
@@ -31,7 +30,7 @@ const ZAEHLER: Partial<Record<RundenId, Zaehler>> = {
   exot: { art: 'aufgaben', anzahl: aufgabenAnzahl },
   erfundeneWahrheit: { art: 'begriffe', anzahl: begriffeAnzahl },
   fuenfHinweise: { art: 'raetsel', anzahl: () => FUENF_HINWEISE.raetsel },
-  summen: { art: 'summer', anzahl: summerAnzahl },
+  // Summen nennt auf der Karte keine Zahl (Lars 24.12.2026); im Spiel zählt es weiter mit.
 };
 
 /** Die Durchgänge dieses Spiels bei so vielen Spielern; null, wenn die Karte nichts dazu sagt. */

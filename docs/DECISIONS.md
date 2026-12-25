@@ -4072,3 +4072,93 @@ Format pro Eintrag:
   - Die Fristen der Lobby, „Zeit halbieren“ und die Hausregel „Tempo“ rechnen mit denselben Werten, die Texte in Spielen und Anleitung nennen die neuen Zahlen. Die Prognose der Partiedauer steigt nur wenig (meist +5 Minuten, vor allem durch das neue Finale), weil die meisten Spieler früher fertig sind als die Uhr.
   - Erklärvideos nennen in einigen Spielen noch die alten Sekunden (Stimme), bis sie neu vertont sind.
 - **Begründung:** Lars' Rückmeldung vom 24.12.2026.
+
+## 2026-12-25 · Spielkarten in einfachen Worten (alle übrigen Spiele und Finale)
+
+- **Betrifft:** Spielkarten von 18 Spielen und dem Finale (`spiele.<id>` in `src/i18n/de.json`, auch die Lobby-Fassungen). Die 9 Karten vom 24.12. (Halbe-halbe, Knapp daneben, Ich trau mir das zu, Buchstabensalat, Was fehlt?, Zeitstrahl, Fünf Hinweise, Erfundene Wahrheit, Exot) bleiben.
+- **Entscheidung (Lars 25.12.2026 00:40 MEZ: „Spielkarten passen“, PDF `/mnt/project-files/spielkarten-texte/neue-spielkarten.pdf`):** Die Texte aus dem PDF gelten, mit den Sekunden der Zeitliste 10e (Summen 30, Geräuschemacher 40, Top 10 40, Einer Meinung 60). Summen nennt keine Zahl der Summer mehr (auch nicht vorn im ersten Schritt, im Spiel zählt „Summer 2 von 3“ weiter), Geräuschemacher in der Lobby keine Zahl der Geräuschemacher. Vorn im ersten Schritt steht wie bisher die Zahl der Durchgänge, z. B. „3 Fragen. Eine Frage erscheint, …“.
+  - Spielkarte „Schätz & Wette“:
+    - Prinzip: Schätze eine Zahl. Wer am nächsten dran ist, gewinnt.
+    - 1. Es gibt 3 Fragen. Setze zuerst Chips auf den, der am nächsten dran sein wird. 2. Dann tippst du geheim deine eigene Schätzung ein. 3. Die Lösung kommt. Wer am nächsten dran war, gewinnt die Frage.
+    - Chips: Beste Schätzung: +150 pro Frage. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Wer von uns …?“:
+    - Prinzip: Wer von euch passt am besten zur Frage?
+    - 1. Eine Frage erscheint, zum Beispiel: Wer von uns kommt immer zu spät? 2. Stimme geheim für jemanden. Setze Chips auf den, der die meisten Stimmen bekommt. 3. Ihr seht, wer die meisten Stimmen hat. Wer für wen gestimmt hat, bleibt geheim.
+    - Chips: Richtig getippt: +100, aber nicht bei Gleichstand. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück.
+  - Spielkarte „Innere Uhr“:
+    - Prinzip: Stoppe die Zeit im Kopf, ohne Uhr.
+    - 1. Eine Zeit erscheint, zum Beispiel 12 Sekunden. Setze Chips auf den, der am genauesten stoppt. 2. Tippe auf Start. Dann verschwindet die Uhr. Für Start hast du 30 Sekunden. 3. Zähle im Kopf mit und tippe auf Stopp, wenn die Zeit um ist.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer liest einen Satz vor. Sagt er die Wahrheit?
+    - 1. Der Sprecher sieht geheim einen Satz und ob er stimmt. 2. Er liest ihn immer so vor: „Es stimmt, dass …“. Ist der Satz falsch, lügt er also. 3. Alle anderen wetten: Glaubst du ihm oder nicht?
+    - Chips: Wetten: richtig doppelt, falsch weg. Der Sprecher bekommt +100 für jeden, den er hereinlegt, höchstens 500.
+  - Spielkarte „Ganz ehrlich“:
+    - Prinzip: Wie viele von euch haben das schon gemacht?
+    - 1. Eine Frage erscheint, zum Beispiel: Hast du schon mal im Kino geschlafen? 2. Tippe geheim Ja oder Nein. 3. Schätze, wie viele Ja gesagt haben. Du zählst selbst mit.
+    - Chips: Genau richtig: +100. Ab 6 Spielern bringt auch um eins daneben +50. Chips gibt es erst, wenn mindestens 3 geantwortet haben.
+  - Spielkarte „Fachgebiet“:
+    - Prinzip: Wer kennt sich mit dem Thema am besten aus?
+    - 1. Ein Thema erscheint. Setze Chips auf den, der am meisten weiß. 2. Beantworte geheim 3 Fragen. Du hast jedes Mal 4 Antworten zur Wahl. 3. Wer die meisten richtig hat, gewinnt. Bei Gleichstand teilen sich die Besten den Bonus.
+    - Chips: +50 für jede richtige Antwort, der Beste noch +100. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Kennst du mich?“:
+    - Prinzip: Wie gut kennt ihr euch?
+    - 1. Einer wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge. 2. Alle anderen tippen geheim, was er gewählt hat, und setzen Chips darauf. 3. Dann seht ihr, was er gewählt hat.
+    - Chips: Tipps: richtig doppelt, falsch weg. Wer gewählt hat, bekommt +50 für jeden richtigen Tipp, höchstens 300.
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist mehr? Wer falsch tippt, ist raus.
+    - 1. Setze Chips auf den, der am längsten durchhält. 2. Einer nach dem anderen: Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat. 3. Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - In der Lobby („Höher oder tiefer“): Schritt 2: Jeder spielt auf seinem Handy, so schnell er will. Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat.; Schritt 3: Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei. Wer am weitesten kam, seht ihr am Ende.
+  - Spielkarte „Wundertüte“:
+    - Prinzip: In der Tüte sind Chips. Keiner weiß, wie viele.
+    - 1. In der Tüte sind 0 bis 500 Chips. 2. Bietet laut, höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet. 3. Wer am meisten bietet, bezahlt sein Gebot und bekommt, was in der Tüte ist.
+    - Chips: Du bekommst den Inhalt und zahlst dein Gebot. Bietest du mehr, als drin ist, verlierst du Chips.
+  - In der Lobby („Wundertüte“): Schritt 2: Biete mit deinem Knopf. Jedes Gebot ist 50 Chips höher, höchstens 500.
+  - Spielkarte „Chipturm“:
+    - Prinzip: Baue den höchsten Turm aus Chips.
+    - 1. Setze Chips auf den, der am höchsten baut. 2. Ein Chip fährt hin und her. Tippe, dann fällt er auf deinen Turm. 3. Was übersteht, fällt ab. Triffst du dreimal genau, wird der Chip wieder breiter. 45 Sekunden ohne Tipp beenden deinen Zug.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - In der Lobby („Chipturm“): Schritt 2: Alle bauen gleichzeitig, jeder auf seinem Handy. Ein Chip fährt hin und her. Tippe, dann fällt er.
+  - Spielkarte „Reaktion“:
+    - Prinzip: Wer ist schneller? Tippe erst, wenn die Farbe wechselt.
+    - 1. Zwei spielen gegeneinander. Jeder legt den Daumen auf seine Hälfte. 2. Wartet, bis die Farbe wechselt. 3. Wer dann zuerst tippt, gewinnt. Wer zu früh tippt, verliert.
+    - Chips: Sieger +150. Wetten: richtig doppelt, falsch weg.
+  - In der Lobby („Reaktion“): Schritt 1: Zwei spielen gegeneinander, jeder auf seinem Handy. Alle anderen wetten und schauen live zu.
+  - Spielkarte „Ruhige Hand“:
+    - Prinzip: Halte den Chip im Ziel, nur indem du das Handy kippst.
+    - 1. Setze Chips auf den, der am längsten im Ziel bleibt. 2. Halte das Handy flach. Kippe es leicht, damit der Chip im Ziel bleibt. Das Ziel wandert. 3. Jeder hat 10 Sekunden. Wer am längsten im Ziel war, gewinnt.
+    - Chips: Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - Spielkarte „Summen“:
+    - Prinzip: Einer summt einen Song, die anderen raten.
+    - 1. Der Summer sieht geheim 2 bekannte Songs und wählt einen. Er kann bis zu 5-mal neue holen. 2. Er summt 30 Sekunden lang, ohne Worte. 3. Wer den Song erkennt, ruft den Titel. Fast richtig zählt halb, zum Beispiel „Break Free“.
+    - Chips: Wer zuerst richtig rät: +100. Der Summer: +100, wenn sein Song erraten wird. Fast richtig: je +50.
+  - Spielkarte „Geräuschemacher“:
+    - Prinzip: Einer macht ein Geräusch nach, die anderen raten.
+    - 1. Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Er kann bis zu 3-mal neue holen. 2. Er macht es 40 Sekunden lang nach. Stimme und Hände sind erlaubt, Wörter nicht. 3. Alle raten laut. Er tippt an, wer es zuerst errät.
+    - Chips: Wer zuerst richtig rät: +100. Der Geräuschemacher: +100, wenn es erraten wird.
+  - Spielkarte „Umrisse & Flaggen“:
+    - Prinzip: Erkenne das Land am Umriss oder an der Flagge.
+    - 1. Das Handy liegt in der Mitte. Eine Flagge erscheint. 2. Wer das Land kennt, ruft es laut. Jeder darf pro Bild nur einmal rufen. 3. Tippt auf „Auflösen“ und dann auf den, der zuerst richtig war. Es gibt 8 Bilder, sie werden immer schwerer.
+    - Chips: +75 für jeden Treffer. Wer am Ende die meisten hat, bekommt noch +50.
+  - In der Lobby („Umrisse & Flaggen“): Schritt 1: Ein Umriss oder eine Flagge erscheint, dazu 4 Antworten.; Schritt 2: Tippe die richtige an. Du hast 15 Sekunden und nur einen Versuch.; Schritt 3: Dann seht ihr die Lösung. Es gibt 6 Bilder, sie werden immer schwerer.; chips: +20 für jede richtige Antwort, dazu bis +20, wenn du schnell bist. Wer am Ende die meisten Chips hat, bekommt noch +50.
+  - Spielkarte „Top-10-Liste“:
+    - Prinzip: Nennt reihum, was auf einer Top-10-Liste steht.
+    - 1. Eine Liste wird angesagt, zum Beispiel die größten Länder der Welt. Das Handy geht offen reihum. 2. Wer dran ist, tippt etwas ein, das auf der Liste steht. Er hat 40 Sekunden. Oder er passt. 3. Richtige bleiben stehen. Wer etwas Falsches oder Doppeltes nennt oder passt, ist raus.
+    - Chips: Je weiter unten auf der Liste, desto mehr Chips: Platz 1 bis 3 +30, Platz 4 bis 6 +60, Platz 7 und 8 +90, Platz 9 und 10 +120.
+  - In der Lobby („Top-10-Liste“): Schritt 1: Eine Liste wird angesagt. Alle sehen sie auf dem eigenen Handy.
+  - Spielkarte „Einer Meinung“:
+    - Prinzip: Schreib, was die anderen auch schreiben.
+    - 1. Eine Frage erscheint. 2. Schreibe geheim eine kurze Antwort. Du hast 60 Sekunden. Das Handy geht verdeckt reihum. 3. Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.
+    - Chips: +50 für jeden anderen, der dasselbe geschrieben hat wie du, höchstens +200 pro Frage.
+  - In der Lobby („Einer Meinung“): Schritt 2: Schreibe geheim eine kurze Antwort auf deinem Handy. Du hast 60 Sekunden.; Schritt 3: Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen. Ruft es ihm zu.
+  - Spielkarte „Der Topf“:
+    - Prinzip: Zahlt in einen Topf. Er wird verdoppelt und an alle verteilt.
+    - 1. Jeder zahlt geheim 0 bis 300 Chips in den Topf. 2. Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. 3. Ihr seht zuerst nur die Summe. Danach zeigt die App, wer wie viel gegeben hat. Es gibt nur eine Runde.
+    - Chips: Du bekommst deinen Anteil und verlierst, was du eingezahlt hast. Der Anteil wird auf 5 abgerundet.
+  - In der Lobby („Der Topf“): Schritt 1: Jeder zahlt auf seinem Handy geheim 0 bis 300 Chips in den Topf.
+  - Spielkarte „Alles auf eine Karte“:
+    - Prinzip: Wähle Einsatz und Schwierigkeit. Dann kommen 3 Fragen.
+    - 1. Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher. 2. Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage. 3. Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.
+    - Chips: Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +900.
+- **Begründung:** Lars wollte alle Karten so einfach, dass sie jeder versteht (24.12.2026).

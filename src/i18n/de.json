@@ -334,103 +334,103 @@
   "spiele": {
     "schaetzWette": {
       "name": "Schätz & Wette",
-      "prinzip": "Wette, wer am nächsten dran ist, und schätze dann selbst.",
-      "schritt1": "3 Fragen. Bei jeder Frage setzt du zuerst Chips auf den, der am nächsten dran sein wird.",
-      "schritt2": "Dann gibst du geheim deine eigene Schätzung ein.",
-      "schritt3": "Auflösung: Wer war am nächsten dran? Danach kommt die nächste Frage.",
-      "chips": "Beste Schätzung +150 pro Frage. Wetten: richtig doppelt, falsch weg."
+      "prinzip": "Schätze eine Zahl. Wer am nächsten dran ist, gewinnt.",
+      "schritt1": "Es gibt 3 Fragen. Setze zuerst Chips auf den, der am nächsten dran sein wird.",
+      "schritt2": "Dann tippst du geheim deine eigene Schätzung ein.",
+      "schritt3": "Die Lösung kommt. Wer am nächsten dran war, gewinnt die Frage.",
+      "chips": "Beste Schätzung: +150 pro Frage. Wetten: richtig doppelt, falsch weg."
     },
     "werVonUns": {
       "name": "Wer von uns …?",
-      "prinzip": "Wer aus der Runde passt am besten?",
-      "schritt1": "Lies die Frage.",
-      "schritt2": "Stimme geheim für jemanden und setze Chips darauf, dass er die meisten Stimmen bekommt.",
-      "schritt3": "Wer die meisten Stimmen hat, wird aufgedeckt. Wer für wen gestimmt hat, bleibt geheim.",
-      "chips": "Richtig getippt, wer die meisten Stimmen bekommt: +100 (nicht bei Gleichstand). Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
+      "prinzip": "Wer von euch passt am besten zur Frage?",
+      "schritt1": "Eine Frage erscheint, zum Beispiel: Wer von uns kommt immer zu spät?",
+      "schritt2": "Stimme geheim für jemanden. Setze Chips auf den, der die meisten Stimmen bekommt.",
+      "schritt3": "Ihr seht, wer die meisten Stimmen hat. Wer für wen gestimmt hat, bleibt geheim.",
+      "chips": "Richtig getippt: +100, aber nicht bei Gleichstand. Wetten: richtig doppelt, falsch weg. Haben alle gleich viele Stimmen, bekommt jeder seinen Einsatz zurück."
     },
     "innereUhr": {
       "name": "Innere Uhr",
-      "prinzip": "Stoppe genau nach der genannten Zeit, ohne Uhr.",
-      "schritt1": "Lies die Zielzeit und setze Chips auf den, der am genauesten stoppt.",
-      "schritt2": "Tippe innerhalb von 30 Sekunden auf Start, dann verschwindet die Uhr.",
-      "schritt3": "Tippe auf Stopp, wenn die Zeit um ist.",
+      "prinzip": "Stoppe die Zeit im Kopf, ohne Uhr.",
+      "schritt1": "Eine Zeit erscheint, zum Beispiel 12 Sekunden. Setze Chips auf den, der am genauesten stoppt.",
+      "schritt2": "Tippe auf Start. Dann verschwindet die Uhr. Für Start hast du 30 Sekunden.",
+      "schritt3": "Zähle im Kopf mit und tippe auf Stopp, wenn die Zeit um ist.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
-      "prinzip": "Einer kennt die Wahrheit. Glaubt ihr ihm?",
-      "schritt1": "Der Sprecher sieht geheim, ob eine Behauptung stimmt.",
-      "schritt2": "Er liest sie immer so vor: „Es stimmt, dass …“. Ist sie Unsinn, lügt er dabei.",
-      "schritt3": "Alle anderen wetten: Glaubst du ihm?",
-      "chips": "Wetten: richtig doppelt, falsch weg. Sprecher +100 pro hereingelegtem Spieler, höchstens 500."
+      "prinzip": "Einer liest einen Satz vor. Sagt er die Wahrheit?",
+      "schritt1": "Der Sprecher sieht geheim einen Satz und ob er stimmt.",
+      "schritt2": "Er liest ihn immer so vor: „Es stimmt, dass …“. Ist der Satz falsch, lügt er also.",
+      "schritt3": "Alle anderen wetten: Glaubst du ihm oder nicht?",
+      "chips": "Wetten: richtig doppelt, falsch weg. Der Sprecher bekommt +100 für jeden, den er hereinlegt, höchstens 500."
     },
     "handAufsHerz": {
       "name": "Ganz ehrlich",
-      "prinzip": "Wie viele von euch haben das schon einmal gemacht?",
-      "schritt1": "Lies die Frage.",
+      "prinzip": "Wie viele von euch haben das schon gemacht?",
+      "schritt1": "Eine Frage erscheint, zum Beispiel: Hast du schon mal im Kino geschlafen?",
       "schritt2": "Tippe geheim Ja oder Nein.",
-      "schritt3": "Schätze, wie viele Ja sagen, dich mitgezählt.",
-      "chips": "Genau richtig +100. Ab 6 Spielern auch um eins daneben +50. Chips gibt es erst ab 3 Antworten."
+      "schritt3": "Schätze, wie viele Ja gesagt haben. Du zählst selbst mit.",
+      "chips": "Genau richtig: +100. Ab 6 Spielern bringt auch um eins daneben +50. Chips gibt es erst, wenn mindestens 3 geantwortet haben."
     },
     "fachgebiet": {
       "name": "Fachgebiet",
       "prinzip": "Wer kennt sich mit dem Thema am besten aus?",
-      "schritt1": "Lies das Thema und setze Chips auf den, der am meisten weiß.",
-      "schritt2": "Beantworte geheim 3 Fragen zum Thema, je 4 Antworten zur Wahl.",
-      "schritt3": "Wer am meisten richtig hat, liegt vorn. Bei Gleichstand teilen sich die Besten den Bonus.",
-      "chips": "Pro richtiger Antwort +50, der Beste +100. Wetten: richtig doppelt, falsch weg."
+      "schritt1": "Ein Thema erscheint. Setze Chips auf den, der am meisten weiß.",
+      "schritt2": "Beantworte geheim 3 Fragen. Du hast jedes Mal 4 Antworten zur Wahl.",
+      "schritt3": "Wer die meisten richtig hat, gewinnt. Bei Gleichstand teilen sich die Besten den Bonus.",
+      "chips": "+50 für jede richtige Antwort, der Beste noch +100. Wetten: richtig doppelt, falsch weg."
     },
     "kennstDuMich": {
       "name": "Kennst du mich?",
-      "prinzip": "Wie gut kennt ihr euch wirklich?",
+      "prinzip": "Wie gut kennt ihr euch?",
       "schritt1": "Einer wählt geheim zwischen zwei Dingen, zum Beispiel Strand oder Berge.",
-      "schritt2": "Alle anderen tippen geheim, was gewählt wurde, und setzen Chips.",
-      "schritt3": "Auflösung: Wer lag richtig?",
-      "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat: +50 pro richtigem Tipp, höchstens 300."
+      "schritt2": "Alle anderen tippen geheim, was er gewählt hat, und setzen Chips darauf.",
+      "schritt3": "Dann seht ihr, was er gewählt hat.",
+      "chips": "Tipps: richtig doppelt, falsch weg. Wer gewählt hat, bekommt +50 für jeden richtigen Tipp, höchstens 300."
     },
     "hoeherOderTiefer": {
       "name": "Höher oder tiefer",
-      "prinzip": "Was ist größer? Wer falsch tippt, fliegt raus.",
-      "schritt1": "Setze Chips auf den, der die längste Serie schafft.",
-      "schritt2": "Einer nach dem anderen: Tippe an, welches von zwei Dingen den höheren Wert hat.",
-      "schritt3": "Jeder Vergleich wird schwerer. Ein falscher Tipp beendet deine Serie.",
+      "prinzip": "Was ist mehr? Wer falsch tippt, ist raus.",
+      "schritt1": "Setze Chips auf den, der am längsten durchhält.",
+      "schritt2": "Einer nach dem anderen: Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat.",
+      "schritt3": "Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei.",
       "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt2": "Jeder spielt auf dem eigenen Handy in seinem Tempo: Tippe an, welches von zwei Dingen den höheren Wert hat.",
-        "schritt3": "Jeder Vergleich wird schwerer. Ein falscher Tipp beendet deine Serie. Wer am weitesten kam, seht ihr erst am Ende."
+        "schritt2": "Jeder spielt auf seinem Handy, so schnell er will. Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat.",
+        "schritt3": "Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei. Wer am weitesten kam, seht ihr am Ende."
       }
     },
     "wundertuete": {
       "name": "Wundertüte",
-      "prinzip": "Was ist in der Tüte? Keiner weiß es.",
+      "prinzip": "In der Tüte sind Chips. Keiner weiß, wie viele.",
       "schritt1": "In der Tüte sind 0 bis 500 Chips.",
-      "schritt2": "Versteigert die Tüte laut, bis höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet.",
-      "schritt3": "Wer am meisten bietet, zahlt und bekommt den Inhalt.",
-      "chips": "Inhalt minus Gebot. Wer zu viel bietet, verliert Chips.",
+      "schritt2": "Bietet laut, höchstens 500 Chips. Wer das Handy hat, tippt an, wer bietet.",
+      "schritt3": "Wer am meisten bietet, bezahlt sein Gebot und bekommt, was in der Tüte ist.",
+      "chips": "Du bekommst den Inhalt und zahlst dein Gebot. Bietest du mehr, als drin ist, verlierst du Chips.",
       "lobby": {
-        "schritt2": "Biete mit deinem Knopf. Jedes Gebot liegt 50 Chips höher, höchstens 500 Chips."
+        "schritt2": "Biete mit deinem Knopf. Jedes Gebot ist 50 Chips höher, höchstens 500."
       }
     },
     "chipturm": {
       "name": "Chipturm",
-      "prinzip": "Staple die Chips so hoch wie möglich.",
+      "prinzip": "Baue den höchsten Turm aus Chips.",
       "schritt1": "Setze Chips auf den, der am höchsten baut.",
-      "schritt2": "Ein Chip gleitet hin und her. Tippe, um ihn auf deinen Turm fallen zu lassen.",
-      "schritt3": "Was übersteht, fällt ab. Dreimal perfekt macht den Chip breiter. Je höher, desto schneller. 45 Sekunden ohne Tipp beenden den Zug.",
+      "schritt2": "Ein Chip fährt hin und her. Tippe, dann fällt er auf deinen Turm.",
+      "schritt3": "Was übersteht, fällt ab. Triffst du dreimal genau, wird der Chip wieder breiter. 45 Sekunden ohne Tipp beenden deinen Zug.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt2": "Alle bauen gleichzeitig, jeder auf dem eigenen Handy. Ein Chip gleitet hin und her: Tippe, um ihn fallen zu lassen."
+        "schritt2": "Alle bauen gleichzeitig, jeder auf seinem Handy. Ein Chip fährt hin und her. Tippe, dann fällt er."
       }
     },
     "reaktion": {
       "name": "Reaktion",
-      "prinzip": "Tippe, sobald die Farbe wechselt, nicht früher.",
-      "schritt1": "Lege den Daumen auf deine Hälfte.",
-      "schritt2": "Warte auf das Signal.",
-      "schritt3": "Wer zuerst tippt, gewinnt. Wer zu früh tippt, verliert.",
-      "chips": "Duellsieger +150. Wetten: richtig doppelt, falsch weg.",
+      "prinzip": "Wer ist schneller? Tippe erst, wenn die Farbe wechselt.",
+      "schritt1": "Zwei spielen gegeneinander. Jeder legt den Daumen auf seine Hälfte.",
+      "schritt2": "Wartet, bis die Farbe wechselt.",
+      "schritt3": "Wer dann zuerst tippt, gewinnt. Wer zu früh tippt, verliert.",
+      "chips": "Sieger +150. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt1": "Zwei treten gegeneinander an, jeder am eigenen Handy. Alle anderen wetten und schauen live zu."
+        "schritt1": "Zwei spielen gegeneinander, jeder auf seinem Handy. Alle anderen wetten und schauen live zu."
       }
     },
     "buchstabensalat": {
@@ -443,10 +443,10 @@
     },
     "ruhigeHand": {
       "name": "Ruhige Hand",
-      "prinzip": "Halte den Chip im Ziel, nur durch Neigen.",
+      "prinzip": "Halte den Chip im Ziel, nur indem du das Handy kippst.",
       "schritt1": "Setze Chips auf den, der am längsten im Ziel bleibt.",
-      "schritt2": "Halte das Handy flach und den Chip durch Neigen im wandernden Ziel.",
-      "schritt3": "Jeder hat 10 Sekunden. Wer am längsten im Ziel bleibt, gewinnt.",
+      "schritt2": "Halte das Handy flach. Kippe es leicht, damit der Chip im Ziel bleibt. Das Ziel wandert.",
+      "schritt3": "Jeder hat 10 Sekunden. Wer am längsten im Ziel war, gewinnt.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg."
     },
     "zeitstrahl": {
@@ -479,49 +479,46 @@
     },
     "summen": {
       "name": "Summen",
-      "prinzip": "Du summst einen Song, die anderen raten.",
-      "schritt1": "Der Summer sieht geheim 2 bekannte Songs und wählt einen. Bis zu 5-mal neue Vorschläge.",
-      "schritt2": "Der Summer summt 20 Sekunden lang, ohne Worte.",
-      "schritt3": "Wer den Titel errät, ruft ihn. Fast richtig (z. B. „Break Free“) zählt halb. Je mehr ihr seid, desto mehr summen, höchstens 5.",
-      "chips": "Erster richtiger Rater +100, Summer +100, wenn erraten. Fast richtig: je +50."
+      "prinzip": "Einer summt einen Song, die anderen raten.",
+      "schritt1": "Der Summer sieht geheim 2 bekannte Songs und wählt einen. Er kann bis zu 5-mal neue holen.",
+      "schritt2": "Er summt 30 Sekunden lang, ohne Worte.",
+      "schritt3": "Wer den Song erkennt, ruft den Titel. Fast richtig zählt halb, zum Beispiel „Break Free“.",
+      "chips": "Wer zuerst richtig rät: +100. Der Summer: +100, wenn sein Song erraten wird. Fast richtig: je +50."
     },
     "geraeuschemacher": {
       "name": "Geräuschemacher",
-      "prinzip": "Du machst ein Geräusch nach, die anderen raten.",
-      "schritt1": "Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Bis zu 3-mal neue Vorschläge.",
-      "schritt2": "Er macht es 30 Sekunden lang nach: Stimme und Hände sind erlaubt, Wörter nicht.",
-      "schritt3": "Alle raten laut. Er tippt an, wer es zuerst errät. Bis zu 3 Geräuschemacher.",
-      "chips": "Erster richtiger Rater +100, Geräuschemacher +100, wenn erraten.",
-      "lobby": {
-        "schritt3": "Alle raten laut. Er tippt an, wer es zuerst errät. Bis zu 2 Geräuschemacher."
-      }
+      "prinzip": "Einer macht ein Geräusch nach, die anderen raten.",
+      "schritt1": "Der Geräuschemacher sieht geheim 2 Geräusche und wählt eins. Er kann bis zu 3-mal neue holen.",
+      "schritt2": "Er macht es 40 Sekunden lang nach. Stimme und Hände sind erlaubt, Wörter nicht.",
+      "schritt3": "Alle raten laut. Er tippt an, wer es zuerst errät.",
+      "chips": "Wer zuerst richtig rät: +100. Der Geräuschemacher: +100, wenn es erraten wird."
     },
     "umrisseFlaggen": {
       "name": "Umrisse & Flaggen",
       "prinzip": "Erkenne das Land am Umriss oder an der Flagge.",
       "schritt1": "Das Handy liegt in der Mitte. Eine Flagge erscheint.",
-      "schritt2": "Wer es weiß, ruft das Land laut. Jeder darf pro Bild einmal rufen.",
-      "schritt3": "Tippt auf „Auflösen“ und dann auf den, der zuerst richtig gerufen hat. 8 Bilder, es wird immer schwerer.",
-      "chips": "+75 pro Treffer. Wer am Ende die meisten hat, bekommt noch +50.",
+      "schritt2": "Wer das Land kennt, ruft es laut. Jeder darf pro Bild nur einmal rufen.",
+      "schritt3": "Tippt auf „Auflösen“ und dann auf den, der zuerst richtig war. Es gibt 8 Bilder, sie werden immer schwerer.",
+      "chips": "+75 für jeden Treffer. Wer am Ende die meisten hat, bekommt noch +50.",
       "einHandy": {
         "prinzip": "Erkenne das Land an der Flagge."
       },
       "lobby": {
-        "schritt1": "Ein Umriss oder eine Flagge erscheint, dazu vier Antworten.",
+        "schritt1": "Ein Umriss oder eine Flagge erscheint, dazu 4 Antworten.",
         "schritt2": "Tippe die richtige an. Du hast 15 Sekunden und nur einen Versuch.",
-        "schritt3": "Danach seht ihr die Lösung. 6 Bilder, es wird schwerer.",
-        "chips": "+20 pro richtiger Antwort, dazu bis +20 für Tempo. Wer am Ende die meisten Chips hat, bekommt noch +50."
+        "schritt3": "Dann seht ihr die Lösung. Es gibt 6 Bilder, sie werden immer schwerer.",
+        "chips": "+20 für jede richtige Antwort, dazu bis +20, wenn du schnell bist. Wer am Ende die meisten Chips hat, bekommt noch +50."
       }
     },
     "topZehn": {
       "name": "Top-10-Liste",
-      "prinzip": "Nennt reihum Einträge einer Top-10-Liste.",
-      "schritt1": "Die Liste wird angesagt, das Handy geht offen reihum.",
-      "schritt2": "Wer dran ist, tippt einen Eintrag ein (30 Sekunden) oder passt.",
-      "schritt3": "Treffer bleiben drin. Wer falsch oder doppelt nennt oder passt, ist raus.",
-      "chips": "Platz 1–3 +30, 4–6 +60, 7–8 +90, 9–10 +120 pro Treffer.",
+      "prinzip": "Nennt reihum, was auf einer Top-10-Liste steht.",
+      "schritt1": "Eine Liste wird angesagt, zum Beispiel die größten Länder der Welt. Das Handy geht offen reihum.",
+      "schritt2": "Wer dran ist, tippt etwas ein, das auf der Liste steht. Er hat 40 Sekunden. Oder er passt.",
+      "schritt3": "Richtige bleiben stehen. Wer etwas Falsches oder Doppeltes nennt oder passt, ist raus.",
+      "chips": "Je weiter unten auf der Liste, desto mehr Chips: Platz 1 bis 3 +30, Platz 4 bis 6 +60, Platz 7 und 8 +90, Platz 9 und 10 +120.",
       "lobby": {
-        "schritt1": "Die Liste wird angesagt. Alle sehen sie auf dem eigenen Handy."
+        "schritt1": "Eine Liste wird angesagt. Alle sehen sie auf dem eigenen Handy."
       }
     },
     "knappDaneben": {
@@ -557,14 +554,14 @@
     },
     "einerMeinung": {
       "name": "Einer Meinung",
-      "prinzip": "Schreibe, was die anderen auch schreiben.",
-      "schritt1": "Lies die Frage.",
-      "schritt2": "Schreibe geheim eine kurze Antwort (45 Sekunden). Das Handy geht verdeckt reihum.",
+      "prinzip": "Schreib, was die anderen auch schreiben.",
+      "schritt1": "Eine Frage erscheint.",
+      "schritt2": "Schreibe geheim eine kurze Antwort. Du hast 60 Sekunden. Das Handy geht verdeckt reihum.",
       "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt ihr zusammen.",
-      "chips": "+50 pro Spieler mit derselben Antwort, höchstens +200 pro Frage.",
+      "chips": "+50 für jeden anderen, der dasselbe geschrieben hat wie du, höchstens +200 pro Frage.",
       "lobby": {
-        "schritt2": "Schreibe geheim eine kurze Antwort auf deinem Handy (45 Sekunden).",
-        "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen: Ruft es ihm zu."
+        "schritt2": "Schreibe geheim eine kurze Antwort auf deinem Handy. Du hast 60 Sekunden.",
+        "schritt3": "Gleiche Antworten werden gezählt. Was dasselbe meint, legt der Host zusammen. Ruft es ihm zu."
       }
     },
     "fuenfHinweise": {
@@ -605,13 +602,13 @@
     },
     "derTopf": {
       "name": "Der Topf",
-      "prinzip": "Gebt in den Topf, und er verdoppelt sich für alle.",
-      "schritt1": "Jeder zahlt verdeckt 0 bis 300 Chips in einen gemeinsamen Topf.",
-      "schritt2": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben. Ihr seht nur die Summe.",
-      "schritt3": "Nur eine Runde. Erst danach zeigt die App, wer wie viel gegeben hat.",
-      "chips": "Dein Anteil am Topf minus das, was du gegeben hast. Der Anteil wird auf volle 5 abgerundet.",
+      "prinzip": "Zahlt in einen Topf. Er wird verdoppelt und an alle verteilt.",
+      "schritt1": "Jeder zahlt geheim 0 bis 300 Chips in den Topf.",
+      "schritt2": "Der Topf wird verdoppelt und gleich an alle verteilt, auch an die, die nichts gegeben haben.",
+      "schritt3": "Ihr seht zuerst nur die Summe. Danach zeigt die App, wer wie viel gegeben hat. Es gibt nur eine Runde.",
+      "chips": "Du bekommst deinen Anteil und verlierst, was du eingezahlt hast. Der Anteil wird auf 5 abgerundet.",
       "lobby": {
-        "schritt1": "Jeder zahlt auf seinem Handy verdeckt 0 bis 300 Chips in einen gemeinsamen Topf."
+        "schritt1": "Jeder zahlt auf seinem Handy geheim 0 bis 300 Chips in den Topf."
       }
     }
   },
