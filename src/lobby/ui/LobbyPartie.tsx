@@ -36,6 +36,7 @@ import { LobbyMenue } from './LobbyMenue';
 import { MeldenKarte } from './Melden';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
+import { VetoAnsage, vetoDieserRunde } from '@/partie/ui/VetoAnsage';
 import { VideoOderAnleitung } from '@/partie/ui/VideoOderAnleitung';
 import { erklaervideo } from '@/erklaerung/videos';
 import { KARTEN } from '@/games/karten';
@@ -637,6 +638,8 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   }
   const nachlauf = vorspann === 'karte' && walzeLaeuft === partie.rundeIndex;
   const [chaosGezeigt, setChaosGezeigt] = useState(false);
+  const veto = vorspann === 'walze' ? vetoDieserRunde(z) : undefined;
+  const [vetoGezeigt, setVetoGezeigt] = useState(false);
   // Vor der Spielkarte wählt jeder für sich: Video oder Anleitung (DECISIONS.md „Vor dem Spiel:
   // Video oder Anleitung“). Das Video läuft mit Ton auf dem eigenen Handy und endet auf der Karte.
   const [wahl, setWahl] = useState<'offen' | 'video' | 'karte'>(() =>
@@ -758,6 +761,12 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   }
 
   if ((vorspann === 'walze' || nachlauf) && plan.id !== 'finale') {
+    // Nach einem Veto erst die Ansage, dann die Walze (DECISIONS.md „Veto mit Ansage und neuer
+    // Walze“). Die Walze des Hosts startet erst danach, also schickt er „gelost“ später.
+    if (veto && !vetoGezeigt) {
+      const wer = spielerMitId(partie.spieler, veto.spieler).name;
+      return <VetoAnsage name={wer} onFertig={() => setVetoGezeigt(true)} />;
+    }
     return (
       <Auslosung
         key={partie.rundeIndex}

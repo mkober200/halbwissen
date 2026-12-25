@@ -15,6 +15,8 @@ import type { LobbySicht } from '@/net/sitzung';
 import { sammleSichten } from '../probewelt';
 import { LOBBY_SPIELE } from '../spiele';
 import { sendeLobby } from '../store';
+import { VETO_ANSAGE_MS } from '@/partie/ui/VetoAnsage';
+
 import { LobbyPartie } from './LobbyPartie';
 
 jest.mock('expo-router', () => ({
@@ -80,7 +82,10 @@ async function partie(rolle: 'gast' | 'host') {
   const andereBereit = () => {
     for (const id of andere) tu({ typ: 'bereit', spieler: id });
   };
-  return { tu, neuerStand, andere, andereBereit, hostId, abgelehnt, zustand: () => z };
+  const aendere = (f: (alt: PartieZustand) => PartieZustand) => {
+    z = f(z);
+  };
+  return { tu, neuerStand, andere, andereBereit, hostId, abgelehnt, zustand: () => z, aendere };
 }
 
 describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () => {
@@ -256,5 +261,31 @@ describe('Lobby: Vor dem Spiel Video oder Anleitung (DECISIONS.md)', () => {
     await p.neuerStand();
     const name = p.zustand().spieler.find((s) => s.id === schaut)!.name;
     expect(screen.getByText(`${name} schaut noch das Video`)).toBeOnTheScreen();
+  });
+});
+
+describe('Lobby: Veto mit Ansage und neuer Walze (DECISIONS.md)', () => {
+  it('zeigt allen „… legt ein Veto ein!“ und dann die Walze mit dem neuen Spiel', async () => {
+    const p = await partie('gast');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    p.andereBereit();
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
+    p.tu({ typ: 'auslosen' });
+    p.tu({ typ: 'gelost' });
+    await p.neuerStand();
+    // Ein anderer Spieler hat die Veto-Karte und setzt sie ein.
+    const wer = p.andere[0]!;
+    p.aendere((z) => ({
+      ...z,
+      joker: { ...z.joker, karten: { ...z.joker.karten, [wer]: { typ: 'veto', benutzt: false } } },
+    }));
+    p.tu({ typ: 'joker', spieler: wer });
+    await p.neuerStand(0);
+    const name = p.zustand().spieler.find((s) => s.id === wer)!.name;
+    expect(screen.getByTestId('veto-ansage-text')).toHaveTextContent(`${name} legt ein Veto ein!`);
+    await p.neuerStand(VETO_ANSAGE_MS);
+    expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
+    expect(p.abgelehnt).toEqual([]);
   });
 });

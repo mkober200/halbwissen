@@ -4186,3 +4186,27 @@ Format pro Eintrag:
 - **Betrifft:** Spielkarte vor jeder Runde, Erklärvideos (ersetzt DECISIONS „Erklärvideo vor dem Spiel“: kein Video mehr von selbst am einen Handy, kein „Erklärvideo für alle starten“ in der Lobby).
 - **Entscheidung:** Vor einem Spiel, das die volle Spielkarte zeigt, stehen zwei große Knöpfe: „Video ansehen“ und „Anleitung lesen“ (über dem Namen und dem Satz des Spiels). „Video ansehen“ spielt das Erklärvideo; ist es zu Ende oder geschlossen, kommt die Spielkarte mit „Los geht's“ bzw. „Ich bin bereit“. „Anleitung lesen“ führt direkt zur Spielkarte, dort bleibt „Erklärung ansehen“. Joker-Knopf, Joker-Ansagen und Chaos-Hinweis stehen wie bisher auf der Spielkarte. Am einen Handy wählt ihr einmal für alle; nichts startet von selbst. Bekannte Spiele mit dem kurzen Banner bekommen keine Auswahl. Selbst entschieden: In einer Chaos-Runde mit bekanntem Spiel kommt die volle Karte wie bisher ohne Auswahl (das Spiel kennen alle), und ohne Video zum Spiel gibt es keine Auswahl. In der Lobby wählt jeder an seinem eigenen Handy, das Video läuft dort mit Ton. Der Host erfährt, wer gerade ein Video schaut (Aktion `video`), und Wartende sehen z. B. „Mia schaut noch das Video“. Niemand bleibt hängen: „Trotzdem starten“ nach 30 Sekunden und die Offline-Regel gelten weiter, auch während jemand noch wählt oder schaut; startet die Runde, geht das Video zu.
 - **Begründung:** Lars 25.12.: „Mach das man vor dem Spiel entschieden kann ob man ein Video will oder eine Anleitung“.
+
+## 2026-12-25 · Namensprüfung: Beinamen und Ordnungszahlen
+
+- **Betrifft:** Freitext-Antworten (`src/content/antwort.ts`: `meintDasselbe`/`naehe`, `istRichtig`), z. B. Fünf Hinweise, Ich trau mir das zu, Top-10-Liste, Exot.
+- **Entscheidung:** Ein Beiname zählt nicht als Nachname: Steht vor dem letzten Wort „der“, „die“ oder „das“, reicht das letzte Wort allein nicht mehr („Große“ ist nicht „Alexander der Große“). Ordnungszahlen und andere Zahlen hinter dem ersten Wort müssen genau stimmen, römisch und als Ziffer gleich („Elisabeth II“ = „Elisabeth 2“, aber nicht „Elisabeth I“; „Apollo 12“ ist nicht „Apollo 11“). Tippfehler im übrigen Namen zählen wie bisher. Der Vorname allein („Alexander“, „Katharina“) wird genau wie vorher beurteilt (zählt nur, wenn er als eigene Antwort hinterlegt ist). Vorher nachgestellt und durch Tests belegt: „Große“ zählte für „Alexander der Große“, „Elisabeth II“ für „Elisabeth I“ und „Heinrich VIII“ für „Heinrich VII“.
+- **Begründung:** Lars' Spielabend 24.12.: Namen wurden zu großzügig als richtig gewertet.
+
+## 2026-12-25 · Veto mit Ansage und neuer Walze
+
+- **Betrifft:** Joker „Veto“ (DECISIONS „Joker“, „Veto immer nutzbar“), Lobby-Vorspann.
+- **Entscheidung:** Setzt jemand das Veto ein, fällt ein Stempel „Veto!“ mit „Mia legt ein Veto ein!“ und „Das Spiel wird neu ausgelost.“ (gut 2 Sekunden, mit Hammer-Klang), danach dreht die Walze und bleibt auf dem neuen Spiel stehen, dann kommt wie sonst „Video ansehen“ / „Anleitung lesen“ bzw. die Spielkarte. In der Lobby passiert das auf allen Handys: Das Veto setzt den Vorspann wieder auf die Walze, der Host schaltet danach zur Karte, und „Ich bin bereit“ gilt für das neue Spiel neu. Der Text vermeidet „sein/ihr“, damit er zu jedem Namen passt.
+- **Begründung:** Lars' Spielabend 24.12.: „Veto mit Animation „X nutzt sein Veto“ und neuer Walze“.
+
+## 2026-12-25 · Lobby: Wartetexte nennen den echten Schritt
+
+- **Betrifft:** Wartebildschirm in der Lobby („Noch 2 …“), alle Spiele, Finale, Spielkarte.
+- **Entscheidung:** Im Wett-Schritt heißt es „Noch 2 wetten“ (Glaubst du mir?, Höher oder tiefer, Zeitstrahl, Chipturm, Reaktion, Merk dir das, Buchstabensalat, Ruhige Hand, Ich trau mir das zu), danach das eigentliche Tun („spielen“, „bauen“, „entscheiden sich“). Beim Wählen „Noch 2 wählen“ (Summen, Halbe-halbe), bei Kennst du mich? „tippen“, bei Summen danach „raten“. Im Finale zuerst „Noch 2 wählen Einsatz und Stufe“, dann „antworten“. Joker: „Noch nicht gezogen: …“ wie bisher. Auf der Spielkarte steht, wer noch das Erklärvideo schaut („Mia schaut noch das Video“), sonst „Warten auf …“. Schätz & Wette, Wer von uns …? und Innere Uhr geben Tipp und Wette in einem Schritt ab und bleiben bei „schätzen“, „abstimmen“, „spielen“.
+- **Begründung:** Lars 24.12.: „Wartetexte nennen den echten Schritt („wählt noch“, erst danach „spielt“), alle Spiele.“
+
+## 2026-12-25 · Einführung ohne Probierrunde
+
+- **Betrifft:** Einführung beim ersten Start (SPEC 11 Schritt 3, DECISIONS „Probierrunde in der Einführung“).
+- **Entscheidung:** Die Probierrunde mit „Innere Uhr“ ist ersatzlos raus. Die Einführung hat jetzt drei Schritte: Willkommen, drei Karten, Name und Figur („Schritt 1 von 3“ … „Schritt 3 von 3“). Die Start-Animation (Kartenfächer) enthielt Innere Uhr nicht und bleibt, wie sie ist.
+- **Begründung:** Lars 25.12.: „nimm das Innere Uhr aus dem Intro raus das verwirrt“.

@@ -107,7 +107,10 @@ export type Taetigkeit =
   | 'spielt'
   | 'baut'
   | 'antwortet'
-  | 'tippt';
+  | 'tippt'
+  | 'wettet'
+  | 'waehlt'
+  | 'waehltEinsatz';
 
 type WartenProps = {
   /** Was oben steht, z. B. die Frage. */

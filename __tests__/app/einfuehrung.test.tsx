@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
@@ -31,10 +31,10 @@ async function weiter() {
 }
 
 describe('Einführung', () => {
-  it('führt durch Willkommen, drei Karten, Probierrunde und Name/Avatar und speichert alles', async () => {
+  it('führt durch Willkommen, drei Karten und Name/Avatar und speichert alles', async () => {
     await render(<Einfuehrung />);
     expect(screen.getByTestId('einfuehrung-willkommen')).toBeOnTheScreen();
-    expect(screen.getByText('Schritt 1 von 4')).toBeOnTheScreen();
+    expect(screen.getByText('Schritt 1 von 3')).toBeOnTheScreen();
 
     await weiter();
     expect(
@@ -52,21 +52,9 @@ describe('Einführung', () => {
     await weiter();
     await weiter();
 
-    // Probierrunde (SPEC 11 Schritt 3): echte Spielkarte, dann allein stoppen.
-    expect(screen.getByText('Schritt 3 von 4')).toBeOnTheScreen();
-    expect(screen.getByTestId('spielkarte-innereUhr')).toBeOnTheScreen();
-    expect(screen.queryByTestId('einfuehrung-weiter')).toBeNull();
-    await fireEvent.press(screen.getByTestId('spielkarte-los'));
-    expect(screen.getByTestId('probe-timer')).toBeOnTheScreen();
-    expect(screen.getByTestId('probe-chips')).toHaveTextContent(/1\.000/);
-    await fireEvent.press(screen.getByTestId('uhr-start'));
-    expect(screen.queryByTestId('probe-timer')).toBeNull();
-    await fireEvent.press(screen.getByTestId('uhr-stopp'));
-    expect(screen.getByTestId('probe-abweichung')).toHaveTextContent(/s daneben!/);
-    expect(screen.getByText(/bekommt, wer am genauesten stoppt, \+150 Chips/)).toBeOnTheScreen();
-    expect(screen.getByTestId('probe-chips')).toHaveTextContent(/1\.000/);
-    await fireEvent.press(screen.getByTestId('probe-weiter'));
-
+    // Keine Probierrunde mehr (DECISIONS.md „Einführung ohne Probierrunde“): direkt Name und Figur.
+    expect(screen.getByText('Schritt 3 von 3')).toBeOnTheScreen();
+    expect(screen.queryByTestId('spielkarte-innereUhr')).toBeNull();
     expect(screen.getByText('Wer spielt hier?')).toBeOnTheScreen();
     await fireEvent.changeText(screen.getByTestId('profil-name'), '  Lisa  ');
     await fireEvent.press(screen.getByTestId('teil-frisur-5'));
@@ -80,24 +68,7 @@ describe('Einführung', () => {
     expect(mockRouter.replace).toHaveBeenCalledWith('/start');
   });
 
-  it('zählt in der Probierrunde ohne Stopp als keine Eingabe und lässt nochmal spielen', async () => {
-    jest.useFakeTimers();
-    try {
-      await render(<Einfuehrung />);
-      for (let i = 0; i < 4; i += 1) await weiter();
-      await fireEvent.press(screen.getByTestId('spielkarte-los'));
-      await act(async () => {
-        jest.advanceTimersByTime(31_000);
-      });
-      expect(screen.getByText('Diesmal keine Zeit gestoppt.')).toBeOnTheScreen();
-      await fireEvent.press(screen.getByTestId('probe-nochmal'));
-      expect(screen.getByTestId('uhr-start')).toBeOnTheScreen();
-    } finally {
-      jest.useRealTimers();
-    }
-  });
-
-  it.each([0, 1, 2, 4])(
+  it.each([0, 1, 2, 3])(
     '„Überspringen“ nach %i-mal „Weiter“ führt zu Name und Avatar, nicht zum Start',
     async (schritte) => {
       await render(<Einfuehrung />);

@@ -15,7 +15,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BUEHNE_CHIP } from '@/bildschirme/Buehne';
 import { ChipsStapeln, HandyWeitergeben, KarteMitFrage } from '@/bildschirme/EinfuehrungsKarten';
-import { ProbierRunde } from '@/bildschirme/ProbierRunde';
 import { ProfilEditor, speichereProfil, useProfilEntwurf } from '@/bildschirme/ProfilEditor';
 import { zumStart } from '@/bildschirme/zumStart';
 import { setzeEinstellung } from '@/einstellungen/store';
@@ -31,14 +30,16 @@ import {
   akzentFlaeche,
   harteKante,
   kraeftigerRand,
-  saeulenFlaeche,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
 import { Taste } from '@/ui/Taste';
 
-/** Schritte der Einführung (SPEC 11): die Probierrunde mit „Innere Uhr“ vor Name und Avatar. */
-const SCHRITTE = ['willkommen', 'karten', 'probe', 'profil'] as const;
+/**
+ * Schritte der Einführung (SPEC 11). Die Probierrunde mit „Innere Uhr“ ist seit 25.12. raus
+ * (Lars: „das verwirrt“, DECISIONS.md „Einführung ohne Probierrunde“).
+ */
+const SCHRITTE = ['willkommen', 'karten', 'profil'] as const;
 type Schritt = (typeof SCHRITTE)[number];
 
 const KARTEN = [
@@ -59,8 +60,7 @@ export default function Einfuehrung() {
   const blaettern = useRef<ScrollViewInstance>(null);
   const profil = useProfilEntwurf();
   const nummer = SCHRITTE.indexOf(schritt) + 1;
-  // Die Probierrunde ist „Innere Uhr“: Dort trägt das Band die Farbe der Säule Skill.
-  const band = schritt === 'probe' ? saeulenFlaeche.skill : akzentFlaeche;
+  const band = akzentFlaeche;
 
   const nameFehlt = profil.entwurf.name.trim() === '';
 
@@ -81,7 +81,7 @@ export default function Einfuehrung() {
     if (schritt === 'willkommen') setSchritt('karten');
     else if (schritt === 'karten') {
       if (karte < KARTEN.length - 1) zeigeKarte(karte + 1);
-      else setSchritt('probe');
+      else setSchritt('profil');
     } else void beenden();
   };
 
@@ -127,13 +127,6 @@ export default function Einfuehrung() {
               />
             ))}
           </View>
-          {schritt === 'probe' && (
-            <View style={styles.bandTitel}>
-              <Schrift art="klein" farbe={textAufFlaeche}>
-                {t('einfuehrung.probe.hinweis')}
-              </Schrift>
-            </View>
-          )}
           {schritt === 'profil' && (
             <View style={styles.bandTitel}>
               <Schrift art="titel" farbe={textAufFlaeche} accessibilityRole="header">
@@ -166,7 +159,7 @@ export default function Einfuehrung() {
             </View>
             <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
           </View>
-        ) : schritt === 'probe' ? null : (
+        ) : (
           <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
         )}
 
@@ -216,19 +209,6 @@ export default function Einfuehrung() {
           </View>
         )}
 
-        {schritt === 'probe' && (
-          <View style={[styles.probe, { paddingTop: masse.abstand }]} testID="einfuehrung-probe">
-            {/* Der Bogen liegt hinter dem Inhalt: Spielkarte und Auflösung setzen das Band fort. */}
-            <View
-              pointerEvents="none"
-              style={[styles.bogen, { left: -Math.max(0, (width - INHALT_MAX) / 2) }]}
-            >
-              <Bandbogen farbe={band.basis} breite={width} tiefe={masse.bogen} />
-            </View>
-            <ProbierRunde onFertig={() => setSchritt('profil')} />
-          </View>
-        )}
-
         {schritt === 'profil' && (
           <ScrollView
             contentContainerStyle={styles.profil}
@@ -241,21 +221,19 @@ export default function Einfuehrung() {
           </ScrollView>
         )}
 
-        {schritt === 'probe' ? null : (
-          <View style={[styles.unten, { paddingBottom: abstand.m + rand.bottom }]}>
-            {schritt === 'profil' && nameFehlt && (
-              <Schrift art="klein" mittig gedaempft>
-                {t('profil.nameNoetig')}
-              </Schrift>
-            )}
-            <Knopf
-              titel={schritt === 'profil' ? t('einfuehrung.fertig') : t('einfuehrung.weiter')}
-              onPress={weiter}
-              deaktiviert={schritt === 'profil' && nameFehlt}
-              testID="einfuehrung-weiter"
-            />
-          </View>
-        )}
+        <View style={[styles.unten, { paddingBottom: abstand.m + rand.bottom }]}>
+          {schritt === 'profil' && nameFehlt && (
+            <Schrift art="klein" mittig gedaempft>
+              {t('profil.nameNoetig')}
+            </Schrift>
+          )}
+          <Knopf
+            titel={schritt === 'profil' ? t('einfuehrung.fertig') : t('einfuehrung.weiter')}
+            onPress={weiter}
+            deaktiviert={schritt === 'profil' && nameFehlt}
+            testID="einfuehrung-weiter"
+          />
+        </View>
       </View>
     </BandFarbeProvider>
   );
@@ -302,7 +280,6 @@ const styles = StyleSheet.create({
     maxWidth: INHALT_MAX,
     alignSelf: 'center',
   },
-  bogen: { position: 'absolute', top: 0 },
   buehne: { flex: 1 },
   mitte: {
     flex: 1,
@@ -316,7 +293,6 @@ const styles = StyleSheet.create({
   chipRing: { borderRadius: 999, padding: 3.5 },
   chipHell: { borderRadius: 999, padding: 5 },
   slogan: { maxWidth: 340 },
-  probe: { flex: 1, width: '100%', maxWidth: INHALT_MAX, alignSelf: 'center' },
   karten: {
     flex: 1,
     width: '100%',

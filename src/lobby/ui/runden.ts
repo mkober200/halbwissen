@@ -59,30 +59,40 @@ const alleinIn =
     schritte.includes(schrittVon(ansicht) ?? '');
 /** Immer dasselbe Tun, z. B. „Noch 2 raten“. */
 const immer = (taetigkeit: Taetigkeit) => () => taetigkeit;
-/** Je nach Schritt; sonst „überlegen“. */
+/**
+ * Je nach Schritt; sonst `sonst` (Standard „überlegen“). Der Wartetext nennt so immer den echten
+ * Schritt: erst „wettet“ oder „wählt“, danach „spielt“ (DECISIONS.md „Lobby: Wartetexte nennen
+ * den echten Schritt“).
+ */
 const jeSchritt =
-  (nach: Record<string, Taetigkeit>) =>
+  (nach: Record<string, Taetigkeit>, sonst: Taetigkeit = 'ueberlegt') =>
   (ansicht: unknown): Taetigkeit =>
-    nach[schrittVon(ansicht) ?? ''] ?? 'ueberlegt';
+    nach[schrittVon(ansicht) ?? ''] ?? sonst;
+/** Spiele mit Wette vorab: „Noch 2 wetten“, danach das eigentliche Tun. */
+const mitWette = (danach: Taetigkeit) => jeSchritt({ wetten: 'wettet' }, danach);
 
 export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   fachgebiet: eintrag(FachgebietRunde, { taetigkeit: immer('spielt') }),
   // Der Sprecher ist allein dran: „Lars ist am Zug“ statt „Noch 1 überlegt“.
   glaubstDuMir: eintrag(GlaubstDuMirRunde, {
     amZug: alleinIn('sprechen'),
-    taetigkeit: immer('entscheidet'),
+    taetigkeit: mitWette('entscheidet'),
   }),
   handAufsHerz: eintrag(HandAufsHerzRunde, { taetigkeit: immer('antwortet') }),
   kennstDuMich: eintrag(KennstDuMichRunde, {
     amZug: alleinIn('waehlen'),
-    taetigkeit: immer('raet'),
+    taetigkeit: jeSchritt({ tippen: 'tippt' }, 'raet'),
   }),
   hoeherOderTiefer: eintrag(HoeherOderTieferRunde, {
     Wartet: HoeherOderTieferWartet,
-    taetigkeit: immer('spielt'),
+    taetigkeit: mitWette('spielt'),
   }),
-  zeitstrahl: eintrag(ZeitstrahlRunde, { taetigkeit: immer('spielt') }),
-  summen: eintrag(SummenRunde, { Wartet: SummenWartet, amZug: alleinIn('summen') }),
+  zeitstrahl: eintrag(ZeitstrahlRunde, { taetigkeit: mitWette('spielt') }),
+  summen: eintrag(SummenRunde, {
+    Wartet: SummenWartet,
+    amZug: alleinIn('summen'),
+    taetigkeit: jeSchritt({ waehlen: 'waehlt', wer: 'raet' }),
+  }),
   // Der Geräuschemacher ist allein dran, auch während die anderen laut raten.
   geraeuschemacher: eintrag(GeraeuschemacherRunde, {
     Wartet: GeraeuschemacherWartet,
@@ -93,15 +103,15 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
   chipturm: eintrag(ChipturmRunde, {
     fliessend: true,
     vollflaeche: true,
-    taetigkeit: immer('baut'),
+    taetigkeit: mitWette('baut'),
   }),
-  reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet, taetigkeit: immer('spielt') }),
-  merkDirDas: eintrag(MerkDirDasRunde, { taetigkeit: immer('spielt') }),
+  reaktion: eintrag(ReaktionRunde, { Wartet: ReaktionWartet, taetigkeit: mitWette('spielt') }),
+  merkDirDas: eintrag(MerkDirDasRunde, { taetigkeit: mitWette('spielt') }),
   buchstabensalat: eintrag(BuchstabensalatRunde, {
-    taetigkeit: jeSchritt({ wetten: 'entscheidet', spielen: 'spielt' }),
+    taetigkeit: mitWette('spielt'),
   }),
   ruhigeHand: eintrag(RuhigeHandRunde, {
-    taetigkeit: jeSchritt({ wetten: 'entscheidet', spielen: 'spielt' }),
+    taetigkeit: mitWette('spielt'),
   }),
   umrisseFlaggen: eintrag(UmrisseFlaggenRunde, {
     Wartet: UmrisseWartet,
@@ -139,11 +149,11 @@ export const LOBBY_RUNDEN: Partial<Record<SpielId, LobbyEintrag>> = {
     Wartet: IchTrauWartet,
     fliessend: true,
     amZug: alleinIn('bieten', 'liefern'),
-    taetigkeit: immer('entscheidet'),
+    taetigkeit: jeSchritt({ wetten: 'wettet', pruefen: 'stimmtAb' }, 'entscheidet'),
   }),
   halbeHalbe: eintrag(HalbeHalbeRunde, {
     Wartet: HalbeHalbeWartet,
-    taetigkeit: immer('entscheidet'),
+    taetigkeit: jeSchritt({ waehlen: 'waehlt' }, 'entscheidet'),
   }),
   derTopf: eintrag(DerTopfRunde, { Wartet: DerTopfWartet, taetigkeit: immer('entscheidet') }),
 };

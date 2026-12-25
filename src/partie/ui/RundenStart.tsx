@@ -17,6 +17,7 @@ import { Auslosung } from './Auslosung';
 import { ChaosAnkuendigung, ChaosHinweis } from './ChaosRunde';
 import { JokerLeiste, jokerKnopfDa } from './Joker';
 import { SpielkartenAnsicht } from './SpielkartenAnsicht';
+import { VetoAnsage, vetoDieserRunde } from './VetoAnsage';
 import { VideoOderAnleitung } from './VideoOderAnleitung';
 
 /**
@@ -50,12 +51,20 @@ export function RundenStart({
   const [angehalten, setAngehalten] = useState(false);
   const plan = z.plan[z.rundeIndex];
   const [gelost, setGelost] = useState(plan?.id === 'finale');
+  // Nach einem Veto erst die Ansage, dann die Walze mit dem neuen Spiel (DECISIONS.md „Veto mit
+  // Ansage und neuer Walze“).
+  const veto = vetoDieserRunde(z);
+  const [vetoGezeigt, setVetoGezeigt] = useState(!veto);
   // Chaos-Runde (DECISIONS.md „Chaos-Runde“): nach der Walze die Ankündigung, danach immer die
   // ganze Spielkarte mit der Regel. Nach einem Veto nicht noch einmal.
   const chaos = chaosDerRunde(z);
   const [chaosGezeigt, setChaosGezeigt] = useState(() => z.joker.runde.length > 0);
   if (!plan) return null;
   if (!gelost && plan.id !== 'finale') {
+    if (veto && !vetoGezeigt) {
+      const wer = z.spieler.find((s) => s.id === veto.spieler)?.name ?? '';
+      return <VetoAnsage name={wer} onFertig={() => setVetoGezeigt(true)} />;
+    }
     return (
       <Auslosung
         ziel={plan.id}

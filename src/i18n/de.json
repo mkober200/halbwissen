@@ -54,17 +54,7 @@
     "karte1": "Jeder startet mit 1.000 Chips. Wissen, Bluffen und Wetten bringen mehr.",
     "karte2": "Spielt mit einem Handy, das ihr herumreicht, oder jeder an seinem eigenen.",
     "karte3": "Vor jeder Runde erklärt eine Karte das Spiel. Das „?“ hilft jederzeit.",
-    "profilTitel": "Wer spielt hier?",
-    "probe": {
-      "titel": "Probierrunde",
-      "hinweis": "Probiere ein Spiel allein aus, ohne Mitspieler. Oben rechts kannst du überspringen.",
-      "deineChips": "Deine Chips",
-      "ergebnis": "{{sekunden}} s daneben!",
-      "keineEingabe": "Diesmal keine Zeit gestoppt.",
-      "erklaerung": "In einer echten Partie bekommt, wer am genauesten stoppt, +{{bonus}} Chips. Hier übst du nur. Deine Chips bleiben gleich.",
-      "info": "Nach jeder Runde siehst du alle Spieler mit ihren Chips. Tippe auf das kleine Ausrufezeichen neben den Chips eines Spielers, dann siehst du, woraus sich seine Chips zusammensetzen: Bonus, Wette und Joker einzeln.",
-      "nochmal": "Noch einmal"
-    }
+    "profilTitel": "Wer spielt hier?"
   },
   "profil": {
     "titel": "Name und Figur",
@@ -727,7 +717,13 @@
       "antwortet_one": "Noch {{count}} antwortet",
       "antwortet_other": "Noch {{count}} antworten",
       "tippt_one": "Noch {{count}} tippt",
-      "tippt_other": "Noch {{count}} tippen"
+      "tippt_other": "Noch {{count}} tippen",
+      "wettet_one": "Noch {{count}} wettet",
+      "wettet_other": "Noch {{count}} wetten",
+      "waehlt_one": "Noch {{count}} wählt",
+      "waehlt_other": "Noch {{count}} wählen",
+      "waehltEinsatz_one": "Noch {{count}} wählt Einsatz und Stufe",
+      "waehltEinsatz_other": "Noch {{count}} wählen Einsatz und Stufe"
     },
     "deineSchaetzung": "Deine Schätzung: {{zahl}}",
     "jokerEinsetzen": "Joker: {{joker}}",
@@ -1565,6 +1561,9 @@
     "benutzt": "schon eingesetzt",
     "nichtHier": "nicht in diesem Spiel",
     "keineWette": "in diesem Spiel gibt es keine Wette",
+    "vetoStempel": "Veto!",
+    "vetoAnsage": "{{name}} legt ein Veto ein!",
+    "vetoNeuGelost": "Das Spiel wird neu ausgelost.",
     "keinErsatz": "kein Spiel mehr übrig",
     "nochNichtAlle": "geht, sobald alle gezogen haben",
     "schonVeto": "schon ein Veto",

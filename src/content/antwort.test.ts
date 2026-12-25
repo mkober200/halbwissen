@@ -1,4 +1,11 @@
-import { istRichtig, korrekturGrenzen, levenshtein, normalisiere, toleranz } from './antwort';
+import {
+  istRichtig,
+  korrekturGrenzen,
+  levenshtein,
+  meintDasselbe,
+  normalisiere,
+  toleranz,
+} from './antwort';
 
 describe('Antworten prüfen (SPEC 17.6)', () => {
   it('normalisiert Schreibweisen', () => {
@@ -59,5 +66,36 @@ describe('Zeichen mit Bedeutung', () => {
     expect(normalisiere('C#')).toBe('c sharp');
     expect(normalisiere('C#')).not.toBe(normalisiere('C++'));
     expect(normalisiere('C Sharp')).toBe(normalisiere('C#'));
+  });
+});
+
+describe('Namensprüfung: Beinamen und Ordnungszahlen (DECISIONS.md)', () => {
+  it('nimmt einen Beinamen allein nicht als Nachnamen', () => {
+    expect(meintDasselbe('Große', ['Alexander der Große'])).toBe(false);
+    expect(meintDasselbe('Grosse', ['Katharina die Große'])).toBe(false);
+    expect(meintDasselbe('Schreckliche', ['Iwan der Schreckliche'])).toBe(false);
+    // Der ganze Name zählt weiter, auch mit Tippfehler, und echte Nachnamen bleiben.
+    expect(meintDasselbe('Alexander der Grose', ['Alexander der Große'])).toBe(true);
+    expect(meintDasselbe('Gagarin', ['Juri Gagarin'])).toBe(true);
+    expect(meintDasselbe('Bismarck', ['Otto von Bismarck'])).toBe(true);
+  });
+
+  it('beurteilt den Vornamen allein wie bisher (nicht strenger, nicht lockerer)', () => {
+    expect(meintDasselbe('Alexander', ['Alexander der Große'])).toBe(false);
+    expect(meintDasselbe('Katharina', ['Katharina die Große'])).toBe(false);
+    expect(meintDasselbe('Alexander', ['Alexander der Große', 'Alexander'])).toBe(true);
+  });
+
+  it('vergleicht Ordnungszahlen genau, römisch oder als Ziffer', () => {
+    expect(meintDasselbe('Elisabeth II', ['Elisabeth I'])).toBe(false);
+    expect(meintDasselbe('Elisabeth I', ['Elisabeth II'])).toBe(false);
+    expect(meintDasselbe('Heinrich VIII', ['Heinrich VII'])).toBe(false);
+    expect(meintDasselbe('Elisabeth II', ['Elisabeth II'])).toBe(true);
+    expect(meintDasselbe('Elisabeth 2', ['Elisabeth II'])).toBe(true);
+    expect(meintDasselbe('Elisabet II.', ['Elisabeth II'])).toBe(true);
+    expect(meintDasselbe('Ludwig XIV', ['Ludwig XIV'])).toBe(true);
+    expect(istRichtig('Elisabeth II', 'Elisabeth I')).toBe(false);
+    expect(istRichtig('Apollo 12', 'Apollo 11')).toBe(false);
+    expect(istRichtig('Apollo 11', 'Apollo 11')).toBe(true);
   });
 });

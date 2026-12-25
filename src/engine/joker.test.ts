@@ -693,6 +693,27 @@ describe('Doppelter Einsatz nur, wo gewettet wird (DECISIONS.md)', () => {
   });
 });
 
+describe('Veto mit Ansage und neuer Walze (DECISIONS.md)', () => {
+  it('startet in der Lobby die Walze neu und „bereit“ gilt für das neue Spiel neu', () => {
+    let z = mitKarte(lobbyGezogen(['s2', 's3', 's4']), 'veto');
+    z = { ...z, vorspann: 'karte', bereit: ['s2', 's3'] };
+    const vorher = aktuellerPlan(z)!.id;
+    z = tu(z, { typ: 'joker', spieler: 's1' });
+    expect(aktuellerPlan(z)!.id).not.toBe(vorher);
+    expect(z.vorspann).toBe('walze');
+    expect(z.bereit).toEqual([]);
+    // Nach der Walze schaltet der Host wie sonst zur Karte.
+    z = tu(z, { typ: 'gelost' });
+    expect(z.vorspann).toBe('karte');
+  });
+
+  it('lässt am einen Handy den Vorspann in Ruhe (die Walze läuft dort im Bild)', () => {
+    let z = mitKarte(partie(6, 'kurz', 4), 'veto');
+    z = tu(z, { typ: 'joker', spieler: 's1' });
+    expect(z.vorspann).toBeUndefined();
+  });
+});
+
 describe('Wundertüte (DECISIONS.md)', () => {
   it('erlaubt dort kein „Zeit halbieren“, weil niemand einen eigenen Timer hat', () => {
     const z = mitSpiel(mitKarte(partie(6, 'kurz', 4), 'zeitHalbieren'), 'wundertuete');

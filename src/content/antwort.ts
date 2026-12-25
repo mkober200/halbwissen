@@ -41,6 +41,31 @@ export function normalisiere(text: string): string {
   return woerter.map((wort) => ZAHLWOERTER[wort] ?? wort).join(' ');
 }
 
+/** Römische Zahlen bis 39 („Elisabeth II“, „Ludwig XIV“), ihr Wert als Ziffern. */
+const ROEMISCH: ReadonlyMap<string, string> = (() => {
+  const einer = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'];
+  const zehner = ['', 'x', 'xx', 'xxx'];
+  const karte = new Map<string, string>();
+  for (let z = 0; z < zehner.length; z += 1)
+    for (let e = 0; e < einer.length; e += 1)
+      if (z + e > 0) karte.set(`${zehner[z]}${einer[e]}`, String(z * 10 + e));
+  return karte;
+})();
+
+/**
+ * Zahlen hinter dem ersten Wort zählen genau (DECISIONS.md „Namensprüfung: Beinamen und
+ * Ordnungszahlen“): Römische werden zu Ziffern („Elisabeth II“ = „Elisabeth 2“), und welche
+ * Zahlen drinstehen, muss übereinstimmen. Gibt die Wörter mit Ziffern und die Zahlen zurück.
+ */
+function mitZahlen(text: string): { text: string; zahlen: string } {
+  const woerter = text.split(' ').map((w, i) => (i > 0 ? (ROEMISCH.get(w) ?? w) : w));
+  const zahlen = woerter.filter((w, i) => i > 0 && /^\d+$/.test(w)).join(' ');
+  return { text: woerter.join(' '), zahlen };
+}
+
+/** Beinamen wie „der Große“ oder „die Schreckliche“ sind kein Nachname. */
+const BEINAME_VOR = new Set(['der', 'die', 'das']);
+
 /** Levenshtein-Abstand; bricht ab, sobald `grenze` sicher überschritten ist. */
 export function levenshtein(a: string, b: string, grenze = Infinity): number {
   if (Math.abs(a.length - b.length) > grenze) return grenze + 1;
@@ -107,12 +132,16 @@ export function istRichtig(
   antwort: string,
   aliase: readonly string[] = [],
 ): boolean {
-  const getippt = normalisiere(eingabe);
-  if (getippt === '') return false;
+  const roh = normalisiere(eingabe);
+  if (roh === '') return false;
+  const getippt = mitZahlen(roh);
   return [antwort, ...aliase].some((ziel) => {
-    const richtig = normalisiere(ziel);
+    const z = mitZahlen(normalisiere(ziel));
+    // Andere Zahl, anderer Name: „Elisabeth I“ ist nicht „Elisabeth II“.
+    if (z.zahlen !== getippt.zahlen) return false;
+    const richtig = z.text;
     const grenze = toleranz(richtig.length);
-    return levenshtein(getippt, richtig, grenze) <= grenze;
+    return levenshtein(getippt.text, richtig, grenze) <= grenze;
   });
 }
 
@@ -132,8 +161,9 @@ export function meintDasselbe(eingabe: string, ziele: readonly string[], nachnam
  * Damit gewinnt in einer Liste die beste Antwort („Kalzium“ ist Kalzium, nicht Kalium).
  */
 export function naehe(eingabe: string, ziele: readonly string[], nachname = true): number {
-  const getippt = normalisiere(eingabe);
-  if (getippt === '') return Infinity;
+  const roh = normalisiere(eingabe);
+  if (roh === '') return Infinity;
+  const { text: getippt, zahlen } = mitZahlen(roh);
   const abstand = (ziel: string, grenze: number) => {
     if (getippt === ziel) return 0;
     if (grenze <= 0 || !gleicherAnfang(getippt, ziel)) return Infinity;
@@ -141,13 +171,17 @@ export function naehe(eingabe: string, ziele: readonly string[], nachname = true
     return wert <= grenze ? wert : Infinity;
   };
   let beste = Infinity;
-  for (const roh of ziele) {
-    const ziel = normalisiere(roh);
-    if (ziel === '') continue;
+  for (const eintrag of ziele) {
+    const z = mitZahlen(normalisiere(eintrag));
+    const ziel = z.text;
+    // Andere Zahl, anderer Name: „Elisabeth I“ ist nicht „Elisabeth II“.
+    if (ziel === '' || z.zahlen !== zahlen) continue;
     beste = Math.min(beste, abstand(ziel, toleranz(ziel.length)));
     const woerter = ziel.split(' ');
     const letztes = woerter[woerter.length - 1] ?? '';
-    if (nachname && woerter.length > 1 && letztes.length >= 4) {
+    // „Große“ allein ist nicht „Alexander der Große“: Beinamen zählen nicht als Nachname.
+    const beiname = BEINAME_VOR.has(woerter[woerter.length - 2] ?? '');
+    if (nachname && !beiname && woerter.length > 1 && letztes.length >= 4) {
       // Kurze Nachnamen nur genau („Bond“, nicht „Mond“), längere mit Tippfehler.
       const grenze = letztes.length >= 6 ? toleranz(letztes.length) : 0;
       beste = Math.min(beste, abstand(letztes, grenze) + 0.5);

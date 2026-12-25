@@ -31,6 +31,7 @@ import Partie from '../../app/partie';
 import type { Pools } from '@/content/ziehen';
 import festerVorrat from '../fixtures/partie-vorrat.json';
 import { WALZE_HALTEN_MS, WALZE_MS } from '@/partie/ui/Auslosung';
+import { VETO_ANSAGE_MS } from '@/partie/ui/VetoAnsage';
 import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
 import { useEinstellungsStore } from '@/einstellungen/store';
 import { bewegung } from '@/ui/tokens';
@@ -679,6 +680,9 @@ describe('Partie im Ein-Handy-Modus', () => {
     await druecke('joker-spieler-s0');
     const neu = usePartieStore.getState().zustand!.plan[0]!.id;
     expect(neu).not.toBe(vorher);
+    // Erst die Ansage (DECISIONS.md „Veto mit Ansage und neuer Walze“), dann die Walze.
+    expect(screen.getByTestId('veto-ansage-text')).toHaveTextContent('Ana legt ein Veto ein!');
+    await warte(VETO_ANSAGE_MS);
     expect(screen.getByTestId('auslosung')).toBeOnTheScreen();
     await warte(WALZE_MS);
     expect(screen.getByTestId(`auslosung-ziel-${neu}`)).toBeOnTheScreen();

@@ -1122,6 +1122,10 @@ function setzeJoker(
     reserve,
     joker: { ...z.joker, karten, runde },
     ...(chaosRunden ? { chaosRunden } : {}),
+    // Lobby: Alle sehen die Veto-Ansage und die Walze mit dem neuen Spiel, der Host schaltet
+    // danach zur Karte; „bereit“ gilt für das neue Spiel neu (DECISIONS.md „Veto mit Ansage und
+    // neuer Walze“).
+    ...(z.modus === 'lobby' ? { vorspann: 'walze' as const, bereit: [] } : {}),
   });
 }
 

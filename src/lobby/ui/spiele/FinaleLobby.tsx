@@ -83,7 +83,7 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
       }
       offen={ansicht.offen}
       spieler={spieler}
-      taetigkeit={alleAntworten ? 'antwortet' : 'entscheidet'}
+      taetigkeit={alleAntworten ? 'antwortet' : 'waehltEinsatz'}
     />
   );
 }
