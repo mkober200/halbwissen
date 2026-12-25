@@ -165,6 +165,8 @@ describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () =
     // Der Host schaltet zur Spielkarte: Alle haben einen Joker, nichts ist gesperrt.
     p.tu({ typ: 'gelost' });
     await p.neuerStand();
+    // Erst wählt jeder für sich: Video oder Anleitung (DECISIONS.md).
+    await fireEvent.press(screen.getByTestId('wahl-anleitung'));
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
     expect(screen.queryByTestId('lobby-joker-offen')).toBeNull();
     expect(screen.queryByText(/geht, sobald alle gezogen haben/)).toBeNull();
@@ -193,7 +195,7 @@ describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () =
     expect(senden).toHaveBeenCalledWith({ typ: 'gelost' });
     expect(p.zustand().vorspann).toBe('karte');
     await p.neuerStand();
-    expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
     expect(p.abgelehnt).toEqual([]);
   });
 
@@ -210,6 +212,49 @@ describe('Lobby: Alle tippen „Bereit“, bevor die Joker gezogen werden', () =
     await p.neuerStand(6_000);
     expect(senden).toHaveBeenCalledWith({ typ: 'gelost' });
     await p.neuerStand();
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
+  });
+});
+
+describe('Lobby: Vor dem Spiel Video oder Anleitung (DECISIONS.md)', () => {
+  /** Bis zur Spielkarte der ersten Runde, auf dem Handy eines Gasts. */
+  async function zurKarte() {
+    const p = await partie('gast');
+    await fireEvent.press(screen.getByTestId('joker-verstanden'));
+    p.andereBereit();
+    await p.neuerStand();
+    await fireEvent.press(screen.getByTestId('joker-verdeckt-0'));
+    p.tu({ typ: 'auslosen' });
+    p.tu({ typ: 'gelost' });
+    await p.neuerStand();
+    return p;
+  }
+
+  it('wählt jeder für sich; das Video meldet sich beim Host und endet auf der Karte', async () => {
+    const p = await zurKarte();
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
+    expect(screen.queryByTestId('erklaervideo')).toBeNull();
+    await fireEvent.press(screen.getByTestId('wahl-video'));
+    expect(screen.getByTestId('erklaervideo')).toBeOnTheScreen();
+    expect(senden).toHaveBeenCalledWith({ typ: 'video', spieler: vorlage.ich, schaut: true });
+    await fireEvent.press(screen.getByTestId('erklaervideo-schliessen'));
+    expect(senden).toHaveBeenCalledWith({ typ: 'video', spieler: vorlage.ich, schaut: false });
+    await p.neuerStand();
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
+    // Den Knopf „Erklärvideo für alle starten“ gibt es nicht mehr.
+    expect(screen.queryByTestId(/^erklaerung-alle-/)).toBeNull();
+    expect(p.abgelehnt).toEqual([]);
+  });
+
+  it('zeigt Wartenden, wer noch das Video schaut', async () => {
+    const p = await zurKarte();
+    await fireEvent.press(screen.getByTestId('wahl-anleitung'));
+    await fireEvent.press(screen.getByTestId('spielkarte-los'));
+    const [schaut, ...rest] = p.andere;
+    p.tu({ typ: 'video', spieler: schaut!, schaut: true });
+    for (const id of rest) p.tu({ typ: 'bereit', spieler: id });
+    await p.neuerStand();
+    const name = p.zustand().spieler.find((s) => s.id === schaut)!.name;
+    expect(screen.getByText(`${name} schaut noch das Video`)).toBeOnTheScreen();
   });
 });

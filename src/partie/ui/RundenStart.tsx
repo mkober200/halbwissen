@@ -7,12 +7,7 @@ import { MINISPIELE } from '@/games';
 import { KARTEN, prinzipText } from '@/games/karten';
 import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
 import { erklaervideo } from '@/erklaerung/videos';
-import {
-  rundeBekannt,
-  rundeMitNeuling,
-  rundeNeuFuerJemanden,
-  usePartieStore,
-} from '@/partie/store';
+import { rundeBekannt, rundeMitNeuling, usePartieStore } from '@/partie/store';
 import { Knopf } from '@/ui/Knopf';
 import { SpielBanner } from '@/ui/Spielkarte';
 import { spielSymbol } from '@/ui/symbole';
@@ -22,10 +17,11 @@ import { Auslosung } from './Auslosung';
 import { ChaosAnkuendigung, ChaosHinweis } from './ChaosRunde';
 import { JokerLeiste, jokerKnopfDa } from './Joker';
 import { SpielkartenAnsicht } from './SpielkartenAnsicht';
+import { VideoOderAnleitung } from './VideoOderAnleitung';
 
 /**
- * Anfang einer Runde (SPEC 10.2): Neues Spiel zeigt die volle Spielkarte (kennt es jemand noch gar
- * nicht, läuft davor das Erklärvideo von selbst), bekanntes Spiel nur
+ * Anfang einer Runde (SPEC 10.2): Neues Spiel zeigt die volle Spielkarte (davor wählt ihr „Video
+ * ansehen“ oder „Anleitung lesen“, DECISIONS.md „Vor dem Spiel: Video oder Anleitung“), bekanntes Spiel nur
  * das 4-Sekunden-Banner, danach startet die Runde von selbst. Tippt jemand im Banner auf
  * „Joker einsetzen“, hält der Balken an, und die Runde startet mit „Los geht’s“.
  * Vorher läuft die Auslosung als Walze (außer vor dem Finale). Pro Runde und Spiel neu
@@ -46,11 +42,10 @@ export function RundenStart({
   // Einmal beim Zeigen festlegen: Das Zählen beim Start darf das Bild nicht mehr ändern.
   const [bekannt] = useState(() => rundeBekannt(z));
   const [neuling] = useState(() => rundeMitNeuling(z));
-  // Kennt jemand am Tisch das Spiel noch gar nicht, startet vor der Spielkarte das Erklärvideo
-  // von selbst (DECISIONS.md „Erklärvideo vor dem Spiel“). Schließen führt zur Spielkarte.
-  const [videoOffen, setVideoOffen] = useState(
-    () =>
-      !rundeBekannt(z) && rundeNeuFuerJemanden(z) && !!erklaervideo(z.plan[z.rundeIndex]?.id ?? ''),
+  // Vor der vollen Spielkarte wählt ihr gemeinsam: Video oder Anleitung (DECISIONS.md „Vor dem
+  // Spiel: Video oder Anleitung“). Nichts startet von selbst. Das Video endet auf der Spielkarte.
+  const [wahl, setWahl] = useState<'offen' | 'video' | 'karte'>(() =>
+    !rundeBekannt(z) && erklaervideo(z.plan[z.rundeIndex]?.id ?? '') ? 'offen' : 'karte',
   );
   const [angehalten, setAngehalten] = useState(false);
   const plan = z.plan[z.rundeIndex];
@@ -90,7 +85,16 @@ export function RundenStart({
   );
 
   if (!bekannt || chaos) {
-    const video = videoOffen ? erklaervideo(plan.id) : null;
+    if (wahl === 'offen') {
+      return (
+        <VideoOderAnleitung
+          id={plan.id}
+          onVideo={() => setWahl('video')}
+          onAnleitung={() => setWahl('karte')}
+        />
+      );
+    }
+    const video = wahl === 'video' ? erklaervideo(plan.id) : null;
     return (
       <>
         <SpielkartenAnsicht
@@ -105,7 +109,7 @@ export function RundenStart({
             video={video}
             titel={t(KARTEN[plan.id].name)}
             sichtbar
-            onSchliessen={() => setVideoOffen(false)}
+            onSchliessen={() => setWahl('karte')}
             vonVorn
           />
         ) : null}

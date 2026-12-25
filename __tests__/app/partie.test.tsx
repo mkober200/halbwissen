@@ -66,9 +66,11 @@ async function jokerSchritt(): Promise<boolean> {
 }
 
 /** Bis zur ersten Spielkarte: Joker erklären lassen und alle ziehen lassen. */
-async function zurSpielkarte() {
+async function zurSpielkarte(anleitung = true) {
   for (let i = 0; i < 20 && (await jokerSchritt()); i += 1);
   await ueberspringeAuslosung();
+  // Vor neuen Spielen: „Video ansehen“ oder „Anleitung lesen“ (DECISIONS.md).
+  if (anleitung && screen.queryByTestId('wahl-anleitung')) await druecke('wahl-anleitung');
 }
 
 /**
@@ -98,6 +100,8 @@ async function schritt(): Promise<void> {
     await warte(1600);
     return;
   }
+  // Vor neuen Spielen: „Video ansehen“ oder „Anleitung lesen“. Hier immer die Anleitung.
+  if (screen.queryByTestId('wahl-anleitung')) return druecke('wahl-anleitung');
   const z = usePartieStore.getState().zustand!;
   if (z.phase === 'spielkarte') {
     if (await jokerSchritt()) return;
@@ -636,6 +640,8 @@ describe('Partie im Ein-Handy-Modus', () => {
     expect(screen.getByTestId(`auslosung-ziel-${erstes}`)).toBeOnTheScreen();
     await warte(WALZE_HALTEN_MS);
     expect(screen.queryByTestId('auslosung')).toBeNull();
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
+    await druecke('wahl-anleitung');
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
 
     await druecke('joker-einsetzen');
@@ -749,13 +755,19 @@ describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
   });
 
-  it('startet vor der Karte das Erklärvideo, wenn jemand das Spiel noch nie gespielt hat', async () => {
+  it('fragt vor der vollen Karte „Video ansehen“ oder „Anleitung lesen“', async () => {
     await allesBekannt();
     const vier = [...SPIELER, { id: 's3', name: 'Dora', avatar: null }];
     await starteEinHandyPartie({ spieler: vier, laenge: 'normal' });
     await render(<Partie />);
-    await zurSpielkarte();
-    // DECISIONS.md „Erklärvideo vor dem Spiel“: Es läuft von selbst, Schließen führt zur Karte.
+    await zurSpielkarte(false);
+    // DECISIONS.md „Vor dem Spiel: Video oder Anleitung“: Nichts startet von selbst.
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
+    expect(screen.queryByTestId('erklaervideo')).toBeNull();
+    await warte(10_000);
+    expect(screen.getByTestId('video-oder-anleitung')).toBeOnTheScreen();
+    // Das Video endet auf der Spielkarte.
+    await druecke('wahl-video');
     expect(screen.getByTestId('erklaervideo')).toBeOnTheScreen();
     await druecke('erklaervideo-schliessen');
     expect(screen.queryByTestId('erklaervideo')).toBeNull();
@@ -763,11 +775,12 @@ describe('Banner für bekannte Spiele (SPEC 10.2)', () => {
     expect(usePartieStore.getState().zustand?.phase).toBe('spielkarte');
   });
 
-  it('zeigt ohne Video nur die Karte, wenn alle das Spiel schon einmal gespielt haben', async () => {
+  it('„Anleitung lesen“ führt ohne Video direkt zur Karte', async () => {
     await allesBekannt(1);
     await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
     await render(<Partie />);
-    await zurSpielkarte();
+    await zurSpielkarte(false);
+    await druecke('wahl-anleitung');
     expect(screen.getByTestId('spielkarte-los')).toBeOnTheScreen();
     expect(screen.queryByTestId('erklaervideo')).toBeNull();
   });

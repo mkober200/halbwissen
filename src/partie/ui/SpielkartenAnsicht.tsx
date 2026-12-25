@@ -21,7 +21,7 @@ export function SpielkartenAnsicht({
   unterDemKnopf,
   spielerzahl,
   lobby = false,
-  erklaerungFuerAlle,
+  onVideoOffen,
 }: {
   id: RundenId;
   onLos: () => void;
@@ -39,8 +39,8 @@ export function SpielkartenAnsicht({
    * (DECISIONS.md „Spielkarten in der Lobby“).
    */
   lobby?: boolean;
-  /** Lobby, Spielleitung: „Erklärvideo für alle starten“ statt „Erklärung ansehen“. */
-  erklaerungFuerAlle?: () => void;
+  /** Lobby: Das Erklärvideo wurde auf der Karte geöffnet oder geschlossen. */
+  onVideoOffen?: (offen: boolean) => void;
 }) {
   const { t, i18n } = useTranslation();
   const k = KARTEN[id];
@@ -73,7 +73,7 @@ export function SpielkartenAnsicht({
       losTitel={losTitel}
       wartetText={wartetText}
       unterDemKnopf={unterDemKnopf}
-      vorDenChips={<ErklaerKnopf id={id} name={t(k.name)} onFuerAlle={erklaerungFuerAlle} />}
+      vorDenChips={<ErklaerKnopf id={id} name={t(k.name)} onOffen={onVideoOffen} />}
       vorDemKnopf={vorDemKnopf}
       knopfNebenLos={knopfNebenLos}
       anBand

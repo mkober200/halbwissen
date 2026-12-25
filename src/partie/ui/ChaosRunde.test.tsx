@@ -166,6 +166,8 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
     });
     expect(screen.getByTestId(`chaos-ankuendigung-${c.regel}`)).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('chaos-weiter'));
+    // Neues Spiel: erst „Video ansehen“ oder „Anleitung lesen“ (DECISIONS.md).
+    await fireEvent.press(screen.getByTestId('wahl-anleitung'));
     expect(screen.getByTestId('chaos-hinweis')).toBeOnTheScreen();
     expect(screen.getByTestId(`spielkarte-${z.plan[c.runde]!.id}`)).toBeOnTheScreen();
   });

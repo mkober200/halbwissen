@@ -1,8 +1,14 @@
 /**
- * Lobby: Die Spielleitung startet auf der Spielkarte das Erklärvideo für alle (DECISIONS.md
- * „Erklärvideo vor dem Spiel“).
+ * Lobby: Jeder wählt vor dem Spiel selbst „Video ansehen“ oder „Anleitung lesen“ (DECISIONS.md
+ * „Vor dem Spiel: Video oder Anleitung“); der Host weiß, wer gerade schaut.
  */
-import { neuePartie, type PartieAktion, type PartieZustand, reducePartie } from './partie';
+import {
+  neuePartie,
+  type PartieAktion,
+  type PartieZustand,
+  reducePartie,
+  videoSchauerJetzt,
+} from './partie';
 import { darfSenden, oeffentlicheSicht } from './sicht';
 import { testInhalte } from './simulation';
 import { ok } from './testhilfen';
@@ -31,28 +37,31 @@ function partie(modus: Modus = 'lobby'): PartieZustand {
 const tu = (z: PartieZustand, ...aktionen: PartieAktion[]) =>
   aktionen.reduce((s, a) => ok(reducePartie(s, a)), z);
 
-describe('Erklärvideo für alle (Lobby)', () => {
-  it('geht erst auf der Spielkarte, zählt jeden Start und steht im öffentlichen Stand', () => {
+describe('Wer schaut das Video (Lobby)', () => {
+  it('merkt sich auf der Spielkarte, wer das Video schaut, und hält nichts an', () => {
     let z = partie();
     expect(z.vorspann).toBe('walze');
-    expect(reducePartie(z, { typ: 'erklaervideo' })).toEqual({ ok: false, grund: 'noch-vorspann' });
-    z = tu(z, { typ: 'gelost' }, { typ: 'erklaervideo' });
-    expect(z.erklaervideo).toEqual({ runde: 0, nr: 1 });
-    z = tu(z, { typ: 'erklaervideo' });
-    expect(z.erklaervideo).toEqual({ runde: 0, nr: 2 });
-    expect(oeffentlicheSicht(z).erklaervideo).toEqual({ runde: 0, nr: 2 });
+    // Vor der Spielkarte ändert es nichts.
+    expect(tu(z, { typ: 'video', spieler: 's1', schaut: true })).toBe(z);
+    z = tu(z, { typ: 'gelost' }, { typ: 'video', spieler: 's1', schaut: true });
+    z = tu(z, { typ: 'video', spieler: 's2', schaut: true });
+    expect(videoSchauerJetzt(z)).toEqual(['s1', 's2']);
+    expect(oeffentlicheSicht(z).videoSchauer?.wer).toEqual(['s1', 's2']);
+    z = tu(z, { typ: 'video', spieler: 's1', schaut: false });
+    expect(videoSchauerJetzt(z)).toEqual(['s2']);
     // Das Video hält nichts an: Alle bereit, und die Runde startet.
     z = tu(z, ...spieler.map((s): PartieAktion => ({ typ: 'bereit', spieler: s.id })));
     expect(z.phase).toBe('spiel');
-    expect(reducePartie(z, { typ: 'erklaervideo' })).toEqual({ ok: false, grund: 'falsche-phase' });
+    expect(videoSchauerJetzt(z)).toEqual([]);
+    // Ein Schließen, das zu spät ankommt, schadet nicht.
+    expect(tu(z, { typ: 'video', spieler: 's2', schaut: false })).toBe(z);
   });
 
-  it('darf nur die Spielleitung starten, und nur in der Lobby', () => {
-    expect(darfSenden({ typ: 'erklaervideo' }, 's1', 's1')).toBe(true);
-    expect(darfSenden({ typ: 'erklaervideo' }, 's2', 's1')).toBe(false);
-    expect(reducePartie(partie('einHandy'), { typ: 'erklaervideo' })).toEqual({
-      ok: false,
-      grund: 'nur-lobby',
-    });
+  it('meldet jeder nur für sich, und nur in der Lobby', () => {
+    const v = (spieler: string): PartieAktion => ({ typ: 'video', spieler, schaut: true });
+    expect(darfSenden(v('s2'), 's2', 's1')).toBe(true);
+    expect(darfSenden(v('s2'), 's3', 's1')).toBe(false);
+    expect(darfSenden(v('s2'), 's1', 's1')).toBe(false);
+    expect(reducePartie(partie('einHandy'), v('s1'))).toEqual({ ok: false, grund: 'nur-lobby' });
   });
 });

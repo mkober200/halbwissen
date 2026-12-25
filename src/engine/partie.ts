@@ -176,12 +176,11 @@ export type PartieZustand = {
    */
   vorspann?: Vorspann;
   /**
-   * Lobby: Die Spielleitung hat auf der Spielkarte dieser Runde das Erklärvideo für alle gestartet
-   * (DECISIONS.md „Erklärvideo vor dem Spiel“). `nr` zählt jeden Start, damit es auch ein zweites
-   * Mal aufgeht. Jedes Handy öffnet es, sobald sich `nr` ändert, und jeder kann es bei sich
-   * schließen; niemand wartet auf das Video. Fehlt = noch nicht gestartet.
+   * Lobby: Wer auf der Spielkarte dieser Runde gerade das Erklärvideo schaut (DECISIONS.md „Vor
+   * dem Spiel: Video oder Anleitung“). Nur für den Wartetext („Mia schaut noch das Video“), die
+   * Runde wartet deshalb nicht länger. Gilt nur für diese Runde und dieses Spiel. Fehlt = niemand.
    */
-  erklaervideo?: { runde: number; nr: number };
+  videoSchauer?: { runde: number; id: RundenId; wer: SpielerId[] };
   /**
    * Hausregel „Chaos-Runden“ (DECISIONS.md „Chaos-Runde“, „Mehr Chaos-Runden bei mehr Runden“):
    * In diesen Runden gilt je eine Sonderregel, sortiert nach Runde. Fehlt = keine Chaos-Runde.
@@ -203,8 +202,8 @@ export type PartieAktion =
   | { typ: 'auslosen' }
   /** Lobby, Host: Die Walze ist durch (oder übersprungen); alle sehen die Spielkarte. */
   | { typ: 'gelost' }
-  /** Lobby, Host: Auf der Spielkarte startet das Erklärvideo auf allen Handys. */
-  | { typ: 'erklaervideo' }
+  /** Lobby: Ein Spieler öffnet oder schließt auf der Spielkarte das Erklärvideo. */
+  | { typ: 'video'; spieler: SpielerId; schaut: boolean }
   /** Joker einsetzen, im Joker-Fenster auf der Spielkarte (SPEC 8). */
   | { typ: 'joker'; spieler: SpielerId; ziel?: SpielerId }
   /** Die Erklärung der Joker zu Beginn wurde gezeigt (DECISIONS.md „Joker“). */
@@ -1151,6 +1150,17 @@ export function vorspannFuer(z: PartieZustand): Vorspann | undefined {
   return z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
 }
 
+/** Lobby: Wer auf der Spielkarte dieser Runde gerade das Erklärvideo schaut. */
+export function videoSchauerJetzt(
+  z: Pick<PartieZustand, 'videoSchauer' | 'rundeIndex' | 'phase'> & {
+    plan: readonly { id: RundenId }[];
+  },
+): SpielerId[] {
+  const v = z.videoSchauer;
+  if (!v || z.phase !== 'spielkarte') return [];
+  return v.runde === z.rundeIndex && v.id === z.plan[z.rundeIndex]?.id ? v.wer : [];
+}
+
 /** Lobby: Wer auf der Spielkarte noch nicht „Ich bin bereit“ getippt hat. */
 export function nochNichtBereit(z: Pick<PartieZustand, 'spieler' | 'bereit'>): SpielerId[] {
   const bereit = z.bereit ?? [];
@@ -1271,12 +1281,21 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       return erfolg({ ...z, vorspann: 'karte' });
     }
 
-    case 'erklaervideo': {
+    case 'video': {
       if (z.modus !== 'lobby') return fehler('nur-lobby');
-      if (z.phase !== 'spielkarte') return fehler('falsche-phase');
-      if (z.vorspann !== undefined && z.vorspann !== 'karte') return fehler('noch-vorspann');
-      const nr = z.erklaervideo?.runde === z.rundeIndex ? z.erklaervideo.nr + 1 : 1;
-      return erfolg({ ...z, erklaervideo: { runde: z.rundeIndex, nr } });
+      // Kommt das Schließen erst nach dem Start der Runde an, ändert es nichts.
+      if (z.phase !== 'spielkarte' || (z.vorspann !== undefined && z.vorspann !== 'karte'))
+        return erfolg(z);
+      const id = z.plan[z.rundeIndex]?.id;
+      if (!id || !z.spieler.some((s) => s.id === aktion.spieler)) return fehler('kein-spieler');
+      const alt = videoSchauerJetzt(z);
+      const wer = aktion.schaut
+        ? alt.includes(aktion.spieler)
+          ? alt
+          : [...alt, aktion.spieler]
+        : alt.filter((w) => w !== aktion.spieler);
+      if (wer.length === alt.length) return erfolg(z);
+      return erfolg({ ...z, videoSchauer: { runde: z.rundeIndex, id, wer } });
     }
 
     case 'joker':

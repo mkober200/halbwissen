@@ -5,8 +5,13 @@ import { BackHandler, KeyboardAvoidingView, Modal, Platform, StyleSheet, View } 
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { doppelterEinsatz, halbierteZeit, JOKER_TYPEN, zeitHalbiertVon } from '@/engine/joker';
-import { chaosDerRunde, neuerSpielerSpieltNochMit, nochNichtBereit } from '@/engine/partie';
-import type { PartieAktion, PartieZustand, RundenId } from '@/engine/partie';
+import {
+  chaosDerRunde,
+  neuerSpielerSpieltNochMit,
+  nochNichtBereit,
+  videoSchauerJetzt,
+} from '@/engine/partie';
+import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import { ZWISCHENSTAND_LOBBY_MS } from '@/engine/timer';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -31,6 +36,7 @@ import { LobbyMenue } from './LobbyMenue';
 import { MeldenKarte } from './Melden';
 import { SpielkartenAnsicht } from '@/partie/ui/SpielkartenAnsicht';
 import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
+import { VideoOderAnleitung } from '@/partie/ui/VideoOderAnleitung';
 import { erklaervideo } from '@/erklaerung/videos';
 import { KARTEN } from '@/games/karten';
 import { WeiterKontext } from '@/partie/ui/WeiterKontext';
@@ -631,6 +637,21 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   }
   const nachlauf = vorspann === 'karte' && walzeLaeuft === partie.rundeIndex;
   const [chaosGezeigt, setChaosGezeigt] = useState(false);
+  // Vor der Spielkarte wählt jeder für sich: Video oder Anleitung (DECISIONS.md „Vor dem Spiel:
+  // Video oder Anleitung“). Das Video läuft mit Ton auf dem eigenen Handy und endet auf der Karte.
+  const [wahl, setWahl] = useState<'offen' | 'video' | 'karte'>(() =>
+    erklaervideo(plan.id) ? 'offen' : 'karte',
+  );
+  const istSpielerHier = partie.spieler.some((s) => s.id === ich);
+  const [videoAuf, setVideoAuf] = useState(false);
+  const schaut = wahl === 'video' || videoAuf;
+  // Der Host erfährt, wer gerade schaut, für den Wartetext der anderen.
+  useEffect(() => {
+    if (!istSpielerHier || !schaut) return;
+    sendeLobby({ typ: 'video', spieler: ich, schaut: true });
+    return () => sendeLobby({ typ: 'video', spieler: ich, schaut: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [schaut, istSpielerHier]);
 
   // Sobald die Spielkarte da ist, zeigt das Band die Farbe der Säule.
   useEffect(() => {
@@ -790,28 +811,61 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
   const ichBereit = istSpieler && !fehlen.includes(ich);
   const namen = (ids: string[]) => ids.map((id) => spielerMitId(partie.spieler, id).name);
   const nichtDa = fehlen.filter((id) => !raum.mitglieder.find((m) => m.id === id)?.anwesend);
-  const wartetText = !istSpieler || ichBereit ? wartenAufText(t, namen(fehlen)) : undefined;
+  const schauen = videoSchauerJetzt(partie).filter((id) => fehlen.includes(id));
+  const wartetText =
+    !istSpieler || ichBereit
+      ? wartenAufText(t, namen(fehlen.filter((id) => !schauen.includes(id))), namen(schauen))
+      : undefined;
+  const bereitStart = (
+    <BereitStart
+      aktiv={istHost}
+      pausiert={steht(sicht)}
+      runde={partie.rundeIndex}
+      alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
+      hostBereit={ichBereit}
+    />
+  );
+  const bereitStand = (
+    <BereitStand
+      bereit={partie.spieler.length - fehlen.length}
+      alle={partie.spieler.length}
+      nichtDa={namen(nichtDa)}
+      trotzdem={istHost && ichBereit && fehlen.length > 0}
+      runde={partie.rundeIndex}
+    />
+  );
+  const video = wahl === 'video' ? erklaervideo(plan.id) : null;
+
+  if (wahl === 'offen' && istSpieler && !ichBereit) {
+    return (
+      <>
+        {bereitStart}
+        <VideoOderAnleitung
+          id={plan.id}
+          lobby
+          onVideo={() => setWahl('video')}
+          onAnleitung={() => setWahl('karte')}
+          unten={bereitStand}
+        />
+      </>
+    );
+  }
 
   return (
     <>
-      <BereitStart
-        aktiv={istHost}
-        pausiert={steht(sicht)}
-        runde={partie.rundeIndex}
-        alleDaBereit={fehlen.length > 0 && fehlen.length === nichtDa.length}
-        hostBereit={ichBereit}
-      />
-      <VideoFuerAlle
-        id={plan.id}
-        runde={partie.rundeIndex}
-        start={partie.erklaervideo}
-        mitTon={istHost}
-      />
+      {bereitStart}
+      {video ? (
+        <ErklaerVideo
+          video={video}
+          titel={t(KARTEN[plan.id].name)}
+          sichtbar
+          onSchliessen={() => setWahl('karte')}
+          vonVorn
+        />
+      ) : null}
       <SpielkartenAnsicht
         id={plan.id}
-        erklaerungFuerAlle={
-          istHost && erklaervideo(plan.id) ? () => sendeLobby({ typ: 'erklaervideo' }) : undefined
-        }
+        onVideoOffen={setVideoAuf}
         onLos={() => {
           if (istSpieler) sendeLobby({ typ: 'bereit', spieler: ich });
         }}
@@ -830,60 +884,11 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
             />
           ) : null
         }
-        unterDemKnopf={
-          <BereitStand
-            bereit={partie.spieler.length - fehlen.length}
-            alle={partie.spieler.length}
-            nichtDa={namen(nichtDa)}
-            trotzdem={istHost && ichBereit && fehlen.length > 0}
-            runde={partie.rundeIndex}
-          />
-        }
+        unterDemKnopf={bereitStand}
         spielerzahl={partie.spieler.length}
         lobby
       />
     </>
-  );
-}
-
-/**
- * Das Erklärvideo, das die Spielleitung für alle gestartet hat (DECISIONS.md „Erklärvideo vor dem
- * Spiel“): Es geht auf, sobald ein neuer Start ankommt, immer von vorn. Ton nur auf dem Handy der
- * Spielleitung, sonst stumm mit Knopf „Ton an“. Jeder schließt es bei sich und ist dann wieder auf
- * der Spielkarte; niemand wartet darauf. Wer erst während des Videos beitritt oder neu lädt,
- * bekommt es nicht aufgedrängt: Gezählt wird ab dem Stand beim Öffnen der Karte.
- */
-export function VideoFuerAlle({
-  id,
-  runde,
-  start,
-  mitTon,
-}: {
-  id: RundenId;
-  runde: number;
-  start: { runde: number; nr: number } | undefined;
-  mitTon: boolean;
-}) {
-  const { t } = useTranslation();
-  const nr = start?.runde === runde ? start.nr : 0;
-  const [gesehen, setGesehen] = useState(nr);
-  const [offen, setOffen] = useState(false);
-  if (nr > gesehen) {
-    setGesehen(nr);
-    setOffen(true);
-  }
-  const video = erklaervideo(id);
-  if (!video) return null;
-  return (
-    <ErklaerVideo
-      key={nr}
-      video={video}
-      titel={t(KARTEN[id].name)}
-      sichtbar={offen}
-      onSchliessen={() => setOffen(false)}
-      vonVorn
-      tonAus={!mitTon}
-    />
   );
 }
 
@@ -892,10 +897,19 @@ export const TROTZDEM_NACH_MS = 30_000;
 /** Kurze Pause, bevor der Host ohne nicht verbundene Spieler startet. */
 const OHNE_GETRENNTE_NACH_MS = 2_000;
 
-function wartenAufText(t: TFunction, namen: string[]): string {
-  if (namen.length === 0) return t('spielkarte.los');
-  if (namen.length > 3) return t('lobby.wartenAufViele', { count: namen.length });
-  return t('lobby.wartenAuf', { namen: namen.join(', ') });
+/**
+ * Auf wen dieses Handy wartet. Wer gerade das Erklärvideo schaut, steht extra da („Mia schaut
+ * noch das Video“), damit man weiß, warum es dauert.
+ */
+function wartenAufText(t: TFunction, namen: string[], schauen: string[] = []): string {
+  if (namen.length + schauen.length === 0) return t('spielkarte.los');
+  if (namen.length + schauen.length > 3)
+    return t('lobby.wartenAufViele', { count: namen.length + schauen.length });
+  const teile: string[] = [];
+  if (namen.length > 0) teile.push(t('lobby.wartenAuf', { namen: namen.join(', ') }));
+  if (schauen.length > 0)
+    teile.push(t('lobby.schautVideo', { count: schauen.length, namen: schauen.join(' und ') }));
+  return teile.join('. ');
 }
 
 /**

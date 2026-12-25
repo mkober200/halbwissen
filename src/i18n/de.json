@@ -743,6 +743,8 @@
     "jokerAlleGezogen": "Alle haben gezogen.",
     "walzeHost": "Du bestimmst, wann es weitergeht. Tippen überspringt.",
     "wartenAufViele": "Warten auf {{count}} Spieler",
+    "schautVideo_one": "{{namen}} schaut noch das Video",
+    "schautVideo_other": "{{namen}} schauen noch das Video",
     "bereitStand": "{{bereit}} von {{alle}} bereit. Es geht los, wenn alle bereit sind.",
     "jokerBereitStand": "{{bereit}} von {{alle}} bereit. Gezogen wird, wenn alle bereit sind.",
     "bereitOfflineEiner": "{{namen}} ist nicht verbunden und wird übersprungen.",
@@ -807,7 +809,7 @@
       "p2": "Dann wählt ihr die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden), jeweils mit Finale. Darunter steht, wie lange es ungefähr dauert.",
       "p3": "Der Schalter 18+ bringt frechere Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und ein paar Fragen über Party und Alkohol. Das bestätigt ihr in jeder Partie neu.",
       "p4": "Jede Runde ist ein Minispiel. Eine Walze lost es aus. Danach erklärt eine Spielkarte, wie es geht.",
-      "p5": "Kennt jemand das Spiel noch nicht, läuft vorher ein kurzes Erklärvideo. Kennen es alle, reicht meist ein kurzes Banner.",
+      "p5": "Vor einem neuen Spiel wählt ihr: „Video ansehen“ oder „Anleitung lesen“. Beides endet auf der Spielkarte. Kennen es alle, reicht meist ein kurzes Banner.",
       "p6": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand. Das „?“ oben zeigt jederzeit diese Anleitung.",
       "p7": "Uhr: In den letzten 5 Sekunden vibriert das Handy. Ist die Zeit beim Wetten um, setzt du nichts, darfst aber noch antworten.",
       "p8": "Hausregeln: Beim Einrichten unter „Hausregeln ändern“ könnt ihr zum Beispiel Joker ausschalten, Spiele abwählen, mehr oder weniger Zeit geben, die Startchips ändern, Chaos-Runden einstellen und einen Schimpfwort-Filter einschalten. Das Handy merkt sich alles. In der Lobby stellt der Host sie ein.",
@@ -892,7 +894,7 @@
       "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“, „Ganz ehrlich“ und „Kennst du mich?“, 2 Sprecher bei „Glaubst du mir?“, 2 Geräuschemacher und 2 Begriffe bei Erfundene Wahrheit.",
       "p2": "Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo.",
       "p3": "Der Host führt durch die Partie. Tippt er auf „Weiter“, gehen alle Handys mit.",
-      "p4": "Vor jedem Spiel liest jeder die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
+      "p4": "Vor jedem Spiel wählt jeder an seinem Handy „Video ansehen“ oder „Anleitung lesen“, liest die Spielkarte und tippt auf „Ich bin bereit“. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
       "p5": "Pause: Der Host kann die Partie im Menü anhalten. Dann stehen alle Uhren.",
       "p6": "Verliert das Handy des Hosts die Verbindung, hält das Spiel an. Ist es nach 45 Sekunden nicht zurück, übernimmt ein anderes Handy die Spielleitung. Alle Chips bleiben. Verlässt der Host den Raum, geht das schneller.",
       "p7": "Ist ein Handy 10 Sekunden ohne Verbindung, setzt sein Spieler aus, und niemand wartet auf ihn. Ist es wieder da, spielt er ab dem nächsten Spiel mit seinen Chips weiter. Wären sonst weniger als 3 Spieler übrig, bleibt er dabei.",
@@ -906,7 +908,7 @@
     },
     "erklaerungen": {
       "titel": "Erklärungen zum Anschauen",
-      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Du findest sie auch auf der Spielkarte unter „Erklärung ansehen“. In der Lobby startet die Spielleitung das Video für alle. Der Ton kommt nur von ihrem Handy, und jeder kann es bei sich schließen."
+      "p1": "Zu diesen Spielen gibt es eine kurze Erklärung mit Bildern und Stimme. Vor einem neuen Spiel könnt ihr sie mit „Video ansehen“ starten, und auf der Spielkarte findet ihr sie unter „Erklärung ansehen“. In der Lobby schaut jeder an seinem eigenen Handy, mit Ton."
     }
   },
   "gross": {
@@ -2124,9 +2126,13 @@
     "weiter": "Weiter abspielen",
     "nochmal": "Noch einmal ansehen",
     "tonAn": "Ton an",
-    "tonAus": "Ton aus",
-    "fuerAlle": "Erklärvideo für alle starten",
-    "fuerAlleBeschriftung": "Erklärvideo zu {{name}} auf allen Handys starten"
+    "tonAus": "Ton aus"
+  },
+  "vorDemSpiel": {
+    "frageIhr": "Wie wollt ihr das Spiel kennenlernen?",
+    "frageDu": "Wie willst du das Spiel kennenlernen?",
+    "video": "Video ansehen",
+    "anleitung": "Anleitung lesen"
   },
   "melden": {
     "titel": "Melden",
