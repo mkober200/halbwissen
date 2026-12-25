@@ -54,6 +54,8 @@ import topZehn002 from '../../content/topZehn/paket-002.json';
 import zeitstrahl003 from '../../content/zeitstrahl/paket-003.json';
 import zeitstrahl004 from '../../content/zeitstrahl/paket-004.json';
 import erfundeneWahrheit003 from '../../content/erfundeneWahrheit/paket-003.json';
+import erfundeneWahrheit004 from '../../content/erfundeneWahrheit/paket-004.json';
+import erfundeneWahrheit005 from '../../content/erfundeneWahrheit/paket-005.json';
 import exot004 from '../../content/exot/paket-004.json';
 import exot005 from '../../content/exot/paket-005.json';
 import fachgebiet006 from '../../content/fachgebiet/paket-006.json';
@@ -192,6 +194,8 @@ export const GEBUENDELTE_DATEIEN: Readonly<Record<string, unknown>> = {
   'zeitstrahl/paket-003.json': zeitstrahl003,
   'zeitstrahl/paket-004.json': zeitstrahl004,
   'erfundeneWahrheit/paket-003.json': erfundeneWahrheit003,
+  'erfundeneWahrheit/paket-004.json': erfundeneWahrheit004,
+  'erfundeneWahrheit/paket-005.json': erfundeneWahrheit005,
   'exot/paket-004.json': exot004,
   'exot/paket-005.json': exot005,
   'fachgebiet/paket-006.json': fachgebiet006,
