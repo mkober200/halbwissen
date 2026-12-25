@@ -4258,3 +4258,12 @@ Format pro Eintrag:
     - Chips: Richtig getippt: +50. Wer das Wort hatte: +50 für jeden, der auf seine Erklärung tippt. Köder: nichts.
   - In der Lobby („Erfundene Wahrheit“): Schritt 1: Jeder bekommt ein eigenes seltenes, echtes Wort. Nur er sieht, was es wirklich heißt.; Schritt 2: Alle schreiben gleichzeitig auf dem eigenen Handy eine falsche Erklärung zu ihrem Wort, die echt klingt.
 - **Begründung:** Wunsch des Nutzers (25.12.2026): „Bei erfundene Wahrheit sollte jeder 1 schreiben und am Ende geht man dann durch und man sollte auch die Antwort des Computers sehen den Köder“ und „Bis 4 Leute am Handy und immer 50 für jeden“. Die nötigen Wörter (512) liegen schon in `/content`.
+
+## 2026-12-25 · Erklärvideos: Erfundene Wahrheit neu, alte Sekunden raus
+
+- **Betrifft:** DECISIONS „Erfundene Wahrheit: jeder erfindet zu seinem Wort“ (Video ausgeblendet), „Finale-Video neu und Sekundenangaben aus den Erklärvideos“ (Summen, Top-10 und Halbe-halbe noch mit alter Sekundenzahl); `data/erklaerungen/skripte.json`, `VERALTETE_VIDEOS`.
+- **Entscheidung:**
+  - Erfundene Wahrheit hat neue Bilder (Spielkarte, Schreiben zum eigenen Wort, Wählen, Auflösung mit Wahrheit, Erfindung und Köder, Chips) und einen neuen Sprechtext nach dem neuen Ablauf (+50 je Tipp, +50 je Reingelegtem, Köder nichts). Das Video ist wieder eingeblendet.
+  - Summen, Top-10 und Halbe-halbe sind ohne Sekundenangaben neu gesprochen. Halbe-halbe sagt jetzt auch, dass nur leer ausgeht, wer keine Karte legt.
+  - Bleibt ein Video einmal veraltet, weil das Sprach-Guthaben fehlt, läuft lieber das alte weiter, als nur die Anleitung anzubieten.
+- **Begründung:** Wunsch des Nutzers (25.12.2026): „Mach so viel du kannst neu und vertone es“ und „sonst nehme auch die alten Videos zum anschauen und gebe nicht nur die Anleitungen zu Verfügung“. Es reichte für alle vier Videos.

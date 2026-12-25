@@ -350,7 +350,7 @@
         },
         {
           "bild": "3-summen.jpg",
-          "text": "Dann summt er 20 Sekunden lang, ganz ohne Worte. Wer den Titel erkennt, ruft ihn laut. Je mehr ihr seid, desto mehr von euch summen, höchstens fünf."
+          "text": "Dann summt er, ganz ohne Worte. Wer den Titel erkennt, ruft ihn laut. Je mehr ihr seid, desto mehr von euch summen, höchstens fünf."
         },
         {
           "bild": "4-chips.jpg",
@@ -406,7 +406,7 @@
         },
         {
           "bild": "2-eintippen.jpg",
-          "text": "Wer dran ist, tippt einen Eintrag ein und hat dafür 30 Sekunden, oder passt. Kleine Tippfehler korrigiert die App."
+          "text": "Wer dran ist, tippt einen Eintrag ein oder passt. Kleine Tippfehler korrigiert die App."
         },
         {
           "bild": "3-aufloesung.jpg",
@@ -462,23 +462,23 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Erfundene Wahrheit. Ein seltener, echter Begriff erscheint, und reihum ist einer von euch der Erfinder."
+          "text": "Erfundene Wahrheit. Jeder von euch bekommt ein eigenes seltenes Wort, am einen Handy höchstens vier."
         },
         {
           "bild": "2-erfinden.jpg",
-          "text": "Nur der Erfinder sieht, was der Begriff wirklich bedeutet. Er schreibt geheim eine falsche Bedeutung, die möglichst echt klingt."
+          "text": "Nur du siehst, was dein Wort wirklich bedeutet. Schreib geheim eine falsche Erklärung, die echt klingt."
         },
         {
           "bild": "3-waehlen.jpg",
-          "text": "Die anderen wählen geheim aus drei Bedeutungen: der wahren, der erfundenen und einem Köder der App."
+          "text": "Dann geht ihr die Wörter nacheinander durch. Die anderen wählen geheim: die wahre Erklärung, die erfundene oder den Köder der App."
         },
         {
           "bild": "4-aufloesung.jpg",
-          "text": "Dann wird aufgelöst, welche die wahre war."
+          "text": "Bei der Auflösung seht ihr, was wahr war, was erfunden und was der Köder."
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Wer die wahre Bedeutung findet, bekommt 75 Chips. Der Erfinder bekommt 50 für jeden, den er reinlegt, und der Köder bringt niemandem etwas."
+          "text": "Jeder richtige Tipp bringt 50 Chips. Wer das Wort hatte, bekommt 50 für jeden, der auf seine Erfindung hereinfällt. Der Köder bringt nichts."
         }
       ]
     },
@@ -554,7 +554,7 @@
         },
         {
           "bild": "2-aufteilen.jpg",
-          "text": "Ihr verhandelt 45 Sekunden lang laut, wer wie viel bekommt, zum Beispiel 90 und 110. Diese Aufteilung stellt ihr dann ein."
+          "text": "Ihr macht laut aus, wer wie viel bekommt, zum Beispiel 90 und 110, und stellt das dann ein."
         },
         {
           "bild": "3-waehlen.jpg",
@@ -566,7 +566,7 @@
         },
         {
           "bild": "5-chips.jpg",
-          "text": "Teilen alle, bekommt jeder seinen ausgehandelten Teil. Nimmt genau einer, bekommt er den ganzen Topf, und die anderen gehen leer aus. Nehmen mehrere, bekommt keiner etwas. Und wer gar keine Karte legt, bekommt nichts."
+          "text": "Teilen alle, bekommt jeder seinen Teil. Nimmt genau einer, bekommt er den ganzen Topf. Nehmen mehrere, bekommt keiner etwas. Wer keine Karte legt, geht leer aus."
         }
       ]
     },

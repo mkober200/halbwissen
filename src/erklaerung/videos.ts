@@ -25,10 +25,11 @@ const zeiten = erklaerZeiten.parse(zeitenJson);
 /**
  * Videos, deren Sprechtext nicht mehr zu den Regeln passt und die bis zur Neuvertonung nicht
  * laufen. Das Finale ist seit dem 25.12.2026 neu vertont (DECISIONS.md „Finale-Video neu“).
- * Erfundene Wahrheit läuft seit dem Umbau anders und wird nach dem 16.01.2027 neu vertont
- * (DECISIONS.md „Erfundene Wahrheit: jeder erfindet zu seinem Wort“); bis dahin nur die Anleitung.
+ * Erfundene Wahrheit ist seit dem Umbau ebenfalls neu vertont (DECISIONS.md „Erklärvideos:
+ * Erfundene Wahrheit neu, alte Sekunden raus“). Bleibt ein Video einmal veraltet, läuft lieber das
+ * alte weiter, als nur die Anleitung anzubieten (Wunsch des Nutzers 25.12.2026).
  */
-export const VERALTETE_VIDEOS: ReadonlySet<string> = new Set<string>(['erfundeneWahrheit']);
+export const VERALTETE_VIDEOS: ReadonlySet<string> = new Set<string>();
 
 /** Das Erklärvideo eines Spiels oder null, solange es noch keins gibt (oder es veraltet ist). */
 export function erklaervideo(id: string): Erklaervideo | null {
