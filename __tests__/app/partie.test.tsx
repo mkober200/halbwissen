@@ -614,7 +614,15 @@ describe('Partie im Ein-Handy-Modus', () => {
   });
 
   it('erklärt zu Beginn die Joker, lässt jeden ziehen und einen einsetzen', async () => {
-    await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    // Fester Vorrat wie oben: Sonst bestimmen neue oder ruhende Inhalte das erste Spiel mit, und
+    // bei einem Spiel ohne Einsatz (etwa Umrisse & Flaggen) lässt sich „Doppelter Einsatz“ nicht spielen.
+    const echtePools = holeDienste().pools;
+    setzeDienste({ pools: () => festerVorrat as unknown as Pools });
+    try {
+      await starteEinHandyPartie({ spieler: SPIELER, laenge: 'normal' });
+    } finally {
+      setzeDienste({ pools: echtePools });
+    }
     await render(<Partie />);
     expect(screen.getByTestId('joker-erklaerung')).toBeOnTheScreen();
     expect(screen.getByText('Doppelter Einsatz')).toBeOnTheScreen();
