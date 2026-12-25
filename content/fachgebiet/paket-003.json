@@ -46,17 +46,20 @@
       {
         "frage": "In welchem Land Südamerikas ist Englisch die Amtssprache?",
         "optionen": ["Belize", "Französisch-Guayana", "Suriname", "Guyana"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Guyana war früher eine britische Kolonie und wurde 1966 unabhängig."
       },
       {
         "frage": "Wie heißt der höchste Berg Südamerikas?",
         "optionen": ["Chimborazo", "Aconcagua", "Huascarán", "Illimani"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Aconcagua liegt in Argentinien und ist mit rund 6.960 Metern der höchste Berg außerhalb Asiens."
       },
       {
         "frage": "Welche Stadt war bis 1960 die Hauptstadt Brasiliens?",
         "optionen": ["Salvador", "São Paulo", "Rio de Janeiro", "Belo Horizonte"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die neue Hauptstadt Brasília wurde in nur wenigen Jahren mitten im Land neu gebaut."
       }
     ]
   },
@@ -891,17 +894,20 @@
       {
         "frage": "Wer führte beim ersten „Blade Runner“ Regie?",
         "optionen": ["James Cameron", "George Lucas", "Steven Spielberg", "Ridley Scott"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Blade Runner“ beruht auf einem Roman von Philip K. Dick über künstliche Menschen."
       },
       {
         "frage": "Welcher Stummfilm von Fritz Lang zeigt eine Stadt der Zukunft mit einem Maschinenmenschen?",
         "optionen": ["Metropolis", "Der Golem", "Nosferatu", "Das Cabinet des Dr. Caligari"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Metropolis“ von 1927 gehört zum Weltdokumentenerbe der UNESCO."
       },
       {
         "frage": "Wie heißt das Raumschiff der Crew im ersten „Alien“-Film?",
         "optionen": ["Nostromo", "Event Horizon", "Discovery", "Enterprise"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name Nostromo stammt aus einem Roman des Schriftstellers Joseph Conrad."
       }
     ]
   },
@@ -1233,17 +1239,20 @@
       {
         "frage": "Welches Kraut gehört nicht zu den sieben Kräutern der Frankfurter Grünen Soße?",
         "optionen": ["Sauerampfer", "Borretsch", "Basilikum", "Kerbel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die sieben Kräuter sind Borretsch, Kerbel, Kresse, Petersilie, Pimpinelle, Sauerampfer und Schnittlauch."
       },
       {
         "frage": "Welches Kraut mit leichtem Anisgeschmack gehört in die Sauce béarnaise?",
         "optionen": ["Salbei", "Rosmarin", "Thymian", "Estragon"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der lateinische Name des Estragons, Artemisia dracunculus, bedeutet mit dem zweiten Wort „kleiner Drache“."
       },
       {
         "frage": "Welches Kraut wird auch „Wurstkraut“ genannt?",
         "optionen": ["Bohnenkraut", "Majoran", "Liebstöckel", "Thymian"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Majoran ist eng mit dem Oregano verwandt und würzt gern Leberwurst und Kartoffelsuppe."
       }
     ]
   },

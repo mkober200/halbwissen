@@ -519,7 +519,8 @@
           "Um Werbeflächen an Restaurants zu verkaufen",
           "Weil der französische Staat es verlangte"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Guide Michelin war anfangs kostenlos und enthielt Tipps für Autofahrer wie Tankstellen und Werkstätten."
       },
       {
         "frage": "Was bedeuten drei Michelin-Sterne nach der Erklärung des Guide Michelin?",
@@ -529,12 +530,14 @@
           "Einen Umweg wert",
           "Ein Leben lang unvergesslich"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Zwei Sterne stehen nach Michelin für eine Küche, die „einen Umweg wert“ ist."
       },
       {
         "frage": "Wie hieß das Restaurant von Ferran Adrià in Katalonien, das als Wiege der Molekularküche gilt?",
         "optionen": ["Noma", "Arzak", "El Bulli", "Osteria Francescana"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "El Bulli lag an der Costa Brava bei Roses und schloss 2011 als Restaurant."
       }
     ]
   },

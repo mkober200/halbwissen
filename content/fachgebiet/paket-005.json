@@ -48,17 +48,20 @@
       {
         "frage": "Welcher Maler zog 1891 nach Tahiti und malte dort seine bekanntesten Bilder?",
         "optionen": ["Henri Rousseau", "Paul Cézanne", "Henri Matisse", "Paul Gauguin"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gauguin lebte eine Zeit lang mit Vincent van Gogh in Arles, bis es zum Streit kam."
       },
       {
         "frage": "Wer malte „Ein Sonntagnachmittag auf der Insel La Grande Jatte“ ganz aus winzigen Farbpunkten?",
         "optionen": ["Georges Seurat", "Paul Signac", "Camille Pissarro", "Henri-Edmond Cross"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Diese Maltechnik aus vielen kleinen Punkten nennt man Pointillismus."
       },
       {
         "frage": "Welchen Berg in der Provence malte Paul Cézanne immer wieder?",
         "optionen": ["Mont Ventoux", "Montagne Sainte-Victoire", "Montagne Noire", "Mont Aiguille"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Cézanne malte den Berg in vielen Dutzend Bildern, in Öl und als Aquarell."
       }
     ]
   },
@@ -77,17 +80,20 @@
       {
         "frage": "In welcher Stadt gründeten Kirchner, Heckel und Schmidt-Rottluff 1905 die Künstlergruppe „Die Brücke“?",
         "optionen": ["München", "Berlin", "Dresden", "Weimar"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Gründer der „Brücke“ waren damals Architekturstudenten an der Technischen Hochschule."
       },
       {
         "frage": "Welcher Maler der „Brücke“ malte Straßenszenen am Potsdamer Platz in Berlin?",
         "optionen": ["Emil Nolde", "Max Pechstein", "Otto Mueller", "Ernst Ludwig Kirchner"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kirchners Berliner Straßenbilder zeigen elegante Passanten in spitzen, kantigen Formen und grellen Farben."
       },
       {
         "frage": "Welcher Expressionist malte leuchtende Blumen- und Meerbilder und lebte in Seebüll an der dänischen Grenze?",
         "optionen": ["Emil Nolde", "August Macke", "Lyonel Feininger", "Paula Modersohn-Becker"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Emil Nolde hieß eigentlich Emil Hansen und nannte sich nach seinem Geburtsort Nolde."
       }
     ]
   },
@@ -111,7 +117,8 @@
           "Das Balzac-Denkmal",
           "Der schreitende Mann"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Denker sollte ursprünglich den Dichter Dante darstellen, der über sein Werk nachdenkt."
       },
       {
         "frage": "Wo steht Michelangelos originaler David heute?",
@@ -121,12 +128,14 @@
           "In der Galleria dell’Accademia",
           "Im Museo del Bargello"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf der Piazza della Signoria in Florenz steht heute eine Kopie des David."
       },
       {
         "frage": "Welcher Schweizer Bildhauer wurde für extrem dünne, langgestreckte Figuren berühmt?",
         "optionen": ["Jean Tinguely", "Hans Arp", "Constantin Brâncuși", "Alberto Giacometti"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Giacomettis „Schreitender Mann“ war auf der früheren Schweizer 100-Franken-Note abgebildet."
       }
     ]
   },
@@ -182,17 +191,20 @@
       {
         "frage": "Wie heißt Caspar David Friedrichs Bild eines Schiffswracks zwischen aufgetürmten Eisschollen?",
         "optionen": ["Der Mönch am Meer", "Das große Gehege", "Abtei im Eichwald", "Das Eismeer"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Bild „Das Eismeer“ hängt heute in der Hamburger Kunsthalle."
       },
       {
         "frage": "In welcher Stadt lebte und malte Caspar David Friedrich den größten Teil seines Lebens?",
         "optionen": ["Dresden", "Greifswald", "Berlin", "Kopenhagen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Caspar David Friedrich stammte ursprünglich aus Greifswald an der Ostsee."
       },
       {
         "frage": "Welcher Maler schuf „Der arme Poet“ und „Der Bücherwurm“?",
         "optionen": ["Moritz von Schwind", "Carl Spitzweg", "Ludwig Richter", "Wilhelm Leibl"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Carl Spitzweg war eigentlich Apotheker, bevor er sich ganz der Malerei widmete."
       }
     ]
   },
@@ -245,7 +257,8 @@
       {
         "frage": "Wer bekam 1902 als erster Deutscher den Literaturnobelpreis, und zwar für ein Geschichtswerk?",
         "optionen": ["Paul Heyse", "Theodor Mommsen", "Gerhart Hauptmann", "Rudolf Eucken"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Mommsen erhielt den Preis vor allem für seine mehrbändige „Römische Geschichte“."
       },
       {
         "frage": "Welche Österreicherin erhielt 2004 den Literaturnobelpreis?",
@@ -255,12 +268,14 @@
           "Elfriede Jelinek",
           "Marlen Haushofer"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Elfriede Jelinek blieb der Preisverleihung in Stockholm fern und schickte eine Videobotschaft."
       },
       {
         "frage": "Welchen Roman nennt die Nobelpreis-Begründung für Thomas Mann von 1929 ausdrücklich?",
         "optionen": ["Der Zauberberg", "Der Tod in Venedig", "Doktor Faustus", "Buddenbrooks"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Roman „Buddenbrooks“ veröffentlichte Thomas Mann schon mit 26 Jahren."
       }
     ]
   },
@@ -284,17 +299,20 @@
           "Gymnasiallehrer",
           "Zeitungsredakteur"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kafka arbeitete bei der Arbeiter-Unfall-Versicherungs-Anstalt in Prag und schrieb meist nachts."
       },
       {
         "frage": "Wie heißt die Hauptfigur in Kafkas Roman „Der Process“?",
         "optionen": ["Karl Roßmann", "Josef K.", "Georg Bendemann", "Gregor Samsa"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Josef K. wird eines Morgens verhaftet, ohne je zu erfahren, was ihm vorgeworfen wird."
       },
       {
         "frage": "Wen bat Kafka, seine unveröffentlichten Schriften nach seinem Tod zu verbrennen?",
         "optionen": ["Franz Werfel", "Felice Bauer", "Max Brod", "Milena Jesenská"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Max Brod hielt sich nicht an den Wunsch, darum kennen wir heute Kafkas Romane."
       }
     ]
   },
@@ -419,7 +437,8 @@
       {
         "frage": "Wer schrieb das Gedicht „Der Panther“?",
         "optionen": ["Rainer Maria Rilke", "Stefan George", "Hugo von Hofmannsthal", "Georg Trakl"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Rilke schrieb das Gedicht nach Besuchen im Pariser Tiergarten Jardin des Plantes."
       },
       {
         "frage": "Wer dichtete „Ich weiß nicht, was soll es bedeuten, dass ich so traurig bin“?",
@@ -429,12 +448,14 @@
           "Joseph von Eichendorff",
           "Eduard Mörike"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Verse beginnen Heines Gedicht über die Loreley, die auf einem Felsen am Rhein singt."
       },
       {
         "frage": "Wer schrieb „Es war, als hätt’ der Himmel die Erde still geküsst“ (Mondnacht)?",
         "optionen": ["Novalis", "Friedrich Hölderlin", "Joseph von Eichendorff", "Theodor Storm"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Robert Schumann vertonte die „Mondnacht“ in seinem Liederkreis."
       }
     ]
   },
@@ -485,12 +506,14 @@
       {
         "frage": "Wer führt Dante in der „Göttlichen Komödie“ durch Hölle und Läuterungsberg?",
         "optionen": ["Homer", "Beatrice", "Vergil", "Aristoteles"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Vergil ist der Dichter der „Aeneis“, und Dante verehrte ihn als seinen Meister."
       },
       {
         "frage": "Wie viele Novellen erzählen sich die zehn jungen Leute in Boccaccios „Decamerone“?",
         "optionen": ["70", "40", "120", "100"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die jungen Leute fliehen vor der Pest aus Florenz und erzählen sich zehn Tage lang Geschichten."
       },
       {
         "frage": "Wo spielt Umberto Ecos Roman „Der Name der Rose“?",
@@ -500,7 +523,8 @@
           "Im Vatikan in Rom",
           "In der Universität von Bologna"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ermittler im Roman ist der Franziskaner William von Baskerville, eine Anspielung auf Sherlock Holmes."
       }
     ]
   },
@@ -593,17 +617,20 @@
       {
         "frage": "Aus wie vielen Opern besteht „Der Ring des Nibelungen“?",
         "optionen": ["3", "5", "6", "4"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die vier Teile „Rheingold“, „Walküre“, „Siegfried“ und „Götterdämmerung“ dauern zusammen rund 15 Stunden."
       },
       {
         "frage": "Wie heißt die Anhöhe in Bayreuth, auf der das Festspielhaus steht?",
         "optionen": ["Grüner Hügel", "Festspielberg", "Wagnerhöhe", "Siegfriedhügel"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Im Festspielhaus sitzt das Orchester unsichtbar in einem überdeckten Graben unter der Bühne."
       },
       {
         "frage": "Nach welcher Oper ist der berühmte Akkord benannt, der als Wendepunkt der Harmonik gilt?",
         "optionen": ["Lohengrin", "Tristan und Isolde", "Parsifal", "Tannhäuser"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Tristan-Akkord löst sich nicht wie gewohnt auf und erzeugt so eine schwebende Spannung."
       }
     ]
   },
@@ -622,17 +649,20 @@
       {
         "frage": "In welcher Stadt war Johann Sebastian Bach ab 1723 Thomaskantor?",
         "optionen": ["Weimar", "Köthen", "Leipzig", "Eisenach"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Bach blieb bis zu seinem Tod 1750 Thomaskantor und leitete den berühmten Thomanerchor."
       },
       {
         "frage": "Wie viele „Brandenburgische Konzerte“ schrieb Bach?",
         "optionen": ["4", "8", "12", "6"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bach widmete die Konzerte 1721 dem Markgrafen Christian Ludwig von Brandenburg."
       },
       {
         "frage": "In welcher Stadt wurde Händels Oratorium „Messiah“ 1742 uraufgeführt?",
         "optionen": ["Dublin", "London", "Halle", "Hamburg"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Beim „Halleluja“ steht das Publikum oft auf, weil der Überlieferung nach einst der englische König aufstand."
       }
     ]
   },
@@ -817,17 +847,20 @@
           "Ludwig van Beethoven",
           "Johannes Brahms"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Haydn schrieb die Melodie 1797 für die Kaiserhymne „Gott erhalte Franz den Kaiser“."
       },
       {
         "frage": "Auf welcher Insel schrieb Hoffmann von Fallersleben 1841 das „Lied der Deutschen“?",
         "optionen": ["Rügen", "Helgoland", "Sylt", "Norderney"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Helgoland gehörte damals zu Großbritannien und kam erst 1890 zu Deutschland."
       },
       {
         "frage": "In welcher Stadt entstand 1792 die französische Nationalhymne, die Marseillaise?",
         "optionen": ["Marseille", "Paris", "Straßburg", "Lyon"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Weil Freiwillige aus Marseille das Lied in Paris sangen, bekam es seinen Namen."
       }
     ]
   },
@@ -878,12 +911,14 @@
       {
         "frage": "Wer führte Regie bei „Metropolis“ von 1927?",
         "optionen": ["F. W. Murnau", "G. W. Pabst", "Fritz Lang", "Ernst Lubitsch"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Fritz Lang verließ Deutschland 1933 und drehte danach viele Filme in Hollywood."
       },
       {
         "frage": "Wie heißt der Vampir in Murnaus „Nosferatu“?",
         "optionen": ["Graf Dracula", "Graf Mabuse", "Graf Zaroff", "Graf Orlok"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weil Murnau keine Rechte an „Dracula“ besaß, änderte er die Namen der Figuren."
       },
       {
         "frage": "Welcher Film von 1920 mit schiefen, gemalten Kulissen gilt als Inbegriff des expressionistischen Films?",
@@ -893,7 +928,8 @@
           "Der müde Tod",
           "Dr. Mabuse, der Spieler"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Viele Lichtstrahlen und Schatten in diesem Film sind direkt auf die Kulissen gemalt."
       }
     ]
   },
@@ -912,12 +948,14 @@
       {
         "frage": "Wie heißt der Hauptpreis der Filmfestspiele von Venedig?",
         "optionen": ["Goldene Palme", "Goldener Löwe", "Goldener Bär", "Goldene Muschel"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Löwe ist das Wappentier des heiligen Markus, des Schutzpatrons der Stadt."
       },
       {
         "frage": "Welches ist das älteste noch bestehende Filmfestival der Welt?",
         "optionen": ["Cannes", "Berlin", "Venedig", "Karlsbad"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Festival in Venedig fand 1932 zum ersten Mal statt, als Teil der Kunstbiennale."
       },
       {
         "frage": "Welcher deutsche Film gewann 2004 den Goldenen Bären der Berlinale?",
@@ -927,7 +965,8 @@
           "Sophie Scholl – Die letzten Tage",
           "Gegen die Wand"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Regie bei „Gegen die Wand“ führte der Hamburger Fatih Akin."
       }
     ]
   },
@@ -946,12 +985,14 @@
       {
         "frage": "Wer drehte „Außer Atem“ mit Jean-Paul Belmondo?",
         "optionen": ["Jean-Luc Godard", "François Truffaut", "Claude Chabrol", "Éric Rohmer"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Außer Atem“ von 1960 gilt als Schlüsselwerk der französischen Nouvelle Vague."
       },
       {
         "frage": "Wer drehte „Sie küssten und sie schlugen ihn“?",
         "optionen": ["Jean-Luc Godard", "François Truffaut", "Louis Malle", "Jacques Demy"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Den jungen Antoine Doinel spielte Jean-Pierre Léaud, der die Figur später in weiteren Filmen verkörperte."
       },
       {
         "frage": "Welcher französische Stummfilm in Schwarzweiß gewann den Oscar als bester Film?",
@@ -961,7 +1002,8 @@
           "The Artist",
           "Die Kinder des Monsieur Mathieu"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„The Artist“ gewann 2012 fünf Oscars, auch für Hauptdarsteller Jean Dujardin."
       }
     ]
   },
@@ -1064,12 +1106,14 @@
           "Das Orakel vom Berge",
           "Ubik"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Roman erschien 1968, der Film von Ridley Scott kam 1982 ins Kino."
       },
       {
         "frage": "Wie heißt im ersten „Alien“-Film von 1979 der Androide, der sich gegen die Crew wendet?",
         "optionen": ["Bishop", "David", "Ash", "Data"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ash wurde von Ian Holm gespielt, der später Bilbo Beutlin verkörperte."
       },
       {
         "frage": "Welche Firma baut in „Blade Runner“ die Replikanten?",
@@ -1079,7 +1123,8 @@
           "Omni Consumer Products",
           "Tyrell Corporation"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Firmenchef Eldon Tyrell wirbt mit dem Motto „Menschlicher als der Mensch“."
       }
     ]
   },
@@ -1136,7 +1181,8 @@
       {
         "frage": "Wessen in Plastik gewickelte Leiche wird zu Beginn von „Twin Peaks“ gefunden?",
         "optionen": ["Audrey Horne", "Donna Hayward", "Shelly Johnson", "Laura Palmer"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Frage „Wer hat Laura Palmer getötet?“ hielt 1990 Millionen Zuschauer in Atem."
       },
       {
         "frage": "Was liebt FBI-Agent Dale Cooper in „Twin Peaks“ besonders?",
@@ -1146,12 +1192,14 @@
           "Pfannkuchen und grünen Tee",
           "Apfelstrudel und heißen Kakao"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Agent Cooper spricht seine Gedanken ständig auf Band, für eine gewisse Diane."
       },
       {
         "frage": "Welcher Lynch-Film dreht sich um eine Frau, die nach einem Autounfall in Hollywood ihr Gedächtnis verliert?",
         "optionen": ["Lost Highway", "Mulholland Drive", "Blue Velvet", "Inland Empire"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Mulholland Drive“ war ursprünglich als Pilotfilm für eine Fernsehserie gedacht."
       }
     ]
   },
@@ -1175,7 +1223,8 @@
           "„Nobody’s perfect.“",
           "„Well, that’s life.“"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Millionär Osgood antwortet so, als Jack Lemmons Figur gesteht, in Wahrheit ein Mann zu sein."
       },
       {
         "frage": "Welcher Wilder-Film handelt von einer alternden Stummfilmdiva in Hollywood?",
@@ -1185,7 +1234,8 @@
           "Das verflixte 7. Jahr",
           "Boulevard der Dämmerung"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Diva Norma Desmond spielte Gloria Swanson, selbst ein früherer Stummfilmstar."
       },
       {
         "frage": "Welcher dieser Filme von Billy Wilder gewann den Oscar als bester Film?",
@@ -1195,7 +1245,8 @@
           "Das verflixte 7. Jahr",
           "Eins, Zwei, Drei"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In „Das Appartement“ spielt Jack Lemmon einen Angestellten, der seine Wohnung an Vorgesetzte verleiht."
       }
     ]
   },
@@ -1303,17 +1354,20 @@
       {
         "frage": "Welches Trikot trägt bei der Tour de France der beste junge Fahrer?",
         "optionen": ["Hellblau", "Orange", "Rosa", "Weiß"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Gelbe Trikot trägt der Gesamtführende, das Gepunktete der beste Bergfahrer."
       },
       {
         "frage": "Welcher dieser Radprofis hat die Tour de France NICHT fünfmal gewonnen?",
         "optionen": ["Laurent Fignon", "Eddy Merckx", "Bernard Hinault", "Miguel Induráin"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Fignon gewann die Tour zweimal und verlor sie 1989 mit nur acht Sekunden Rückstand."
       },
       {
         "frage": "Welcher Tour-Anstieg ist für seine 21 nummerierten Kehren berühmt?",
         "optionen": ["Mont Ventoux", "Alpe d’Huez", "Col du Tourmalet", "Col du Galibier"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Kehren der Alpe d’Huez tragen Schilder mit den Namen früherer Etappensieger."
       }
     ]
   },
@@ -1364,17 +1418,20 @@
       {
         "frage": "Wie weit sprang Bob Beamon 1968 in Mexiko-Stadt im Weitsprung?",
         "optionen": ["8,95 m", "8,90 m", "8,79 m", "9,02 m"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Sprung übertraf den alten Weltrekord um mehr als einen halben Meter."
       },
       {
         "frage": "Wie viele Goldmedaillen gewann Jesse Owens 1936 in Berlin?",
         "optionen": ["3", "5", "4", "6"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Owens siegte über 100 und 200 Meter, im Weitsprung und mit der Staffel."
       },
       {
         "frage": "Welche Turnerin bekam 1976 als Erste bei Olympia die Traumnote 10,0?",
         "optionen": ["Olga Korbut", "Věra Čáslavská", "Ljudmila Turischtschewa", "Nadia Comăneci"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Anzeigetafel war nicht für eine 10,0 gebaut und zeigte deshalb 1,00 an."
       }
     ]
   },
@@ -1499,17 +1556,20 @@
       {
         "frage": "Welcher Verein gewann 1974 als erster deutscher Klub den Europapokal der Landesmeister?",
         "optionen": ["Borussia Mönchengladbach", "FC Bayern München", "Hamburger SV", "1. FC Köln"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bayern gewann den Landesmeisterpokal danach noch zweimal in Folge, 1975 und 1976."
       },
       {
         "frage": "Gegen welchen Verein gewann Borussia Dortmund 1997 das Champions-League-Finale?",
         "optionen": ["AC Mailand", "Ajax Amsterdam", "Juventus Turin", "Real Madrid"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Lars Ricken traf im Münchner Finale nur Sekunden nach seiner Einwechslung zum 3:1."
       },
       {
         "frage": "Welcher Verein holte 1966 als erster deutscher Klub überhaupt einen Europapokal?",
         "optionen": ["FC Bayern München", "1. FC Köln", "Werder Bremen", "Borussia Dortmund"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Dortmund gewann 1966 den Europapokal der Pokalsieger gegen den FC Liverpool."
       }
     ]
   },
@@ -1666,17 +1726,20 @@
           "Nach dem Kiewer Fürsten Kyrill",
           "Nach dem bulgarischen König Kyrill"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kyrill schuf eigentlich die ältere glagolitische Schrift, die kyrillische entstand erst danach."
       },
       {
         "frage": "Welcher König ließ im 15. Jahrhundert die koreanische Schrift Hangeul entwickeln?",
         "optionen": ["König Taejo", "König Sejong", "Kaiser Meiji", "Kublai Khan"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Südkorea erinnert jedes Jahr am 9. Oktober der Hangeul-Tag an die Schrift."
       },
       {
         "frage": "Wie heißt das germanische Runenalphabet nach seinen ersten Zeichen?",
         "optionen": ["Ogham", "Fraktur", "Futhark", "Alefbet"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name setzt sich aus den Lautwerten f, u, th, a, r und k der ersten Runen zusammen."
       }
     ]
   },
@@ -1821,17 +1884,20 @@
       {
         "frage": "Wer erfand Esperanto?",
         "optionen": ["Ludwik Zamenhof", "Otto Jespersen", "Giuseppe Peano", "Louis Couturat"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zamenhof veröffentlichte die Sprache 1887 unter dem Decknamen „Doktoro Esperanto“, der Hoffende."
       },
       {
         "frage": "Welche Kunstsprache schuf der Linguist Marc Okrand für eine Science-Fiction-Reihe?",
         "optionen": ["Na’vi", "Klingonisch", "Dothraki", "Huttisch"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Okrand entwarf Klingonisch für „Star Trek“, inzwischen gibt es sogar Shakespeare darauf."
       },
       {
         "frage": "Welche Kunstsprache erfand 1879 der badische Pfarrer Johann Martin Schleyer?",
         "optionen": ["Ido", "Interlingua", "Volapük", "Novial"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name „Volapük“ bedeutet etwa „Weltsprache“."
       }
     ]
   },
@@ -1897,7 +1963,8 @@
           "Pökelfleisch mit Kartoffeln und Roter Bete",
           "Mehlklöße mit Birnen und Speck"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Labskaus war früher Seemannskost und wird oft mit Spiegelei und Rollmops serviert."
       },
       {
         "frage": "Was gehört ins klassische Leipziger Allerlei, anders als in die Version aus der Dose?",
@@ -1907,12 +1974,14 @@
           "Kalbsbries und Trüffel",
           "Flusskrebse und Morcheln"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Überlieferung nach sollte das Gemüsegericht Bettler und Steuereintreiber über den Wohlstand der Stadt täuschen."
       },
       {
         "frage": "Was gehört bei „Himmel un Ääd“ zu Kartoffelpüree und Apfelmus?",
         "optionen": ["Gebratene Blutwurst", "Leberkäse", "Rostbratwurst", "Frikadelle"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name heißt auf Hochdeutsch „Himmel und Erde“: Äpfel vom Baum, Kartoffeln aus dem Boden."
       }
     ]
   },
@@ -1968,17 +2037,20 @@
       {
         "frage": "Wie heißt die knusprig angeröstete Reisschicht am Boden der Paellapfanne?",
         "optionen": ["Socarrat", "Sofrito", "Tostada", "Churrasco"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Viele Spanier halten die knusprige Kruste für das beste Stück der ganzen Paella."
       },
       {
         "frage": "Was fressen die Schweine für den besten Jamón ibérico in den letzten Monaten?",
         "optionen": ["Kastanien", "Eicheln", "Feigen", "Oliven"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Schweine laufen dafür frei in lichten Eichenwäldern, der sogenannten Dehesa."
       },
       {
         "frage": "Aus welchem Lissabonner Stadtteil stammen die berühmten Pastéis de Nata?",
         "optionen": ["Alfama", "Chiado", "Belém", "Baixa"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Mönche des dortigen Hieronymus-Klosters sollen die Törtchen erfunden haben."
       }
     ]
   },
@@ -2083,12 +2155,14 @@
           "Für eine Prinzessin",
           "Für eine Schauspielerin"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Opernsängerin hieß Nellie Melba und benannte sich nach ihrer Heimatstadt Melbourne."
       },
       {
         "frage": "In welchem Land soll Caesar Cardini den Caesar Salad erfunden haben?",
         "optionen": ["Italien", "USA", "Mexiko", "Spanien"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Cardini betrieb in Tijuana ein Restaurant, das viele Amerikaner während der Prohibition besuchten."
       },
       {
         "frage": "Wer erfand 1832 die Sachertorte?",
@@ -2098,7 +2172,8 @@
           "Ein Salzburger Bäcker",
           "Ein 16-jähriger Kochlehrling"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Lehrling Franz Sacher sprang für den erkrankten Küchenchef des Fürsten Metternich ein."
       }
     ]
   },
@@ -2164,12 +2239,14 @@
           "Gunta Stölzl",
           "Margarete Schütte-Lihotzky"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Frankfurter Küche war schmal wie eine Schiffskombüse, damit kurze Wege Zeit sparen."
       },
       {
         "frage": "Welcher Designer prägte jahrzehntelang die Geräte der Firma Braun?",
         "optionen": ["Dieter Rams", "Luigi Colani", "Hartmut Esslinger", "Richard Sapper"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die schlichten Entwürfe von Dieter Rams gelten als Vorbild für viele Produkte von Apple."
       },
       {
         "frage": "Was ist ein „Freischwinger“?",
@@ -2179,7 +2256,8 @@
           "Ein Schaukelstuhl aus Holz",
           "Ein Regal an Stahlseilen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Freischwinger federt beim Sitzen leicht nach, weil er auf einem gebogenen Stahlrohr steht."
       }
     ]
   },
@@ -2309,7 +2387,8 @@
       {
         "frage": "Wie viele Tage hat ein Mondjahr aus zwölf Mondmonaten ungefähr?",
         "optionen": ["360", "348", "365", "354"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weil das Mondjahr kürzer ist als unser Jahr, wandern islamische Feiertage jährlich etwa elf Tage nach vorn."
       },
       {
         "frage": "War das Jahr 1900 ein Schaltjahr?",
@@ -2319,7 +2398,8 @@
           "Ja, es ist durch 100 teilbar",
           "Nein, es fiel in eine Kalenderreform"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Jahr 2000 war dagegen ein Schaltjahr, weil es durch 400 teilbar ist."
       },
       {
         "frage": "Welche Woche ist nach ISO-Norm die erste Kalenderwoche eines Jahres?",
@@ -2329,7 +2409,8 @@
           "Die mit dem 1. Januar",
           "Die erste volle Woche ab Montag"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Daher kann der 1. Januar noch zur letzten Kalenderwoche des Vorjahres gehören."
       }
     ]
   },

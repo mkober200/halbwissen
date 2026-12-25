@@ -324,17 +324,20 @@
       {
         "frage": "Wie heißt ein traditionelles japanisches Gasthaus mit Tatami-Matten und Futons?",
         "optionen": ["Ryokan", "Riad", "Pousada", "Datscha"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zu vielen Ryokans gehört ein heißes Bad, oft mit Wasser aus einer heißen Quelle."
       },
       {
         "frage": "Wie heißt ein marokkanisches Stadthaus mit Innenhof, das oft als kleines Hotel dient?",
         "optionen": ["Kasbah", "Riad", "Medina", "Souk"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Riad kommt aus dem Arabischen und bedeutet „Garten“."
       },
       {
         "frage": "Wie heißen die staatlich betriebenen Hotels in Spanien, die oft in Burgen und Klöstern liegen?",
         "optionen": ["Haciendas", "Pousadas", "Paradores", "Fondas"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der erste Parador wurde 1928 in der Sierra de Gredos eröffnet."
       }
     ]
   },
@@ -353,17 +356,20 @@
       {
         "frage": "In welcher Stadt, dem Geburtsort der Brüder Grimm, beginnt die Deutsche Märchenstraße?",
         "optionen": ["Kassel", "Marburg", "Göttingen", "Hanau"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Deutsche Märchenstraße endet in Bremen, der Stadt der Bremer Stadtmusikanten."
       },
       {
         "frage": "In welchem Bundesland verläuft die Deutsche Weinstraße?",
         "optionen": ["Rheinland-Pfalz", "Baden-Württemberg", "Hessen", "Saarland"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Deutsche Weinstraße führt durch die Pfalz, von Bockenheim bis Schweigen an der Grenze zu Frankreich."
       },
       {
         "frage": "Welche Ferienstraße führt von Mannheim über Rothenburg ob der Tauber und Nürnberg bis nach Bayreuth?",
         "optionen": ["Romantische Straße", "Burgenstraße", "Porzellanstraße", "Glasstraße"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Von 1994 bis 2017 führte die Burgenstraße sogar über die Grenze hinaus bis nach Prag."
       }
     ]
   },

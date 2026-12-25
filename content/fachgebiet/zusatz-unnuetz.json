@@ -309,17 +309,20 @@
       {
         "frage": "Wie heißt die kleine Rinne zwischen Nase und Oberlippe?",
         "optionen": ["Septum", "Philtrum", "Glabella", "Kolumella"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Wort Philtrum kommt aus dem Griechischen und bedeutete ursprünglich „Liebestrank“."
       },
       {
         "frage": "Wie heißt die glatte Stelle zwischen den Augenbrauen?",
         "optionen": ["Glabella", "Philtrum", "Lunula", "Uvula"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Glabella kommt vom lateinischen „glaber“, das „glatt“ oder „kahl“ bedeutet."
       },
       {
         "frage": "Welcher Nerv sorgt für das Kribbeln, wenn man sich den „Musikantenknochen“ am Ellenbogen stößt?",
         "optionen": ["Der Ischiasnerv", "Der Speichennerv", "Der Gesichtsnerv", "Der Ellennerv"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Ellennerv liegt am Ellenbogen fast ungeschützt direkt unter der Haut."
       }
     ]
   },

@@ -467,17 +467,20 @@
       {
         "frage": "Welcher deutsche Ingenieur entwickelte bei Telefunken das Farbfernsehsystem PAL?",
         "optionen": ["Walter Bruch", "Manfred von Ardenne", "Paul Nipkow", "Rudolf Hell"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "PAL steht für „Phase Alternating Line“ und wurde ab 1967 in Deutschland genutzt."
       },
       {
         "frage": "Nach welchem Physiker ist die Bildröhre alter Fernseher im Deutschen benannt?",
         "optionen": ["Nipkow", "Braun", "Hertz", "Röntgen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Karl Ferdinand Braun bekam 1909 den Nobelpreis für Physik."
       },
       {
         "frage": "Welches Farbfernsehsystem nutzte Frankreich statt PAL?",
         "optionen": ["NTSC", "MAC", "SECAM", "DVB"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "SECAM wurde auch in der DDR und in der Sowjetunion verwendet."
       }
     ]
   },

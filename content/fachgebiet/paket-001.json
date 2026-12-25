@@ -679,17 +679,20 @@
       {
         "frage": "Wie heißt der Zweikampf zu Pferd mit Lanzen?",
         "optionen": ["Buhurt", "Tjost", "Turnei", "Quintana"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Beim Tjost ritten zwei Ritter aufeinander zu und versuchten, den anderen mit der Lanze zu treffen."
       },
       {
         "frage": "Wie heißt der hohe Hauptturm einer Burg?",
         "optionen": ["Zwinger", "Palas", "Kemenate", "Bergfried"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Eingang zum Bergfried lag oft hoch über dem Boden, damit Angreifer nur schwer hineinkamen."
       },
       {
         "frage": "Wie hieß ein Junge in der Ausbildung zum Ritter, bevor er Knappe wurde?",
         "optionen": ["Herold", "Page", "Vasall", "Junker"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein Page kam oft schon mit etwa sieben Jahren an einen fremden Hof und lernte dort gutes Benehmen."
       }
     ]
   },

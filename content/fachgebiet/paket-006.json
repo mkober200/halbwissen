@@ -115,17 +115,20 @@
       {
         "frage": "Welcher Fluss ist der längste der Iberischen Halbinsel?",
         "optionen": ["Ebro", "Tajo", "Duero", "Guadalquivir"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Tajo mündet bei Lissabon in den Atlantik und heißt in Portugal Tejo."
       },
       {
         "frage": "Wie heißt der höchste Berg auf dem spanischen Festland?",
         "optionen": ["Pico de Aneto", "Teide", "Mulhacén", "Pico Veleta"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Mulhacén liegt in der Sierra Nevada bei Granada und ist fast 3.500 Meter hoch."
       },
       {
         "frage": "An welchem Fluss liegt die portugiesische Stadt Porto?",
         "optionen": ["Tejo", "Minho", "Mondego", "Douro"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Tal des Douro wachsen die Trauben für den berühmten Portwein."
       }
     ]
   },
@@ -272,17 +275,20 @@
       {
         "frage": "Welcher König begründete im 6. Jahrhundert v. Chr. das Großreich der Achämeniden?",
         "optionen": ["Kyros II.", "Dareios I.", "Xerxes I.", "Kambyses II."],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Grab von Kyros steht noch heute in Pasargadae im Iran."
       },
       {
         "frage": "Welche Residenzstadt der Perserkönige ließ Alexander der Große 330 v. Chr. niederbrennen?",
         "optionen": ["Susa", "Persepolis", "Pasargadai", "Ekbatana"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Ruinen von Persepolis im heutigen Iran gehören zum UNESCO-Welterbe."
       },
       {
         "frage": "Wie hieß die Fernstraße des Perserreichs von Sardes nach Susa?",
         "optionen": ["Seidenstraße", "Weihrauchstraße", "Königsstraße", "Bernsteinstraße"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Herodot rechnete für den Weg zu Fuß rund 90 Tage, Reiterboten mit Pferdewechsel waren viel schneller."
       }
     ]
   },
@@ -338,17 +344,20 @@
           "Die mit Anna von Kleve",
           "Die mit Catherine Parr"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Anna von Kleve überlebte alle anderen Ehefrauen Heinrichs VIII."
       },
       {
         "frage": "In welcher Schlacht errang Heinrich VII. 1485 die Krone für die Tudors?",
         "optionen": ["Hastings", "Towton", "Tewkesbury", "Bosworth"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Richard III. fiel bei Bosworth, sein Skelett wurde 2012 unter einem Parkplatz gefunden."
       },
       {
         "frage": "Welche Königin regierte 1553 nur neun Tage?",
         "optionen": ["Jane Grey", "Maria I.", "Margaret Tudor", "Katharina von Aragon"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach den neun Tagen setzte sich Maria I. durch und ließ Jane Grey später hinrichten."
       }
     ]
   },
@@ -367,17 +376,20 @@
       {
         "frage": "Welcher Staufer wurde 1138 als Erster seines Hauses König?",
         "optionen": ["Konrad III.", "Friedrich I.", "Heinrich VI.", "Lothar III."],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name Staufer geht auf die Burg Hohenstaufen bei Göppingen zurück."
       },
       {
         "frage": "Welcher Stauferkaiser regierte vor allem von Sizilien aus und hieß „Staunen der Welt“?",
         "optionen": ["Heinrich VI.", "Otto IV.", "Friedrich II.", "Philipp von Schwaben"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Friedrich II. schrieb ein berühmtes Buch über die Jagd mit Falken."
       },
       {
         "frage": "Wie hieß der letzte Staufer, der 1268 in Neapel hingerichtet wurde?",
         "optionen": ["Manfred", "Enzio", "Konrad IV.", "Konradin"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Konradin war bei seiner Hinrichtung erst 16 Jahre alt."
       }
     ]
   },
@@ -396,17 +408,20 @@
       {
         "frage": "Mit dem Beschuss welches Forts begann 1861 der Amerikanische Bürgerkrieg?",
         "optionen": ["Fort Sumter", "Fort McHenry", "Fort Ticonderoga", "Fort Knox"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Fort Sumter liegt auf einer Insel vor dem Hafen von Charleston in South Carolina."
       },
       {
         "frage": "Wer war Präsident der Konföderierten Staaten von Amerika?",
         "optionen": ["Robert E. Lee", "Jefferson Davis", "Andrew Johnson", "Stonewall Jackson"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Jefferson Davis war zuvor Kriegsminister der Vereinigten Staaten gewesen."
       },
       {
         "frage": "Wo kapitulierte General Lee im April 1865?",
         "optionen": ["Richmond", "Gettysburg", "Appomattox Court House", "Vicksburg"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Lee übergab seine Armee an General Ulysses S. Grant, den späteren US-Präsidenten."
       }
     ]
   },
@@ -1217,17 +1232,20 @@
       {
         "frage": "Welches Pferd gewann 1973 die amerikanische Triple Crown in Rekordzeit?",
         "optionen": ["Secretariat", "Seabiscuit", "Man o' War", "Seattle Slew"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Secretariat gewann das letzte Rennen der Triple Crown mit 31 Längen Vorsprung."
       },
       {
         "frage": "Wie heißt die Dressurlektion, bei der das Pferd auf der Stelle trabt?",
         "optionen": ["Passage", "Piaffe", "Pirouette", "Traversale"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Piaffe gehört zu den schwierigsten Lektionen der Hohen Schule."
       },
       {
         "frage": "In welcher Stadt findet das Weltfest des Pferdesports CHIO statt?",
         "optionen": ["Hamburg", "Münster", "Aachen", "Verden"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Turnier findet im großen Reitstadion in der Aachener Soers statt."
       }
     ]
   },
@@ -1490,17 +1508,20 @@
       {
         "frage": "In welcher Stadt spielt die Serie „Breaking Bad“?",
         "optionen": ["Albuquerque", "Phoenix", "El Paso", "Las Vegas"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "In Albuquerque gibt es heute Stadtführungen zu den Drehorten der Serie."
       },
       {
         "frage": "Wie heißt die Werbeagentur in der Serie „Mad Men“?",
         "optionen": ["Pearson Hardman", "Sterling Cooper", "Dunder Mifflin", "Wolfram & Hart"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "„Mad Men“ spielt in den 1960er-Jahren in der New Yorker Werbewelt."
       },
       {
         "frage": "Welche Familie führt in „Six Feet Under“ ein Bestattungsinstitut?",
         "optionen": ["Bluth", "Roy", "Fisher", "Draper"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Fast jede Folge von „Six Feet Under“ beginnt mit einem Todesfall."
       }
     ]
   },
@@ -1519,17 +1540,20 @@
       {
         "frage": "Wer spielte den Detektiv Sam Spade in „Die Spur des Falken“?",
         "optionen": ["Robert Mitchum", "Dick Powell", "Alan Ladd", "Humphrey Bogart"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„Die Spur des Falken“ von 1941 war das Regiedebüt von John Huston."
       },
       {
         "frage": "Welcher Autor erfand den Privatdetektiv Sam Spade?",
         "optionen": ["Dashiell Hammett", "Raymond Chandler", "James M. Cain", "Mickey Spillane"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Hammett arbeitete selbst einige Jahre als Detektiv bei der Agentur Pinkerton."
       },
       {
         "frage": "Wer führte Regie bei „Der dritte Mann“ von 1949?",
         "optionen": ["Orson Welles", "Carol Reed", "John Huston", "Fritz Lang"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die berühmte Zithermusik zum Film stammt von Anton Karas."
       }
     ]
   },
@@ -2208,17 +2232,20 @@
           "Sainte-Chapelle",
           "Saint-Denis"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "In Saint-Denis wurden über Jahrhunderte die französischen Könige begraben."
       },
       {
         "frage": "In welcher Kathedrale wurden die französischen Könige traditionell gesalbt?",
         "optionen": ["Reims", "Chartres", "Amiens", "Rouen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Überlieferung nach wurde schon der Frankenkönig Chlodwig in Reims getauft."
       },
       {
         "frage": "In welcher Kathedrale stürzten 1284 Teile des höchsten gotischen Chorgewölbes ein?",
         "optionen": ["Amiens", "Beauvais", "Reims", "Chartres"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Gewölbe in Beauvais ist etwa 48 Meter hoch, die Kathedrale blieb unvollendet."
       }
     ]
   },
@@ -2306,17 +2333,20 @@
       {
         "frage": "Welche Säulenordnung hat Kapitelle mit Akanthusblättern?",
         "optionen": ["Korinthische", "Dorische", "Ionische", "Toskanische"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Überlieferung nach regte ein von Akanthus umwachsener Korb den Bildhauer Kallimachos an."
       },
       {
         "frage": "Welcher Tempel auf der Akropolis besitzt die berühmte Korenhalle?",
         "optionen": ["Parthenon", "Erechtheion", "Nike-Tempel", "Propyläen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Statt Säulen tragen in der Korenhalle sechs Frauenfiguren das Dach."
       },
       {
         "frage": "Wie heißen die senkrechten Rillen am Schaft einer Säule?",
         "optionen": ["Voluten", "Triglyphen", "Kanneluren", "Metopen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Kanneluren lassen eine Säule im Licht schlanker und lebendiger wirken."
       }
     ]
   },

@@ -14,17 +14,20 @@
       {
         "frage": "Wie viele Basiseinheiten hat das Internationale Einheitensystem (SI)?",
         "optionen": ["5", "6", "7", "9"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Seit 2019 sind alle Basiseinheiten über feste Naturkonstanten festgelegt, auch das Kilogramm."
       },
       {
         "frage": "Welche SI-Basiseinheit gilt für die Lichtstärke?",
         "optionen": ["Lumen", "Lux", "Watt", "Candela"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Candela ist lateinisch für „Kerze“, und eine Kerze leuchtet ungefähr mit einer Candela."
       },
       {
         "frage": "Welche SI-Einheit hat die magnetische Flussdichte?",
         "optionen": ["Weber", "Tesla", "Henry", "Siemens"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Ein MRT-Gerät im Krankenhaus arbeitet meist mit 1,5 oder 3 Tesla."
       }
     ]
   },
@@ -48,17 +51,20 @@
           "Polen und Belarus",
           "Estland und Lettland"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kaliningrad hieß bis 1946 Königsberg und war die Heimatstadt des Philosophen Immanuel Kant."
       },
       {
         "frage": "Welche deutsche Gemeinde ist vollständig von der Schweiz umgeben?",
         "optionen": ["Jestetten", "Büsingen am Hochrhein", "Gailingen am Hochrhein", "Lottstetten"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Büsingen zahlt man üblicherweise mit Schweizer Franken, und der Ort gehört zum Schweizer Zollgebiet."
       },
       {
         "frage": "Welches Land ist vollständig von Südafrika umschlossen?",
         "optionen": ["Eswatini", "Botswana", "Simbabwe", "Lesotho"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Lesotho liegt vollständig über 1.000 Metern Höhe und wird deshalb „Königreich im Himmel“ genannt."
       }
     ]
   },
@@ -114,7 +120,8 @@
           "Thomas Henry Huxley",
           "Gregor Mendel"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Wallace schickte Darwin 1858 seinen Aufsatz, worauf die Ideen beider gemeinsam vorgestellt wurden."
       },
       {
         "frage": "Welcher Franzose vertrat schon vor Darwin die Idee, dass Lebewesen im Leben erworbene Eigenschaften vererben?",
@@ -124,12 +131,14 @@
           "Carl von Linné",
           "Comte de Buffon"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach Lamarck bekamen Giraffen lange Hälse, weil sie sich ständig nach Blättern streckten."
       },
       {
         "frage": "Wie heißt das rund 3,2 Millionen Jahre alte Skelett eines Vormenschen, das 1974 in Äthiopien gefunden wurde?",
         "optionen": ["Selam", "Ardi", "Lucy", "Toumaï"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Forscher benannten Lucy nach dem Beatles-Lied „Lucy in the Sky with Diamonds“, das im Lager lief."
       }
     ]
   },
@@ -185,7 +194,8 @@
       {
         "frage": "Welche Meerenge verbindet das Rote Meer mit dem Golf von Aden?",
         "optionen": ["Bab al-Mandab", "Straße von Hormus", "Straße von Tiran", "Golf von Sues"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bab al-Mandab heißt übersetzt etwa „Tor der Tränen“, weil die Durchfahrt früher als gefährlich galt."
       },
       {
         "frage": "Durch welche zwei Meerengen fahren Schiffe vom Schwarzen Meer ins Mittelmeer?",
@@ -195,7 +205,8 @@
           "Straße von Kertsch und Dardanellen",
           "Straße von Messina und Bosporus"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Zwischen den beiden Meerengen liegt das Marmarameer, das ganz zur Türkei gehört."
       },
       {
         "frage": "Welche Meerenge trennt Korsika von Sardinien?",
@@ -205,7 +216,8 @@
           "Straße von Piombino",
           "Straße von Bonifacio"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Straße von Bonifacio ist an der engsten Stelle nur etwa 11 Kilometer breit."
       }
     ]
   },
@@ -224,17 +236,20 @@
       {
         "frage": "Wie viele Kurfürsten durften laut Goldener Bulle von 1356 den König wählen?",
         "optionen": ["Fünf", "Neun", "Sieben", "Zwölf"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Drei der Kurfürsten waren Erzbischöfe, nämlich die von Mainz, Köln und Trier."
       },
       {
         "frage": "In welchem Jahr endete das Heilige Römische Reich?",
         "optionen": ["1806", "1648", "1815", "1871"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kaiser Franz II. legte unter dem Druck Napoleons die Kaiserkrone des Reiches nieder."
       },
       {
         "frage": "In welcher Stadt wurden ab 1562 die meisten römisch-deutschen Kaiser gekrönt?",
         "optionen": ["Aachen", "Regensburg", "Mainz", "Frankfurt am Main"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Gekrönt wurde im Frankfurter Dom, der deshalb auch Kaiserdom genannt wird."
       }
     ]
   },
@@ -530,7 +545,8 @@
       {
         "frage": "Welcher Vogel legt jedes Jahr die längste bekannte Zugstrecke zurück, von der Arktis bis zur Antarktis und zurück?",
         "optionen": ["Küstenseeschwalbe", "Wanderalbatros", "Weißstorch", "Mauersegler"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Weil sie den Sommer im hohen Norden und im tiefen Süden verbringt, erlebt die Küstenseeschwalbe besonders viel Tageslicht."
       },
       {
         "frage": "Wo laichen Europäische Aale?",
@@ -540,7 +556,8 @@
           "Im Nordpolarmeer",
           "Im östlichen Mittelmeer"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Larven der Aale treiben danach jahrelang mit dem Golfstrom bis an Europas Küsten."
       },
       {
         "frage": "Wohin ziehen die Monarchfalter aus dem Osten Nordamerikas zum Überwintern?",
@@ -550,7 +567,8 @@
           "In den Norden Südamerikas",
           "In die Berge Zentralmexikos"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kein einzelner Falter schafft Hin- und Rückweg, erst mehrere Generationen schließen den Kreis."
       }
     ]
   },
@@ -882,17 +900,20 @@
       {
         "frage": "Wie heißt der höchste Berg Skandinaviens?",
         "optionen": ["Kebnekaise", "Galdhøpiggen", "Snøhetta", "Glittertind"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Galdhøpiggen liegt in Norwegen und ist knapp 2.470 Meter hoch."
       },
       {
         "frage": "Welche Inselgruppe zwischen Island und Norwegen gehört zum Königreich Dänemark?",
         "optionen": ["Shetlandinseln", "Orkneyinseln", "Färöer", "Lofoten"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf den Färöern leben mehr Schafe als Menschen, und der Name soll „Schafsinseln“ bedeuten."
       },
       {
         "frage": "Zu welchem Land gehören die schwedischsprachigen Ålandinseln?",
         "optionen": ["Finnland", "Schweden", "Estland", "Dänemark"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Ålandinseln haben eine eigene Flagge, eigene Briefmarken und Schwedisch als einzige Amtssprache."
       }
     ]
   },
@@ -1024,17 +1045,20 @@
       {
         "frage": "Welcher große Fluss entspringt in der Schweiz und mündet ins Mittelmeer?",
         "optionen": ["Rhein", "Inn", "Aare", "Rhone"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Rhone fließt durch den Genfersee und mündet in Südfrankreich in einem großen Delta, der Camargue."
       },
       {
         "frage": "Welcher ist der größte See, der vollständig in der Schweiz liegt?",
         "optionen": ["Genfersee", "Neuenburgersee", "Vierwaldstättersee", "Zürichsee"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Genfersee und der Bodensee sind zwar größer, teilen sich ihr Ufer aber mit Nachbarländern."
       },
       {
         "frage": "Wie heißt der höchste Berg der Schweiz?",
         "optionen": ["Dufourspitze", "Matterhorn", "Dom", "Jungfrau"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Dufourspitze im Monte-Rosa-Massiv ist rund 4.634 Meter hoch und nach einem Schweizer General benannt."
       }
     ]
   },
@@ -1167,17 +1191,20 @@
       {
         "frage": "Welches Balkanland nutzt den Euro als Zahlungsmittel, ist aber kein EU-Mitglied?",
         "optionen": ["Serbien", "Albanien", "Nordmazedonien", "Montenegro"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Montenegro nutzt den Euro ohne Vertrag mit der EU und darf daher keine eigenen Euromünzen prägen."
       },
       {
         "frage": "Wie heißt die Hauptstadt von Nordmazedonien?",
         "optionen": ["Tirana", "Skopje", "Podgorica", "Sarajevo"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Skopje wurde die spätere Ordensschwester Mutter Teresa geboren."
       },
       {
         "frage": "An welchem See liegt die Grenze zwischen Nordmazedonien und Albanien?",
         "optionen": ["Skutarisee", "Plattensee", "Ohridsee", "Bleder See"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Ohridsee gehört zu den ältesten Seen der Welt, mit vielen Tierarten, die es nur dort gibt."
       }
     ]
   },
@@ -1466,17 +1493,20 @@
       {
         "frage": "Wie viele Kinder bekam Kaiserin Maria Theresia?",
         "optionen": ["8", "16", "12", "21"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Maria Theresia regierte als Erzherzogin und Königin, Kaiserin war sie als Frau von Kaiser Franz I."
       },
       {
         "frage": "Welche Tochter Maria Theresias wurde Königin von Frankreich?",
         "optionen": ["Maria Karolina", "Maria Amalia", "Marie Antoinette", "Maria Christina"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Den Satz „Sollen sie doch Kuchen essen“ hat Marie Antoinette nach heutigem Wissen nie gesagt."
       },
       {
         "frage": "Welcher Habsburger wurde 1864 Kaiser von Mexiko?",
         "optionen": ["Franz Joseph", "Maximilian", "Rudolf", "Ferdinand"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Maximilian war ein jüngerer Bruder von Kaiser Franz Joseph und wurde 1867 in Mexiko erschossen."
       }
     ]
   },
@@ -1533,17 +1563,20 @@
       {
         "frage": "Welches Land hat mit seinen Überseegebieten die meisten Zeitzonen?",
         "optionen": ["Russland", "USA", "Frankreich", "Großbritannien"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Dank Gebieten wie Französisch-Polynesien und La Réunion kommt Frankreich auf zwölf Zeitzonen."
       },
       {
         "frage": "Welcher Kontinent wird sowohl vom Äquator als auch vom Nullmeridian durchquert?",
         "optionen": ["Europa", "Afrika", "Südamerika", "Asien"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Äquator und Nullmeridian kreuzen sich im Golf von Guinea, vor der Küste Westafrikas."
       },
       {
         "frage": "Wie viele Zeitzonen nutzt China offiziell?",
         "optionen": ["Drei", "Vier", "Fünf", "Eine"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Weil in ganz China Pekinger Zeit gilt, geht im Westen die Sonne nach der Uhr oft erst sehr spät auf."
       }
     ]
   },
@@ -1601,7 +1634,8 @@
       {
         "frage": "Wie heißt das Verschlüsselungsgerät der Spartaner, ein Stab, um den ein Lederstreifen gewickelt wurde?",
         "optionen": ["Atbasch", "Polybios-Quadrat", "Skytale", "Caesar-Scheibe"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Nachricht konnte nur lesen, wer einen Stab mit genau gleichem Durchmesser besaß."
       },
       {
         "frage": "Wofür stehen die Buchstaben des Verschlüsselungsverfahrens RSA?",
@@ -1611,7 +1645,8 @@
           "Reversible Schlüssel-Anordnung",
           "Rechnerisch sicheres Ablaufverfahren"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "RSA steht für Ron Rivest, Adi Shamir und Leonard Adleman, die das Verfahren 1977 vorstellten."
       },
       {
         "frage": "Worauf beruht die Sicherheit von RSA?",
@@ -1621,7 +1656,8 @@
           "Große Zahlen lassen sich schwer in Primfaktoren zerlegen",
           "Die Kreiszahl Pi lässt sich nie ganz berechnen"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "RSA schützt bis heute viele Verbindungen und digitale Unterschriften im Internet."
       }
     ]
   },
@@ -1812,12 +1848,14 @@
           "In einer Umlaufbahn um den Mond",
           "Im geostationären Orbit in rund 36.000 km Höhe"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Am Punkt L2 liegen Sonne, Erde und Mond immer auf derselben Seite, sodass ein Schild alle drei abschirmen kann."
       },
       {
         "frage": "In welchem Land betreibt die Europäische Südsternwarte ESO ihre großen Teleskope?",
         "optionen": ["Spanien", "Südafrika", "Chile", "Argentinien"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In der trockenen Atacama-Wüste ist der Himmel besonders klar, was ideal für Sternwarten ist."
       },
       {
         "frage": "Welcher Fehler zeigte sich am Hubble-Teleskop kurz nach dem Start 1990?",
@@ -1827,7 +1865,8 @@
           "Seine Hauptkamera war beim Start zerbrochen",
           "Seine Antenne zeigte in die falsche Richtung"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Astronauten bauten 1993 im All eine Korrekturoptik ein, eine Art Brille für das Teleskop."
       }
     ]
   },
@@ -1926,12 +1965,14 @@
           "Golden Gate Bridge in San Francisco",
           "Großer-Belt-Brücke in Dänemark"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Brücke wurde 2022 eröffnet, und ihre Spannweite von 2.023 Metern erinnert an 100 Jahre Türkische Republik."
       },
       {
         "frage": "Welcher Staudamm hat das leistungsstärkste Wasserkraftwerk der Welt?",
         "optionen": ["Itaipú-Damm", "Hoover-Damm", "Assuan-Staudamm", "Drei-Schluchten-Damm"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Drei-Schluchten-Damm staut den Jangtse, den längsten Fluss Asiens."
       },
       {
         "frage": "Welches Gebäude ist nach umbautem Raum das größte der Welt?",
@@ -1941,7 +1982,8 @@
           "Boeing-Werk in Everett",
           "Tropical-Islands-Halle bei Berlin"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In der riesigen Halle bei Seattle werden große Passagierflugzeuge wie die Boeing 777 gebaut."
       }
     ]
   },
@@ -2147,12 +2189,14 @@
       {
         "frage": "In welcher Schlacht besiegte Otto I. im Jahr 955 die Ungarn?",
         "optionen": ["Bei Riade", "Im Teutoburger Wald", "Auf dem Lechfeld", "Auf dem Marchfeld"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Lechfeld liegt bei Augsburg, und nach der Schlacht hörten die Einfälle der Ungarn auf."
       },
       {
         "frage": "Welcher Kaiser zog 1077 im Büßergewand nach Canossa?",
         "optionen": ["Heinrich V.", "Heinrich IV.", "Otto III.", "Friedrich II."],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Heinrich wollte so erreichen, dass Papst Gregor VII. den Kirchenbann gegen ihn aufhebt."
       },
       {
         "frage": "Wo kam Kaiser Friedrich Barbarossa 1190 ums Leben?",
@@ -2162,7 +2206,8 @@
           "Er wurde in Mailand ermordet",
           "Er ertrank in einem Fluss in Kleinasien"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Sage nach schläft Barbarossa im Kyffhäuser und wartet darauf, zurückzukehren."
       }
     ]
   },
@@ -2181,12 +2226,14 @@
       {
         "frage": "In welcher Schicht der Atmosphäre liegt der größte Teil der Ozonschicht?",
         "optionen": ["Troposphäre", "Mesosphäre", "Stratosphäre", "Thermosphäre"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Ozonschicht schluckt einen Großteil der gefährlichen UV-Strahlung der Sonne."
       },
       {
         "frage": "Welches Gas ist nach Stickstoff und Sauerstoff das dritthäufigste in trockener Luft?",
         "optionen": ["Argon", "Kohlendioxid", "Wasserstoff", "Helium"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Argon macht knapp ein Prozent der Luft aus, weit mehr als Kohlendioxid."
       },
       {
         "frage": "Wo läuft seit 1958 die berühmteste Messreihe zum CO₂-Gehalt der Luft?",
@@ -2196,7 +2243,8 @@
           "Am Südpol in der Antarktis",
           "Am Mauna Loa auf Hawaii"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Messkurve heißt nach ihrem Begründer Charles David Keeling „Keeling-Kurve“."
       }
     ]
   },

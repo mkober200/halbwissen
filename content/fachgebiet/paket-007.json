@@ -43,17 +43,20 @@
       {
         "frage": "Welcher Inselstaat hat Port Louis als Hauptstadt?",
         "optionen": ["Seychellen", "Komoren", "Malediven", "Mauritius"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf Mauritius lebte der Dodo, der im 17. Jahrhundert ausgestorben ist."
       },
       {
         "frage": "Wie heißt die Hauptstadt der Seychellen?",
         "optionen": ["Moroni", "Victoria", "Malé", "Antananarivo"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Victoria auf der Insel Mahé gilt als eine der kleinsten Hauptstädte der Welt."
       },
       {
         "frage": "Zu welchem Staat gehört die Insel Sokotra mit ihren Drachenblutbäumen?",
         "optionen": ["Jemen", "Oman", "Somalia", "Eritrea"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Etwa ein Drittel der Pflanzenarten auf Sokotra wächst nirgendwo sonst auf der Welt."
       }
     ]
   },
@@ -141,17 +144,20 @@
       {
         "frage": "In welchem Gebirge liegt der K2, der zweithöchste Berg der Erde?",
         "optionen": ["Himalaya", "Hindukusch", "Karakorum", "Pamir"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der K2 liegt an der Grenze zwischen Pakistan und China."
       },
       {
         "frage": "Wie heißt der höchste Berg der Pyrenäen?",
         "optionen": ["Mont Perdu", "Vignemale", "Canigou", "Aneto"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Aneto in Spanien ist gut 3.400 Meter hoch und trägt einen kleinen Gletscher."
       },
       {
         "frage": "Wie heißt der höchste Berg der Türkei?",
         "optionen": ["Ararat", "Erciyes", "Uludağ", "Kaçkar"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach der Bibel strandete die Arche Noah im Gebirge Ararat, weshalb viele sie auf diesem Berg suchten."
       }
     ]
   },
@@ -170,7 +176,8 @@
       {
         "frage": "Auf welchem Berg liegt die Altstadt von San Marino?",
         "optionen": ["Monte Cimone", "Monte Titano", "Monte Amiata", "Monte Vettore"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf dem Monte Titano stehen drei Türme, die auch das Wappen San Marinos zeigt."
       },
       {
         "frage": "Wer ist neben dem französischen Präsidenten Staatsoberhaupt von Andorra?",
@@ -180,12 +187,14 @@
           "Der Bischof von Urgell",
           "Der Präsident Kataloniens"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Andorra hat damit zwei Staatsoberhäupter, die Kofürsten heißen."
       },
       {
         "frage": "Welcher Fluss bildet die Grenze zwischen Liechtenstein und der Schweiz?",
         "optionen": ["Rhein", "Inn", "Ill", "Rhône"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Liechtenstein und Usbekistan sind die einzigen Staaten, die nur von Binnenstaaten umgeben sind."
       }
     ]
   },
@@ -204,17 +213,20 @@
       {
         "frage": "Wie heißt die Hauptstadt Madeiras?",
         "optionen": ["Ponta Delgada", "Santa Cruz", "Angra do Heroísmo", "Funchal"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Funchal ist die Geburtsstadt des Fußballers Cristiano Ronaldo."
       },
       {
         "frage": "Auf welcher Azoreninsel liegt Ponta Delgada, die größte Stadt der Azoren?",
         "optionen": ["Terceira", "São Miguel", "Pico", "Faial"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "São Miguel wird wegen seiner vielen Wiesen und Weiden die „grüne Insel“ genannt."
       },
       {
         "frage": "Welche ist die westlichste der Kanarischen Inseln?",
         "optionen": ["La Palma", "La Gomera", "Fuerteventura", "El Hierro"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Durch El Hierro verlief früher der Nullmeridian vieler Landkarten."
       }
     ]
   },
@@ -233,17 +245,20 @@
       {
         "frage": "Auf welcher der vier japanischen Hauptinseln liegt Nagasaki?",
         "optionen": ["Shikoku", "Kyushu", "Honshu", "Hokkaido"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Über die kleine Handelsinsel Dejima war Nagasaki lange Japans einziges Fenster zum Westen."
       },
       {
         "frage": "Welche ist die kleinste der vier japanischen Hauptinseln?",
         "optionen": ["Kyushu", "Hokkaido", "Shikoku", "Honshu"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf Shikoku führt ein berühmter Pilgerweg zu 88 Tempeln."
       },
       {
         "frage": "Wie heißt die Hauptstadt der Präfektur Okinawa?",
         "optionen": ["Naha", "Kagoshima", "Fukuoka", "Nago"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Zu Naha gehört heute die Burg Shuri des früheren Königreichs Ryukyu."
       }
     ]
   },
@@ -262,12 +277,14 @@
       {
         "frage": "Welche Stadt ist die Hauptstadt der Bretagne?",
         "optionen": ["Nantes", "Rennes", "Brest", "Quimper"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Rennes tagte früher das Parlament der Bretagne, dessen Palast noch heute steht."
       },
       {
         "frage": "Welcher Fluss vereinigt sich unterhalb von Bordeaux mit der Dordogne zur Gironde?",
         "optionen": ["Garonne", "Loire", "Charente", "Lot"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bordeaux liegt direkt an der Garonne, die in den Pyrenäen entspringt."
       },
       {
         "frage": "In welcher heutigen Region liegt die Festungsstadt Carcassonne?",
@@ -277,7 +294,8 @@
           "Okzitanien",
           "Auvergne-Rhône-Alpes"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Carcassonne hat eine doppelte Stadtmauer, die im 19. Jahrhundert stark restauriert wurde."
       }
     ]
   },
@@ -328,17 +346,20 @@
       {
         "frage": "Auf welcher Inselgruppe liegt die Stadt Kirkwall?",
         "optionen": ["Shetland", "Äußere Hebriden", "Orkney", "Scilly-Inseln"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Auf Orkney steht das Steinzeitdorf Skara Brae, das älter ist als die Pyramiden von Gizeh."
       },
       {
         "frage": "Welcher Fluss fließt mitten durch Dublin?",
         "optionen": ["Liffey", "Shannon", "Boyne", "Lee"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Über die Liffey führt die Ha’penny Bridge, für die man früher einen halben Penny Zoll zahlte."
       },
       {
         "frage": "Welcher ist der längste Fluss Großbritanniens?",
         "optionen": ["Themse", "Severn", "Trent", "Tweed"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Severn entspringt in Wales und mündet in den Bristolkanal."
       }
     ]
   },
@@ -357,17 +378,20 @@
       {
         "frage": "Wie heißt der zentrale Hauptplatz von Mexiko-Stadt?",
         "optionen": ["Plaza Mayor", "Alameda", "Zócalo", "Plaza de Armas"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Zócalo liegt über den Resten der Aztekenhauptstadt Tenochtitlan."
       },
       {
         "frage": "In welcher Stadt liegt der Gauklerplatz Djemaa el Fna?",
         "optionen": ["Fès", "Tunis", "Kairo", "Marrakesch"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf dem Djemaa el Fna treten bis heute Geschichtenerzähler, Musiker und Schlangenbeschwörer auf."
       },
       {
         "frage": "In welcher Stadt liegt der Rynek Główny, einer der größten mittelalterlichen Marktplätze Europas?",
         "optionen": ["Krakau", "Danzig", "Breslau", "Posen"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mitten auf dem Krakauer Marktplatz stehen die Tuchhallen, in denen schon im Mittelalter gehandelt wurde."
       }
     ]
   },
@@ -386,17 +410,20 @@
       {
         "frage": "Welcher bayerische König dankte im Revolutionsjahr 1848 ab?",
         "optionen": ["Maximilian II.", "Ludwig II.", "Otto", "Ludwig I."],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ludwig I. stürzte 1848 auch über seine Affäre mit der Tänzerin Lola Montez."
       },
       {
         "frage": "Welcher Wittelsbacher wurde 1832 erster König des modernen Griechenlands?",
         "optionen": ["Otto", "Ludwig", "Maximilian", "Luitpold"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Otto war erst 17 Jahre alt, als er König von Griechenland wurde."
       },
       {
         "frage": "Wie hieß der letzte König von Bayern, der 1918 gestürzt wurde?",
         "optionen": ["Otto", "Ludwig II.", "Ludwig III.", "Rupprecht"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ludwig III. verließ München in der Revolutionsnacht im November 1918."
       }
     ]
   },
@@ -484,17 +511,20 @@
       {
         "frage": "Welcher norwegische König fiel 1066 bei Stamford Bridge, kurz vor der Schlacht bei Hastings?",
         "optionen": ["Olav der Heilige", "Knut der Große", "Harald Hardrada", "Magnus der Gute"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Harald Hardrada hatte zuvor jahrelang in der Leibgarde des Kaisers in Konstantinopel gedient."
       },
       {
         "frage": "Wie heißt das Verzeichnis von Land und Besitz, das Wilhelm der Eroberer 1086 anlegen ließ?",
         "optionen": ["Domesday Book", "Magna Carta", "Book of Kells", "Pipe Roll"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name „Domesday“ spielt auf das Jüngste Gericht an, gegen das es keinen Einspruch gibt."
       },
       {
         "frage": "Welcher Normanne eroberte im 11. Jahrhundert große Teile Süditaliens und wurde Herzog von Apulien?",
         "optionen": ["Rollo", "Tankred", "Bohemund", "Robert Guiskard"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Beiname „Guiskard“ bedeutet etwa „der Schlaue“."
       }
     ]
   },
@@ -577,12 +607,14 @@
       {
         "frage": "Wo hatte der Deutsche Orden ab 1309 seinen Hauptsitz?",
         "optionen": ["Königsberg", "Thorn", "Marienburg", "Riga"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Marienburg im heutigen Polen gehört zum UNESCO-Welterbe."
       },
       {
         "frage": "Welcher Orden herrschte ab 1530 über Malta?",
         "optionen": ["Templer", "Deutscher Orden", "Lazarusorden", "Johanniter"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Von diesem Orden stammt das achtspitzige Malteserkreuz."
       },
       {
         "frage": "Welcher französische König ließ 1307 die Templer verhaften?",
@@ -592,7 +624,8 @@
           "Philipp II. August",
           "Karl V. der Weise"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der letzte Großmeister der Templer, Jacques de Molay, wurde 1314 in Paris verbrannt."
       }
     ]
   },
@@ -616,12 +649,14 @@
           "Trenton und Princeton",
           "Philadelphia und Baltimore"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Silberschmied Paul Revere ritt vorher los, um vor den britischen Truppen zu warnen."
       },
       {
         "frage": "Wo kapitulierte 1781 die britische Armee unter Lord Cornwallis?",
         "optionen": ["Saratoga", "Trenton", "Yorktown", "Bunker Hill"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Nach Yorktown erkannte Großbritannien 1783 die Unabhängigkeit der USA an."
       },
       {
         "frage": "Welcher preußische Offizier drillte im Winter 1777/78 die Kontinentalarmee in Valley Forge?",
@@ -631,7 +666,8 @@
           "August von Gneisenau",
           "Friedrich Wilhelm von Steuben"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Steuben schrieb ein Exerzierhandbuch, das die amerikanische Armee lange nutzte."
       }
     ]
   },
@@ -655,12 +691,14 @@
           "José de San Martín",
           "Manuel Belgrano"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "San Martín half danach auch, Peru unabhängig zu machen."
       },
       {
         "frage": "Welches Land wurde 1822 als Kaiserreich unabhängig, mit einem portugiesischen Prinzen als Kaiser?",
         "optionen": ["Mexiko", "Brasilien", "Argentinien", "Peru"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Erster Kaiser wurde Peter I., ein Sohn des portugiesischen Königs."
       },
       {
         "frage": "Welcher Priester rief 1810 mit dem „Grito de Dolores“ zur Unabhängigkeit Mexikos auf?",
@@ -670,7 +708,8 @@
           "José María Morelos",
           "Agustín de Iturbide"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der 16. September, der Tag des Aufrufs, ist heute Mexikos Nationalfeiertag."
       }
     ]
   },
@@ -718,7 +757,8 @@
       {
         "frage": "Welche Dynastie regierte Polen und Litauen nach ihrer Verbindung 1386?",
         "optionen": ["Jagiellonen", "Piasten", "Wasa", "Přemysliden"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name geht auf Großfürst Jogaila von Litauen zurück, der Polens Königin Hedwig heiratete."
       },
       {
         "frage": "Welcher polnische König führte 1683 das Entsatzheer, das Wien von der osmanischen Belagerung befreite?",
@@ -728,7 +768,8 @@
           "Johann III. Sobieski",
           "August der Starke"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Sobieskis Sieg am Kahlenberg beendete die zweite Belagerung Wiens durch die Osmanen."
       },
       {
         "frage": "Wie hieß der letzte König Polens, der 1795 abdankte?",
@@ -738,7 +779,8 @@
           "August III.",
           "Michał Korybut Wiśniowiecki"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Nach der dritten Teilung verschwand Polen für 123 Jahre von der Landkarte."
       }
     ]
   },
@@ -757,17 +799,20 @@
       {
         "frage": "Wie hieß Ungarns erster König, gekrönt um das Jahr 1000?",
         "optionen": ["Árpád", "Stephan I.", "Béla IV.", "Matthias Corvinus"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Stephanskrone ist heute im Parlamentsgebäude in Budapest zu sehen."
       },
       {
         "frage": "In welcher Schlacht unterlag Ungarn 1526 den Osmanen?",
         "optionen": ["Varna", "Nikopolis", "Kosovo Polje", "Mohács"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bei Mohács kam auch der junge ungarische König Ludwig II. ums Leben."
       },
       {
         "frage": "Welcher Ministerpräsident stand 1956 an der Spitze des ungarischen Volksaufstands?",
         "optionen": ["János Kádár", "Mátyás Rákosi", "Imre Nagy", "Miklós Horthy"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Imre Nagy wurde nach dem Aufstand verurteilt und 1958 hingerichtet."
       }
     ]
   },
@@ -786,7 +831,8 @@
       {
         "frage": "Wie hieß die heutige indonesische Hauptstadt Jakarta als Sitz der Niederländischen Ostindien-Kompanie?",
         "optionen": ["Malakka", "Formosa", "Bantam", "Batavia"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Batavia war der alte lateinische Name für das Gebiet der Niederlande."
       },
       {
         "frage": "Welcher niederländische Statthalter wurde 1689 auch König von England?",
@@ -796,12 +842,14 @@
           "Friedrich Heinrich von Oranien",
           "Johan de Witt"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Wilhelm regierte England gemeinsam mit seiner Frau Maria II."
       },
       {
         "frage": "Welcher niederländische Admiral griff 1667 die englische Flotte im Medway an?",
         "optionen": ["Maarten Tromp", "Michiel de Ruyter", "Piet Hein", "Cornelis Evertsen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bei dem Angriff erbeuteten die Niederländer das englische Flaggschiff „Royal Charles“."
       }
     ]
   },
@@ -852,7 +900,8 @@
       {
         "frage": "Welcher Vogel hält den Rekord für den längsten Nonstop-Flug, über 13.000 Kilometer von Alaska bis Tasmanien?",
         "optionen": ["Küstenseeschwalbe", "Wanderalbatros", "Pfuhlschnepfe", "Mauersegler"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Pfuhlschnepfen fliegen dabei mehr als eine Woche ohne Pause und ohne Nahrung."
       },
       {
         "frage": "Über welche Meerenge fliegen die „Ostzieher“ unter den Weißstörchen auf dem Weg nach Afrika?",
@@ -862,12 +911,14 @@
           "Straße von Messina",
           "Straße von Otranto"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Störche meiden das offene Meer, weil sie über Land von warmer Aufwindluft getragen werden."
       },
       {
         "frage": "Wie nennt man Zugvögel, die in Deutschland überwintern, aber im Norden oder Osten brüten?",
         "optionen": ["Teilzieher", "Standvögel", "Strichvögel", "Wintergäste"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Typische Wintergäste sind etwa Bergfinken und Seidenschwänze aus dem Norden."
       }
     ]
   },
@@ -915,17 +966,20 @@
       {
         "frage": "Welches Tier ist der nächste lebende Verwandte der Giraffe?",
         "optionen": ["Okapi", "Kudu", "Bongo", "Elenantilope"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Okapi wurde von europäischen Forschern erst 1901 beschrieben."
       },
       {
         "frage": "Welcher ist der schwerste flugfähige Vogel, der in Afrikas Savannen lebt?",
         "optionen": ["Marabu", "Kaffernadler", "Riesentrappe", "Sekretär"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Männliche Riesentrappen plustern sich bei der Balz zu einem weißen Federball auf."
       },
       {
         "frage": "Welche ist die größte Zebra-Art?",
         "optionen": ["Steppenzebra", "Grevyzebra", "Bergzebra", "Burchell-Zebra"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Grevyzebras haben besonders schmale, dichte Streifen und große, runde Ohren."
       }
     ]
   },
@@ -1095,12 +1149,14 @@
       {
         "frage": "Welcher aus Thüringen stammende Ingenieur entwarf die Brooklyn Bridge?",
         "optionen": ["John A. Roebling", "Othmar Ammann", "Joseph Strauss", "Gustave Eiffel"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Roebling starb noch vor Baubeginn, sein Sohn Washington führte das Werk fort."
       },
       {
         "frage": "Wie heißt die rote Eisenbahnbrücke bei Edinburgh, die zum UNESCO-Welterbe gehört?",
         "optionen": ["Tay Bridge", "Severn Bridge", "Clifton Suspension Bridge", "Forth Bridge"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Forth Bridge wurde 1890 eröffnet und war eine der ersten großen Stahlbrücken."
       },
       {
         "frage": "Wie heißt die Hängebrücke über den Tejo in Lissabon, die an die Golden Gate Bridge erinnert?",
@@ -1110,7 +1166,8 @@
           "Ponte Dom Luís I",
           "Ponte de São João"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Brücke ist nach dem Tag der Nelkenrevolution von 1974 benannt."
       }
     ]
   },
@@ -1129,7 +1186,8 @@
       {
         "frage": "Welcher Münchner meldete 1951 das erste Patent für einen Airbag im Auto an?",
         "optionen": ["Béla Barényi", "Felix Wankel", "Walter Linderer", "Ferdinand Porsche"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "In Deutschland kam der Airbag erst Jahrzehnte später in Serie: 1981 in der Mercedes S-Klasse."
       },
       {
         "frage": "Welche Forschungseinrichtung entwickelte das MP3-Format maßgeblich?",
@@ -1139,12 +1197,14 @@
           "Siemens",
           "Technische Universität München"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Fraunhofer-Forscher entwickelten MP3 vor allem in Erlangen."
       },
       {
         "frage": "Welcher Bayer-Chemiker stellte 1897 die Acetylsalicylsäure für Aspirin in reiner Form her?",
         "optionen": ["Fritz Haber", "Paul Ehrlich", "Emil Fischer", "Felix Hoffmann"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Bayer brachte Aspirin 1899 zunächst als Pulver auf den Markt, Tabletten folgten kurz darauf."
       }
     ]
   },
@@ -1338,17 +1398,20 @@
       {
         "frage": "In welchem Theater in Sheffield wird seit 1977 die Snooker-Weltmeisterschaft ausgetragen?",
         "optionen": ["Alexandra Palace", "Crucible Theatre", "Royal Albert Hall", "Lyceum Theatre"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Crucible Theatre ist so klein, dass nur knapp 1.000 Zuschauer hineinpassen."
       },
       {
         "frage": "Wie viele Punkte zählt beim Snooker die blaue Kugel?",
         "optionen": ["4", "6", "3", "5"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Am meisten zählt die schwarze Kugel mit sieben Punkten."
       },
       {
         "frage": "Wer spielte 1997 das schnellste Maximum Break in nur gut fünf Minuten?",
         "optionen": ["Stephen Hendry", "Steve Davis", "Ronnie O’Sullivan", "Judd Trump"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Ein Maximum Break bringt 147 Punkte, mehr geht bei einer normalen Aufnahme nicht."
       }
     ]
   },
@@ -1367,17 +1430,20 @@
       {
         "frage": "Wie heißt die älteste noch ausgespielte Trophäe des internationalen Sports?",
         "optionen": ["Davis Cup", "America’s Cup", "Stanley Cup", "Ryder Cup"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Pokal ist nach dem Schoner „America“ benannt, der ihn 1851 gewann."
       },
       {
         "frage": "Welches Land gewann 1983 als erstes nicht-amerikanisches Team den America’s Cup?",
         "optionen": ["Australien", "Neuseeland", "Großbritannien", "Schweiz"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Mit dem Sieg der „Australia II“ endete eine 132 Jahre lange Siegesserie der USA."
       },
       {
         "frage": "Wie heißt das Manöver, bei dem ein Segelboot mit dem Heck durch den Wind dreht?",
         "optionen": ["Wende", "Anluven", "Halse", "Beidrehen"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Gegenstück zur Halse ist die Wende, bei der der Bug durch den Wind geht."
       }
     ]
   },
@@ -1396,17 +1462,20 @@
       {
         "frage": "Mit welcher Disziplin endet der Zehnkampf?",
         "optionen": ["Speerwurf", "400-Meter-Lauf", "Stabhochsprung", "1500-Meter-Lauf"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Nach dem letzten Lauf drehen die Zehnkämpfer oft gemeinsam eine Ehrenrunde."
       },
       {
         "frage": "Welche Disziplin beschließt den ersten Tag des Zehnkampfs?",
         "optionen": ["400-Meter-Lauf", "Hochsprung", "Weitsprung", "100-Meter-Lauf"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Am ersten Tag stehen zuvor 100 Meter, Weitsprung, Kugelstoßen und Hochsprung an."
       },
       {
         "frage": "Welche Disziplin eröffnet den zweiten Tag des Zehnkampfs?",
         "optionen": ["Diskuswurf", "110 Meter Hürden", "Stabhochsprung", "Speerwurf"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Am zweiten Tag folgen danach noch Diskuswurf, Stabhochsprung, Speerwurf und der Schlusslauf."
       }
     ]
   },
@@ -1459,7 +1528,8 @@
       {
         "frage": "Auf welcher Insel wird seit 1907 das berühmte Motorradrennen „Tourist Trophy“ ausgetragen?",
         "optionen": ["Isle of Wight", "Isle of Man", "Jersey", "Anglesey"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Tourist Trophy führt über normale Landstraßen der Insel, die dafür gesperrt werden."
       },
       {
         "frage": "Bei welchem Autorennen trinkt der Sieger traditionell Milch?",
@@ -1469,12 +1539,14 @@
           "Großer Preis von Monaco",
           "Indianapolis 500"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Brauch geht auf Louis Meyer zurück, der 1936 nach seinem Sieg Buttermilch trank."
       },
       {
         "frage": "Wer gewann in der Motorrad-Straßen-WM, alle Klassen zusammengezählt, die meisten Titel?",
         "optionen": ["Giacomo Agostini", "Valentino Rossi", "Mike Hailwood", "Marc Márquez"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Agostini holte 15 WM-Titel, die meisten davon auf Maschinen von MV Agusta."
       }
     ]
   },
@@ -1493,7 +1565,8 @@
       {
         "frage": "Woraus bestehen die Federn eines Turnier-Federballs?",
         "optionen": ["Aus Hühnerfedern", "Aus Straußenfedern", "Aus Kunststoff", "Aus Gänsefedern"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Ein Turnier-Federball hat 16 Federn, die in einem Kopf aus Kork stecken."
       },
       {
         "frage": "Wonach ist das Spiel Badminton benannt?",
@@ -1503,12 +1576,14 @@
           "Nach seinem Erfinder",
           "Nach einem Fluss in Wales"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Auf dem Landsitz Badminton House soll das Spiel im 19. Jahrhundert beliebt geworden sein."
       },
       {
         "frage": "Welches Rückschlagspiel entstand im 19. Jahrhundert an der englischen Schule Harrow?",
         "optionen": ["Padel", "Squash", "Racquetball", "Pickleball"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Squash entstand, als Schüler mit einem weicheren Ball gegen Mauern spielten."
       }
     ]
   },
@@ -1527,17 +1602,20 @@
       {
         "frage": "In welchem Stadion gewann Deutschland 1954 das WM-Finale, das „Wunder von Bern“?",
         "optionen": ["Letzigrund", "Hardturm", "Stade de Genève", "Wankdorfstadion"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Helmut Rahn schoss im Finale gegen Ungarn das Siegtor zum 3:2."
       },
       {
         "frage": "Wer wurde 1964 erster Torschützenkönig der Bundesliga?",
         "optionen": ["Gerd Müller", "Lothar Emmerich", "Uwe Seeler", "Helmut Rahn"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Uwe Seeler blieb seinem Hamburger SV auch treu, als ihn Inter Mailand mit viel Geld locken wollte."
       },
       {
         "frage": "Wer stand 1954 im Finale von Bern im deutschen Tor?",
         "optionen": ["Hans Tilkowski", "Toni Turek", "Fritz Herkenrath", "Heinz Kwiatkowski"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Reporter Herbert Zimmermann nannte Turek im Radio einen „Fußballgott“."
       }
     ]
   },
@@ -1556,12 +1634,14 @@
       {
         "frage": "In welchem Land wurde Volleyball erfunden?",
         "optionen": ["Japan", "Brasilien", "USA", "Italien"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Erfunden hat Volleyball 1895 der Sportlehrer William G. Morgan."
       },
       {
         "frage": "Wie hoch hängt das Volleyballnetz bei den Männern?",
         "optionen": ["2,43 Meter", "2,24 Meter", "2,55 Meter", "2,35 Meter"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Bei den Frauen hängt das Netz mit 2,24 Metern etwas niedriger."
       },
       {
         "frage": "Welches Duo gewann 2012 in London als erstes europäisches Männerteam Olympiagold im Beachvolleyball?",
@@ -1571,7 +1651,8 @@
           "Thole und Wickler",
           "Erdmann und Matysik"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Julius Brink und Jonas Reckermann siegten im Finale gegen ein Duo aus Brasilien."
       }
     ]
   },
@@ -1590,17 +1671,20 @@
       {
         "frage": "In welchem Film von Ingmar Bergman spielt ein Ritter Schach mit dem Tod?",
         "optionen": ["Wilde Erdbeeren", "Persona", "Fanny und Alexander", "Das siebente Siegel"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Szene mit dem Tod im schwarzen Umhang am Strand wurde unzählige Male parodiert."
       },
       {
         "frage": "Auf welcher schwedischen Insel lebte Ingmar Bergman bis zu seinem Tod?",
         "optionen": ["Fårö", "Öland", "Gotland", "Orust"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Fårö liegt in der Ostsee direkt vor der Insel Gotland."
       },
       {
         "frage": "Wie heißt Bergmans Film über einen alten Professor auf der Reise zu seiner Ehrung?",
         "optionen": ["Das Schweigen", "Szenen einer Ehe", "Herbstsonate", "Wilde Erdbeeren"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Professor spielte der Stummfilmpionier Victor Sjöström."
       }
     ]
   },
@@ -1683,12 +1767,14 @@
       {
         "frage": "Aus welchem Film stammt der Satz „Ich liebe den Geruch von Napalm am Morgen“?",
         "optionen": ["Platoon", "Full Metal Jacket", "Die durch die Hölle gehen", "Apocalypse Now"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Satz sagt Robert Duvall als Oberstleutnant Kilgore."
       },
       {
         "frage": "In welchem Film flüstert ein sterbender Zeitungsmagnat das Wort „Rosebud“?",
         "optionen": ["Citizen Kane", "Der große Gatsby", "Sunset Boulevard", "Der Clou"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Rosebud“ ist der Name eines Schlittens aus der Kindheit des Zeitungsmagnaten."
       },
       {
         "frage": "Aus welchem Film mit Paul Newman stammt „Was wir hier haben, ist ein Kommunikationsproblem“?",
@@ -1698,7 +1784,8 @@
           "Der Unbeugsame",
           "Die Katze auf dem heißen Blechdach"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Im Original heißt der Film „Cool Hand Luke“."
       }
     ]
   },
@@ -1717,17 +1804,20 @@
       {
         "frage": "Wer spielte den Sheriff in „Zwölf Uhr mittags“?",
         "optionen": ["John Wayne", "Gary Cooper", "James Stewart", "Henry Fonda"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Film spielt fast in Echtzeit, immer wieder sieht man Uhren ticken."
       },
       {
         "frage": "In welchem Western ruft ein Junge dem davonreitenden Revolverhelden „Come back!“ nach?",
         "optionen": ["Rio Bravo", "Der schwarze Falke", "Ringo", "Mein großer Freund Shane"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Den Revolverhelden Shane spielte Alan Ladd."
       },
       {
         "frage": "Welcher Regisseur machte John Wayne 1939 mit „Ringo“ zum Star?",
         "optionen": ["Howard Hawks", "John Ford", "Raoul Walsh", "Anthony Mann"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "John Ford drehte viele seiner Western im Monument Valley."
       }
     ]
   },
@@ -1852,7 +1942,8 @@
           "Dieterich Buxtehude",
           "Arcangelo Corelli"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Pachelbel war Organist und unterrichtete Bachs ältesten Bruder."
       },
       {
         "frage": "Wer komponierte die Oper „Dido and Aeneas“?",
@@ -1862,7 +1953,8 @@
           "Henry Purcell",
           "Jean-Philippe Rameau"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Am bekanntesten ist Didos Klagegesang „When I am laid in earth“."
       },
       {
         "frage": "Wer schrieb 1607 „L’Orfeo“, eine der ersten Opern überhaupt?",
@@ -1872,7 +1964,8 @@
           "Alessandro Scarlatti",
           "Giovanni Pergolesi"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Monteverdi wirkte später als Kapellmeister am Markusdom in Venedig."
       }
     ]
   },
@@ -1891,12 +1984,14 @@
       {
         "frage": "Welcher kanadische Pianist wurde mit Bachs Goldberg-Variationen berühmt und summte beim Spielen mit?",
         "optionen": ["Oscar Peterson", "Arthur Rubinstein", "Vladimir Horowitz", "Glenn Gould"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Glenn Gould spielte meist auf einem sehr niedrigen Stuhl, den sein Vater gebaut hatte."
       },
       {
         "frage": "Wer komponierte den „Minutenwalzer“?",
         "optionen": ["Franz Liszt", "Frédéric Chopin", "Robert Schumann", "Johann Strauss"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name „Minutenwalzer“ meint eigentlich „kleiner Walzer“, nicht die Spieldauer."
       },
       {
         "frage": "Wer schrieb die „Rhapsodie über ein Thema von Paganini“?",
@@ -1906,7 +2001,8 @@
           "Sergei Rachmaninow",
           "Johannes Brahms"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Besonders berühmt ist die 18. Variation, in der das Thema auf den Kopf gestellt wird."
       }
     ]
   },
@@ -2031,17 +2127,20 @@
       {
         "frage": "Wer sang und spielte die Hauptrolle in „The Harder They Come“?",
         "optionen": ["Peter Tosh", "Toots Hibbert", "Jimmy Cliff", "Burning Spear"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jimmy Cliff spielt einen jungen Sänger, der zum gesuchten Gesetzlosen wird."
       },
       {
         "frage": "Welcher Song von Bob Marley wurde 1974 in der Fassung von Eric Clapton ein Nummer-eins-Hit in den USA?",
         "optionen": ["No Woman, No Cry", "I Shot the Sheriff", "Stir It Up", "Get Up, Stand Up"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Bob Marley nahm den Song zuerst mit seiner Band The Wailers auf."
       },
       {
         "frage": "Wer brachte 1969 mit „Israelites“ als erster Jamaikaner einen Reggae-Song an die Spitze der britischen Charts?",
         "optionen": ["Jimmy Cliff", "Bob Marley", "Desmond Dekker", "Dave Barker"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Desmond Dekker nahm den Song mit seiner Gruppe The Aces auf."
       }
     ]
   },
@@ -2060,17 +2159,20 @@
       {
         "frage": "Aus welchem Land stammte Jacques Brel?",
         "optionen": ["Belgien", "Frankreich", "Schweiz", "Kanada"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Brels Chanson „Ne me quitte pas“ wurde weltweit unzählige Male nachgesungen."
       },
       {
         "frage": "Wer schrieb und sang das Chanson „La Mer“?",
         "optionen": ["Yves Montand", "Charles Trenet", "Georges Brassens", "Gilbert Bécaud"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Trenet soll „La Mer“ während einer Zugfahrt an der Mittelmeerküste geschrieben haben."
       },
       {
         "frage": "Wer sang 1965 das Chanson „La Bohème“?",
         "optionen": ["Serge Gainsbourg", "Jacques Brel", "Léo Ferré", "Charles Aznavour"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "„La Bohème“ erzählt von einem Maler, der an seine arme Jugend auf dem Montmartre zurückdenkt."
       }
     ]
   },
@@ -2121,17 +2223,20 @@
       {
         "frage": "Welche Grundsauce der französischen Küche wird aus heller Brühe und Mehlschwitze gemacht?",
         "optionen": ["Espagnole", "Béchamel", "Hollandaise", "Velouté"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Velouté ist französisch und heißt übersetzt „samtig“."
       },
       {
         "frage": "Wie heißt eine Sauce hollandaise, die mit Saft von Blutorangen verfeinert wird?",
         "optionen": ["Sauce mousseline", "Sauce choron", "Sauce maltaise", "Sauce bordelaise"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Sauce ist nach der Insel Malta benannt, die für ihre Blutorangen bekannt war."
       },
       {
         "frage": "Was macht aus einer Béchamel eine Sauce Mornay?",
         "optionen": ["Senf", "Käse", "Tomatenmark", "Sardellen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Sauce Mornay wird oft mit Gruyère gemacht und gern zum Überbacken verwendet."
       }
     ]
   },
@@ -2214,17 +2319,20 @@
       {
         "frage": "Welches Gemüse nennt man auch „Winterspargel“?",
         "optionen": ["Pastinake", "Petersilienwurzel", "Schwarzwurzel", "Haferwurzel"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Beim Schälen tritt aus der Schwarzwurzel ein klebriger Milchsaft aus, der die Hände färbt."
       },
       {
         "frage": "Zu welcher Pflanzengattung gehört der Topinambur?",
         "optionen": ["Kartoffeln", "Sonnenblumen", "Rüben", "Disteln"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Knollen des Topinambur schmecken leicht nussig und enthalten Inulin statt Stärke."
       },
       {
         "frage": "Zu welcher Pflanzenfamilie gehört der Rhabarber?",
         "optionen": ["Rosengewächse", "Doldenblütler", "Kreuzblütler", "Knöterichgewächse"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Blätter des Rhabarbers sind wegen ihrer Oxalsäure nicht zum Essen geeignet."
       }
     ]
   },
@@ -2317,17 +2425,20 @@
       {
         "frage": "Wie nennt man ein Wort mit zwei gegensätzlichen Bedeutungen, wie „Untiefe“?",
         "optionen": ["Synonym", "Oxymoron", "Januswort", "Palindrom"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name kommt vom römischen Gott Janus, der zwei Gesichter hat."
       },
       {
         "frage": "Wie heißt ein Text, in dem ein bestimmter Buchstabe absichtlich nie vorkommt?",
         "optionen": ["Tautogramm", "Anagramm", "Monogramm", "Lipogramm"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Georges Perec schrieb einen ganzen Roman ohne den Buchstaben E."
       },
       {
         "frage": "Wie heißt ein Gedicht, bei dem die Anfangsbuchstaben der Zeilen ein Wort ergeben?",
         "optionen": ["Akrostichon", "Epigramm", "Distichon", "Sonett"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Das Wort kommt aus dem Griechischen und bedeutet etwa „Spitze der Verszeile“."
       }
     ]
   },
@@ -2425,17 +2536,20 @@
       {
         "frage": "Aus welcher Sprache stammt das Wort „Matratze“?",
         "optionen": ["Arabisch", "Persisch", "Türkisch", "Griechisch"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "„Matratze“ geht auf ein arabisches Wort für ein Bodenkissen oder Polster zurück."
       },
       {
         "frage": "Aus welcher Sprache stammt das Wort „Tabu“?",
         "optionen": ["Hawaiisch", "Maori", "Tongaisch", "Malaiisch"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Seefahrer James Cook brachte das Wort „Tabu“ aus der Südsee nach Europa."
       },
       {
         "frage": "Aus welcher Sprache stammt das Wort „Bungalow“?",
         "optionen": ["Hindi", "Malaiisch", "Portugiesisch", "Persisch"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Ein Bungalow war ursprünglich ein einstöckiges Haus im bengalischen Stil."
       }
     ]
   },
@@ -2454,17 +2568,20 @@
       {
         "frage": "Was bedeutet der Name „Philipp“?",
         "optionen": ["Gottesfreund", "Menschenfreund", "Freund des Lichts", "Pferdefreund"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Im Namen steckt das griechische Wort „hippos“ für Pferd, wie im Hippodrom."
       },
       {
         "frage": "Was bedeutet der Name „Theodor“?",
         "optionen": ["Gottesfurcht", "Gottesgeschenk", "Göttlicher Herrscher", "Gottesstreiter"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Der Name Dorothea hat dieselbe Bedeutung, nur mit vertauschten Wortteilen."
       },
       {
         "frage": "Was bedeutet der Name „Barbara“?",
         "optionen": ["Die Bärtige", "Die Starke", "Die Fremde", "Die Fromme"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name kommt vom griechischen Wort für Ausländer, das auch in „Barbar“ steckt."
       }
     ]
   },
@@ -2483,17 +2600,20 @@
       {
         "frage": "Was bedeutet der Name „Berlin“ nach Ansicht der Sprachforschung wahrscheinlich?",
         "optionen": ["Stadt des Bären", "Burg am Fluss", "Freie Siedlung", "Ort im Sumpf"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name stammt wohl aus dem Slawischen, die Silbe „berl“ steht für Sumpf."
       },
       {
         "frage": "Was bedeutet der dänische Name „København“ (Kopenhagen)?",
         "optionen": ["Königshafen", "Kaufmannshafen", "Kupferhafen", "Fischerhafen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Kopenhagen war schon im Mittelalter ein wichtiger Handelshafen am Öresund."
       },
       {
         "frage": "Was bedeutet der Name „Singapur“?",
         "optionen": ["Löwenstadt", "Tigerinsel", "Stadt am Meer", "Gelbe Stadt"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name kommt aus dem Sanskrit, obwohl in Singapur wohl nie Löwen lebten."
       }
     ]
   },
@@ -2544,17 +2664,20 @@
       {
         "frage": "Welche ist die östlichste bewohnte Ostfriesische Insel?",
         "optionen": ["Spiekeroog", "Langeoog", "Baltrum", "Wangerooge"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Auf Wangerooge fährt eine Inselbahn vom Hafen ins Dorf, Autos sind tabu."
       },
       {
         "frage": "Welche ist nach Rügen die zweitgrößte Insel Deutschlands?",
         "optionen": ["Usedom", "Fehmarn", "Sylt", "Föhr"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Insel Usedom teilt sich Deutschland mit Polen."
       },
       {
         "frage": "Welche ist die kleinste bewohnte Ostfriesische Insel?",
         "optionen": ["Juist", "Spiekeroog", "Wangerooge", "Baltrum"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Baltrum wird auch „Dornröschen der Nordsee“ genannt."
       }
     ]
   },
@@ -2647,7 +2770,8 @@
       {
         "frage": "Welcher Kennbuchstabe steht auf Fahrzeugen der Bundeswehr?",
         "optionen": ["BW", "BD", "Y", "X"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Fahrzeuge der Bundespolizei tragen dagegen das Kennzeichen „BP“."
       },
       {
         "frage": "Wofür steht das Kennzeichen „BW“ auf Behördenfahrzeugen?",
@@ -2657,7 +2781,8 @@
           "Für den Bundeswahlleiter",
           "Für die Wasserstraßenverwaltung"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Kennzeichen „BD“ tragen dagegen Fahrzeuge von Bundestag und Bundesregierung."
       },
       {
         "frage": "Was bedeutet ein grünes Nummernschild in Deutschland?",
@@ -2667,7 +2792,8 @@
           "Das Fahrzeug gehört der Polizei",
           "Das Fahrzeug ist nur zur Probefahrt zugelassen"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Grüne Kennzeichen bekommen etwa viele Fahrzeuge in der Landwirtschaft."
       }
     ]
   },
@@ -2750,17 +2876,20 @@
       {
         "frage": "Welcher Schweizer Maler leitete ab 1919 den Vorkurs am Bauhaus?",
         "optionen": ["László Moholy-Nagy", "Johannes Itten", "Oskar Schlemmer", "Josef Albers"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Itten unterrichtete im Vorkurs auch Atemübungen und eine eigene Farbenlehre."
       },
       {
         "frage": "In welcher Stadt wurde das Bauhaus 1933 endgültig geschlossen?",
         "optionen": ["Dessau", "Berlin", "Weimar", "Stuttgart"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "In Berlin bestand das Bauhaus nur kurz, unter Mies van der Rohe in einer leeren Fabrik."
       },
       {
         "frage": "Welcher dieser Maler lehrte nicht am Bauhaus?",
         "optionen": ["Paul Klee", "Wassily Kandinsky", "Lyonel Feininger", "Max Beckmann"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Max Beckmann unterrichtete stattdessen an der Städelschule in Frankfurt."
       }
     ]
   },
@@ -2821,17 +2950,20 @@
           "Im Nationalmuseum Athen",
           "In den Vatikanischen Museen"
         ],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Die Laokoon-Gruppe wurde 1506 in einem Weinberg in Rom ausgegraben."
       },
       {
         "frage": "In welchem Museum steht die Nike von Samothrake?",
         "optionen": ["Im Louvre", "Im Pergamonmuseum", "In den Uffizien", "Im British Museum"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Siegesgöttin steht auf einem steinernen Schiffsbug, als wäre sie gerade gelandet."
       },
       {
         "frage": "Welcher griechische Bildhauer schuf den „Diskuswerfer“?",
         "optionen": ["Phidias", "Praxiteles", "Myron", "Polyklet"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Das Original aus Bronze ist verloren, man kennt es nur aus römischen Marmorkopien."
       }
     ]
   },
@@ -2916,12 +3048,14 @@
           "Federico García Lorca",
           "Ramón del Valle-Inclán"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Bluthochzeit“ gehört mit „Yerma“ und „Bernarda Albas Haus“ zu García Lorcas ländlichen Tragödien."
       },
       {
         "frage": "Wie heißt das fiktive Dorf in „Hundert Jahre Einsamkeit“?",
         "optionen": ["Comala", "Santa María", "Aracataca", "Macondo"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name Macondo soll von einer Bananenplantage nahe Aracataca stammen, dem Geburtsort von García Márquez."
       },
       {
         "frage": "Welcher argentinische Autor schrieb „Fiktionen“ mit der Erzählung „Die Bibliothek von Babel“?",
@@ -2931,7 +3065,8 @@
           "Jorge Luis Borges",
           "Adolfo Bioy Casares"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Jorge Luis Borges war ab 1955 Direktor der argentinischen Nationalbibliothek in Buenos Aires."
       }
     ]
   },
@@ -2982,17 +3117,20 @@
       {
         "frage": "Wer schrieb den Roman „Die letzte Welt“ über die Suche nach dem verbannten Dichter Ovid?",
         "optionen": ["Peter Handke", "Patrick Süskind", "Robert Menasse", "Christoph Ransmayr"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Kaiser Augustus verbannte Ovid nach Tomis am Schwarzen Meer, das heute Constanța heißt."
       },
       {
         "frage": "Wer schrieb den Roman „Unterleuten“ über ein Dorf in Brandenburg?",
         "optionen": ["Judith Hermann", "Jenny Erpenbeck", "Juli Zeh", "Katja Lange-Müller"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "„Unterleuten“ wurde 2020 als dreiteiliger Fernsehfilm für das ZDF verfilmt."
       },
       {
         "frage": "Wer schrieb den Roman „Austerlitz“?",
         "optionen": ["W. G. Sebald", "Uwe Timm", "Daniel Kehlmann", "Ingo Schulze"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "W. G. Sebald lebte jahrzehntelang in England und lehrte an der University of East Anglia in Norwich."
       }
     ]
   },
@@ -3048,17 +3186,20 @@
           "Le Corbusier",
           "Robert Mallet-Stevens"
         ],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Le Corbusier hieß eigentlich Charles-Édouard Jeanneret und stammte aus der Schweiz."
       },
       {
         "frage": "Wer entwarf das spiralförmige Guggenheim-Museum in New York?",
         "optionen": ["Frank Gehry", "Philip Johnson", "Louis Kahn", "Frank Lloyd Wright"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Das Guggenheim-Museum wurde 1959 eröffnet, wenige Monate nach dem Tod von Frank Lloyd Wright."
       },
       {
         "frage": "Welcher britische Architekt entwarf die Neue Staatsgalerie in Stuttgart?",
         "optionen": ["James Stirling", "Norman Foster", "Richard Rogers", "David Chipperfield"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Die Neue Staatsgalerie wurde 1984 eröffnet und gilt als ein Hauptwerk der Postmoderne."
       }
     ]
   },
@@ -3109,17 +3250,20 @@
       {
         "frage": "Wie hieß das Segelschiff, das 1872 verlassen auf dem Atlantik treibend gefunden wurde?",
         "optionen": ["Flying Dutchman", "Mary Celeste", "Marie Galante", "Lady Lovibond"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Das Schiff war noch seetüchtig, doch das Rettungsboot und alle Menschen an Bord fehlten."
       },
       {
         "frage": "Welches Wort war in einen Pfosten geritzt, als die englische Kolonie Roanoke verlassen aufgefunden wurde?",
         "optionen": ["Mayflower", "Virginia", "Jamestown", "Croatoan"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Croatoan war der Name einer nahen Insel und eines dort lebenden Volkes."
       },
       {
         "frage": "Unter welchem Namen wurde der Flugzeugentführer bekannt, der 1971 mit dem Lösegeld per Fallschirm absprang?",
         "optionen": ["Frank Abagnale", "John Dillinger", "D. B. Cooper", "Willie Sutton"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Name entstand durch einen Fehler der Presse, denn der Mann hatte sich als „Dan Cooper“ ausgegeben."
       }
     ]
   },
@@ -3138,12 +3282,14 @@
       {
         "frage": "Wie heißt das Michelin-Männchen aus Reifen?",
         "optionen": ["Bertie", "Monsieur Pneu", "Michel", "Bibendum"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Der Name stammt vom Werbespruch „Nunc est bibendum“, lateinisch für „Nun lasst uns trinken“."
       },
       {
         "frage": "Welches Tier zeigt das Wappen von Alfa Romeo neben dem roten Kreuz?",
         "optionen": ["Einen Löwen", "Eine Schlange", "Einen Adler", "Einen Drachen"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Schlange stammt aus dem Wappen der Visconti, einer mächtigen Mailänder Adelsfamilie."
       },
       {
         "frage": "Aus welchem Stadtwappen stammt das Pferd im Porsche-Wappen?",
@@ -3153,7 +3299,8 @@
           "Das von Ludwigsburg",
           "Das von Wolfsburg"
         ],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Der Name Stuttgart geht auf ein Gestüt zurück, den „Stuotgarten“."
       }
     ]
   },

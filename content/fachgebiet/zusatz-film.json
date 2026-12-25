@@ -78,17 +78,20 @@
       {
         "frage": "Auf welcher Insel liegt die Bucht, in der „The Beach“ mit Leonardo DiCaprio gedreht wurde?",
         "optionen": ["Bali", "Boracay", "Ko Phi Phi Le", "Langkawi"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Maya Bay wurde nach dem Film so überlaufen, dass Thailand sie 2018 zeitweise für Besucher sperrte."
       },
       {
         "frage": "Welche sächsische Stadt war der wichtigste Drehort von „Grand Budapest Hotel“?",
         "optionen": ["Bautzen", "Meißen", "Freiberg", "Görlitz"],
-        "richtig": 3
+        "richtig": 3,
+        "zusatz": "Wegen der vielen Dreharbeiten nennt man Görlitz auch „Görliwood“."
       },
       {
         "frage": "Auf welcher Insel entstanden die meisten Außenaufnahmen für „Jurassic Park“?",
         "optionen": ["Kauai", "Mallorca", "Madagaskar", "Tahiti"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Kauai gehört zu Hawaii und ist mit Regenwald und steilen Klippen ein beliebter Drehort."
       }
     ]
   },
@@ -446,12 +449,14 @@
       {
         "frage": "Wofür ist am Filmset der „Gaffer“ zuständig?",
         "optionen": ["Für den Ton", "Für die Requisiten", "Für das Licht", "Für die Kostüme"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Der Gaffer ist der Chefbeleuchter und arbeitet eng mit dem Kameramann zusammen."
       },
       {
         "frage": "Wer achtet beim Dreh darauf, dass zwischen zwei Einstellungen nichts verrutscht, etwa der Füllstand eines Glases?",
         "optionen": ["Script-Continuity", "Best Boy", "Grip", "Kameraassistenz"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Anschlussfehler, die trotzdem durchrutschen, sammeln Fans gern als Filmfehler."
       },
       {
         "frage": "Was macht ein „Foley Artist“?",
@@ -461,7 +466,8 @@
           "Er schminkt die Darsteller",
           "Er schreibt Dialoge um"
         ],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Benannt ist der Beruf nach Jack Foley, einem Tontechniker aus Hollywood."
       }
     ]
   },

@@ -282,17 +282,20 @@
       {
         "frage": "Wie heißt die Paarungszeit beim Rothirsch?",
         "optionen": ["Brunft", "Balz", "Ranz", "Rausche"],
-        "richtig": 0
+        "richtig": 0,
+        "zusatz": "Während der Brunft röhren die Hirsche laut, um Rivalen zu beeindrucken."
       },
       {
         "frage": "Wie nennen Jäger die Paarungszeit beim Fuchs?",
         "optionen": ["Brunft", "Ranz", "Balz", "Rausche"],
-        "richtig": 1
+        "richtig": 1,
+        "zusatz": "Die Ranz der Füchse liegt mitten im Winter, meist im Januar und Februar."
       },
       {
         "frage": "Wie heißt die Paarungszeit beim Wildschwein?",
         "optionen": ["Rammelzeit", "Blattzeit", "Rausche", "Setzzeit"],
-        "richtig": 2
+        "richtig": 2,
+        "zusatz": "Die Rausche der Wildschweine liegt meist im Spätherbst und Winter."
       }
     ]
   },
