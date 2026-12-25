@@ -1191,7 +1191,9 @@
     "loesungenZurueck": "Zurück zum Ergebnis",
     "loesungRichtig": "Richtig:",
     "loesungFalsch": "Falsch:",
-    "loesungIst": "Lösung: {{antwort}}."
+    "loesungIst": "Lösung: {{antwort}}.",
+    "loesungKurzRichtig": "Richtig beantwortet: {{antwort}}.",
+    "loesungKurzFalsch": "Falsch beantwortet. Lösung: {{antwort}}."
   },
   "stechen": {
     "titel": "Stechen",

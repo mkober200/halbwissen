@@ -4234,3 +4234,9 @@ Format pro Eintrag:
 - **Betrifft:** Erklärvideos (DECISIONS „Erklärvideos zu den Spielen“, „Vor dem Spiel: Video oder Anleitung“).
 - **Entscheidung:** Der Videoton hält den Ton-Kanal des iPhones offen, solange das Video offen ist (`keepAudioSessionActive`). Lädt der Ton noch, warten die Bilder bis zu 2 Sekunden auf ihn. Ist er geladen, läuft aber nicht an, wird er bis zu dreimal im Abstand von einer Sekunde neu gestartet. Danach laufen die Bilder wie bisher auch ohne Ton. Kein Knopf „Ton starten“ (Lars: „Knopf brauche ich nicht“).
 - **Begründung:** Lars 25.12.: Auf iPhones hatten manche Videos Ton, manche nicht, auch auf Handys außer dem der Spielleitung. Im Code von expo-audio (Version 58.0.12, iOS) belegt: Jedes Anhalten eines Players schaltet den Ton-Kanal 0,1 Sekunden später ab, wenn dann kein Player hörbar läuft. Beim Öffnen des Videos wird die Musik angehalten und gleichzeitig der Videoton gestartet. Lädt der Videoton länger als 0,1 Sekunden, wird der Kanal abgeschaltet und das Video läuft stumm mit der eigenen Uhr weiter. Ob das genau auf Lars' iPhones passiert ist, ist nicht nachgestellt (kein iPhone hier).
+
+## 2026-12-25 · Finale: Lösungen ohne doppeltes „Lösung:“
+
+- **Betrifft:** „Lösungen ansehen“ am einen Handy (DECISIONS „Finale: Lösungen am einen Handy“).
+- **Entscheidung:** Unter jeder Frage steht „Richtig beantwortet: A: …“ oder „Falsch beantwortet. Lösung: A: …“ statt „Richtig: Lösung: A: …“.
+- **Begründung:** Beim Fotografieren für den Bericht zu 10e aufgefallen, las sich doppelt.

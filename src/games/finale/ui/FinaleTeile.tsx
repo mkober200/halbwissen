@@ -273,10 +273,9 @@ export function FinaleLoesungenJeSpieler({
                 {`${i + 1}. ${l.frage}`}
               </Schrift>
               <Schrift art="klein" style={styles.fett}>
-                {`${richtig ? t('finale.loesungRichtig') : t('finale.loesungFalsch')} ${t(
-                  'finale.loesungIst',
-                  { antwort: `${BUCHSTABEN[l.richtig]}: ${l.optionen[l.richtig]}` },
-                )}`}
+                {t(richtig ? 'finale.loesungKurzRichtig' : 'finale.loesungKurzFalsch', {
+                  antwort: `${BUCHSTABEN[l.richtig]}: ${l.optionen[l.richtig]}`,
+                })}
               </Schrift>
             </View>
           );

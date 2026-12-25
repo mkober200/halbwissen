@@ -57,11 +57,15 @@ describe('Finale am einen Handy: Lösungen ansehen (DECISIONS.md „Finale: Lös
     expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(`1. ${fragen[0]!.frage}`, {
       exact: false,
     });
-    expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(/Lösung: C: Carla\./);
+    expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(/C: Carla\./);
     await fireEvent.press(screen.getByLabelText('Ben'));
     expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(/^1\. Frage 3-/);
-    expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(/Richtig: Lösung/);
-    expect(screen.getByTestId('finale-loesung-2')).toHaveTextContent(/Falsch: Lösung/);
+    expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(
+      /Richtig beantwortet: [A-D]: /,
+    );
+    expect(screen.getByTestId('finale-loesung-2')).toHaveTextContent(
+      /Falsch beantwortet\. Lösung: [A-D]: /,
+    );
     await fireEvent.press(screen.getByTestId('finale-loesungen-zurueck'));
     // Das Aufdecken bleibt, wie es war: alle Zeilen da, „Weiter“ erreichbar.
     expect(screen.getByTestId('finale-aufdecken')).toBeOnTheScreen();
