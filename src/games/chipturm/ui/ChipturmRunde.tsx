@@ -63,6 +63,36 @@ export function tempo(hoehe: number): number {
 }
 
 /**
+ * Ein Schritt des gleitenden Chips: `weg` Einheiten in Richtung `richtung`, an den Wänden bei
+ * ±`rand` umgedreht. Bleibt immer zwischen den Wänden, auch bei sehr hohem Tempo oder einem langen
+ * Ruckler (Lars 25.12.2026: Hänger auf dem iPhone). Vorher wurde nur einmal umgedreht; bei großem
+ * Weg schaukelte sich die Lage bis ins Unendliche auf.
+ */
+export function gleite(
+  x: number,
+  richtung: 1 | -1,
+  weg: number,
+  rand: number,
+): { x: number; richtung: 1 | -1 } {
+  if (!(rand > 0) || !Number.isFinite(weg) || !Number.isFinite(x)) return { x: 0, richtung };
+  let neu = Math.min(rand, Math.max(-rand, x)) + richtung * weg;
+  let r = richtung;
+  for (let i = 0; i < 8 && (neu > rand || neu < -rand); i += 1) {
+    if (neu > rand) {
+      neu = 2 * rand - neu;
+      r = -1;
+    } else {
+      neu = -2 * rand - neu;
+      r = 1;
+    }
+  }
+  return { x: Math.min(rand, Math.max(-rand, neu)), richtung: r };
+}
+
+/** Längster Zeitschritt pro Bild: Nach einem Ruckler springt der Chip nicht wild umher. */
+const SCHRITT_MAX_S = 0.05;
+
+/**
  * Chipturm (DECISIONS.md): Erst wettet jeder geheim, wer am höchsten baut. Dann baut reihum
  * jeder, bis ein Chip danebenfällt, offen, alle schauen zu.
  */
@@ -115,6 +145,9 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
   );
 }
 
+/** So lange darf der eigene Turm vom Stand des Hosts abweichen, dann gilt der des Hosts. */
+const ABGLEICH_MS = 4000;
+
 /** Ein Zug: erst das Handy weitergeben und starten, dann bauen, bis ein Chip danebenfällt. */
 function Zug(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
@@ -126,6 +159,16 @@ function Zug(props: Props & { wer: SpielerId }) {
   const lobby = useLobbyZug();
   const [eigener, setEigener] = useState<Turm | undefined>(z.tuerme[wer]);
   const turm = lobby ? eigener : z.tuerme[wer];
+  // Kommt ein Chip beim Host nie an (z. B. Funkloch), stünde das Handy sonst für immer still: Weicht
+  // sein Stand länger ab, gilt wieder der Stand des Hosts, und man baut von dort weiter
+  // (Lars 25.12.2026: Hänger bei Chipturm).
+  const vomHost = z.tuerme[wer];
+  useEffect(() => {
+    if (!lobby || !vomHost || !eigener) return;
+    if (vomHost.hoehe === eigener.hoehe && vomHost.fertig === eigener.fertig) return;
+    const zeit = setTimeout(() => setEigener(vomHost), ABGLEICH_MS);
+    return () => clearTimeout(zeit);
+  }, [lobby, vomHost, eigener]);
   // Am einen Handy: 45 Sekunden ohne Tipp beenden den Zug, der Turm zählt (DECISIONS.md).
   const rest = useUntaetigkeit(
     !lobby && !pausiert && turm !== undefined && !turm.fertig,
@@ -255,7 +298,7 @@ function Spielfeld({
   // Position der Chip-Mitte in Einheiten; Richtung +1 oder −1.
   const startX = -(CHIPTURM.feldBreite - turm.breite) / 2;
   const [x, setX] = useState(startX);
-  const lage = useRef({ x: startX, richtung: 1 });
+  const lage = useRef<{ x: number; richtung: 1 | -1 }>({ x: startX, richtung: 1 });
   // Ein Chip, der ganz danebengeht, fällt sichtbar am Turm vorbei; erst dann endet der Zug.
   const [vorbei, setVorbei] = useState<{ versatz: number; links: number; farbe: string } | null>(
     null,
@@ -270,20 +313,18 @@ function Spielfeld({
     let rahmen = 0;
     let zuletzt: number | null = null;
     const schritt = (jetzt: number) => {
-      const dt = zuletzt === null ? 0 : (jetzt - zuletzt) / 1000;
+      const dt = zuletzt === null ? 0 : Math.min(SCHRITT_MAX_S, (jetzt - zuletzt) / 1000);
       zuletzt = jetzt;
       // Der Chip bleibt ganz auf dem Filz: Seine Kante dreht an der Holzwand um.
       const rand = (CHIPTURM.feldBreite - turm.breite) / 2;
-      let neu = lage.current.x + lage.current.richtung * tempo(turm.hoehe) * dt;
-      if (neu > rand) {
-        neu = 2 * rand - neu;
-        lage.current.richtung = -1;
-      } else if (neu < -rand) {
-        neu = -2 * rand - neu;
-        lage.current.richtung = 1;
-      }
-      lage.current.x = neu;
-      setX(neu);
+      const neu = gleite(
+        lage.current.x,
+        lage.current.richtung > 0 ? 1 : -1,
+        tempo(turm.hoehe) * dt,
+        rand,
+      );
+      lage.current = neu;
+      setX(neu.x);
       rahmen = requestAnimationFrame(schritt);
     };
     rahmen = requestAnimationFrame(schritt);
