@@ -22,6 +22,7 @@ import { BandFuss, OhneBandHoch, useBandFarbe, useBandVoll } from '@/ui/Kopfband
 import { SpielChip } from '@/ui/SpielChip';
 import { useKlang } from '@/ui/klang';
 import { Knopf } from '@/ui/Knopf';
+import { gemeinsamerNameFaktor, PassenderName } from '@/ui/PassenderName';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
@@ -37,6 +38,7 @@ import {
   plusFlaeche,
   radius,
   schriftfamilie,
+  schriftgroesse,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
@@ -930,6 +932,15 @@ export function SpielerWahl({
   const hochkant = raster && hochkantFuer(spieler.length, kurz);
   const spalten = hochkant ? 3 : raster ? spaltenFuer(spieler.length, kurz, sehrEng) : 1;
   const Haken = symbol.haken;
+  // Lange Namen: Erst wird die Schrift kleiner, bei allen Kacheln gleich, dann erst wird gekürzt
+  // (Prüfung 26.12.2026). Alle Kacheln sind gleich breit, darum misst die erste für alle.
+  const schriftFaktor = useSchriftFaktor();
+  const [namePlatz, setNamePlatz] = useState<number | null>(null);
+  const nameFaktor = gemeinsamerNameFaktor(
+    spieler.map((s) => s.name),
+    namePlatz,
+    schriftgroesse.text * schriftFaktor,
+  );
   return (
     <View
       accessibilityRole="radiogroup"
@@ -937,7 +948,7 @@ export function SpielerWahl({
       style={raster ? styles.raster : styles.wahl}
       testID={testID}
     >
-      {spieler.map((s) => {
+      {spieler.map((s, i) => {
         const aktiv = s.id === gewaehlt;
         const aus = gesperrt?.has(s.id) ?? false;
         const unter = zusatz?.(s);
@@ -964,9 +975,12 @@ export function SpielerWahl({
             {/* Alle Figuren schauen normal: In der Auswahl hat noch niemand gewonnen oder verloren. */}
             <Avatar wahl={s.avatar} groesse={hochkant ? 40 : SPALTEN_AVATAR[spalten]} />
             <View style={hochkant ? styles.hochkantText : styles.flex}>
-              <Schrift art="textFett" numberOfLines={1} mittig={hochkant}>
-                {s.name}
-              </Schrift>
+              <PassenderName
+                name={s.name}
+                mittig={hochkant}
+                faktor={nameFaktor}
+                onPlatz={i === 0 ? setNamePlatz : undefined}
+              />
               {unter ? (
                 <Schrift art="klein" gedaempft numberOfLines={zusatzZeilen} mittig={hochkant}>
                   {unter}

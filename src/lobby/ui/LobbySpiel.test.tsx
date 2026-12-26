@@ -1594,6 +1594,11 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     const andere = gruppe.find((id) => id !== ich)!;
     const { senden } = await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, ich), ich);
     expect(screen.getByTestId('hh-aufteilen')).toBeOnTheScreen();
+    // Zu zweit nennt der Hinweis den einen anderen beim Namen, nicht „die anderen“.
+    expect(gruppe).toHaveLength(2);
+    expect(screen.getByTestId('hh-aufteilen')).toHaveTextContent(
+      new RegExp(`wenn ihr beide teilt.*Danach sagt Spieler ${andere.toUpperCase()}, ob es passt`),
+    );
     await fireEvent(screen.getByTestId('hh-festlegen'), 'press');
     expect(senden).toHaveBeenCalledWith({
       typ: 'aufteilen',

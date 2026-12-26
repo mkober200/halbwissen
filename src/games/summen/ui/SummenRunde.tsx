@@ -177,28 +177,46 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         {z.teilnehmer.map((id) => {
           const p = spielerMitId(spieler, id);
           const teile: string[] = [];
+          // Kurzfassung ohne Titel für Zeilen, in denen Name und Zusatz nebeneinanderstehen (kleine
+          // Handys ab 6 Spielern, zwei Spalten): Dort blieb sonst nur „Gesummt und von …“ übrig.
+          const knapp: string[] = [];
           for (const a of z.auftritte) {
             if (a.summer === id) {
               const wer = a.rater ? spielerMitId(spieler, a.rater).name : null;
+              // Das Ergebnis steht vorn, der Titel hinten: Bei langen Titeln wurde sonst gerade
+              // „erraten von Mia“ abgeschnitten (Prüfung 25.12.2026).
               teile.push(
-                `${t('summen.summte', { titel: a.song.titel })}, ${
-                  wer
-                    ? t(a.halb ? 'summen.halbErraten' : 'summen.erraten', { name: wer })
-                    : t('summen.nichtErraten')
-                }`,
+                wer
+                  ? t(a.halb ? 'summen.summteHalb' : 'summen.summteErraten', {
+                      name: wer,
+                      titel: a.song.titel,
+                    })
+                  : t('summen.summteNicht', { titel: a.song.titel }),
+              );
+              knapp.push(
+                wer
+                  ? t(a.halb ? 'summen.knappHalb' : 'summen.knappErraten', { name: wer })
+                  : t('summen.knappNicht'),
               );
             }
-            if (a.rater === id)
+            if (a.rater === id) {
               teile.push(
                 t(a.halb ? 'summen.halbGeraten' : 'summen.geraten', { titel: a.song.titel }),
               );
+              knapp.push(t(a.halb ? 'summen.knappHalbGeraten' : 'summen.knappGeraten'));
+            }
           }
+          const knappText =
+            knapp.length > 1
+              ? t('summen.knappMehr', { erstes: knapp[0], anzahl: knapp.length - 1 })
+              : knapp[0];
           return (
             <SpielerZeile
               key={id}
               name={p.name}
               avatar={p.avatar}
               zusatz={teile.join(' · ') || undefined}
+              zusatzKnapp={knappText}
               mehrZeigen
               hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
               hervorgehoben={(chips[id] ?? 0) > 0}

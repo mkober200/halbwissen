@@ -945,7 +945,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "CIA World Factbook, Gesamtfläche (Ausgabe 2024)",
     "stand": 2024,
     "titel": "Die 10 flächenkleinsten Staaten der Welt (UN-Mitglieder und Vatikan)",
@@ -996,7 +996,7 @@
       },
       {
         "rang": 12,
-        "antwort": "St. Vincent/Grenadinen"
+        "antwort": "St. Vincent und die Grenadinen"
       },
       {
         "rang": 13,

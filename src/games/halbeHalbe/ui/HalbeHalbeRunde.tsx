@@ -312,7 +312,13 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
         </Schrift>
       ) : null}
       <Schrift art="klein" gedaempft mittig>
-        {t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
+        {/* Zu zweit gibt es nur einen anderen: „Danach sagt Ben, ob es passt“ (Prüfung 26.12.2026). */}
+        {ids.length === 2
+          ? t('halbeHalbe.einstellenHinweisPaar', {
+              betrag: formatiereZahl(ganz),
+              name: name(ids.find((id) => id !== wer) ?? wer),
+            })
+          : t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
       </Schrift>
       {werte.map((wert, i) => {
         const id = ids[i]!;

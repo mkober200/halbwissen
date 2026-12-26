@@ -387,7 +387,8 @@ function JokerWahl({
         : sperre === 'joker-nicht-hier'
           ? t('joker.nichtHier')
           : sperre === 'keine-wette'
-            ? t('joker.keineWette')
+            ? // In den schmalen Kacheln ab 7 Spielern passt der lange Satz nicht in drei Zeilen.
+              t(z.spieler.length > 6 ? 'joker.keineWetteKurz' : 'joker.keineWette')
             : sperre === 'kein-ersatz'
               ? t('joker.keinErsatz')
               : sperre === 'schon-veto'
