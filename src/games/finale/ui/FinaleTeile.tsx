@@ -164,7 +164,8 @@ export const FINALE_AUFDECKEN_MS = 1_500;
  * sagte „vom Letzten zum Ersten“): Stufe, Einsatz, wie viele richtig, Gewinn oder Verlust. Bis 6
  * Spieler per Tipp, ab 7 von selbst etwa alle 1,5 Sekunden (DECISIONS.md „Entscheidungen nach dem
  * Lobby-Test“). Wie viele offen sind, steht im Zustand: In der Lobby sehen alle Handys dasselbe,
- * und tippen zwei gleichzeitig, zählt es nur einmal. `unten` steht nach dem letzten.
+ * und tippen zwei gleichzeitig, zählt es nur einmal. `unten` steht nach dem letzten über „Weiter“,
+ * `nachWeiter` darunter.
  */
 export function FinaleAufdecken({
   aufdeckung,
@@ -174,6 +175,7 @@ export function FinaleAufdecken({
   pausiert,
   onWeiter,
   unten,
+  nachWeiter,
   statt,
 }: {
   aufdeckung: readonly Aufdeckung[];
@@ -185,6 +187,11 @@ export function FinaleAufdecken({
   pausiert: boolean;
   onWeiter: () => void;
   unten?: ReactNode;
+  /**
+   * Steht nach dem letzten unter „Weiter“, z. B. die eigenen Fragen mit Erklärung in der Lobby:
+   * Sie sind lang, „Weiter“ läge sonst unter dem Bildschirmrand (Lobby-Test 26.12., 12 Spieler).
+   */
+  nachWeiter?: ReactNode;
   /** Steht an Stelle der Ergebnisse, z. B. die Lösungen eines Spielers; das Aufdecken bleibt, wo es war. */
   statt?: ReactNode;
 }) {
@@ -229,6 +236,7 @@ export function FinaleAufdecken({
         <>
           {unten}
           <WeiterKnopf onPress={onWeiter} />
+          {nachWeiter}
         </>
       ) : vonSelbst ? null : (
         <Knopf

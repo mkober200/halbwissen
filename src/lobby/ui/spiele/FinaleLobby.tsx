@@ -36,7 +36,8 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
           spieler={spieler}
           pausiert={pausiert}
           onWeiter={() => senden({ typ: 'weiter' })}
-          unten={<FinaleLoesungen loesungen={eigenes?.loesungen ?? []} />}
+          // Unter „Weiter“: Die drei Erklärungen sind lang, der Knopf bliebe sonst unter dem Rand.
+          nachWeiter={<FinaleLoesungen loesungen={eigenes?.loesungen ?? []} />}
         />
       </Spannung>
     );
