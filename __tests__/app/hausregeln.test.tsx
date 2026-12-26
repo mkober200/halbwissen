@@ -145,7 +145,7 @@ describe('Hausregeln', () => {
     expect(screen.queryByTestId('hausregeln-letztes')).toBeNull();
     await fireEvent.press(screen.getByTestId('hausregeln-saeule-skill'));
     expect(screen.getByTestId('hausregeln-letztes')).toHaveTextContent(
-      /Mindestens ein Spiel, das schon zu dritt geht, bleibt an\./,
+      /Mindestens ein Spiel, das schon zu dritt spielbar ist, bleibt an\./,
     );
     expect(werte().abgewaehlteSpiele.length).toBeLessThan(SPIEL_IDS.length);
     // „Alle an“ holt eine Säule zurück.

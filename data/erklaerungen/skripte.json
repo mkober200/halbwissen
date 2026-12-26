@@ -178,7 +178,7 @@
       "szenen": [
         {
           "bild": "1-karte.jpg",
-          "text": "Höher oder tiefer. Du siehst zwei Dinge und entscheidest, was mehr hat. Wer falsch tippt, fliegt raus."
+          "text": "Höher oder tiefer. Du siehst zwei Dinge und eine Frage dazu, zum Beispiel: Welches Tier ist schwerer? Wer falsch tippt, fliegt raus."
         },
         {
           "bild": "2-wette.jpg",
@@ -494,7 +494,7 @@
         },
         {
           "bild": "3-aufloesung.jpg",
-          "text": "Dann werden gleiche Antworten gezählt. Was dasselbe meint, legt ihr zusammen, in der Lobby macht das der Gastgeber."
+          "text": "Dann werden gleiche Antworten gezählt. Was dasselbe meint, legt ihr zusammen, in der Lobby macht das der Host."
         },
         {
           "bild": "4-chips.jpg",

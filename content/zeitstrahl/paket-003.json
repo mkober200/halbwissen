@@ -1043,11 +1043,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Greta Thunberg (Wikipedia)",
     "ereignis": "Greta Thunberg beginnt ihren Schulstreik fürs Klima",
     "jahr": 2018,
-    "zusatz": "Weil sie freitags streikte, heißt die Bewegung daraus „Fridays for Future“."
+    "zusatz": "Weil sie freitags streikte, heißt die daraus entstandene Bewegung „Fridays for Future“."
   },
   {
     "id": "zs-000576",
@@ -1099,11 +1099,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Brexit (Wikipedia)",
     "ereignis": "Großbritannien tritt aus der Europäischen Union aus",
     "jahr": 2020,
-    "zusatz": "Für den Austritt hatten die Briten schon 2016 in einer Volksabstimmung gestimmt."
+    "zusatz": "Für den Austritt hatten die Briten schon Jahre zuvor in einer Volksabstimmung gestimmt."
   },
   {
     "id": "zs-000580",
@@ -1253,11 +1253,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Vereinte Nationen (Wikipedia)",
     "ereignis": "Die Vereinten Nationen werden gegründet",
     "jahr": 1945,
-    "zusatz": "Unterzeichnet wurde in San Francisco, der Hauptsitz liegt in New York."
+    "zusatz": "Die Charta wurde in San Francisco unterzeichnet, der Hauptsitz liegt in New York."
   },
   {
     "id": "zs-000591",
@@ -1841,11 +1841,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Stayin’ Alive (Wikipedia)",
     "ereignis": "Die Bee Gees singen „Stayin’ Alive“",
     "jahr": 1977,
-    "zusatz": "Sein Takt passt zur Herzdruckmassage, daher nutzt man es in Erste-Hilfe-Kursen."
+    "zusatz": "Der Takt des Lieds passt zur Herzdruckmassage, darum nutzt man es in Erste-Hilfe-Kursen."
   },
   {
     "id": "zs-000633",

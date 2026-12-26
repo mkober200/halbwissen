@@ -5392,12 +5392,12 @@
       "wert": 1948
     },
     "b": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 2
+    "version": 3
   },
   {
     "id": "hot-000911",
@@ -5417,12 +5417,12 @@
       "wert": 1838
     },
     "b": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 2
+    "version": 3
   },
   {
     "id": "hot-000916",
@@ -5913,7 +5913,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "b": {
@@ -5922,7 +5922,7 @@
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-000954",
@@ -7238,7 +7238,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "b": {
@@ -7247,7 +7247,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001055",
@@ -7292,12 +7292,12 @@
       "wert": 2010
     },
     "b": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001058",
@@ -7342,12 +7342,12 @@
       "wert": 1998
     },
     "b": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001061",
@@ -7488,7 +7488,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "b": {
@@ -7497,7 +7497,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001076",
@@ -7517,12 +7517,12 @@
       "wert": 1939
     },
     "b": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001078",
@@ -7542,12 +7542,12 @@
       "wert": 1974
     },
     "b": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001079",
@@ -7663,7 +7663,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "b": {
@@ -7672,7 +7672,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001090",
@@ -7863,7 +7863,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "b": {
@@ -7872,7 +7872,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-001107",
@@ -38692,12 +38692,12 @@
       "wert": 1946
     },
     "b": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002360",
@@ -38842,12 +38842,12 @@
       "wert": 1949
     },
     "b": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002366",
@@ -39388,7 +39388,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Kellogg's",
+      "name": "Kellogg’s",
       "wert": 1906
     },
     "b": {
@@ -39397,7 +39397,7 @@
     },
     "quelle": "Unternehmensangabe",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002388",
@@ -42938,7 +42938,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "b": {
@@ -42947,7 +42947,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002530",
@@ -43013,7 +43013,7 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "b": {
@@ -43022,7 +43022,7 @@
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002533",
@@ -43213,16 +43213,16 @@
     "richtung": "tiefer",
     "einheit": "Jahr",
     "a": {
-      "name": "Stayin' Alive – Bee Gees",
+      "name": "Stayin’ Alive – Bee Gees",
       "wert": 1977
     },
     "b": {
-      "name": "Lemon Tree – Fool's Garden",
+      "name": "Lemon Tree – Fool’s Garden",
       "wert": 1995
     },
     "quelle": "Discogs",
     "stand": 2026,
-    "version": 1
+    "version": 2
   },
   {
     "id": "hot-002541",

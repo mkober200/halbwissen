@@ -387,19 +387,19 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste der Hauptstädte der Erde",
     "stand": 2026,
     "thema": "Hauptstadt",
     "buchstabe": "S",
     "antworten": [
       {
-        "antwort": "Saint George's",
-        "aliase": ["St. George's"]
+        "antwort": "Saint George’s",
+        "aliase": ["St. George’s"]
       },
       {
-        "antwort": "Saint John's",
-        "aliase": ["St. John's"]
+        "antwort": "Saint John’s",
+        "aliase": ["St. John’s"]
       },
       {
         "antwort": "Sanaa",
@@ -770,7 +770,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste der größten Städte Europas",
     "thema": "Stadt in Europa (außer Deutschland)",
     "buchstabe": "L",
@@ -1000,7 +1000,7 @@
         "aliase": []
       },
       {
-        "antwort": "L'Aquila",
+        "antwort": "L’Aquila",
         "aliase": ["L Aquila"]
       },
       {
@@ -2772,7 +2772,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste der größten Inseln der Erde und Listen von Inseln",
     "thema": "Insel",
     "buchstabe": "M",
@@ -2858,7 +2858,7 @@
         "aliase": []
       },
       {
-        "antwort": "Martha's Vineyard",
+        "antwort": "Martha’s Vineyard",
         "aliase": []
       },
       {
@@ -2959,7 +2959,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste der größten Inseln der Erde und Listen von Inseln",
     "thema": "Insel",
     "buchstabe": "S",
@@ -3157,7 +3157,7 @@
         "aliase": []
       },
       {
-        "antwort": "Sant'Antioco",
+        "antwort": "Sant’Antioco",
         "aliase": []
       },
       {
@@ -7142,7 +7142,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia-Artikel zu den einzelnen Filmen (deutscher Verleihtitel oder Originaltitel)",
     "thema": "Film",
     "buchstabe": "M",
@@ -7188,7 +7188,7 @@
         "aliase": ["Mad Max: Fury Road"]
       },
       {
-        "antwort": "Manche mögen's heiß",
+        "antwort": "Manche mögen’s heiß",
         "aliase": []
       },
       {
@@ -7405,7 +7405,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia-Artikel zu den einzelnen Filmen (deutscher Verleihtitel oder Originaltitel)",
     "thema": "Film",
     "buchstabe": "S",
@@ -7416,7 +7416,7 @@
       },
       {
         "antwort": "Schindlers Liste",
-        "aliase": ["Schindler's List"]
+        "aliase": ["Schindler’s List"]
       },
       {
         "antwort": "Shining",
@@ -9439,7 +9439,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste von Speisen und Nationalgerichte",
     "thema": "Gericht aus aller Welt",
     "buchstabe": "P",
@@ -9569,7 +9569,7 @@
         "aliase": []
       },
       {
-        "antwort": "Penne all'arrabbiata",
+        "antwort": "Penne all’arrabbiata",
         "aliase": ["Penne Arrabbiata"]
       },
       {
@@ -9646,7 +9646,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste von Speisen und Nationalgerichte",
     "thema": "Gericht aus aller Welt",
     "buchstabe": "S",
@@ -9716,7 +9716,7 @@
         "aliase": []
       },
       {
-        "antwort": "Shepherd's Pie",
+        "antwort": "Shepherd’s Pie",
         "aliase": []
       },
       {
@@ -9877,7 +9877,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste von Käsesorten",
     "thema": "Käsesorte",
     "buchstabe": "B",
@@ -9903,7 +9903,7 @@
         "aliase": []
       },
       {
-        "antwort": "Bleu d'Auvergne",
+        "antwort": "Bleu d’Auvergne",
         "aliase": []
       },
       {
@@ -10016,7 +10016,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste von Käsesorten",
     "thema": "Käsesorte",
     "buchstabe": "C",
@@ -10102,7 +10102,7 @@
         "aliase": []
       },
       {
-        "antwort": "Carré de l'Est",
+        "antwort": "Carré de l’Est",
         "aliase": []
       },
       {
@@ -10167,7 +10167,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Liste von Käsesorten",
     "thema": "Käsesorte",
     "buchstabe": "M",
@@ -10205,8 +10205,8 @@
         "aliase": []
       },
       {
-        "antwort": "Mont d'Or",
-        "aliase": ["Vacherin Mont d'Or"]
+        "antwort": "Mont d’Or",
+        "aliase": ["Vacherin Mont d’Or"]
       },
       {
         "antwort": "Monterey Jack",
@@ -10373,7 +10373,7 @@
     "altersstufe": "erwachsen",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "International Bartenders Association (IBA): Liste der offiziellen Cocktails; Wikipedia: Liste von Cocktails",
     "thema": "Cocktail",
     "buchstabe": "S",
@@ -10431,7 +10431,7 @@
         "aliase": []
       },
       {
-        "antwort": "Satan's Whiskers",
+        "antwort": "Satan’s Whiskers",
         "aliase": []
       },
       {
@@ -12549,7 +12549,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia-Artikel zu den einzelnen Marken und Unternehmen",
     "stand": 2026,
     "thema": "Marke (keine Automarke)",
@@ -12568,7 +12568,7 @@
         "aliase": []
       },
       {
-        "antwort": "Levi's",
+        "antwort": "Levi’s",
         "aliase": ["Levi Strauss"]
       },
       {
@@ -12584,7 +12584,7 @@
         "aliase": []
       },
       {
-        "antwort": "L'Oréal",
+        "antwort": "L’Oréal",
         "aliase": ["Loreal"]
       },
       {
@@ -12624,7 +12624,7 @@
         "aliase": []
       },
       {
-        "antwort": "Lay's",
+        "antwort": "Lay’s",
         "aliase": []
       },
       {

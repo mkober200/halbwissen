@@ -502,7 +502,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Der Wiener Kongress",
     "fragen": [
@@ -513,16 +513,16 @@
         "zusatz": "Talleyrand diente vor und nach Napoleon vielen Regierungen und galt als Meister des Seitenwechsels."
       },
       {
-        "frage": "Welches Bündnis schlossen Russland, Österreich und Preußen 1815?",
-        "optionen": ["Quadrupelallianz", "Dreikaiserbund", "Heilige Allianz", "Entente cordiale"],
-        "richtig": 2,
-        "zusatz": "Die drei Monarchen wollten nach christlichen Grundsätzen regieren und gemeinsam Revolutionen verhindern."
-      },
-      {
         "frage": "Welcher Staat erhielt 1815 das Rheinland und Westfalen?",
         "optionen": ["Bayern", "Hannover", "Österreich", "Preußen"],
         "richtig": 3,
         "zusatz": "In den neuen Gebieten im Westen entstand später das Ruhrgebiet als großes Industriezentrum."
+      },
+      {
+        "frage": "Welches Bündnis schlossen Russland, Österreich und Preußen 1815?",
+        "optionen": ["Quadrupelallianz", "Dreikaiserbund", "Heilige Allianz", "Entente cordiale"],
+        "richtig": 2,
+        "zusatz": "Die drei Monarchen wollten nach christlichen Grundsätzen regieren und gemeinsam Revolutionen verhindern."
       }
     ]
   },
@@ -1113,7 +1113,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "NASA; Encyclopaedia Britannica",
     "thema": "Raumstationen",
     "fragen": [
@@ -1125,7 +1125,7 @@
       },
       {
         "frage": "Wie heißt die chinesische Raumstation?",
-        "optionen": ["Tiangong", "Shenzhou", "Chang'e", "Tianwen"],
+        "optionen": ["Tiangong", "Shenzhou", "Chang’e", "Tianwen"],
         "richtig": 0,
         "zusatz": "Der Name bedeutet auf Deutsch „Himmelspalast“."
       },
@@ -1225,13 +1225,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Deutsche Reiterliche Vereinigung",
     "thema": "Pferdesport",
     "fragen": [
       {
         "frage": "Welches Pferd gewann 1973 die amerikanische Triple Crown in Rekordzeit?",
-        "optionen": ["Secretariat", "Seabiscuit", "Man o' War", "Seattle Slew"],
+        "optionen": ["Secretariat", "Seabiscuit", "Man o’ War", "Seattle Slew"],
         "richtig": 0,
         "zusatz": "Secretariat gewann das letzte Rennen der Triple Crown mit 31 Längen Vorsprung."
       },
@@ -1607,7 +1607,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Bob Dylan",
     "fragen": [
@@ -1626,12 +1626,12 @@
         "frage": "Welchen Dylan-Song machte Jimi Hendrix mit einer berühmten Coverversion zum Hit?",
         "optionen": [
           "Like a Rolling Stone",
-          "Blowin' in the Wind",
+          "Blowin’ in the Wind",
           "All Along the Watchtower",
           "Mr. Tambourine Man"
         ],
         "richtig": 2,
-        "zusatz": "Dylan selbst spielte den Song später oft in der Art von Hendrix' Fassung."
+        "zusatz": "Dylan selbst spielte den Song später oft in der Art von Hendrix’ Fassung."
       },
       {
         "frage": "Welche Auszeichnung erhielt Bob Dylan 2016 – für einen Songschreiber eine Sensation?",
@@ -1814,7 +1814,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Küche des Nahen Ostens",
     "fragen": [
@@ -1825,7 +1825,7 @@
         "zusatz": "Tahini ist eine wichtige Zutat im Kichererbsenpüree Hummus."
       },
       {
-        "frage": "Was ist Za'atar?",
+        "frage": "Was ist Za’atar?",
         "optionen": [
           "Eine Würzmischung mit Thymian und Sesam",
           "Ein dünnes Fladenbrot aus dem Ofen",
@@ -2011,7 +2011,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Sprachfamilien",
     "fragen": [
@@ -2019,7 +2019,7 @@
         "frage": "Welche dieser Sprachen ist mit dem Ungarischen verwandt?",
         "optionen": ["Türkisch", "Finnisch", "Rumänisch", "Albanisch"],
         "richtig": 1,
-        "zusatz": "Beide gehören zur uralischen Sprachfamilie, sind sich im Alltag aber kaum verständlich."
+        "zusatz": "Beide gehören zur uralischen Sprachfamilie, ihre Sprecher verstehen einander aber nicht."
       },
       {
         "frage": "Welche Sprache Europas hat keine nachweisbaren Verwandten?",
@@ -2361,7 +2361,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Amerikanische Literatur",
     "fragen": [
@@ -2379,7 +2379,7 @@
       },
       {
         "frage": "Wer schrieb „Wer die Nachtigall stört“?",
-        "optionen": ["Carson McCullers", "Harper Lee", "Flannery O'Connor", "Truman Capote"],
+        "optionen": ["Carson McCullers", "Harper Lee", "Flannery O’Connor", "Truman Capote"],
         "richtig": 1,
         "zusatz": "Harper Lee erhielt für den Roman 1961 den Pulitzerpreis."
       }

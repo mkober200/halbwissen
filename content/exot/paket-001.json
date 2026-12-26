@@ -7434,7 +7434,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Allgemeinwissen; DOSB: Mitgliedsverbände",
     "thema": "Sportart",
     "buchstabe": "R",
@@ -7480,8 +7480,8 @@
         "aliase": ["Rinkhockey"]
       },
       {
-        "antwort": "Rock 'n' Roll",
-        "aliase": ["Akrobatischer Rock'n'Roll"]
+        "antwort": "Rock ’n’ Roll",
+        "aliase": ["Akrobatischer Rock’n’Roll"]
       },
       {
         "antwort": "Radball",
@@ -10530,7 +10530,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Allgemeinwissen; Duden",
     "thema": "Süßigkeit",
     "buchstabe": "S",
@@ -10668,7 +10668,7 @@
         "aliase": []
       },
       {
-        "antwort": "Super Dickmann's",
+        "antwort": "Super Dickmann’s",
         "aliase": []
       },
       {

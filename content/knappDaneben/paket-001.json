@@ -275,14 +275,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Nobelstiftung, Liste der Chemie-Nobelpreise (nobelprize.org)",
     "stand": 1912,
     "titel": "Die ersten 10 Nobelpreisträger für Chemie, in zeitlicher Reihenfolge",
     "eintraege": [
       {
         "rang": 1,
-        "antwort": "Jacobus van 't Hoff"
+        "antwort": "Jacobus van ’t Hoff"
       },
       {
         "rang": 2,

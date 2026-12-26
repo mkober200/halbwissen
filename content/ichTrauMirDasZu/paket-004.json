@@ -1981,7 +1981,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica; Alpenpässe-Verzeichnis des ADAC",
     "thema": "Alpenpässe",
     "antworten": [
@@ -2095,7 +2095,7 @@
       },
       {
         "antwort": "Iseran",
-        "aliase": ["Col de l'Iseran"]
+        "aliase": ["Col de l’Iseran"]
       },
       {
         "antwort": "Galibier",
@@ -9063,7 +9063,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Escoffier: Le Guide Culinaire; Larousse gastronomique",
     "thema": "Klassische Soßen der französischen Küche",
     "antworten": [
@@ -9208,7 +9208,7 @@
         "aliase": ["Nussbutter"]
       },
       {
-        "antwort": "Beurre maître d'hôtel",
+        "antwort": "Beurre maître d’hôtel",
         "aliase": ["Kräuterbutter"]
       },
       {
@@ -9245,7 +9245,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Teubner Gewürze; Larousse gastronomique",
     "thema": "Gewürzmischungen und Würzsoßen der Welt",
     "antworten": [
@@ -9262,7 +9262,7 @@
         "aliase": []
       },
       {
-        "antwort": "Za'atar",
+        "antwort": "Za’atar",
         "aliase": ["Zatar"]
       },
       {
@@ -9475,7 +9475,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Centre national interprofessionnel de l'économie laitière (CNIEL); INAO",
     "thema": "Käsesorten aus Frankreich",
     "antworten": [
@@ -9536,8 +9536,8 @@
         "aliase": []
       },
       {
-        "antwort": "Pont-l'Évêque",
-        "aliase": ["Pont-l'Eveque"]
+        "antwort": "Pont-l’Évêque",
+        "aliase": ["Pont-l’Eveque"]
       },
       {
         "antwort": "Livarot",
@@ -9560,11 +9560,11 @@
         "aliase": []
       },
       {
-        "antwort": "Bleu d'Auvergne",
+        "antwort": "Bleu d’Auvergne",
         "aliase": []
       },
       {
-        "antwort": "Fourme d'Ambert",
+        "antwort": "Fourme d’Ambert",
         "aliase": []
       },
       {
@@ -9640,8 +9640,8 @@
         "aliase": []
       },
       {
-        "antwort": "Mont d'Or",
-        "aliase": ["Vacherin Mont d'Or"]
+        "antwort": "Mont d’Or",
+        "aliase": ["Vacherin Mont d’Or"]
       },
       {
         "antwort": "Saint-Félicien",
@@ -10885,7 +10885,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Grove Art Online; Brockhaus",
     "thema": "Bildende Künstlerinnen",
     "antworten": [
@@ -10922,8 +10922,8 @@
         "aliase": ["Morisot"]
       },
       {
-        "antwort": "Georgia O'Keeffe",
-        "aliase": ["O'Keeffe"]
+        "antwort": "Georgia O’Keeffe",
+        "aliase": ["O’Keeffe"]
       },
       {
         "antwort": "Louise Bourgeois",
@@ -11687,7 +11687,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Berühmte Pferde aus Geschichte, Sage und Film",
     "antworten": [
@@ -11876,7 +11876,7 @@
         "aliase": []
       },
       {
-        "antwort": "Man o' War",
+        "antwort": "Man o’ War",
         "aliase": []
       },
       {

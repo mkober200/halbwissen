@@ -500,7 +500,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsches Historisches Museum; Encyclopaedia Britannica",
     "thema": "Der Dreißigjährige Krieg",
     "fragen": [
@@ -513,7 +513,7 @@
           "Schlacht am Weißen Berg"
         ],
         "richtig": 0,
-        "zusatz": "Protestantische Adlige warfen drei kaiserliche Beamte aus einem Fenster der Prager Burg, die alle überlebten."
+        "zusatz": "Protestantische Adlige warfen drei kaiserliche Beamte aus einem Fenster der Prager Burg. Alle drei überlebten."
       },
       {
         "frage": "In welchen beiden Städten wurde der Westfälische Friede ausgehandelt?",
@@ -535,7 +535,7 @@
           "Friedrich V. von Böhmen"
         ],
         "richtig": 2,
-        "zusatz": "Die Schweden gewannen die Schlacht bei Lützen trotzdem, obwohl ihr König darin fiel."
+        "zusatz": "Die Schweden gewannen die Schlacht bei Lützen, obwohl ihr König darin fiel."
       }
     ]
   },
@@ -1014,7 +1014,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "LEIFI Physik; Encyclopaedia Britannica",
     "thema": "Schall und Akustik",
     "fragen": [
@@ -1027,7 +1027,7 @@
           "Etwa 520 Meter pro Sekunde"
         ],
         "richtig": 1,
-        "zusatz": "Deshalb kann man ein Gewitter schätzen: Drei Sekunden zwischen Blitz und Donner sind etwa ein Kilometer."
+        "zusatz": "Deshalb kann man schätzen, wie weit ein Gewitter weg ist: Drei Sekunden zwischen Blitz und Donner sind etwa ein Kilometer."
       },
       {
         "frage": "Ab welcher Frequenz spricht man von Ultraschall?",
@@ -2358,7 +2358,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; UNESCO",
     "thema": "Die Inka",
     "fragen": [
@@ -2377,7 +2377,7 @@
           "Mit Mustern in Webdecken"
         ],
         "richtig": 1,
-        "zusatz": "Die Knotenschnüre heißen Quipu, denn eine Schrift im üblichen Sinn kannten die Inka nicht."
+        "zusatz": "Die Knotenschnüre heißen Quipu. Eine Schrift im üblichen Sinn kannten die Inka nicht."
       },
       {
         "frage": "Welcher Spanier eroberte das Inkareich?",

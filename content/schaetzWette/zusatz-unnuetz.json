@@ -459,12 +459,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:unnuetz"],
-    "version": 1,
+    "version": 2,
     "quelle": "Die Bundesregierung, Text der Nationalhymne",
     "frage": "Wie viele Wörter hat der Text der deutschen Nationalhymne, also die dritte Strophe des „Lieds der Deutschen“?",
     "antwort": 36,
     "einheit": "Wörter",
-    "zusatzfakt": "Gedichtet hat das Lied August Heinrich Hoffmann von Fallersleben 1841 auf Helgoland."
+    "zusatzfakt": "Gezählt ist der gedruckte Text. Beim Singen werden die letzten beiden Zeilen wiederholt."
   },
   {
     "id": "sw-918008",

@@ -183,13 +183,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica (Alien)",
     "thema": "Science-Fiction",
     "frage": "Wie heißt das Raumschiff im Film „Alien“ von 1979?",
     "optionen": ["Nostromo", "Sulaco", "Discovery", "Prometheus"],
     "richtig": 0,
-    "erklaerung": "Den Namen lieh sich Drehbuchautor Dan O'Bannon von einem Roman von Joseph Conrad."
+    "erklaerung": "Den Namen lieh sich Drehbuchautor Dan O’Bannon von einem Roman von Joseph Conrad."
   },
   {
     "id": "fin-000615",
@@ -870,10 +870,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica (Nipper)",
     "thema": "Markenzeichen",
-    "frage": "Wie hieß der Hund, der vor dem Grammophon im Logo „His Master's Voice“ sitzt?",
+    "frage": "Wie hieß der Hund, der vor dem Grammophon im Logo „His Master’s Voice“ sitzt?",
     "optionen": ["Rex", "Nipper", "Toby", "Bingo"],
     "richtig": 1,
     "erklaerung": "Der Hund lebte wirklich, in England. Ein Maler hielt nach seinem Tod fest, wie er dem Trichter lauschte."

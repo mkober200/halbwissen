@@ -2195,7 +2195,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Walt Disney Animation Studios, Filmografie (Stand 2025)",
     "stand": 2026,
     "thema": "Disney-Animationsfilme (ohne Pixar)",
@@ -2330,7 +2330,7 @@
       },
       {
         "antwort": "Ein Königreich für ein Lama",
-        "aliase": ["The Emperor's New Groove", "Kuzco"]
+        "aliase": ["The Emperor’s New Groove", "Kuzco"]
       },
       {
         "antwort": "Atlantis",
@@ -2377,7 +2377,7 @@
         "aliase": ["Winnie the Pooh"]
       },
       {
-        "antwort": "Ralph reicht's",
+        "antwort": "Ralph reicht’s",
         "aliase": ["Wreck-It Ralph"]
       },
       {
@@ -2402,7 +2402,7 @@
       },
       {
         "antwort": "Chaos im Netz",
-        "aliase": ["Ralph reicht's 2", "Ralph Breaks the Internet"]
+        "aliase": ["Ralph reicht’s 2", "Ralph Breaks the Internet"]
       },
       {
         "antwort": "Raya und der letzte Drache",
@@ -5592,7 +5592,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Brüder Grimm, Kinder- und Hausmärchen (Erstausgabe 1812/15 und Ausgabe letzter Hand 1857)",
     "thema": "Märchen der Brüder Grimm",
     "antworten": [
@@ -6097,7 +6097,7 @@
         "aliase": []
       },
       {
-        "antwort": "Die klare Sonne bringt's an den Tag",
+        "antwort": "Die klare Sonne bringt’s an den Tag",
         "aliase": []
       },
       {
@@ -7185,7 +7185,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundeszentrum für Ernährung; Duden",
     "thema": "Kräuter und Gewürze",
     "antworten": [
@@ -7419,7 +7419,7 @@
       },
       {
         "antwort": "Zatar",
-        "aliase": ["Za'atar"]
+        "aliase": ["Za’atar"]
       },
       {
         "antwort": "Kaffirlimettenblätter",
@@ -8494,7 +8494,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "EON Productions, offizielle Filmografie (25 Filme) zzgl. „Sag niemals nie“",
     "thema": "James-Bond-Filme",
     "antworten": [
@@ -8520,7 +8520,7 @@
       },
       {
         "antwort": "Im Geheimdienst Ihrer Majestät",
-        "aliase": ["On Her Majesty's Secret Service"]
+        "aliase": ["On Her Majesty’s Secret Service"]
       },
       {
         "antwort": "Diamantenfieber",
@@ -8612,7 +8612,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden; Allgemeinwissen",
     "thema": "Musikgenres",
     "antworten": [
@@ -8658,7 +8658,7 @@
       },
       {
         "antwort": "Drum and Bass",
-        "aliase": ["Drum 'n' Bass"]
+        "aliase": ["Drum ’n’ Bass"]
       },
       {
         "antwort": "Dubstep",
@@ -11016,7 +11016,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Brockhaus; Grove Art Online",
     "thema": "Berühmte Maler",
     "antworten": [
@@ -11325,8 +11325,8 @@
         "aliase": ["Hockney"]
       },
       {
-        "antwort": "Georgia O'Keeffe",
-        "aliase": ["O'Keeffe"]
+        "antwort": "Georgia O’Keeffe",
+        "aliase": ["O’Keeffe"]
       },
       {
         "antwort": "Lyonel Feininger",
@@ -13156,7 +13156,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Pixar Animation Studios, Feature Films (Stand 2026)",
     "stand": 2026,
     "thema": "Pixar-Filme",
@@ -13183,7 +13183,7 @@
       },
       {
         "antwort": "Das große Krabbeln",
-        "aliase": ["A Bug's Life"]
+        "aliase": ["A Bug’s Life"]
       },
       {
         "antwort": "Die Monster AG",
@@ -13295,7 +13295,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Liederbuch „Die schönsten Weihnachtslieder“; Allgemeinwissen",
     "thema": "Weihnachtslieder",
     "antworten": [
@@ -13320,7 +13320,7 @@
         "aliase": []
       },
       {
-        "antwort": "Morgen, Kinder, wird's was geben",
+        "antwort": "Morgen, Kinder, wird’s was geben",
         "aliase": ["Morgen Kinder"]
       },
       {
@@ -13448,7 +13448,7 @@
         "aliase": ["Happy Xmas"]
       },
       {
-        "antwort": "Do They Know It's Christmas",
+        "antwort": "Do They Know It’s Christmas",
         "aliase": []
       },
       {
@@ -13472,11 +13472,11 @@
         "aliase": []
       },
       {
-        "antwort": "Mary's Boy Child",
+        "antwort": "Mary’s Boy Child",
         "aliase": []
       },
       {
-        "antwort": "Thank God It's Christmas",
+        "antwort": "Thank God It’s Christmas",
         "aliase": []
       },
       {
@@ -13484,7 +13484,7 @@
         "aliase": []
       },
       {
-        "antwort": "Rockin' Around the Christmas Tree",
+        "antwort": "Rockin’ Around the Christmas Tree",
         "aliase": []
       },
       {
@@ -13633,10 +13633,10 @@
       },
       {
         "antwort": "Most Wonderful Time of the Year",
-        "aliase": ["It's the Most Wonderful Time of the Year"]
+        "aliase": ["It’s the Most Wonderful Time of the Year"]
       },
       {
-        "antwort": "Baby, It's Cold Outside",
+        "antwort": "Baby, It’s Cold Outside",
         "aliase": []
       },
       {
@@ -13692,7 +13692,7 @@
         "aliase": ["Chestnuts Roasting on an Open Fire"]
       },
       {
-        "antwort": "I'll Be Home for Christmas",
+        "antwort": "I’ll Be Home for Christmas",
         "aliase": []
       },
       {
@@ -15951,7 +15951,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Arbeitskreis für Jugendliteratur; Allgemeinwissen",
     "thema": "Figuren aus Kinderbüchern",
     "antworten": [
@@ -16468,7 +16468,7 @@
         "aliase": ["Glöckchen"]
       },
       {
-        "antwort": "Käpt'n Hook",
+        "antwort": "Käpt’n Hook",
         "aliase": ["Captain Hook", "Kapitän Hook"]
       },
       {
@@ -16759,7 +16759,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Milchindustrie-Verband; Duden",
     "thema": "Käsesorten",
     "antworten": [
@@ -16945,7 +16945,7 @@
       },
       {
         "antwort": "Vacherin",
-        "aliase": ["Vacherin Mont d'Or"]
+        "aliase": ["Vacherin Mont d’Or"]
       },
       {
         "antwort": "Morbier",
@@ -17056,7 +17056,7 @@
         "aliase": []
       },
       {
-        "antwort": "Pont-l'Évêque",
+        "antwort": "Pont-l’Évêque",
         "aliase": []
       },
       {
@@ -17072,11 +17072,11 @@
         "aliase": []
       },
       {
-        "antwort": "Bleu d'Auvergne",
+        "antwort": "Bleu d’Auvergne",
         "aliase": []
       },
       {
-        "antwort": "Fourme d'Ambert",
+        "antwort": "Fourme d’Ambert",
         "aliase": []
       },
       {
@@ -18045,7 +18045,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Lucasfilm, StarWars.com Databank",
     "thema": "Star-Wars-Figuren",
     "antworten": [
@@ -18386,7 +18386,7 @@
         "aliase": []
       },
       {
-        "antwort": "Figrin D'an",
+        "antwort": "Figrin D’an",
         "aliase": []
       },
       {
@@ -18442,7 +18442,7 @@
         "aliase": []
       },
       {
-        "antwort": "Qi'ra",
+        "antwort": "Qi’ra",
         "aliase": []
       },
       {
@@ -23044,7 +23044,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Volksliederarchiv; Allgemeinwissen",
     "thema": "Kinderlieder",
     "antworten": [
@@ -23061,7 +23061,7 @@
         "aliase": []
       },
       {
-        "antwort": "Kuckuck, Kuckuck, ruft's aus dem Wald",
+        "antwort": "Kuckuck, Kuckuck, ruft’s aus dem Wald",
         "aliase": []
       },
       {
@@ -23190,7 +23190,7 @@
       },
       {
         "antwort": "Old MacDonald Had a Farm",
-        "aliase": ["Old MacDonald", "Old MacDonald hat 'ne Farm"]
+        "aliase": ["Old MacDonald", "Old MacDonald hat ’ne Farm"]
       },
       {
         "antwort": "Twinkle, Twinkle, Little Star",
@@ -23269,7 +23269,7 @@
         ]
       },
       {
-        "antwort": "Ein Schneider fing 'ne Maus",
+        "antwort": "Ein Schneider fing ’ne Maus",
         "aliase": []
       },
       {
@@ -23325,7 +23325,7 @@
         "aliase": []
       },
       {
-        "antwort": "Guten Abend, gut' Nacht",
+        "antwort": "Guten Abend, gut’ Nacht",
         "aliase": []
       },
       {
@@ -23361,7 +23361,7 @@
         "aliase": []
       },
       {
-        "antwort": "If You're Happy and You Know It",
+        "antwort": "If You’re Happy and You Know It",
         "aliase": []
       },
       {
@@ -24082,7 +24082,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "The Folger Shakespeare Library; dt. Titel nach Schlegel-Tieck",
     "thema": "Theaterstücke von Shakespeare",
     "antworten": [
@@ -24108,7 +24108,7 @@
       },
       {
         "antwort": "Ein Sommernachtstraum",
-        "aliase": ["A Midsummer Night's Dream"]
+        "aliase": ["A Midsummer Night’s Dream"]
       },
       {
         "antwort": "Der Kaufmann von Venedig",
@@ -24140,7 +24140,7 @@
       },
       {
         "antwort": "Das Wintermärchen",
-        "aliase": ["The Winter's Tale"]
+        "aliase": ["The Winter’s Tale"]
       },
       {
         "antwort": "Julius Caesar",
@@ -24192,7 +24192,7 @@
       },
       {
         "antwort": "Ende gut, alles gut",
-        "aliase": ["All's Well That Ends Well"]
+        "aliase": ["All’s Well That Ends Well"]
       },
       {
         "antwort": "Maß für Maß",
@@ -24208,7 +24208,7 @@
       },
       {
         "antwort": "Verlorene Liebesmüh",
-        "aliase": ["Love's Labour's Lost"]
+        "aliase": ["Love’s Labour’s Lost"]
       },
       {
         "antwort": "Timon von Athen",
@@ -24240,7 +24240,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Auswärtiges Amt, Länderinformationen Afrika (54 Staaten der Afrikanischen Union ohne Westsahara)",
     "thema": "Länder in Afrika",
     "antworten": [
@@ -24286,7 +24286,7 @@
       },
       {
         "antwort": "Elfenbeinküste",
-        "aliase": ["Côte d'Ivoire", "Cote d'Ivoire"]
+        "aliase": ["Côte d’Ivoire", "Cote d’Ivoire"]
       },
       {
         "antwort": "Eritrea",
@@ -24470,7 +24470,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Unione Italiana Food; Duden",
     "thema": "Nudelsorten",
     "antworten": [
@@ -24580,7 +24580,7 @@
       },
       {
         "antwort": "Capellini",
-        "aliase": ["Capelli d'Angelo"]
+        "aliase": ["Capelli d’Angelo"]
       },
       {
         "antwort": "Tortiglioni",
@@ -25866,7 +25866,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "The Beatles, offizielle Diskografie (Apple Corps)",
     "thema": "Songs der Beatles",
     "antworten": [
@@ -25919,11 +25919,11 @@
         "aliase": []
       },
       {
-        "antwort": "A Hard Day's Night",
+        "antwort": "A Hard Day’s Night",
         "aliase": []
       },
       {
-        "antwort": "Can't Buy Me Love",
+        "antwort": "Can’t Buy Me Love",
         "aliase": []
       },
       {
@@ -25991,7 +25991,7 @@
         "aliase": []
       },
       {
-        "antwort": "Sgt. Pepper's Lonely Hearts Club Band",
+        "antwort": "Sgt. Pepper’s Lonely Hearts Club Band",
         "aliase": ["Sgt. Pepper"]
       },
       {
@@ -26035,11 +26035,11 @@
         "aliase": []
       },
       {
-        "antwort": "Octopus's Garden",
+        "antwort": "Octopus’s Garden",
         "aliase": []
       },
       {
-        "antwort": "Maxwell's Silver Hammer",
+        "antwort": "Maxwell’s Silver Hammer",
         "aliase": []
       },
       {
@@ -26119,7 +26119,7 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Let Me Down",
+        "antwort": "Don’t Let Me Down",
         "aliase": []
       },
       {
@@ -26127,7 +26127,7 @@
         "aliase": []
       },
       {
-        "antwort": "I've Just Seen a Face",
+        "antwort": "I’ve Just Seen a Face",
         "aliase": []
       },
       {
@@ -26147,12 +26147,12 @@
         "aliase": []
       },
       {
-        "antwort": "You've Got to Hide Your Love Away",
+        "antwort": "You’ve Got to Hide Your Love Away",
         "aliase": []
       },
       {
-        "antwort": "When I'm Sixty-Four",
-        "aliase": ["When I'm 64"]
+        "antwort": "When I’m Sixty-Four",
+        "aliase": ["When I’m 64"]
       },
       {
         "antwort": "Getting Better",
@@ -26163,7 +26163,7 @@
         "aliase": []
       },
       {
-        "antwort": "She's Leaving Home",
+        "antwort": "She’s Leaving Home",
         "aliase": []
       },
       {
@@ -26171,7 +26171,7 @@
         "aliase": []
       },
       {
-        "antwort": "I Want You (She's So Heavy)",
+        "antwort": "I Want You (She’s So Heavy)",
         "aliase": ["I Want You"]
       },
       {
@@ -26211,7 +26211,7 @@
         "aliase": []
       },
       {
-        "antwort": "Mother Nature's Son",
+        "antwort": "Mother Nature’s Son",
         "aliase": []
       },
       {
@@ -26267,7 +26267,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'll Follow the Sun",
+        "antwort": "I’ll Follow the Sun",
         "aliase": []
       },
       {
@@ -26287,7 +26287,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'm Only Sleeping",
+        "antwort": "I’m Only Sleeping",
         "aliase": []
       },
       {
@@ -26323,7 +26323,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'm a Loser",
+        "antwort": "I’m a Loser",
         "aliase": []
       },
       {
@@ -26331,7 +26331,7 @@
         "aliase": []
       },
       {
-        "antwort": "Baby's in Black",
+        "antwort": "Baby’s in Black",
         "aliase": []
       },
       {
@@ -26339,7 +26339,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'm Down",
+        "antwort": "I’m Down",
         "aliase": []
       },
       {
@@ -26351,11 +26351,11 @@
         "aliase": []
       },
       {
-        "antwort": "You're Going to Lose That Girl",
+        "antwort": "You’re Going to Lose That Girl",
         "aliase": []
       },
       {
-        "antwort": "It's Only Love",
+        "antwort": "It’s Only Love",
         "aliase": []
       },
       {
@@ -26387,7 +26387,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'm Looking Through You",
+        "antwort": "I’m Looking Through You",
         "aliase": []
       },
       {
@@ -26407,7 +26407,7 @@
         "aliase": []
       },
       {
-        "antwort": "Baby, You're a Rich Man",
+        "antwort": "Baby, You’re a Rich Man",
         "aliase": []
       },
       {
@@ -26419,7 +26419,7 @@
         "aliase": []
       },
       {
-        "antwort": "It's All Too Much",
+        "antwort": "It’s All Too Much",
         "aliase": []
       },
       {
@@ -26431,7 +26431,7 @@
         "aliase": ["Bungalow Bill"]
       },
       {
-        "antwort": "I'm So Tired",
+        "antwort": "I’m So Tired",
         "aliase": []
       },
       {
@@ -26439,11 +26439,11 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Pass Me By",
+        "antwort": "Don’t Pass Me By",
         "aliase": []
       },
       {
-        "antwort": "Why Don't We Do It in the Road?",
+        "antwort": "Why Don’t We Do It in the Road?",
         "aliase": []
       },
       {
@@ -26503,7 +26503,7 @@
         "aliase": []
       },
       {
-        "antwort": "I've Got a Feeling",
+        "antwort": "I’ve Got a Feeling",
         "aliase": []
       },
       {
@@ -26559,19 +26559,19 @@
         "aliase": []
       },
       {
-        "antwort": "Baby It's You",
+        "antwort": "Baby It’s You",
         "aliase": []
       },
       {
-        "antwort": "There's a Place",
+        "antwort": "There’s a Place",
         "aliase": []
       },
       {
-        "antwort": "It Won't Be Long",
+        "antwort": "It Won’t Be Long",
         "aliase": []
       },
       {
-        "antwort": "All I've Got to Do",
+        "antwort": "All I’ve Got to Do",
         "aliase": []
       },
       {
@@ -26595,11 +26595,11 @@
         "aliase": []
       },
       {
-        "antwort": "Money (That's What I Want)",
+        "antwort": "Money (That’s What I Want)",
         "aliase": ["Money"]
       },
       {
-        "antwort": "You Can't Do That",
+        "antwort": "You Can’t Do That",
         "aliase": []
       },
       {
@@ -26611,11 +26611,11 @@
         "aliase": []
       },
       {
-        "antwort": "I'll Cry Instead",
+        "antwort": "I’ll Cry Instead",
         "aliase": []
       },
       {
-        "antwort": "I'll Be Back",
+        "antwort": "I’ll Be Back",
         "aliase": []
       },
       {
@@ -26635,7 +26635,7 @@
         "aliase": []
       },
       {
-        "antwort": "She's a Woman",
+        "antwort": "She’s a Woman",
         "aliase": []
       },
       {
@@ -26651,19 +26651,19 @@
         "aliase": []
       },
       {
-        "antwort": "Honey Don't",
+        "antwort": "Honey Don’t",
         "aliase": []
       },
       {
-        "antwort": "Everybody's Trying to Be My Baby",
+        "antwort": "Everybody’s Trying to Be My Baby",
         "aliase": []
       },
       {
-        "antwort": "I Don't Want to Spoil the Party",
+        "antwort": "I Don’t Want to Spoil the Party",
         "aliase": []
       },
       {
-        "antwort": "What You're Doing",
+        "antwort": "What You’re Doing",
         "aliase": []
       },
       {
@@ -26683,7 +26683,7 @@
         "aliase": []
       },
       {
-        "antwort": "Everybody's Got Something to Hide",
+        "antwort": "Everybody’s Got Something to Hide",
         "aliase": []
       }
     ]

@@ -791,13 +791,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsche Bahn, DB InfraGO",
     "frage": "Wie viele Bahnhöfe und Haltepunkte betreibt die Deutsche Bahn?",
     "antwort": 5400,
     "einheit": "Bahnhöfe",
     "stand": 2024,
-    "zusatzfakt": "Am meisten los ist im Hamburger Hauptbahnhof, dem meistgenutzten Bahnhof Deutschlands."
+    "zusatzfakt": "Am meisten los ist im Hamburger Hauptbahnhof: Dort sind jeden Tag über eine halbe Million Menschen unterwegs."
   },
   {
     "id": "sw-000214",
@@ -2099,13 +2099,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutscher Bundestag",
     "frage": "Wie viele Euro Diät bekommt ein Bundestagsabgeordneter seit Juli 2025 im Monat?",
     "antwort": 11833,
     "einheit": "Euro",
     "stand": 2025,
-    "zusatzfakt": "Die Diät steigt jedes Jahr im Juli ungefähr so stark wie die Löhne in Deutschland."
+    "zusatzfakt": "Die Diät steigt sonst jedes Jahr im Juli etwa so stark wie die Löhne. 2026 hat der Bundestag darauf verzichtet."
   },
   {
     "id": "sw-000299",

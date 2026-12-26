@@ -938,12 +938,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Smithsonian Institution",
     "behauptung": "Das erste Produkt, das je an einer Kasse per Strichcode gescannt wurde, war eine Packung Kaugummi.",
     "dass": "das erste Produkt, das je an einer Kasse per Strichcode gescannt wurde, eine Packung Kaugummi war",
     "wahr": true,
-    "erklaerung": "1974 in einem Supermarkt in Ohio, eine Packung Wrigley's."
+    "erklaerung": "1974 in einem Supermarkt in Ohio, eine Packung Wrigley’s."
   },
   {
     "id": "wou-000564",
@@ -1104,12 +1104,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Die Rolling Stones benannten sich nach einem Lied von Muddy Waters.",
     "dass": "die Rolling Stones sich nach einem Lied von Muddy Waters benannten",
     "wahr": true,
-    "erklaerung": "Brian Jones griff den Namen aus dem Blues-Titel „Rollin' Stone“ auf."
+    "erklaerung": "Brian Jones griff den Namen aus dem Blues-Titel „Rollin’ Stone“ auf."
   },
   {
     "id": "wou-000575",
@@ -1525,12 +1525,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "behauptung": "Das Musical „Cats“ beruht auf Gedichten von T. S. Eliot.",
     "dass": "das Musical „Cats“ auf Gedichten von T. S. Eliot beruht",
     "wahr": true,
-    "erklaerung": "Andrew Lloyd Webber vertonte Eliots Gedichtband „Old Possum's Book of Practical Cats“."
+    "erklaerung": "Andrew Lloyd Webber vertonte Eliots Gedichtband „Old Possum’s Book of Practical Cats“."
   },
   {
     "id": "wou-000603",

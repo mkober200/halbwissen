@@ -1066,7 +1066,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden: Redewendungen",
     "thema": "Redewendungen",
     "fragen": [
@@ -1079,7 +1079,7 @@
           "Jemanden verpetzen"
         ],
         "richtig": 0,
-        "zusatz": "Auf Englisch heißt jemanden veräppeln „to pull someone's leg“, also jemandem am Bein ziehen."
+        "zusatz": "Auf Englisch heißt jemanden veräppeln „to pull someone’s leg“, also jemandem am Bein ziehen."
       },
       {
         "frage": "Was heißt „Tomaten auf den Augen haben“?",
@@ -1246,7 +1246,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internet Movie Database",
     "thema": "Filmklassiker",
     "fragen": [
@@ -1260,7 +1260,7 @@
         "frage": "In welcher Filmreihe spielt Arnold Schwarzenegger eine Maschine aus der Zukunft?",
         "optionen": ["Predator", "Total Recall", "Terminator", "Running Man"],
         "richtig": 2,
-        "zusatz": "Der berühmte Satz „I'll be back“ stammt aus dem ersten Teil von 1984."
+        "zusatz": "Der berühmte Satz „I’ll be back“ stammt aus dem ersten Teil von 1984."
       },
       {
         "frage": "In welcher Stadt kämpft Batman gegen das Verbrechen?",

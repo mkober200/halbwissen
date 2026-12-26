@@ -492,12 +492,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 2,
+    "version": 3,
     "quelle": "Aron, A. et al.: The Experimental Generation of Interpersonal Closeness. Personality and Social Psychology Bulletin 23 (1997)",
     "frage": "Wie viele Fragen umfasst der berühmte Fragenkatalog des Psychologen Arthur Aron, mit dem sich zwei Fremde näherkommen sollen?",
     "antwort": 36,
     "einheit": "Fragen",
-    "zusatzfakt": "Dazu gehören oft vier Minuten Blickkontakt, die aber nicht Teil der Fragen sind."
+    "zusatzfakt": "Danach schauen sich beide oft noch vier Minuten lang schweigend in die Augen."
   },
   {
     "id": "sw-920014",

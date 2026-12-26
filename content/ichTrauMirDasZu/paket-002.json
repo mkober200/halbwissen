@@ -7,7 +7,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutscher Skatverband; Spiel des Jahres e.V.; Allgemeinwissen",
     "thema": "Kartenspiele",
     "antworten": [
@@ -25,7 +25,7 @@
       },
       {
         "antwort": "Poker",
-        "aliase": ["Texas Hold'em"]
+        "aliase": ["Texas Hold’em"]
       },
       {
         "antwort": "Rommé",
@@ -309,7 +309,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Stage Entertainment; Internet Broadway Database",
     "thema": "Musicals",
     "antworten": [
@@ -622,7 +622,7 @@
         "aliase": ["Greatest Showman"]
       },
       {
-        "antwort": "Singin' in the Rain",
+        "antwort": "Singin’ in the Rain",
         "aliase": ["Du sollst mein Glücksstern sein"]
       },
       {
@@ -634,7 +634,7 @@
         "aliase": []
       },
       {
-        "antwort": "Ku'damm 56",
+        "antwort": "Ku’damm 56",
         "aliase": []
       },
       {
@@ -2617,7 +2617,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "ABBA, offizielle Diskografie (Polar Music)",
     "thema": "Songs von ABBA",
     "antworten": [
@@ -2766,7 +2766,7 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Shut Me Down",
+        "antwort": "Don’t Shut Me Down",
         "aliase": []
       },
       {
@@ -2886,7 +2886,7 @@
         "aliase": []
       },
       {
-        "antwort": "I've Been Waiting for You",
+        "antwort": "I’ve Been Waiting for You",
         "aliase": []
       },
       {
@@ -2898,7 +2898,7 @@
         "aliase": []
       },
       {
-        "antwort": "That's Me",
+        "antwort": "That’s Me",
         "aliase": []
       },
       {
@@ -2910,11 +2910,11 @@
         "aliase": []
       },
       {
-        "antwort": "I'm a Marionette",
+        "antwort": "I’m a Marionette",
         "aliase": []
       },
       {
-        "antwort": "If It Wasn't for the Nights",
+        "antwort": "If It Wasn’t for the Nights",
         "aliase": []
       },
       {
@@ -2966,11 +2966,11 @@
         "aliase": []
       },
       {
-        "antwort": "Love Isn't Easy",
+        "antwort": "Love Isn’t Easy",
         "aliase": []
       },
       {
-        "antwort": "Me and Bobby and Bobby's Brother",
+        "antwort": "Me and Bobby and Bobby’s Brother",
         "aliase": []
       },
       {
@@ -3002,7 +3002,7 @@
         "aliase": []
       },
       {
-        "antwort": "Rock'n Roll Band",
+        "antwort": "Rock’n Roll Band",
         "aliase": []
       },
       {
@@ -4451,7 +4451,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Accademia Italiana della Cucina; Duden",
     "thema": "Italienische Gerichte",
     "antworten": [
@@ -4553,7 +4553,7 @@
       },
       {
         "antwort": "Arrabbiata",
-        "aliase": ["Penne all'arrabbiata"]
+        "aliase": ["Penne all’arrabbiata"]
       },
       {
         "antwort": "Cacio e pepe",
@@ -4561,7 +4561,7 @@
       },
       {
         "antwort": "Amatriciana",
-        "aliase": ["Pasta all'Amatriciana"]
+        "aliase": ["Pasta all’Amatriciana"]
       },
       {
         "antwort": "Pesto",
@@ -5391,7 +5391,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internationales Olympisches Komitee, Olympic Games (Sommer 1896–2024, Winter 1924–2026)",
     "stand": 2026,
     "thema": "Bisherige Olympia-Gastgeberstädte",
@@ -5509,7 +5509,7 @@
         "aliase": []
       },
       {
-        "antwort": "Cortina d'Ampezzo",
+        "antwort": "Cortina d’Ampezzo",
         "aliase": ["Cortina"]
       },
       {
@@ -5582,7 +5582,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "20th Television, The Simpsons; ProSieben (dt. Namen)",
     "thema": "Figuren aus „Die Simpsons“",
     "antworten": [
@@ -5820,7 +5820,7 @@
       },
       {
         "antwort": "Knecht Ruprecht",
-        "aliase": ["Santa's Little Helper"]
+        "aliase": ["Santa’s Little Helper"]
       },
       {
         "antwort": "Schneeball",
@@ -5980,7 +5980,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Reclams Opernführer",
     "thema": "Opern und Operetten",
     "antworten": [
@@ -6169,12 +6169,12 @@
         "aliase": []
       },
       {
-        "antwort": "L'Orfeo",
+        "antwort": "L’Orfeo",
         "aliase": []
       },
       {
         "antwort": "Hoffmanns Erzählungen",
-        "aliase": ["Les contes d'Hoffmann"]
+        "aliase": ["Les contes d’Hoffmann"]
       },
       {
         "antwort": "Faust",
@@ -6218,7 +6218,7 @@
       },
       {
         "antwort": "Der Liebestrank",
-        "aliase": ["L'elisir d'amore"]
+        "aliase": ["L’elisir d’amore"]
       },
       {
         "antwort": "Samson et Dalila",
@@ -6394,7 +6394,7 @@
       },
       {
         "antwort": "Die Italienerin in Algier",
-        "aliase": ["L'italiana in Algeri"]
+        "aliase": ["L’italiana in Algeri"]
       },
       {
         "antwort": "Semiramide",
@@ -6525,7 +6525,7 @@
         "aliase": []
       },
       {
-        "antwort": "L'incoronazione di Poppea",
+        "antwort": "L’incoronazione di Poppea",
         "aliase": ["Poppea"]
       },
       {
@@ -6565,7 +6565,7 @@
         "aliase": []
       },
       {
-        "antwort": "The Rake's Progress",
+        "antwort": "The Rake’s Progress",
         "aliase": []
       },
       {
@@ -8562,7 +8562,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundesverband der Deutschen Süßwarenindustrie; Duden",
     "thema": "Süßigkeiten",
     "antworten": [
@@ -8600,7 +8600,7 @@
       },
       {
         "antwort": "Schokokuss",
-        "aliase": ["Schaumkuss", "Dickmann's"]
+        "aliase": ["Schaumkuss", "Dickmann’s"]
       },
       {
         "antwort": "Marzipan",
@@ -8767,7 +8767,7 @@
         "aliase": []
       },
       {
-        "antwort": "Werther's Original",
+        "antwort": "Werther’s Original",
         "aliase": ["Werthers", "Werthers Echte"]
       },
       {
@@ -8891,7 +8891,7 @@
         "aliase": []
       },
       {
-        "antwort": "Fisherman's Friend",
+        "antwort": "Fisherman’s Friend",
         "aliase": []
       },
       {
@@ -9518,7 +9518,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Allgemeinwissen; Disney, Warner Bros., Hanna-Barbera",
     "thema": "Zeichentrickfiguren",
     "antworten": [
@@ -9975,7 +9975,7 @@
         "aliase": []
       },
       {
-        "antwort": "Käpt'n Blaubär",
+        "antwort": "Käpt’n Blaubär",
         "aliase": ["Captain Blaubär"]
       },
       {
@@ -10243,7 +10243,7 @@
         "aliase": ["Tinker Bell"]
       },
       {
-        "antwort": "Käpt'n Hook",
+        "antwort": "Käpt’n Hook",
         "aliase": ["Captain Hook"]
       },
       {
@@ -12572,7 +12572,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "The Pokémon Company, Pokédex Nr. 1–151 (deutsche Namen)",
     "thema": "Pokémon der ersten Generation",
     "antworten": [
@@ -12902,7 +12902,7 @@
       },
       {
         "antwort": "Porenta",
-        "aliase": ["Farfetch'd"]
+        "aliase": ["Farfetch’d"]
       },
       {
         "antwort": "Dodu",
@@ -19202,7 +19202,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden; Allgemeinwissen",
     "thema": "Spielzeug",
     "antworten": [
@@ -19336,7 +19336,7 @@
       },
       {
         "antwort": "Zauberwürfel",
-        "aliase": ["Rubik's Cube"]
+        "aliase": ["Rubik’s Cube"]
       },
       {
         "antwort": "Puzzle",
@@ -21892,7 +21892,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Duden; Deutsches Kartoffelinstitut",
     "thema": "Kartoffelgerichte",
     "antworten": [
@@ -22011,7 +22011,7 @@
         "aliase": []
       },
       {
-        "antwort": "Shepherd's Pie",
+        "antwort": "Shepherd’s Pie",
         "aliase": []
       },
       {

@@ -601,7 +601,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Mount Everest“",
     "art": "ort",
     "loesung": "Mount Everest",
@@ -610,7 +610,7 @@
       "Auf seinem Gipfel ist die Luft so dünn, dass die meisten Bergsteiger Flaschensauerstoff nutzen.",
       "Edmund Hillary und Tenzing Norgay erreichten 1953 als Erste seinen Gipfel.",
       "Er liegt im Himalaya an der Grenze zwischen Nepal und China.",
-      "Mit rund 8849 Metern ist er der höchste Berg der Erde.",
+      "Mit rund 8.849 Metern ist er der höchste Berg der Erde.",
       "Der zweite Teil im Namen dieses höchsten Gipfels der Welt beginnt mit „E“."
     ],
     "zusatz": "In Nepal heißt der Berg Sagarmatha, in Tibet Chomolungma."
@@ -777,11 +777,11 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Zauberwürfel“",
     "art": "ding",
     "loesung": "Zauberwürfel",
-    "aliase": ["Rubik's Cube", "Rubiks Cube", "Rubik-Würfel", "Rubiks Würfel"],
+    "aliase": ["Rubik’s Cube", "Rubiks Cube", "Rubik-Würfel", "Rubiks Würfel"],
     "hinweise": [
       "Sein ungarischer Erfinder unterrichtete eigentlich Architektur und Design.",
       "Die Rekordzeit für das Lösen liegt bei wenigen Sekunden.",
@@ -1129,7 +1129,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Neuseeland“",
     "art": "ort",
     "loesung": "Neuseeland",
@@ -1139,7 +1139,7 @@
       "Die Ureinwohner heißen Māori.",
       "Hier wurden die „Herr der Ringe“-Filme gedreht.",
       "Der Inselstaat hat eine Nord- und eine Südinsel, sein Nationalvogel ist der Kiwi.",
-      "Das Land liegt rund 2000 Kilometer südöstlich von Australien."
+      "Das Land liegt rund 2.000 Kilometer südöstlich von Australien."
     ],
     "zusatz": "In Neuseeland gibt es an Land keine Schlangen."
   },
@@ -1195,14 +1195,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Machu Picchu“",
     "art": "ort",
     "loesung": "Machu Picchu",
     "aliase": ["Machu Pichu"],
     "hinweise": [
       "Die spanischen Eroberer haben die Anlage vermutlich nie gefunden.",
-      "Sie liegt in Peru auf rund 2400 Metern Höhe über einem tiefen Flusstal.",
+      "Sie liegt in Peru auf rund 2.400 Metern Höhe über einem tiefen Flusstal.",
       "Viele Besucher wandern auf einem alten Pfad der Inka dorthin.",
       "Die berühmte Ruinenstadt der Inka thront hoch oben in den Anden.",
       "Das berühmteste Postkartenmotiv Perus zeigt Ruinen vor einem spitzen grünen Gipfel."
@@ -1481,7 +1481,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Freddie Mercury“",
     "art": "person",
     "loesung": "Freddie Mercury",
@@ -1489,7 +1489,7 @@
     "hinweise": [
       "Beim Live-Aid-Konzert 1985 gab er mit seiner Band einen legendären Auftritt.",
       "Er entwarf das Wappen-Logo seiner Band selbst.",
-      "Er sang „We Are the Champions“ und „Don't Stop Me Now“.",
+      "Er sang „We Are the Champions“ und „Don’t Stop Me Now“.",
       "Der Sänger von Queen schrieb „Bohemian Rhapsody“.",
       "Im Film „Bohemian Rhapsody“ spielte Rami Malek diesen Sänger."
     ],
@@ -1657,7 +1657,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Zugspitze“",
     "art": "ort",
     "loesung": "Zugspitze",
@@ -1666,7 +1666,7 @@
       "Die Grenze zu Österreich verläuft über ihren Gipfel.",
       "Eine Zahnradbahn und Seilbahnen fahren hinauf.",
       "Sie liegt bei Garmisch-Partenkirchen im Wettersteingebirge.",
-      "Mit 2962 Metern ist sie der höchste Berg Deutschlands.",
+      "Mit 2.962 Metern ist sie der höchste Berg Deutschlands.",
       "Der Name dieses Gipfels beginnt mit „Z“."
     ],
     "zusatz": "Auf dem Zugspitzplatt liegt das höchstgelegene Skigebiet Deutschlands."
@@ -1789,14 +1789,14 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Stonehenge“",
     "art": "ort",
     "loesung": "Stonehenge",
     "aliase": [],
     "hinweise": [
       "Zur Sommersonnenwende geht die Sonne ungefähr entlang seiner Achse auf.",
-      "Es ist rund 4500 Jahre alt.",
+      "Es ist rund 4.500 Jahre alt.",
       "Es steht in der Ebene von Salisbury in Südengland.",
       "Der berühmte Kreis aus riesigen Steinblöcken steht in England.",
       "Zur Sonnenwende feiern dort jedes Jahr viele Menschen zwischen den uralten Steinen."

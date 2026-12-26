@@ -1511,13 +1511,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Brocken“",
     "thema": "Berge",
     "frage": "In welchem Bundesland liegt der Brocken, der höchste Berg des Harzes?",
     "optionen": ["Sachsen-Anhalt", "Niedersachsen", "Thüringen", "Hessen"],
     "richtig": 0,
-    "erklaerung": "Auf den 1141 Meter hohen Gipfel fährt bis heute eine Dampfeisenbahn."
+    "erklaerung": "Auf den 1.141 Meter hohen Gipfel fährt bis heute eine Dampfeisenbahn."
   },
   {
     "id": "fin-000494",

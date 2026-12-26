@@ -202,7 +202,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": ["paket:essen"],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Frühstück in aller Welt",
     "fragen": [
@@ -224,7 +224,7 @@
         "zusatz": "In Schottland soll man Porridge traditionell mit Salz statt mit Zucker essen."
       },
       {
-        "frage": "Was streuen viele Niederländer gern auf ihr Butterbrot, das sie „Hagelslag“ nennen?",
+        "frage": "Was streuen viele Niederländer unter dem Namen „Hagelslag“ gern auf ihr Butterbrot?",
         "optionen": ["Grobes Salz", "Geriebenen Käse", "Schokostreusel", "Gehackte Nüsse"],
         "richtig": 2,
         "zusatz": "Hagelslag heißt übersetzt „Hagelschlag“, weil die Streusel wie kleine Hagelkörner aussehen."

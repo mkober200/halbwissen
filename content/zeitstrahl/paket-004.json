@@ -315,11 +315,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Schloss Versailles (Wikipedia)",
     "ereignis": "Ludwig XIV. verlegt seinen Hof nach Versailles",
     "jahr": 1682,
-    "zusatz": "Vorher war Versailles nur ein kleines Jagdschloss."
+    "zusatz": "Ursprünglich war Versailles nur ein kleines Jagdschloss."
   },
   {
     "id": "zs-000724",
@@ -455,9 +455,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wiener Kongress (Wikipedia)",
-    "ereignis": "Der Wiener Kongress ordnet Europa nach Napoleon neu",
+    "ereignis": "In Wien beginnt der Kongress, der Europa nach Napoleon neu ordnet",
     "jahr": 1814,
     "zusatz": "Er tagte bis in den Juni des Folgejahres."
   },
@@ -469,9 +469,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Hambacher Fest (Wikipedia)",
-    "ereignis": "Tausende feiern auf dem Hambacher Fest für Einheit und Freiheit",
+    "ereignis": "Tausende fordern auf dem Hambacher Fest Einheit und Freiheit",
     "jahr": 1832,
     "zusatz": "Dort wehten Fahnen in Schwarz-Rot-Gold, den heutigen Farben Deutschlands."
   },
@@ -707,11 +707,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Kalifornischer Goldrausch (Wikipedia)",
     "ereignis": "In Kalifornien wird Gold gefunden, der Goldrausch beginnt",
     "jahr": 1848,
-    "zusatz": "Nach dem Jahr 1849 bekamen viele Goldsucher den Spitznamen „Forty-Niners“."
+    "zusatz": "Viele Goldsucher kamen 1849 und bekamen deshalb den Spitznamen „Forty-Niners“."
   },
   {
     "id": "zs-000752",
@@ -1141,11 +1141,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Lutherbibel (Wikipedia)",
     "ereignis": "Luthers Übersetzung des Neuen Testaments erscheint",
     "jahr": 1522,
-    "zusatz": "Wegen des Erscheinungsmonats „Septembertestament“ genannt."
+    "zusatz": "Wegen des Erscheinungsmonats heißt sie auch „Septembertestament“."
   },
   {
     "id": "zs-000783",

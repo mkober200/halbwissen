@@ -1411,7 +1411,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Auswärtiges Amt, Länderinformationen Afrika",
     "thema": "Hauptstädte Afrikas",
     "antworten": [
@@ -1624,7 +1624,7 @@
         "aliase": ["Lome"]
       },
       {
-        "antwort": "N'Djamena",
+        "antwort": "N’Djamena",
         "aliase": []
       },
       {
@@ -2471,7 +2471,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Academy of Motion Picture Arts and Sciences, Oscar-Datenbank (Best Picture); deutsche Verleihtitel",
     "stand": 2026,
     "thema": "Oscar-Gewinner als bester Film",
@@ -2518,7 +2518,7 @@
       },
       {
         "antwort": "Lebenskünstler",
-        "aliase": ["You Can't Take It with You"]
+        "aliase": ["You Can’t Take It with You"]
       },
       {
         "antwort": "Vom Winde verweht",
@@ -2554,7 +2554,7 @@
       },
       {
         "antwort": "Tabu der Gerechten",
-        "aliase": ["Gentleman's Agreement"]
+        "aliase": ["Gentleman’s Agreement"]
       },
       {
         "antwort": "Hamlet",
@@ -2562,7 +2562,7 @@
       },
       {
         "antwort": "Der Mann, der herrschen wollte",
-        "aliase": ["All the King's Men"]
+        "aliase": ["All the King’s Men"]
       },
       {
         "antwort": "Alles über Eva",
@@ -2738,7 +2738,7 @@
       },
       {
         "antwort": "Schindlers Liste",
-        "aliase": ["Schindler's List"]
+        "aliase": ["Schindler’s List"]
       },
       {
         "antwort": "Forrest Gump",
@@ -2805,7 +2805,7 @@
         "aliase": ["The Hurt Locker"]
       },
       {
-        "antwort": "The King's Speech",
+        "antwort": "The King’s Speech",
         "aliase": ["Die Rede des Königs"]
       },
       {
@@ -2878,7 +2878,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Koegler, Langenscheidts Ballettlexikon; Reclams Ballettführer",
     "thema": "Ballette",
     "antworten": [
@@ -2967,7 +2967,7 @@
         "aliase": ["Daphnis und Chloe"]
       },
       {
-        "antwort": "L'après-midi d'un faune",
+        "antwort": "L’après-midi d’un faune",
         "aliase": ["Nachmittag eines Fauns"]
       },
       {
@@ -3838,10 +3838,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "France Football, Palmarès du Ballon d'Or (Männer seit 1956, Frauen seit 2018)",
     "stand": 2026,
-    "thema": "Gewinner des Ballon d'Or",
+    "thema": "Gewinner des Ballon d’Or",
     "antworten": [
       {
         "antwort": "Stanley Matthews",
@@ -4263,7 +4263,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "NASA, ESA und DLR, Missionsübersichten",
     "stand": 2026,
     "thema": "Raumsonden und Raumfahrtmissionen",
@@ -4433,7 +4433,7 @@
         "aliase": []
       },
       {
-        "antwort": "Chang'e",
+        "antwort": "Chang’e",
         "aliase": []
       },
       {
@@ -5130,7 +5130,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Truffaut, Mr. Hitchcock, wie haben Sie das gemacht?; Spoto, The Art of Alfred Hitchcock",
     "thema": "Filme von Alfred Hitchcock",
     "antworten": [
@@ -5159,7 +5159,7 @@
         "aliase": ["The Ring"]
       },
       {
-        "antwort": "The Farmer's Wife",
+        "antwort": "The Farmer’s Wife",
         "aliase": ["Die Frau des Farmers"]
       },
       {
@@ -5352,7 +5352,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Nobelstiftung, All Nobel Prizes in Literature",
     "stand": 2026,
     "thema": "Literaturnobelpreisträger",
@@ -5494,8 +5494,8 @@
         "aliase": ["Pirandello"]
       },
       {
-        "antwort": "Eugene O'Neill",
-        "aliase": ["O'Neill"]
+        "antwort": "Eugene O’Neill",
+        "aliase": ["O’Neill"]
       },
       {
         "antwort": "Roger Martin du Gard",
@@ -8750,7 +8750,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Reclams Opernführer; Pipers Enzyklopädie des Musiktheaters",
     "thema": "Opern von Verdi, Wagner und Puccini",
     "antworten": [
@@ -8779,7 +8779,7 @@
         "aliase": []
       },
       {
-        "antwort": "Giovanna d'Arco",
+        "antwort": "Giovanna d’Arco",
         "aliase": []
       },
       {
@@ -11597,13 +11597,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Auswärtiges Amt, Länderinformationen Nord-, Mittel- und Südamerika",
     "thema": "Hauptstädte Nord-, Mittel- und Südamerikas",
     "antworten": [
       {
-        "antwort": "Saint John's",
-        "aliase": ["St. John's"]
+        "antwort": "Saint John’s",
+        "aliase": ["St. John’s"]
       },
       {
         "antwort": "Buenos Aires",
@@ -11658,8 +11658,8 @@
         "aliase": []
       },
       {
-        "antwort": "St. George's",
-        "aliase": ["Saint George's"]
+        "antwort": "St. George’s",
+        "aliase": ["Saint George’s"]
       },
       {
         "antwort": "Guatemala-Stadt",
@@ -12635,7 +12635,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Structurae, Internationale Datenbank für Ingenieurbauwerke; Brockhaus",
     "thema": "Berühmte Brücken",
     "antworten": [
@@ -12861,10 +12861,10 @@
       },
       {
         "antwort": "Engelsbrücke",
-        "aliase": ["Ponte Sant'Angelo"]
+        "aliase": ["Ponte Sant’Angelo"]
       },
       {
-        "antwort": "Pont d'Avignon",
+        "antwort": "Pont d’Avignon",
         "aliase": ["Pont Saint-Bénézet"]
       },
       {
@@ -13472,7 +13472,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "European Broadcasting Union, eurovision.tv, Winners",
     "stand": 2026,
     "thema": "Siegertitel des Eurovision Song Contest",
@@ -13510,7 +13510,7 @@
         "aliase": []
       },
       {
-        "antwort": "Non ho l'età",
+        "antwort": "Non ho l’età",
         "aliase": []
       },
       {
@@ -13574,7 +13574,7 @@
         "aliase": []
       },
       {
-        "antwort": "L'oiseau et l'enfant",
+        "antwort": "L’oiseau et l’enfant",
         "aliase": []
       },
       {
@@ -13586,7 +13586,7 @@
         "aliase": []
       },
       {
-        "antwort": "What's Another Year",
+        "antwort": "What’s Another Year",
         "aliase": []
       },
       {
@@ -13610,7 +13610,7 @@
         "aliase": []
       },
       {
-        "antwort": "J'aime la vie",
+        "antwort": "J’aime la vie",
         "aliase": []
       },
       {
@@ -13642,7 +13642,7 @@
         "aliase": []
       },
       {
-        "antwort": "Rock 'n' Roll Kids",
+        "antwort": "Rock ’n’ Roll Kids",
         "aliase": []
       },
       {
@@ -14171,7 +14171,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "McBride, Steven Spielberg: A Biography; Amblin Entertainment, Filmografie",
     "stand": 2026,
     "thema": "Filme von Steven Spielberg (Regie)",
@@ -14194,7 +14194,7 @@
       },
       {
         "antwort": "1941",
-        "aliase": ["1941 – Wo bitte geht's nach Hollywood"]
+        "aliase": ["1941 – Wo bitte geht’s nach Hollywood"]
       },
       {
         "antwort": "Jäger des verlorenen Schatzes",
@@ -14238,7 +14238,7 @@
       },
       {
         "antwort": "Schindlers Liste",
-        "aliase": ["Schindler's List"]
+        "aliase": ["Schindler’s List"]
       },
       {
         "antwort": "Vergessene Welt: Jurassic Park",
@@ -14927,7 +14927,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Haarmann, Universalgeschichte der Schrift; Unicode Consortium, Scripts",
     "thema": "Schriftsysteme",
     "antworten": [
@@ -14989,7 +14989,7 @@
       },
       {
         "antwort": "Äthiopisch",
-        "aliase": ["Ge'ez", "Amharisch"]
+        "aliase": ["Ge’ez", "Amharisch"]
       },
       {
         "antwort": "Bengalisch",
@@ -16279,7 +16279,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutscher Museumsbund; The Art Newspaper, Visitor Figures",
     "thema": "Berühmte Museen der Welt",
     "antworten": [
@@ -16356,7 +16356,7 @@
         "aliase": ["Guggenheim-Museum"]
       },
       {
-        "antwort": "Musée d'Orsay",
+        "antwort": "Musée d’Orsay",
         "aliase": ["Orsay"]
       },
       {
@@ -16456,7 +16456,7 @@
         "aliase": []
       },
       {
-        "antwort": "Musée de l'Orangerie",
+        "antwort": "Musée de l’Orangerie",
         "aliase": ["Orangerie"]
       },
       {

@@ -5300,7 +5300,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "International Bartenders Association, IBA Official Cocktails; Duden",
     "thema": "Cocktails",
     "antworten": [
@@ -5437,7 +5437,7 @@
         "aliase": []
       },
       {
-        "antwort": "Planter's Punch",
+        "antwort": "Planter’s Punch",
         "aliase": []
       },
       {
@@ -5477,7 +5477,7 @@
         "aliase": []
       },
       {
-        "antwort": "Dark 'n' Stormy",
+        "antwort": "Dark ’n’ Stormy",
         "aliase": ["Dark and Stormy"]
       },
       {
@@ -5764,7 +5764,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsches Weininstitut, Rebsorten; Bundessortenamt",
     "thema": "Rebsorten",
     "antworten": [
@@ -5933,7 +5933,7 @@
         "aliase": ["Monastrell"]
       },
       {
-        "antwort": "Nero d'Avola",
+        "antwort": "Nero d’Avola",
         "aliase": []
       },
       {
@@ -6280,7 +6280,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Larousse Gastronomique; Duden",
     "thema": "Französische Gerichte und Spezialitäten",
     "antworten": [
@@ -6358,7 +6358,7 @@
       },
       {
         "antwort": "Zwiebelsuppe",
-        "aliase": ["Soupe à l'oignon"]
+        "aliase": ["Soupe à l’oignon"]
       },
       {
         "antwort": "Pot-au-feu",
@@ -6990,12 +6990,12 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Unternehmensangaben; Statista, Systemgastronomie in Deutschland",
     "thema": "Fast-Food- und Restaurantketten",
     "antworten": [
       {
-        "antwort": "McDonald's",
+        "antwort": "McDonald’s",
         "aliase": ["Mäcces"]
       },
       {
@@ -7015,7 +7015,7 @@
         "aliase": []
       },
       {
-        "antwort": "Domino's",
+        "antwort": "Domino’s",
         "aliase": []
       },
       {
@@ -7031,7 +7031,7 @@
         "aliase": []
       },
       {
-        "antwort": "Wendy's",
+        "antwort": "Wendy’s",
         "aliase": []
       },
       {
@@ -7043,7 +7043,7 @@
         "aliase": []
       },
       {
-        "antwort": "Dunkin'",
+        "antwort": "Dunkin’",
         "aliase": ["Dunkin Donuts"]
       },
       {
@@ -7055,7 +7055,7 @@
         "aliase": []
       },
       {
-        "antwort": "L'Osteria",
+        "antwort": "L’Osteria",
         "aliase": []
       },
       {
@@ -7123,11 +7123,11 @@
         "aliase": ["Pret"]
       },
       {
-        "antwort": "Papa John's",
+        "antwort": "Papa John’s",
         "aliase": []
       },
       {
-        "antwort": "Joey's Pizza",
+        "antwort": "Joey’s Pizza",
         "aliase": ["Joeys"]
       },
       {
@@ -7171,7 +7171,7 @@
         "aliase": []
       },
       {
-        "antwort": "Carl's Jr.",
+        "antwort": "Carl’s Jr.",
         "aliase": []
       },
       {
@@ -8412,7 +8412,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "ISTAT, Einwohnerzahlen der Gemeinden; Duden (deutsche Namen)",
     "thema": "Städte in Italien",
     "antworten": [
@@ -8673,7 +8673,7 @@
         "aliase": []
       },
       {
-        "antwort": "Cortina d'Ampezzo",
+        "antwort": "Cortina d’Ampezzo",
         "aliase": ["Cortina"]
       },
       {
@@ -9488,7 +9488,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Brockhaus; Diercke Weltatlas",
     "thema": "Flüsse in Europa",
     "antworten": [
@@ -9717,8 +9717,8 @@
         "aliase": []
       },
       {
-        "antwort": "Mezen",
-        "aliase": []
+        "antwort": "Mesen",
+        "aliase": ["Mezen"]
       },
       {
         "antwort": "Tweed",
@@ -9992,7 +9992,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "International Lake Environment Committee, World Lake Database; Brockhaus",
     "thema": "Seen der Welt",
     "antworten": [
@@ -10182,7 +10182,7 @@
       },
       {
         "antwort": "Iseosee",
-        "aliase": ["Lago d'Iseo"]
+        "aliase": ["Lago d’Iseo"]
       },
       {
         "antwort": "Bielersee",
@@ -10786,7 +10786,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsche Zentrale für Tourismus, Top 100 Sehenswürdigkeiten; UNESCO",
     "thema": "Sehenswürdigkeiten in Deutschland",
     "antworten": [
@@ -11024,7 +11024,7 @@
       },
       {
         "antwort": "Kurfürstendamm",
-        "aliase": ["Ku'damm"]
+        "aliase": ["Ku’damm"]
       },
       {
         "antwort": "Europa-Park",
@@ -11080,7 +11080,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Office du Tourisme et des Congrès de Paris; Brockhaus",
     "thema": "Sehenswürdigkeiten in Paris",
     "antworten": [
@@ -11121,7 +11121,7 @@
         "aliase": ["Centre Georges Pompidou"]
       },
       {
-        "antwort": "Musée d'Orsay",
+        "antwort": "Musée d’Orsay",
         "aliase": ["Orsay"]
       },
       {
@@ -11253,7 +11253,7 @@
         "aliase": []
       },
       {
-        "antwort": "Musée de l'Orangerie",
+        "antwort": "Musée de l’Orangerie",
         "aliase": ["Orangerie"]
       },
       {
@@ -11326,7 +11326,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "VisitLondon, offizieller Stadtführer; Brockhaus",
     "thema": "Sehenswürdigkeiten in London",
     "antworten": [
@@ -11355,8 +11355,8 @@
         "aliase": []
       },
       {
-        "antwort": "St Paul's Cathedral",
-        "aliase": ["St. Paul's"]
+        "antwort": "St Paul’s Cathedral",
+        "aliase": ["St. Paul’s"]
       },
       {
         "antwort": "Trafalgar Square",
@@ -11440,7 +11440,7 @@
       },
       {
         "antwort": "Globe Theatre",
-        "aliase": ["Shakespeare's Globe"]
+        "aliase": ["Shakespeare’s Globe"]
       },
       {
         "antwort": "Millennium Bridge",
@@ -11463,7 +11463,7 @@
         "aliase": []
       },
       {
-        "antwort": "Regent's Park",
+        "antwort": "Regent’s Park",
         "aliase": []
       },
       {
@@ -11499,7 +11499,7 @@
         "aliase": []
       },
       {
-        "antwort": "Speakers' Corner",
+        "antwort": "Speakers’ Corner",
         "aliase": []
       },
       {
@@ -11511,7 +11511,7 @@
         "aliase": []
       },
       {
-        "antwort": "St James's Park",
+        "antwort": "St James’s Park",
         "aliase": []
       },
       {
@@ -11543,7 +11543,7 @@
         "aliase": []
       },
       {
-        "antwort": "Kings Cross",
+        "antwort": "King’s Cross",
         "aliase": ["Gleis 9¾"]
       },
       {
@@ -11563,7 +11563,7 @@
         "aliase": ["Horse Guards"]
       },
       {
-        "antwort": "Nelson's Column",
+        "antwort": "Nelson’s Column",
         "aliase": ["Nelsonsäule"]
       },
       {
@@ -11575,8 +11575,8 @@
         "aliase": []
       },
       {
-        "antwort": "Lord's",
-        "aliase": ["Lord's Cricket Ground"]
+        "antwort": "Lord’s",
+        "aliase": ["Lord’s Cricket Ground"]
       },
       {
         "antwort": "Emirates Stadium",
@@ -11608,7 +11608,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Roma Capitale, Turismo Roma; Brockhaus",
     "thema": "Bauwerke, Plätze und Museen in Rom",
     "antworten": [
@@ -11693,7 +11693,7 @@
         "aliase": ["Nationaldenkmal"]
       },
       {
-        "antwort": "Campo de' Fiori",
+        "antwort": "Campo de’ Fiori",
         "aliase": ["Campo dei Fiori"]
       },
       {
@@ -11834,7 +11834,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Brockhaus; Urs Bitterli: Die Entdeckung Amerikas",
     "thema": "Berühmte Entdecker und Seefahrer",
     "antworten": [
@@ -12031,7 +12031,7 @@
         "aliase": []
       },
       {
-        "antwort": "Dumont d'Urville",
+        "antwort": "Dumont d’Urville",
         "aliase": []
       },
       {
@@ -12306,7 +12306,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutsches Rundfunkarchiv; Fernsehlexikon (fernsehlexikon.de)",
     "thema": "Quiz- und Spielshows im deutschen Fernsehen",
     "antworten": [
@@ -12487,7 +12487,7 @@
         "aliase": []
       },
       {
-        "antwort": "Takeshi's Castle",
+        "antwort": "Takeshi’s Castle",
         "aliase": []
       },
       {
@@ -12528,7 +12528,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Walt Disney Animation Studios, Filmografie; Disney Villains (offizielle Reihe)",
     "thema": "Disney-Bösewichte",
     "antworten": [
@@ -12673,12 +12673,12 @@
         "aliase": ["Madame Mim"]
       },
       {
-        "antwort": "Horned King",
-        "aliase": ["Der gehörnte König"]
+        "antwort": "Der gehörnte König",
+        "aliase": ["Horned King"]
       },
       {
-        "antwort": "Magica De Spell",
-        "aliase": ["Gundel Gaukeley"]
+        "antwort": "Gundel Gaukeley",
+        "aliase": ["Magica De Spell"]
       },
       {
         "antwort": "Panzerknacker",
@@ -12701,12 +12701,12 @@
         "aliase": ["Anastasia und Drizella"]
       },
       {
-        "antwort": "Lucifer",
-        "aliase": []
+        "antwort": "Luzifer",
+        "aliase": ["Lucifer"]
       },
       {
-        "antwort": "Big Bad Wolf",
-        "aliase": ["Der große böse Wolf"]
+        "antwort": "Der große böse Wolf",
+        "aliase": ["Big Bad Wolf"]
       },
       {
         "antwort": "Magnifico",
@@ -12928,7 +12928,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internet Movie Database (IMDb), Leonardo DiCaprio Filmografie (Stand 2026)",
     "thema": "Filme mit Leonardo DiCaprio",
     "antworten": [
@@ -12937,7 +12937,7 @@
         "aliase": []
       },
       {
-        "antwort": "This Boy's Life",
+        "antwort": "This Boy’s Life",
         "aliase": []
       },
       {
@@ -13041,7 +13041,7 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Look Up",
+        "antwort": "Don’t Look Up",
         "aliase": []
       },
       {
@@ -13962,7 +13962,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Astrid Lindgren Company; Verlag Friedrich Oetinger",
     "thema": "Figuren aus Astrid Lindgrens Büchern",
     "antworten": [
@@ -14164,6 +14164,10 @@
       },
       {
         "antwort": "Rumpelwichte",
+        "aliase": []
+      },
+      {
+        "antwort": "Graugnomen",
         "aliase": ["Graugnome"]
       },
       {
@@ -14426,7 +14430,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Queen Online, Diskografie; Official Charts Company",
     "thema": "Songs von Queen",
     "antworten": [
@@ -14443,7 +14447,7 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Stop Me Now",
+        "antwort": "Don’t Stop Me Now",
         "aliase": []
       },
       {
@@ -14515,7 +14519,7 @@
         "aliase": []
       },
       {
-        "antwort": "You're My Best Friend",
+        "antwort": "You’re My Best Friend",
         "aliase": []
       },
       {
@@ -14547,7 +14551,7 @@
         "aliase": []
       },
       {
-        "antwort": "Now I'm Here",
+        "antwort": "Now I’m Here",
         "aliase": []
       },
       {
@@ -14571,7 +14575,7 @@
         "aliase": []
       },
       {
-        "antwort": "It's a Hard Life",
+        "antwort": "It’s a Hard Life",
         "aliase": []
       },
       {
@@ -14619,7 +14623,7 @@
         "aliase": []
       },
       {
-        "antwort": "I'm Going Slightly Mad",
+        "antwort": "I’m Going Slightly Mad",
         "aliase": []
       },
       {
@@ -14635,7 +14639,7 @@
         "aliase": []
       },
       {
-        "antwort": "Thank God It's Christmas",
+        "antwort": "Thank God It’s Christmas",
         "aliase": []
       },
       {
@@ -14652,7 +14656,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Michael Jackson Estate, offizielle Diskografie; Billboard",
     "thema": "Songs von Michael Jackson",
     "antworten": [
@@ -14689,7 +14693,7 @@
         "aliase": []
       },
       {
-        "antwort": "They Don't Care About Us",
+        "antwort": "They Don’t Care About Us",
         "aliase": []
       },
       {
@@ -14709,7 +14713,7 @@
         "aliase": []
       },
       {
-        "antwort": "Don't Stop 'Til You Get Enough",
+        "antwort": "Don’t Stop ’Til You Get Enough",
         "aliase": []
       },
       {
@@ -14717,7 +14721,7 @@
         "aliase": []
       },
       {
-        "antwort": "Wanna Be Startin' Somethin'",
+        "antwort": "Wanna Be Startin’ Somethin’",
         "aliase": []
       },
       {
@@ -14793,7 +14797,7 @@
         "aliase": []
       },
       {
-        "antwort": "She's Out of My Life",
+        "antwort": "She’s Out of My Life",
         "aliase": []
       },
       {
@@ -14825,7 +14829,7 @@
         "aliase": []
       },
       {
-        "antwort": "I Just Can't Stop Loving You",
+        "antwort": "I Just Can’t Stop Loving You",
         "aliase": []
       },
       {
@@ -14861,11 +14865,11 @@
         "aliase": []
       },
       {
-        "antwort": "Rockin' Robin",
+        "antwort": "Rockin’ Robin",
         "aliase": []
       },
       {
-        "antwort": "Workin' Day and Night",
+        "antwort": "Workin’ Day and Night",
         "aliase": []
       },
       {
@@ -14882,7 +14886,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Rock and Roll Hall of Fame; Rolling Stone, Bandporträts",
     "thema": "Rockbands",
     "antworten": [
@@ -14919,7 +14923,7 @@
         "aliase": []
       },
       {
-        "antwort": "Guns N' Roses",
+        "antwort": "Guns N’ Roses",
         "aliase": []
       },
       {
@@ -15280,7 +15284,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Official Charts Company; Offizielle Deutsche Charts (GfK Entertainment)",
     "thema": "Sängerinnen aus Pop und Rock",
     "antworten": [
@@ -15481,8 +15485,8 @@
         "aliase": ["Bjork"]
       },
       {
-        "antwort": "Sinéad O'Connor",
-        "aliase": ["Sinead O'Connor"]
+        "antwort": "Sinéad O’Connor",
+        "aliase": ["Sinead O’Connor"]
       },
       {
         "antwort": "Sade",
@@ -17296,7 +17300,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden; Wahrig, Deutsches Wörterbuch",
     "thema": "Verben für Tierlaute",
     "antworten": [
@@ -17521,8 +17525,8 @@
         "aliase": []
       },
       {
-        "antwort": "ia",
-        "aliase": ["iah", "iahen"]
+        "antwort": "iahen",
+        "aliase": ["ia", "iah"]
       }
     ]
   },

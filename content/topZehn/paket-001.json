@@ -1995,7 +1995,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Eon Productions; Wikipedia: James Bond 007 (Filmreihe)",
     "stand": 2025,
     "titel": "Die ersten 10 offiziellen James-Bond-Filme in Erscheinungsreihenfolge",
@@ -2028,7 +2028,7 @@
       {
         "rang": 6,
         "antwort": "Im Geheimdienst Ihrer Majestät",
-        "aliase": ["On Her Majesty's Secret Service", "OHMSS"]
+        "aliase": ["On Her Majesty’s Secret Service", "OHMSS"]
       },
       {
         "rang": 7,
@@ -2330,7 +2330,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: The Beatles discography",
     "stand": 2025,
     "titel": "Die ersten 10 Beatles-Studioalben (britische Original-LPs, ohne EPs)",
@@ -2347,7 +2347,7 @@
       },
       {
         "rang": 3,
-        "antwort": "A Hard Day's Night",
+        "antwort": "A Hard Day’s Night",
         "aliase": ["Hard Days Night"]
       },
       {
@@ -2372,8 +2372,8 @@
       },
       {
         "rang": 8,
-        "antwort": "Sgt. Pepper's Lonely Hearts Club Band",
-        "aliase": ["Sgt. Pepper", "Sergeant Pepper", "Sgt. Pepper's"]
+        "antwort": "Sgt. Pepper’s Lonely Hearts Club Band",
+        "aliase": ["Sgt. Pepper", "Sergeant Pepper", "Sgt. Pepper’s"]
       },
       {
         "rang": 9,

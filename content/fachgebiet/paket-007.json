@@ -3464,16 +3464,16 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Nigeria, Kapstadt, Victoriafälle; UN World Population Prospects",
+    "version": 2,
+    "quelle": "Wikipedia: Suezkanal, Kapstadt, Victoriafälle",
     "stand": 2024,
     "thema": "Afrika von Nord bis Süd",
     "fragen": [
       {
-        "frage": "Welches Land Afrikas hat die meisten Einwohner?",
-        "optionen": ["Ägypten", "Äthiopien", "Nigeria", "Südafrika"],
+        "frage": "Welcher Kanal verbindet in Ägypten das Mittelmeer mit dem Roten Meer?",
+        "optionen": ["Panamakanal", "Kanal von Korinth", "Suezkanal", "Nord-Ostsee-Kanal"],
         "richtig": 2,
-        "zusatz": "Nigeria hat mehr als 200 Millionen Einwohner, mehr als Deutschland und Frankreich zusammen."
+        "zusatz": "Der Kanal erspart Schiffen zwischen Europa und Asien den langen Umweg um Afrika."
       },
       {
         "frage": "Welche Großstadt liegt am Fuß des Tafelbergs, nicht weit vom Kap der Guten Hoffnung?",
@@ -3566,8 +3566,8 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Loire, Mont Blanc, Marseille",
+    "version": 2,
+    "quelle": "Wikipedia: Loire, Pyrenäen, Marseille",
     "thema": "Frankreich",
     "fragen": [
       {
@@ -3577,10 +3577,10 @@
         "zusatz": "Das Loiretal mit Schlössern wie Chambord und Chenonceau gehört zum UNESCO-Welterbe."
       },
       {
-        "frage": "Wie heißt der höchste Berg Frankreichs und der Alpen?",
-        "optionen": ["Matterhorn", "Monte Rosa", "Großglockner", "Mont Blanc"],
+        "frage": "Welches Gebirge bildet die Grenze zwischen Frankreich und Spanien?",
+        "optionen": ["Vogesen", "Zentralmassiv", "Jura", "Pyrenäen"],
         "richtig": 3,
-        "zusatz": "Wo genau auf dem Gipfel die Grenze zwischen Frankreich und Italien verläuft, ist bis heute umstritten."
+        "zusatz": "Mitten in den Pyrenäen liegt der Zwergstaat Andorra."
       },
       {
         "frage": "Welche Stadt ist nach Paris die zweitgrößte Frankreichs?",
@@ -3768,15 +3768,20 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Alexander der Große, Bukephalos",
+    "version": 2,
+    "quelle": "Wikipedia: Alexander der Große, Bukephalos, Gordischer Knoten",
     "thema": "Alexander der Große",
     "fragen": [
       {
-        "frage": "Welcher Philosoph unterrichtete den jungen Alexander?",
-        "optionen": ["Platon", "Sokrates", "Aristoteles", "Diogenes"],
+        "frage": "Was soll Alexander der Sage nach mit dem Schwert durchschlagen haben?",
+        "optionen": [
+          "Die Ketten des Prometheus",
+          "Den Faden der Ariadne",
+          "Den Gordischen Knoten",
+          "Das Tor von Troja"
+        ],
         "richtig": 2,
-        "zusatz": "Der Unterricht fand in Mieza in Makedonien statt, als Alexander etwa 13 Jahre alt war."
+        "zusatz": "Wer den Knoten löste, sollte der Sage nach über Asien herrschen."
       },
       {
         "frage": "Wie hieß Alexanders berühmtes Pferd?",
@@ -3785,10 +3790,10 @@
         "zusatz": "Nach dem Tod des Pferdes gründete Alexander am Fluss Hydaspes, im heutigen Pakistan, die Stadt Bukephala."
       },
       {
-        "frage": "In welcher Stadt starb Alexander mit nur 32 Jahren?",
-        "optionen": ["Alexandria", "Babylon", "Persepolis", "Athen"],
+        "frage": "Wie alt war Alexander, als er König von Makedonien wurde?",
+        "optionen": ["16 Jahre", "20 Jahre", "26 Jahre", "32 Jahre"],
         "richtig": 1,
-        "zusatz": "Begraben wurde er schließlich in Alexandria; wo sein Grab liegt, ist bis heute unbekannt."
+        "zusatz": "Sein Vater Philipp II. war kurz zuvor bei einer Hochzeitsfeier ermordet worden."
       }
     ]
   },
@@ -4177,8 +4182,8 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Isaac Newton, Bohrsches Atommodell, Max Planck",
+    "version": 2,
+    "quelle": "Wikipedia: Isaac Newton, Bohrsches Atommodell, Foucaultsches Pendel",
     "thema": "Große Physiker",
     "fragen": [
       {
@@ -4188,10 +4193,10 @@
         "zusatz": "Die Geschichte vom fallenden Apfel erzählte Newton im Alter selbst – dass er ihm auf den Kopf fiel, ist Legende."
       },
       {
-        "frage": "Welcher Physiker begründete mit seinem Wirkungsquantum die Quantenphysik?",
-        "optionen": ["Werner Heisenberg", "Erwin Schrödinger", "Max Planck", "Albert Einstein"],
+        "frage": "Wer zeigte 1851 in Paris mit einem langen Pendel, dass sich die Erde dreht?",
+        "optionen": ["Blaise Pascal", "André-Marie Ampère", "Léon Foucault", "Pierre Curie"],
         "richtig": 2,
-        "zusatz": "Nach ihm ist die Max-Planck-Gesellschaft benannt, eine der wichtigsten Forschungsorganisationen Deutschlands."
+        "zusatz": "Sein Pendel hing im Panthéon an einem 67 Meter langen Draht."
       },
       {
         "frage": "Wer entwickelte das Atommodell mit Elektronen auf festen Bahnen?",
@@ -4569,7 +4574,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Wetten, dass..?",
     "thema": "Wetten, dass..?",
     "fragen": [
@@ -4582,7 +4587,7 @@
           "Peter Frankenfeld"
         ],
         "richtig": 0,
-        "zusatz": "Nach Elstner und vor allem Thomas Gottschalk moderierten auch Wolfgang Lippert und Markus Lanz."
+        "zusatz": "Am längsten moderierte Thomas Gottschalk. Auch Wolfgang Lippert, Markus Lanz und 2026 einmalig Bill und Tom Kaulitz führten durch die Show."
       },
       {
         "frage": "Welcher Sender strahlte „Wetten, dass..?“ aus?",
@@ -4771,7 +4776,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Erich Kästner",
     "thema": "Erich Kästner",
     "fragen": [
@@ -4785,7 +4790,7 @@
         "frage": "In welcher Stadt jagen Emil und die Detektive den Dieb?",
         "optionen": ["Dresden", "Hamburg", "Leipzig", "Berlin"],
         "richtig": 3,
-        "zusatz": "Emil reist aus Neustadt an; im Zug werden ihm 140 Mark gestohlen, meist Geld für seine Großmutter."
+        "zusatz": "Emil reist aus Neustadt an; im Zug werden ihm 140 Mark gestohlen, das meiste davon war für seine Großmutter."
       },
       {
         "frage": "Wo spielt Kästners „Das fliegende Klassenzimmer“?",
@@ -5494,7 +5499,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Tischtennis; Badminton; Squash",
     "thema": "Kleine Bälle, schnelle Schläger",
     "fragen": [
@@ -5505,14 +5510,14 @@
         "zusatz": "Früher ging ein Satz bis 21 Punkte. Bei 10:10 braucht man heute zwei Punkte Vorsprung."
       },
       {
-        "frage": "Welches Sportgerät erreicht nach Messungen die höchste Geschwindigkeit aller Schlägersportarten?",
+        "frage": "Was wird im Schlägersport nach Messungen am schnellsten?",
         "optionen": ["Tennisball", "Squashball", "Federball", "Tischtennisball"],
         "richtig": 2,
-        "zusatz": "Beim Badminton wurden Schmetterbälle mit über 400 km/h gemessen, er bremst aber auch sehr schnell ab."
+        "zusatz": "Beim Badminton wurden Schmetterbälle mit über 400 km/h gemessen. Der Federball bremst aber auch sehr schnell ab."
       },
       {
         "frage": "Wogegen schlägt man den Ball beim Squash?",
-        "optionen": ["über ein Netz", "durch einen Ring", "auf eine Platte", "gegen eine Wand"],
+        "optionen": ["Über ein Netz", "Durch einen Ring", "Auf eine Platte", "Gegen eine Wand"],
         "richtig": 3,
         "zusatz": "Squashbälle müssen vor dem Spiel warm gespielt werden, sonst springen sie kaum."
       }
@@ -5558,7 +5563,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Gulasch; Hummus; Pizza Margherita",
     "thema": "Klassiker der Weltküche",
     "fragen": [
@@ -5570,7 +5575,7 @@
       },
       {
         "frage": "Was ist die Hauptzutat von Hummus?",
-        "optionen": ["Kichererbsen", "Linsen", "Auberginen", "weiße Bohnen"],
+        "optionen": ["Kichererbsen", "Linsen", "Auberginen", "Weiße Bohnen"],
         "richtig": 0,
         "zusatz": "Neben Kichererbsen gehört Tahin, eine Paste aus Sesam, in klassischen Hummus."
       },
@@ -5590,19 +5595,19 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Mojito; Guacamole; Tofu",
     "thema": "Was steckt drin?",
     "fragen": [
       {
         "frage": "Welche Spirituose gehört in einen klassischen Mojito?",
-        "optionen": ["Gin", "Wodka", "weißer Rum", "Tequila"],
+        "optionen": ["Gin", "Wodka", "Weißer Rum", "Tequila"],
         "richtig": 2,
         "zusatz": "Der Mojito stammt aus Kuba, neben Rum gehören Minze, Limette, Zucker und Soda hinein."
       },
       {
         "frage": "Was ist die Hauptzutat der mexikanischen Guacamole?",
-        "optionen": ["Tomate", "grüne Paprika", "Limette", "Avocado"],
+        "optionen": ["Tomate", "Grüne Paprika", "Limette", "Avocado"],
         "richtig": 3,
         "zusatz": "Der Name kommt aus dem Nahuatl, der Sprache der Azteken, und heißt etwa „Avocadosoße“."
       },
@@ -5622,7 +5627,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Latte macchiato; Caffè Americano; Cappuccino",
     "thema": "Im Café",
     "fragen": [
@@ -5641,10 +5646,10 @@
       {
         "frage": "Wonach ist der Cappuccino benannt?",
         "optionen": [
-          "nach einer Stadt in Umbrien",
-          "nach seinem Erfinder",
-          "nach der Form der Tasse",
-          "nach der Kutte der Kapuziner"
+          "Nach einer Stadt in Umbrien",
+          "Nach seinem Erfinder",
+          "Nach der Form der Tasse",
+          "Nach der Kutte der Kapuziner"
         ],
         "richtig": 3,
         "zusatz": "Die braune Farbe des Getränks erinnerte an die Ordenstracht der Kapuzinermönche."
@@ -5723,8 +5728,8 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Alexander Graham Bell; Carl Benz; Thomas Alva Edison",
+    "version": 2,
+    "quelle": "Wikipedia: Alexander Graham Bell; Karl Drais; Thomas Alva Edison",
     "thema": "Große Erfindungen",
     "fragen": [
       {
@@ -5734,10 +5739,10 @@
         "zusatz": "Schon vor Bell hatte der Deutsche Philipp Reis einen Apparat gebaut, der Töne übertragen konnte."
       },
       {
-        "frage": "Wer baute den ersten praxistauglichen Kraftwagen mit Verbrennungsmotor, den Patent-Motorwagen?",
-        "optionen": ["Gottlieb Daimler", "Rudolf Diesel", "Henry Ford", "Carl Benz"],
+        "frage": "Wer baute 1817 die Laufmaschine, den Vorläufer des Fahrrads?",
+        "optionen": ["Gottlieb Daimler", "Carl Zeiss", "Robert Bosch", "Karl Drais"],
         "richtig": 3,
-        "zusatz": "Seine Frau Bertha Benz machte damit die erste lange Überlandfahrt, von Mannheim nach Pforzheim."
+        "zusatz": "Nach ihm heißt das kleine Schienenfahrzeug der Bahnarbeiter bis heute Draisine."
       },
       {
         "frage": "Wer machte die Glühbirne alltagstauglich und baute dazu ein Stromnetz auf?",
@@ -5856,7 +5861,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Straßenverkehrs-Ordnung (StVO)",
     "thema": "Schilder an der Straße",
     "fragen": [
@@ -5869,10 +5874,10 @@
       {
         "frage": "Was zeigt ein rundes blaues Schild mit einem weißen Fahrrad an?",
         "optionen": [
-          "ein Radfahrverbot",
-          "einen Fahrradverleih",
-          "eine Fahrradstraße",
-          "einen Radweg"
+          "Ein Radfahrverbot",
+          "Einen Fahrradverleih",
+          "Eine Fahrradstraße",
+          "Einen Radweg"
         ],
         "richtig": 3,
         "zusatz": "Ist ein solches Schild aufgestellt, müssen Radfahrer diesen Radweg grundsätzlich auch benutzen."
@@ -5958,7 +5963,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Kultusministerkonferenz; Wikipedia: Grundschule",
     "thema": "Schule in Deutschland",
     "fragen": [
@@ -5976,7 +5981,7 @@
       },
       {
         "frage": "Wer ist in Deutschland für die Schulen zuständig?",
-        "optionen": ["der Bund", "die Bundesländer", "die Europäische Union", "die Landkreise"],
+        "optionen": ["Der Bund", "Die Bundesländer", "Die Europäische Union", "Die Landkreise"],
         "richtig": 1,
         "zusatz": "Weil Bildung Ländersache ist, unterscheiden sich Ferien, Lehrpläne und Abschlüsse je nach Land."
       }
@@ -5990,7 +5995,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden; Wikipedia: Scheinanglizismus",
     "thema": "Falsches Englisch",
     "fragen": [
@@ -6001,7 +6006,7 @@
         "zusatz": "Im Englischen ist „handy“ ein Adjektiv und heißt etwa „praktisch“, „griffbereit“ oder „geschickt“."
       },
       {
-        "frage": "Was meint ein Deutscher mit „Beamer“, was auf Englisch anders heißt?",
+        "frage": "Welches Gerät nennen Deutsche „Beamer“, obwohl es auf Englisch anders heißt?",
         "optionen": ["Bildschirm", "Lautsprecher", "Laserpointer", "Projektor"],
         "richtig": 3,
         "zusatz": "Auf Englisch sagt man „projector“. Im britischen Slang ist ein „Beamer“ sogar ein BMW."

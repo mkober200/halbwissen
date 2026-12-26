@@ -755,7 +755,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Eselsbrücke“",
     "art": "ding",
     "loesung": "Eselsbrücke",
@@ -764,7 +764,7 @@
       "„Wer nämlich mit h schreibt, ist dämlich“ ist so ein Fall.",
       "„Nie ohne Seife waschen“ hilft bei den Himmelsrichtungen.",
       "Sie ist ein kleiner Trick, der beim Lernen und Behalten hilft.",
-      "„Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel“ half bei den Planeten.",
+      "„Mein Vater erklärt mir jeden Sonntag unseren Nachthimmel“ hilft bei den Planeten.",
       "Die Gedächtnisstütze ist nach einem störrischen Lasttier benannt."
     ],
     "zusatz": "Man erklärt den Namen meist damit, dass Esel ungern durch Wasser gehen und eine Brücke brauchen."
@@ -931,7 +931,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Dinner for One“",
     "art": "ding",
     "loesung": "Dinner for One",
@@ -940,7 +940,7 @@
       "In England kennt den Sketch kaum jemand, in Deutschland fast jeder.",
       "Ein Butler trinkt für vier Gäste, die gar nicht da sind.",
       "Dabei stolpert er immer wieder über einen Tigerkopf.",
-      "„The same procedure as every year“ läuft jedes Silvester im Fernsehen.",
+      "Der Satz „The same procedure as every year“ stammt aus diesem Sketch, der jedes Silvester läuft.",
       "Butler James serviert Miss Sophie in diesem Silvester-Sketch ihr Festessen."
     ],
     "zusatz": "Die beiden Rollen spielen Freddie Frinton und May Warden."
@@ -1503,7 +1503,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Eisvogel“",
     "art": "ding",
     "loesung": "Eisvogel",
@@ -1511,7 +1511,7 @@
     "hinweise": [
       "Er sitzt reglos auf einem Ast über dem Bach.",
       "Er stürzt sich kopfüber ins Wasser, um Fische zu fangen.",
-      "Der kleine Flieger mit türkisblauem Rücken und oranger Brust jagt an Bächen.",
+      "Der kleine Flieger mit türkisblauem Rücken und orangefarbener Brust jagt an Bächen.",
       "Wegen seiner Farben nennt man ihn auch „fliegender Edelstein“.",
       "Der blau schillernde Fischjäger heißt so, als hätte er etwas mit gefrorenem Wasser zu tun."
     ],
@@ -1701,11 +1701,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Murphys Gesetz“",
     "art": "ding",
     "loesung": "Murphys Gesetz",
-    "aliase": ["Murphy’s Law", "Murphy's Law"],
+    "aliase": ["Murphy’s Law", "Murphy’s Law"],
     "hinweise": [
       "Dazu passt, dass das Butterbrot immer auf die Butterseite fällt.",
       "Dazu passt auch, dass die Nachbarschlange im Supermarkt immer schneller ist.",
@@ -2741,7 +2741,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Billy the Kid“",
     "art": "person",
     "loesung": "Billy the Kid",
@@ -2749,7 +2749,7 @@
     "hinweise": [
       "Er war ein junger Revolverheld im Wilden Westen.",
       "Sheriff Pat Garrett erschoss ihn 1881 in New Mexico.",
-      "Der wohl berühmteste jugendliche Gesetzlose des Wilden Westens wurde nur etwa 21.",
+      "Der wohl berühmteste jugendliche Gesetzlose des Wilden Westens wurde nur etwa 21 Jahre alt.",
       "Der Legende nach tötete er für jedes seiner 21 Lebensjahre einen Mann.",
       "Als junger Revolverheld wurde er im Rinderkrieg von Lincoln County in New Mexico berühmt."
     ],
@@ -3209,7 +3209,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Schloss Versailles“",
     "art": "ort",
     "loesung": "Versailles",
@@ -3221,7 +3221,7 @@
       "Das prachtvolle Schloss bei Paris ließ der Sonnenkönig Ludwig XIV. bauen.",
       "Marie Antoinette lebte in diesem Schloss vor Paris, bis die Revolution kam."
     ],
-    "zusatz": "Vorher stand dort nur ein kleines Jagdschloss seines Vaters Ludwig XIII."
+    "zusatz": "Vorher stand dort nur ein kleines Jagdschloss von Ludwig XIII., dem Vater des Sonnenkönigs."
   },
   {
     "id": "fh-001447",
@@ -4133,7 +4133,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Fuji (Vulkan)“",
     "art": "ort",
     "loesung": "Fuji",
@@ -4141,7 +4141,7 @@
     "hinweise": [
       "Jeden Sommer steigen Tausende nachts hinauf, um oben den Sonnenaufgang zu sehen.",
       "Der Künstler Hokusai malte „36 Ansichten“ von ihm.",
-      "Er ist mit rund 3776 Metern der höchste Berg Japans.",
+      "Er ist mit 3.776 Metern der höchste Berg Japans.",
       "Der schneebedeckte Vulkankegel ist das bekannteste Wahrzeichen Japans.",
       "Der berühmte Vulkan ist an klaren Tagen sogar von Tokio aus zu sehen."
     ],
@@ -4661,7 +4661,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Brocken“",
     "art": "ort",
     "loesung": "Brocken",
@@ -4670,7 +4670,7 @@
       "Zu DDR-Zeiten war sein Gipfel militärisches Sperrgebiet.",
       "Eine Schmalspurbahn mit Dampflok fährt bis auf den Gipfel.",
       "In der Walpurgisnacht treffen sich dort der Sage nach die Hexen.",
-      "Er ist mit 1141 Metern der höchste Berg im Harz.",
+      "Er ist mit 1.141 Metern der höchste Berg im Harz.",
       "Der höchste Gipfel Norddeutschlands liegt in Sachsen-Anhalt."
     ],
     "zusatz": "Goethe bestieg ihn 1777 und ließ ihn später im „Faust“ auftauchen."
@@ -5057,13 +5057,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Origami“",
     "art": "ding",
     "loesung": "Origami",
     "aliase": [],
     "hinweise": [
-      "Einer Legende nach hat einen Wunsch frei, wer tausend Kraniche daraus macht.",
+      "Einer Legende nach hat einen Wunsch frei, wer mit dieser Kunst tausend Kraniche macht.",
       "Man braucht dafür meist nur ein quadratisches Blatt.",
       "Schere und Kleber sind dabei traditionell tabu.",
       "Die japanische Kunst lässt aus gefaltetem Papier Tiere und Blumen entstehen.",

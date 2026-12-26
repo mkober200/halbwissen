@@ -828,13 +828,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "CBS",
     "thema": "Serien",
     "frage": "Wie heißt die Bar, in der sich die Freunde in „How I Met Your Mother“ treffen?",
-    "optionen": ["Central Perk", "MacLaren's", "Paddy's Pub", "Moe's"],
+    "optionen": ["Central Perk", "MacLaren’s", "Paddy’s Pub", "Moe’s"],
     "richtig": 1,
-    "erklaerung": "Central Perk ist das Café aus „Friends“, Paddy's Pub die Kneipe aus „It's Always Sunny in Philadelphia“ und Moe's die Kneipe der „Simpsons“."
+    "erklaerung": "Central Perk ist das Café aus „Friends“, Paddy’s Pub die Kneipe aus „It’s Always Sunny in Philadelphia“ und Moe’s die Kneipe der „Simpsons“."
   },
   {
     "id": "fin-000153",

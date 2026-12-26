@@ -292,10 +292,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:liebe"],
-    "version": 2,
+    "version": 3,
     "quelle": "Elvis Presley, Can't Help Falling in Love (1961), Songwriting: Peretti, Creatore, Weiss",
-    "behauptung": "Elvis Presley hat „Can't Help Falling in Love“ selbst geschrieben.",
-    "dass": "Elvis Presley „Can't Help Falling in Love“ selbst geschrieben hat",
+    "behauptung": "Elvis Presley hat „Can’t Help Falling in Love“ selbst geschrieben.",
+    "dass": "Elvis Presley „Can’t Help Falling in Love“ selbst geschrieben hat",
     "wahr": false,
     "erklaerung": "Das Lied schrieben Hugo Peretti, Luigi Creatore und George David Weiss, die Melodie geht auf ein französisches Lied von 1784 zurück."
   },

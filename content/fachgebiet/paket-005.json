@@ -436,7 +436,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Projekt Gutenberg-DE; Deutsches Literaturarchiv Marbach",
     "thema": "Deutsche Gedichte",
     "fragen": [
@@ -455,7 +455,7 @@
           "Eduard Mörike"
         ],
         "richtig": 1,
-        "zusatz": "Die Verse beginnen Heines Gedicht über die Loreley, die auf einem Felsen am Rhein singt."
+        "zusatz": "Mit diesen Versen beginnt Heines Gedicht über die Loreley, die auf einem Felsen am Rhein singt."
       },
       {
         "frage": "Wer schrieb „Es war, als hätt’ der Himmel die Erde still geküsst“ (Mondnacht)?",
@@ -956,21 +956,21 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "La Biennale di Venezia; Internationale Filmfestspiele Berlin",
     "thema": "Filmfestivals",
     "fragen": [
-      {
-        "frage": "Wie heißt der Hauptpreis der Filmfestspiele von Venedig?",
-        "optionen": ["Goldene Palme", "Goldener Löwe", "Goldener Bär", "Goldene Muschel"],
-        "richtig": 1,
-        "zusatz": "Der Löwe ist das Wappentier des heiligen Markus, des Schutzpatrons der Stadt."
-      },
       {
         "frage": "Welches ist das älteste noch bestehende Filmfestival der Welt?",
         "optionen": ["Cannes", "Berlin", "Venedig", "Karlsbad"],
         "richtig": 2,
         "zusatz": "Das Festival in Venedig fand 1932 zum ersten Mal statt, als Teil der Kunstbiennale."
+      },
+      {
+        "frage": "Wie heißt der Hauptpreis der Filmfestspiele von Venedig?",
+        "optionen": ["Goldene Palme", "Goldener Löwe", "Goldener Bär", "Goldene Muschel"],
+        "richtig": 1,
+        "zusatz": "Der Löwe ist das Wappentier des heiligen Markus, des Schutzpatrons der Stadt."
       },
       {
         "frage": "Welcher deutsche Film gewann 2004 den Goldenen Bären der Berlinale?",
@@ -1030,7 +1030,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Festival de Cannes; Academy of Motion Picture Arts and Sciences",
     "thema": "Filme von Quentin Tarantino",
     "fragen": [
@@ -1060,7 +1060,7 @@
           "Gefälschte Dollarnoten"
         ],
         "richtig": 1,
-        "zusatz": "Ein geheimnisvoller Gegenstand, der nur die Handlung antreibt, heißt im Film „MacGuffin“."
+        "zusatz": "Ein geheimnisvoller Gegenstand, der nur die Handlung antreibt, heißt in der Filmsprache „MacGuffin“."
       }
     ]
   },
@@ -1458,7 +1458,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "World Athletics; Internationales Olympisches Komitee",
     "thema": "Marathon",
     "fragen": [
@@ -1472,7 +1472,7 @@
         "frage": "Wer lief 2019 in Wien als erster Mensch einen Marathon unter zwei Stunden?",
         "optionen": ["Kenenisa Bekele", "Eliud Kipchoge", "Haile Gebrselassie", "Kelvin Kiptum"],
         "richtig": 1,
-        "zusatz": "Der Lauf in Wien galt nicht als offizieller Weltrekord, weil Tempomacher wechselten und Getränke gereicht wurden."
+        "zusatz": "Der Lauf zählte nicht als Weltrekord. Offiziell blieb erst Sabastian Sawe im Jahr 2026 unter zwei Stunden."
       },
       {
         "frage": "Warum ist ein Marathon genau 42,195 km lang?",
@@ -1564,7 +1564,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "UEFA",
     "thema": "Deutsche Klubs im Europapokal",
     "fragen": [
@@ -1575,10 +1575,10 @@
         "zusatz": "Bayern gewann den Landesmeisterpokal danach noch zweimal in Folge, 1975 und 1976."
       },
       {
-        "frage": "Gegen welchen Verein gewann Borussia Dortmund 1997 das Champions-League-Finale?",
+        "frage": "Gegen welchen Verein gewann ein deutscher Klub 1997 das Champions-League-Finale in München?",
         "optionen": ["AC Mailand", "Ajax Amsterdam", "Juventus Turin", "Real Madrid"],
         "richtig": 2,
-        "zusatz": "Lars Ricken traf im Münchner Finale nur Sekunden nach seiner Einwechslung zum 3:1."
+        "zusatz": "Der dritte Treffer zum 3:1 fiel nur Sekunden nach der Einwechslung des Torschützen."
       },
       {
         "frage": "Welcher Verein holte 1966 als erster deutscher Klub überhaupt einen Europapokal?",
@@ -1892,7 +1892,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Kunstsprachen",
     "fragen": [
@@ -1906,7 +1906,7 @@
         "frage": "Welche Kunstsprache schuf der Linguist Marc Okrand für eine Science-Fiction-Reihe?",
         "optionen": ["Na’vi", "Klingonisch", "Dothraki", "Huttisch"],
         "richtig": 1,
-        "zusatz": "Okrand entwarf Klingonisch für „Star Trek“, inzwischen gibt es sogar Shakespeare darauf."
+        "zusatz": "Okrand entwarf Klingonisch für „Star Trek“, inzwischen gibt es sogar Shakespeare auf Klingonisch."
       },
       {
         "frage": "Welche Kunstsprache erfand 1879 der badische Pfarrer Johann Martin Schleyer?",
@@ -2477,7 +2477,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Feiertagsgesetze der Länder",
     "stand": 2026,
     "thema": "Gesetzliche Feiertage",
@@ -2498,7 +2498,7 @@
         "frage": "In welchem dieser Bundesländer ist der Reformationstag ein gesetzlicher Feiertag?",
         "optionen": ["Bayern", "Hessen", "Nordrhein-Westfalen", "Niedersachsen"],
         "richtig": 3,
-        "zusatz": "Neben den östlichen Ländern machten 2018 auch Niedersachsen, Bremen, Hamburg und Schleswig-Holstein den Tag frei."
+        "zusatz": "Die östlichen Flächenländer hatten den Tag schon, 2018 machten ihn auch Niedersachsen, Bremen, Hamburg und Schleswig-Holstein zum Feiertag."
       }
     ]
   },

@@ -287,7 +287,7 @@ describe('Ein Handy: Spieler wählen', () => {
     await render(<EinHandy />);
     await geladen();
     expect(screen.getByTestId('ein-handy-voll')).toHaveTextContent(
-      'Mehr als 12 Spieler gehen nicht.',
+      'Mehr als 12 Spieler sind nicht möglich.',
     );
     await fireEvent.press(screen.getByLabelText(/Name 0 entfernen/));
     expect(screen.queryByTestId('ein-handy-voll')).toBeNull();

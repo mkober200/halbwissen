@@ -1931,7 +1931,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Grove Art Online; Pevsner: Lexikon der Weltarchitektur",
     "thema": "Architekt oder Architektin (Nachname)",
     "buchstabe": "L",
@@ -1977,8 +1977,8 @@
         "aliase": []
       },
       {
-        "antwort": "L'Enfant",
-        "aliase": ["Pierre L'Enfant"]
+        "antwort": "L’Enfant",
+        "aliase": ["Pierre L’Enfant"]
       },
       {
         "antwort": "Lewerentz",
@@ -2675,7 +2675,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Metzler Philosophen Lexikon; Stanford Encyclopedia of Philosophy",
     "thema": "Philosoph oder Philosophin (Nachname)",
     "buchstabe": "D",
@@ -2737,7 +2737,7 @@
         "aliase": ["Guy Debord"]
       },
       {
-        "antwort": "d'Alembert",
+        "antwort": "d’Alembert",
         "aliase": []
       },
       {
@@ -3300,7 +3300,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica; Brockhaus",
     "thema": "Entdecker oder Seefahrer (Nachname)",
     "buchstabe": "B",
@@ -3359,7 +3359,7 @@
       },
       {
         "antwort": "Burke",
-        "aliase": ["Robert O'Hara Burke"]
+        "aliase": ["Robert O’Hara Burke"]
       },
       {
         "antwort": "Bass",
@@ -5223,7 +5223,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica; UN-Habitat",
     "thema": "Stadt in Afrika",
     "buchstabe": "M",
@@ -5277,7 +5277,7 @@
         "aliase": []
       },
       {
-        "antwort": "Mek'ele",
+        "antwort": "Mek’ele",
         "aliase": []
       },
       {

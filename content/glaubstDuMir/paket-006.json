@@ -2350,10 +2350,10 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Lucasfilm, Das Imperium schlägt zurück",
-    "behauptung": "Darth Vader sagt im Original wörtlich „Luke, ich bin dein Vater“.",
-    "dass": "Darth Vader im Original wörtlich „Luke, ich bin dein Vater“ sagt",
+    "behauptung": "Darth Vader sagt im Film wörtlich „Luke, ich bin dein Vater“.",
+    "dass": "Darth Vader im Film wörtlich „Luke, ich bin dein Vater“ sagt",
     "wahr": false,
     "erklaerung": "Er sagt „No, I am your father“, auf Deutsch „Nein, ich bin dein Vater“. Das „Luke“ ist ein Erinnerungsfehler."
   },
@@ -3267,12 +3267,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internationale Fernmeldeunion (ITU)",
     "behauptung": "Der Funknotruf „Mayday“ kommt aus dem Französischen.",
     "dass": "der Funknotruf „Mayday“ aus dem Französischen kommt",
     "wahr": true,
-    "erklaerung": "Er geht auf „m'aider“ zurück, „helft mir“, und wurde in den 1920er-Jahren eingeführt."
+    "erklaerung": "Er geht auf „m’aider“ zurück, „helft mir“, und wurde in den 1920er-Jahren eingeführt."
   },
   {
     "id": "wou-001030",

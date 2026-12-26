@@ -594,12 +594,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["paket:reisen"],
-    "version": 2,
+    "version": 3,
     "quelle": "Reykjavík Grapevine / McDonald's",
-    "behauptung": "In Island gibt es mehrere McDonald's-Filialen.",
-    "dass": "es in Island mehrere McDonald's-Filialen gibt",
+    "behauptung": "In Island gibt es mehrere McDonald’s-Filialen.",
+    "dass": "es in Island mehrere McDonald’s-Filialen gibt",
     "wahr": false,
-    "erklaerung": "Nach der Finanzkrise 2009 schloss McDonald's alle Filialen in Island und kam nicht zurück."
+    "erklaerung": "Nach der Finanzkrise 2009 schloss McDonald’s alle Filialen in Island und kam nicht zurück."
   },
   {
     "id": "wou-913021",

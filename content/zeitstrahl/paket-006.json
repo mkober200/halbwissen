@@ -4683,9 +4683,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Wer die Nachtigall stört",
-    "ereignis": "Harper Lees Roman „To Kill a Mockingbird“ erscheint in den USA",
+    "ereignis": "Harper Lees Roman „Wer die Nachtigall stört“ erscheint in den USA",
     "jahr": 1960,
     "zusatz": "Es blieb jahrzehntelang ihr einziger veröffentlichter Roman."
   },
@@ -5271,11 +5271,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Starbucks",
     "ereignis": "In Seattle eröffnet der erste Starbucks-Laden",
     "jahr": 1971,
-    "zusatz": "Der Name stammt vom Steuermann im Roman „Moby Dick“."
+    "zusatz": "Der Name stammt vom Steuermann im Roman „Moby-Dick“."
   },
   {
     "id": "zs-001683",
@@ -5859,11 +5859,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Gallischer Krieg (Wikipedia)",
     "ereignis": "Caesar beginnt seinen Feldzug zur Eroberung Galliens",
     "jahr": -58,
-    "zusatz": "Sein Bericht beginnt: Ganz Gallien ist in drei Teile geteilt."
+    "zusatz": "Sein Bericht beginnt: „Ganz Gallien ist in drei Teile geteilt.“"
   },
   {
     "id": "zs-001727",
@@ -6083,11 +6083,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Elisabeth I. (Wikipedia)",
     "ereignis": "Mit dem Tod Elisabeths I. endet in England die Tudor-Zeit",
     "jahr": 1603,
-    "zusatz": "Sie heiratete nie und hieß deshalb die „jungfräuliche Königin“."
+    "zusatz": "Ihr Nachfolger wurde Jakob, der König von Schottland und Sohn Maria Stuarts."
   },
   {
     "id": "zs-001743",

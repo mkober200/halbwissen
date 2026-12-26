@@ -71,7 +71,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Nintendo",
     "thema": "Super Mario",
     "fragen": [
@@ -85,7 +85,7 @@
         "frage": "Wie heißt Marios Bruder?",
         "optionen": ["Luigi", "Wario", "Toad", "Yoshi"],
         "richtig": 0,
-        "zusatz": "Luigi trägt Grün statt Rot und bekam 2001 mit „Luigi's Mansion“ ein eigenes großes Spiel."
+        "zusatz": "Luigi trägt Grün statt Rot und bekam 2001 mit „Luigi’s Mansion“ ein eigenes großes Spiel."
       },
       {
         "frage": "Wie heißt der große Gegner, der immer wieder Prinzessin Peach entführt?",
@@ -1995,12 +1995,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Jazz",
     "fragen": [
       {
-        "frage": "In welcher Stadt gilt der Jazz als entstanden?",
+        "frage": "Welche Stadt gilt als Geburtsort des Jazz?",
         "optionen": ["Chicago", "New York", "Memphis", "New Orleans"],
         "richtig": 3,
         "zusatz": "In New Orleans trafen afrikanische, europäische und karibische Musiktraditionen aufeinander."
@@ -2160,12 +2160,12 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Moderne Kunst",
     "fragen": [
       {
-        "frage": "Welcher Künstler malte Suppendosen der Marke Campbell's?",
+        "frage": "Welcher Künstler malte Suppendosen der Marke Campbell’s?",
         "optionen": ["Andy Warhol", "Roy Lichtenstein", "Keith Haring", "Jackson Pollock"],
         "richtig": 0,
         "zusatz": "Andy Warhol zeigte 1962 eine Reihe von 32 Bildern, eines für jede Suppensorte."
@@ -3057,7 +3057,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutscher Handballbund",
     "thema": "Handball",
     "fragen": [
@@ -3074,7 +3074,7 @@
         "zusatz": "Wer den Ball nach dem Prellen wieder fängt, darf nicht noch einmal prellen."
       },
       {
-        "frage": "Wann wurde Deutschland zuletzt Handball-Weltmeister der Männer?",
+        "frage": "In welchem Jahr gewann Deutschland das „Wintermärchen“, die Handball-WM der Männer im eigenen Land?",
         "optionen": ["2007", "1978", "2016", "1990"],
         "richtig": 0,
         "zusatz": "Das Finale gewann Deutschland in Köln gegen Polen."
@@ -4141,7 +4141,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Rock & Roll Hall of Fame",
     "thema": "Woodstock und die 60er",
     "fragen": [
@@ -4160,10 +4160,10 @@
       {
         "frage": "Welches Lied von Bob Dylan wurde zur Hymne der Bürgerrechtsbewegung?",
         "optionen": [
-          "Blowin' in the Wind",
+          "Blowin’ in the Wind",
           "Like a Rolling Stone",
           "Mr. Tambourine Man",
-          "Knockin' on Heaven's Door"
+          "Knockin’ on Heaven’s Door"
         ],
         "richtig": 0,
         "zusatz": "Bob Dylan bekam 2016 den Nobelpreis für Literatur."
@@ -4279,7 +4279,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Christie's; Sotheby's",
     "thema": "Kunstmarkt",
     "fragen": [
@@ -4307,9 +4307,9 @@
       },
       {
         "frage": "Wie heißt das berühmte Auktionshaus, das 1744 in London gegründet wurde?",
-        "optionen": ["Christie's", "Sotheby's", "Dorotheum", "Bonhams"],
+        "optionen": ["Christie’s", "Sotheby’s", "Dorotheum", "Bonhams"],
         "richtig": 1,
-        "zusatz": "Der große Konkurrent von Sotheby's ist das Auktionshaus Christie's."
+        "zusatz": "Der große Konkurrent von Sotheby’s ist das Auktionshaus Christie’s."
       }
     ]
   },
@@ -4454,7 +4454,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "NASA",
     "thema": "Wettlauf ins All",
     "fragen": [
@@ -4465,7 +4465,7 @@
         "zusatz": "Das russische Wort Sputnik bedeutet „Weggefährte“ oder „Begleiter“."
       },
       {
-        "frage": "Welcher Deutsche flog 1978 als erster Deutscher ins All?",
+        "frage": "Wer flog 1978 als erster Deutscher ins All?",
         "optionen": ["Ulf Merbold", "Alexander Gerst", "Thomas Reiter", "Sigmund Jähn"],
         "richtig": 3,
         "zusatz": "Sigmund Jähn flog mit einem sowjetischen Sojus-Raumschiff zur Raumstation Saljut 6."
@@ -4555,7 +4555,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Tech-Firmen",
     "fragen": [
@@ -4565,7 +4565,7 @@
           "In der Garage von Bill Gates",
           "In einer Garage in Seattle",
           "In einer Uni-Garage in Stanford",
-          "In der Garage von Jobs' Eltern"
+          "In der Garage von Jobs’ Eltern"
         ],
         "richtig": 3,
         "zusatz": "Steve Wozniak sagte später, in der Garage sei viel weniger gearbeitet worden, als die Legende erzählt."
@@ -4592,13 +4592,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Kult-Sitcoms",
     "fragen": [
       {
         "frage": "Wie heißt das Café, in dem sich die Freunde in „Friends“ treffen?",
-        "optionen": ["MacLaren's", "Monk's Café", "Central Perk", "Cheers"],
+        "optionen": ["MacLaren’s", "Monk’s Café", "Central Perk", "Cheers"],
         "richtig": 2,
         "zusatz": "Der Name „Central Perk“ ist ein Wortspiel mit dem Central Park in New York."
       },
@@ -4693,7 +4693,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Große Liebespaare",
     "fragen": [
@@ -4715,7 +4715,7 @@
         "zusatz": "Orpheus konnte der Sage nach mit seinem Gesang sogar wilde Tiere und Steine bewegen."
       },
       {
-        "frage": "In wen ist Scarlett O'Hara in „Vom Winde verweht“ jahrelang vergeblich verliebt?",
+        "frage": "In wen ist Scarlett O’Hara in „Vom Winde verweht“ jahrelang vergeblich verliebt?",
         "optionen": ["Ashley Wilkes", "Rhett Butler", "Mr. Darcy", "Heathcliff"],
         "richtig": 0,
         "zusatz": "Am Ende merkt Scarlett zu spät, dass sie eigentlich Rhett Butler liebt."

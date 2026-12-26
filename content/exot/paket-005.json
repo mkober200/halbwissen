@@ -3737,7 +3737,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "kicker; transfermarkt.de",
     "thema": "Fußballer oder Fußballerin (Nachname)",
     "buchstabe": "K",
@@ -3784,7 +3784,7 @@
       },
       {
         "antwort": "Kanté",
-        "aliase": ["Kante", "N'Golo Kanté"]
+        "aliase": ["Kante", "N’Golo Kanté"]
       },
       {
         "antwort": "Keegan",
@@ -4360,7 +4360,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia-Artikel zu den einzelnen Fernsehserien",
     "thema": "Fernsehserie",
     "buchstabe": "D",
@@ -4426,7 +4426,7 @@
         "aliase": []
       },
       {
-        "antwort": "Doctor's Diary",
+        "antwort": "Doctor’s Diary",
         "aliase": []
       },
       {
@@ -4454,7 +4454,7 @@
         "aliase": []
       },
       {
-        "antwort": "Dawson's Creek",
+        "antwort": "Dawson’s Creek",
         "aliase": []
       },
       {
@@ -5273,7 +5273,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Duden; Brockhaus",
     "thema": "Gericht",
     "buchstabe": "H",
@@ -5332,7 +5332,7 @@
       },
       {
         "antwort": "Haxe",
-        "aliase": ["Hax'n"]
+        "aliase": ["Hax’n"]
       },
       {
         "antwort": "Hasenpfeffer",
@@ -5868,7 +5868,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia-Artikel zu den einzelnen Spielen; Spiel des Jahres e. V.",
     "thema": "Gesellschaftsspiel",
     "buchstabe": "M",
@@ -5918,7 +5918,7 @@
         "aliase": ["Mah-Jongg"]
       },
       {
-        "antwort": "Make 'n' Break",
+        "antwort": "Make ’n’ Break",
         "aliase": []
       },
       {
@@ -8093,7 +8093,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia-Artikel zu den einzelnen Figuren",
     "thema": "Zeichentrick- oder Comicfigur",
     "buchstabe": "B",
@@ -8172,7 +8172,7 @@
       },
       {
         "antwort": "Blaubär",
-        "aliase": ["Käpt'n Blaubär"]
+        "aliase": ["Käpt’n Blaubär"]
       },
       {
         "antwort": "Bowser",
@@ -9009,7 +9009,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia-Artikel zu den einzelnen Fernsehserien",
     "thema": "Fernsehserie",
     "buchstabe": "S",
@@ -9079,7 +9079,7 @@
         "aliase": []
       },
       {
-        "antwort": "Schitt's Creek",
+        "antwort": "Schitt’s Creek",
         "aliase": []
       },
       {

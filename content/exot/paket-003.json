@@ -1686,7 +1686,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": ["ruhend"],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia: Liste bedeutender Mathematiker",
     "thema": "Mathematiker oder -in (Nachname)",
     "buchstabe": "L",
@@ -1732,8 +1732,8 @@
         "aliase": ["Edmund Landau"]
       },
       {
-        "antwort": "L'Hôpital",
-        "aliase": ["L'Hospital"]
+        "antwort": "L’Hôpital",
+        "aliase": ["L’Hospital"]
       },
       {
         "antwort": "Lovelace",

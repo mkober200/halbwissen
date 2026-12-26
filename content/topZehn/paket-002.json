@@ -787,7 +787,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "IOC, Olympische Winterspiele 1924 bis 1972",
     "stand": 2025,
     "titel": "Die ersten 10 Austragungsorte Olympischer Winterspiele (jeder Ort einmal)",
@@ -819,7 +819,7 @@
       },
       {
         "rang": 6,
-        "antwort": "Cortina d'Ampezzo",
+        "antwort": "Cortina d’Ampezzo",
         "aliase": ["Cortina"]
       },
       {

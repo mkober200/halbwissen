@@ -381,7 +381,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Marilyn Monroe“",
     "art": "person",
     "loesung": "Marilyn Monroe",
@@ -389,11 +389,11 @@
     "hinweise": [
       "Ihr Geburtsname war Norma Jeane.",
       "Andy Warhol machte aus ihrem Foto eine bunte Siebdruck-Serie.",
-      "In „Manche mögen's heiß“ spielte sie neben Tony Curtis und Jack Lemmon.",
+      "In „Manche mögen’s heiß“ spielte sie neben Tony Curtis und Jack Lemmon.",
       "Für Präsident Kennedy hauchte sie „Happy Birthday, Mr. President“.",
       "In „Das verflixte 7. Jahr“ weht ihr weißes Kleid über einem U-Bahn-Schacht."
     ],
-    "zusatz": "Im Film „Blondinen bevorzugt“ sang sie das berühmte Lied „Diamonds Are a Girl's Best Friend“."
+    "zusatz": "Im Film „Blondinen bevorzugt“ sang sie das berühmte Lied „Diamonds Are a Girl’s Best Friend“."
   },
   {
     "id": "fh-000319",
@@ -601,14 +601,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Kolibri“",
     "art": "ding",
     "loesung": "Kolibri",
     "aliase": [],
     "hinweise": [
       "Nachts fällt er in eine Kältestarre, um Energie zu sparen.",
-      "Sein Herz schlägt über 1000-mal pro Minute.",
+      "Sein Herz schlägt über 1.000-mal pro Minute.",
       "Er kann als einziger Vogel ausdauernd rückwärts fliegen.",
       "Der kleinste Vogel der Welt gehört zu seiner Familie.",
       "Er schwirrt in der Luft stehend vor Blüten und saugt Nektar."
@@ -733,7 +733,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Ampelmännchen“",
     "art": "ding",
     "loesung": "Ampelmännchen",
@@ -745,7 +745,7 @@
       "Die kleine Figur in Rot und Grün zeigt im Osten, wann man über die Straße gehen darf.",
       "Diese Figur mit Hut leuchtet in Ost-Berlin rot oder grün, wenn man über die Straße will."
     ],
-    "zusatz": "In einigen Städten leuchtet an der Ampel auch eine Partnerin, das Ampelweibchen."
+    "zusatz": "In einigen Städten leuchtet an der Ampel auch eine Partnerin, die Ampelfrau."
   },
   {
     "id": "fh-000335",
@@ -1019,7 +1019,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „Michelangelo“",
     "art": "person",
     "loesung": "Michelangelo",
@@ -1029,7 +1029,7 @@
       "Er entwarf die Kuppel des Petersdoms in Rom.",
       "Er bemalte die Decke der Sixtinischen Kapelle.",
       "Seine Marmorstatue des David steht in Florenz.",
-      "Der Ninja-Turtle mit der orangen Maske ist nach diesem Renaissance-Künstler benannt."
+      "Der Ninja-Turtle mit der orangefarbenen Maske ist nach diesem Renaissance-Künstler benannt."
     ],
     "zusatz": "Er wurde fast 89 Jahre alt, was für seine Zeit ungewöhnlich alt war."
   },
@@ -1173,7 +1173,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Wetten, dass..?“",
     "art": "ding",
     "loesung": "Wetten, dass..?",
@@ -1181,7 +1181,7 @@
     "hinweise": [
       "Erfunden hat die Sendung Frank Elstner, der sie ab 1981 moderierte.",
       "Prominente müssen einen Einsatz einlösen, wenn sie falsch tippen.",
-      "Sie läuft samstags live und kam oft auch aus Österreich oder der Schweiz.",
+      "Sie lief samstags live und kam oft auch aus Österreich oder der Schweiz.",
       "Thomas Gottschalk moderierte sie am längsten.",
       "In dieser ZDF-Show zeigen Kandidaten verrückte Kunststücke, und Promis tippen auf den Erfolg."
     ],
@@ -1283,7 +1283,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „Claude Monet“",
     "art": "person",
     "loesung": "Claude Monet",
@@ -1295,7 +1295,7 @@
       "Der französische Maler malte immer wieder die Seerosen in seinem Teich.",
       "Er malte „Impression, Sonnenaufgang“ und viele Bilder von Seerosen und Heuhaufen."
     ],
-    "zusatz": "Seine riesigen Seerosenbilder hängen in Paris im Musée de l'Orangerie."
+    "zusatz": "Seine riesigen Seerosenbilder hängen in Paris im Musée de l’Orangerie."
   },
   {
     "id": "fh-000360",
@@ -1503,13 +1503,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Palindrom“",
     "art": "ding",
     "loesung": "Palindrom",
     "aliase": ["Palindrome"],
     "hinweise": [
-      "Auch die Zahl 12321 ist eines.",
+      "Die Zahl 12321 ist eines.",
       "„Reliefpfeiler“ ist ein langes Beispiel.",
       "„Anna“, „Otto“ und „Lagerregal“ gehören dazu.",
       "Auch der Satz „Eine güldne, gute Tugend: Lüge nie!“ liest sich rückwärts genauso.",
@@ -1635,13 +1635,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Thomas Edison“",
     "art": "person",
     "loesung": "Thomas Edison",
     "aliase": ["Edison", "Thomas Alva Edison"],
     "hinweise": [
-      "Er meldete über 1000 Patente an.",
+      "Er meldete über 1.000 Patente an.",
       "Man nannte ihn den „Zauberer von Menlo Park“.",
       "Im „Stromkrieg“ setzte er gegen Nikola Tesla auf Gleichstrom.",
       "Er erfand den Phonographen, der Töne aufzeichnen konnte.",
@@ -1701,13 +1701,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Sandmännchen“",
     "art": "ding",
     "loesung": "Sandmännchen",
     "aliase": ["Unser Sandmännchen", "Sandmann"],
     "hinweise": [
-      "Es gab es in Ost und West, doch nur das aus dem Osten überlebte.",
+      "Früher gab es eines im Osten und eines im Westen, doch nur das aus dem Osten überlebte.",
       "Es reiste in immer neuen Fahrzeugen an, vom Hubschrauber bis zur Rakete.",
       "Es trägt einen spitzen weißen Kinnbart und eine Zipfelmütze.",
       "Seit 1959 kommt es jeden Abend kurz vor sieben ins Fernsehen.",
@@ -1723,7 +1723,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „David Bowie“",
     "art": "person",
     "loesung": "David Bowie",
@@ -1733,7 +1733,7 @@
       "Seine Kunstfigur hieß Ziggy Stardust.",
       "Sein Lied „Heroes“ handelt von einem Paar an der Berliner Mauer.",
       "Er sang „Space Oddity“ über den Astronauten Major Tom.",
-      "Der britische Popstar mit dem gemalten Blitz im Gesicht sang „Let's Dance“ und „Space Oddity“."
+      "Der britische Popstar mit dem gemalten Blitz im Gesicht sang „Let’s Dance“ und „Space Oddity“."
     ],
     "zusatz": "Mit bürgerlichem Namen hieß er David Jones."
   },
@@ -1811,7 +1811,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „Andy Warhol“",
     "art": "person",
     "loesung": "Andy Warhol",
@@ -1819,7 +1819,7 @@
     "hinweise": [
       "Er sagte, in Zukunft werde jeder für 15 Minuten berühmt sein.",
       "Er gestaltete das Bananen-Cover eines Albums von The Velvet Underground.",
-      "Er malte immer wieder Suppendosen der Marke Campbell's.",
+      "Er malte immer wieder Suppendosen der Marke Campbell’s.",
       "Der Pop-Art-Künstler machte bunte Siebdrucke von Marilyn Monroe.",
       "Gesucht ist der berühmteste Künstler der Pop-Art, der Suppendosen und Marilyn Monroe malte."
     ],
@@ -2251,7 +2251,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Tina Turner“",
     "art": "person",
     "loesung": "Tina Turner",
@@ -2259,8 +2259,8 @@
     "hinweise": [
       "Sie lebte jahrzehntelang am Zürichsee und wurde Schweizerin.",
       "Sie spielte in „Mad Max – Jenseits der Donnerkuppel“ mit.",
-      "Man nannte sie die „Queen of Rock 'n' Roll“.",
-      "Die Sängerin mit der rauen Stimme sang „The Best“ und „What's Love Got to Do with It“.",
+      "Man nannte sie die „Queen of Rock ’n’ Roll“.",
+      "Die Sängerin mit der rauen Stimme sang „The Best“ und „What’s Love Got to Do with It“.",
       "Die Rocklegende trat früher im Duo mit ihrem Mann Ike auf, dessen Nachnamen sie trug."
     ],
     "zusatz": "Mit bürgerlichem Namen hieß sie Anna Mae Bullock."
@@ -2559,13 +2559,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Keilschrift“",
     "art": "ding",
     "loesung": "Keilschrift",
     "aliase": [],
     "hinweise": [
-      "Sie entstand vor über 5000 Jahren in Mesopotamien.",
+      "Sie entstand vor über 5.000 Jahren in Mesopotamien.",
       "Man drückte ihre Zeichen mit einem Schilfrohr in feuchte Tontafeln.",
       "Sie gilt als eines der ältesten Systeme, mit denen Menschen Sprache aufschrieben.",
       "Ihre Zeichen sehen aus wie viele kleine, in Ton gedrückte Dreiecke.",
@@ -2911,7 +2911,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Monaco“",
     "art": "ort",
     "loesung": "Monaco",
@@ -2920,7 +2920,7 @@
       "Nach dem Vatikan ist es der zweitkleinste Staat der Welt.",
       "Die Hollywood-Schauspielerin Grace Kelly wurde hier Fürstin.",
       "Jedes Jahr rast die Formel 1 durch seine engen Straßen.",
-      "Das Fürstentum an der Côte d'Azur wird von der Familie Grimaldi regiert.",
+      "Das Fürstentum an der Côte d’Azur wird von der Familie Grimaldi regiert.",
       "Gesucht ist der Zwergstaat mit dem berühmten Spielcasino von Monte-Carlo."
     ],
     "zusatz": "Monaco hat keinen eigenen Flughafen, die meisten Besucher landen in Nizza."
@@ -3285,15 +3285,15 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Casablanca“",
     "art": "ding",
     "loesung": "Casablanca",
     "aliase": [],
     "hinweise": [
       "Ingrid Bergman spielt darin Ilsa.",
-      "Der Satz „Spiel's noch einmal, Sam“ fällt darin so gar nicht.",
-      "Er spielt in einem Lokal namens „Rick's Café Américain“.",
+      "Der Satz „Spiel’s noch einmal, Sam“ fällt darin so gar nicht.",
+      "Er spielt in einem Lokal namens „Rick’s Café Américain“.",
       "Humphrey Bogart sagt darin: „Ich schau dir in die Augen, Kleines.“",
       "Der Filmklassiker von 1942 ist nach einer Stadt in Marokko benannt."
     ],
@@ -3461,7 +3461,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Terrakotta-Armee“",
     "art": "ding",
     "loesung": "Terrakotta-Armee",
@@ -3470,7 +3470,7 @@
       "Bauern stießen 1974 beim Brunnenbohren auf sie.",
       "Keine zwei Gesichter sollen einander gleichen.",
       "Ursprünglich waren die Figuren bunt bemalt.",
-      "Sie bewacht das Grab des ersten Kaisers von China bei Xi'an.",
+      "Sie bewacht das Grab des ersten Kaisers von China bei Xi’an.",
       "Tausende lebensgroße Soldaten aus gebranntem Ton stehen hier in Reih und Glied."
     ],
     "zusatz": "Seit 1987 gehört die Grabanlage mit der Armee zum UNESCO-Welterbe."
@@ -3505,14 +3505,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Mammutbaum“",
     "art": "ding",
     "loesung": "Mammutbaum",
     "aliase": ["Sequoia", "Riesenmammutbaum", "Küstenmammutbaum"],
     "hinweise": [
       "Seine Rinde kann über einen halben Meter dick werden und schützt vor Waldbränden.",
-      "Einige von ihnen sind über 3000 Jahre alt.",
+      "Einige von ihnen sind über 3.000 Jahre alt.",
       "Seine Heimat sind die Wälder Kaliforniens.",
       "Er gehört zu den höchsten Gewächsen der Erde und kann über 80 Meter in den Himmel ragen.",
       "Der Riese unter den Nadelhölzern ist nach einem ausgestorbenen Elefanten benannt."
@@ -3615,7 +3615,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Plattdeutsch“",
     "art": "ding",
     "loesung": "Plattdeutsch",
@@ -3627,7 +3627,7 @@
       "„Wat mutt, dat mutt“ ist ein Satz in ihr.",
       "Die Regionalsprache hört man vor allem im Norden, etwa in Ostfriesland und an der Küste."
     ],
-    "zusatz": "Als Regionalsprache ist Plattdeutsch durch eine Europäische Charta besonders geschützt."
+    "zusatz": "Als Regionalsprache ist Plattdeutsch durch eine europäische Charta besonders geschützt."
   },
   {
     "id": "fh-000466",
@@ -3880,7 +3880,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Emoji“",
     "art": "ding",
     "loesung": "Emoji",
@@ -3892,7 +3892,7 @@
       "Die kleinen Bildchen schickt man in Chats, etwa einen lachenden Smiley.",
       "Gesucht sind die kleinen bunten Gesichter und Symbole, die man per WhatsApp verschickt."
     ],
-    "zusatz": "Ein berühmter früher Emoji-Satz von Shigetaka Kurita gehört heute zum Museum of Modern Art in New York."
+    "zusatz": "Eine berühmte frühe Emoji-Sammlung von Shigetaka Kurita gehört heute zum Museum of Modern Art in New York."
   },
   {
     "id": "fh-000478",
@@ -4453,14 +4453,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Osterinsel“",
     "art": "ort",
     "loesung": "Osterinsel",
     "aliase": ["Rapa Nui"],
     "hinweise": [
       "Sie gilt als einer der abgelegensten bewohnten Orte der Welt.",
-      "Sie gehört zu Chile, liegt aber über 3500 Kilometer vor dessen Küste.",
+      "Sie gehört zu Chile, liegt aber über 3.500 Kilometer vor dessen Küste.",
       "Ihre Schrift Rongorongo ist bis heute nicht entziffert.",
       "Ein Niederländer entdeckte sie 1722 an einem christlichen Feiertag.",
       "Hier stehen Hunderte riesige Steinköpfe, die Moai."
@@ -4717,13 +4717,13 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Narwal“",
     "art": "ding",
     "loesung": "Narwal",
     "aliase": [],
     "hinweise": [
-      "Er lebt im Nordpolarmeer und taucht über 1500 Meter tief.",
+      "Er lebt im Nordpolarmeer und taucht über 1.500 Meter tief.",
       "Im Mittelalter verkaufte man seinen Zahn als Horn eines Fabeltiers.",
       "Er ist mit dem Beluga und den Delfinen verwandt.",
       "Sein langer, gedrehter Stoßzahn wächst durch die Oberlippe.",
@@ -4761,7 +4761,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Bob Dylan“",
     "art": "person",
     "loesung": "Bob Dylan",
@@ -4769,7 +4769,7 @@
     "hinweise": [
       "1965 wurde er ausgebuht, weil er E-Gitarre spielte.",
       "Seit 1988 ist er auf seiner „Never Ending Tour“.",
-      "Er sang „Blowin' in the Wind“.",
+      "Er sang „Blowin’ in the Wind“.",
       "Er bekam 2016 als Musiker den Literaturnobelpreis.",
       "Der US-Liedermacher mit der Mundharmonika sang auch „Like a Rolling Stone“."
     ],
@@ -4805,7 +4805,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia „Quietscheentchen“",
     "art": "ding",
     "loesung": "Quietscheentchen",
@@ -4814,7 +4814,7 @@
       "1992 gingen Tausende davon im Pazifik über Bord und halfen, Strömungen zu erforschen.",
       "Programmierer erklären Fehler einem davon, um sie selbst zu finden.",
       "Ernie aus der Sesamstraße besingt seines.",
-      "Es ist meist gelb mit orangem Schnabel.",
+      "Es ist meist gelb mit orangefarbenem Schnabel.",
       "Das Gummitier schwimmt in der Badewanne."
     ],
     "zusatz": "Der Künstler Florentijn Hofman ließ eine riesige gelbe Badeente durch Häfen auf der ganzen Welt schwimmen."
