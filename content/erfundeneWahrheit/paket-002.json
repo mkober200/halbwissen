@@ -13,8 +13,8 @@
     "antwort": "Umstände, Ausflüchte oder Unfug, den man macht",
     "aliase": ["Ausflüchte", "Umstände", "Faxen", "Unfug"],
     "koeder": [
-      "Kleine Verzierungen an alten Holzmöbeln",
-      "Ein altes Würfelspiel aus der Zeit der Landsknechte"
+      "Schnörkel, Ranken oder Blüten an alten Holzmöbeln",
+      "Ein Halstuch aus Seide mit sehr feinen Streifen"
     ],
     "erklaerung": "„Mach keine Fisimatenten!“ heißt: Mach keine Umstände. Die Herkunft ist umstritten; die beliebte Erklärung mit französischen Soldaten gilt als Legende."
   },
@@ -49,7 +49,7 @@
     "aliase": ["Durcheinander", "Krach", "Skandal", "Zusammenbruch"],
     "koeder": [
       "Ein Berliner Eintopf aus Kartoffeln und Speck",
-      "Ein Kartenspiel, bei dem man schnell abwirft"
+      "Ein Bollerwagen, mit dem man zum Ausflug zieht"
     ],
     "erklaerung": "Ursprünglich ein Ausruf für das Geräusch, wenn etwas herunterfällt. So hieß auch eine Berliner Satirezeitschrift, die von 1848 bis 1944 erschien."
   },
@@ -67,7 +67,7 @@
     "antwort": "Der Kragen oder Rockzipfel, an dem man jemanden packt",
     "aliase": ["Kragen", "Rockzipfel", "Rockschoß"],
     "koeder": [
-      "Ein kurzes Nickerchen am frühen Nachmittag",
+      "Das Federbett oder Kissen, in das man sich einkuschelt",
       "Ein junger Vogel, der noch nicht fliegen kann"
     ],
     "erklaerung": "Man nimmt jemanden „beim Schlafittchen“, um ihn zur Rede zu stellen. Vermutlich aus „Schlagfittich“, der Schwungfeder eines Vogelflügels."
@@ -85,7 +85,10 @@
     "begriff": "Fersengeld",
     "antwort": "Die Flucht, das Weglaufen, wie in „Fersengeld geben“",
     "aliase": ["Flucht", "Weglaufen", "Davonlaufen", "Reißaus nehmen"],
-    "koeder": ["Ein Polster im Schuh für empfindliche Füße", "Ein Tanzschritt aus der Volksmusik"],
+    "koeder": [
+      "Das Polster im Schuh für empfindliche Füße",
+      "Ein Trinkgeld für den Boten, der ein Paket bringt"
+    ],
     "erklaerung": "Wer Fersengeld gibt, rennt davon und zeigt dem Verfolger nur noch die Fersen. Woher das „Geld“ in der Redewendung kommt, ist umstritten."
   },
   {
@@ -103,7 +106,7 @@
     "aliase": ["Fantasiewelt", "Traumwelt", "Luftschloss"],
     "koeder": [
       "Ein Häuschen für Wetterbeobachter auf einem Berg",
-      "Ein Dachzimmer mit schrägem Fenster"
+      "Ein Dachzimmer mit einem schrägen Fenster"
     ],
     "erklaerung": "Das Wort stammt aus der Komödie „Die Vögel“ des Aristophanes: Dort bauen Vögel eine Stadt in den Wolken."
   },
@@ -121,7 +124,7 @@
     "antwort": "Umgangssprachlich für Anführungszeichen",
     "aliase": ["Anführungszeichen", "Anführungsstriche", "Zitatzeichen"],
     "koeder": [
-      "Ein gezacktes Webmuster auf Wollstoffen",
+      "Umgangssprachlich für kleine Trippelschritte",
       "Ein kleiner Haken zum Aufhängen von Bildern"
     ],
     "erklaerung": "Die deutschen Anführungszeichen „so“ erinnern an die Abdrücke von Vogelfüßen im Schnee, daher der Spitzname."
@@ -140,8 +143,8 @@
     "antwort": "Etwas verbessern wollen und es dabei schlimmer machen",
     "aliase": ["Schlimmer machen beim Verbessern", "Kaputtverbessern"],
     "koeder": [
-      "Einen Streit mit Absicht weiter anheizen",
-      "Beim Kartenspiel heimlich die Regeln ändern"
+      "Ein altes Möbelstück abschleifen und neu streichen",
+      "Ein Geschenk an jemand anderen weiterverschenken"
     ],
     "erklaerung": "Ein Kofferwort aus „verschlimmern“ und „verbessern“. Es steht im Duden und passt auf jede misslungene Reparatur."
   },
@@ -158,7 +161,10 @@
     "begriff": "Kehrwoche",
     "antwort": "Schwäbisch für den reihum wechselnden Putzdienst im Haus",
     "aliase": ["Putzdienst im Treppenhaus", "Reihum putzen"],
-    "koeder": ["Die letzte Woche vor den großen Ferien", "Ein Erntedankfest im Allgäu mit Umzug"],
+    "koeder": [
+      "Schwäbisch für die letzte Woche vor den großen Ferien",
+      "Schwäbisch für ein Erntedankfest mit großem Umzug"
+    ],
     "erklaerung": "In vielen schwäbischen Mietshäusern ist festgelegt, wer wann Treppenhaus, Gehweg oder Hof kehrt. Ein Schild an der Tür zeigt, wer an der Reihe ist."
   },
   {
@@ -174,7 +180,10 @@
     "begriff": "Büdchen",
     "antwort": "Rheinisch für einen Kiosk an der Straßenecke",
     "aliase": ["Kiosk", "Trinkhalle", "Späti"],
-    "koeder": ["Eine kleine Gartenhütte für Werkzeug", "Hessisch für ein Pausenbrot in der Dose"],
+    "koeder": [
+      "Hessisch für ein Pausenbrot in der Dose",
+      "Westfälisch für einen kleinen Blumenstrauß"
+    ],
     "erklaerung": "Im Rheinland und Ruhrgebiet gibt es am Büdchen Zeitungen, Süßigkeiten und Getränke, oft bis spät abends."
   },
   {
@@ -190,7 +199,10 @@
     "begriff": "Feudel",
     "antwort": "Norddeutsch für einen Wisch- oder Scheuerlappen",
     "aliase": ["Wischlappen", "Scheuerlappen", "Putzlappen", "Aufnehmer"],
-    "koeder": ["Ein dicker Wollpullover für Fischer", "Westfälisch für einen frechen Hofhund"],
+    "koeder": [
+      "Norddeutsch für einen Woll- oder Strickpullover",
+      "Westfälisch für einen frechen kleinen Hofhund"
+    ],
     "erklaerung": "Mit dem Feudel wischt man im Norden den Boden, auch an Deck von Schiffen. Daher kommt das Verb „feudeln“."
   },
   {
@@ -208,7 +220,7 @@
     "aliase": ["Zollfreie Einkaufsfahrt", "Einkaufsfahrt auf See"],
     "koeder": [
       "Die tägliche Runde des Milchwagens über die Dörfer",
-      "Ein glatter Weg nach dem ersten Frost"
+      "Ein spiegelglatter Weg nach dem ersten Frost im Jahr"
     ],
     "erklaerung": "Die Schiffe fuhren kurz aus den Hoheitsgewässern, damit man zollfrei Butter und andere Waren kaufen konnte. 1999 endete das zollfreie Einkaufen innerhalb der EU."
   },
@@ -226,7 +238,7 @@
     "antwort": "Ein kleiner Extratisch abseits der großen Tafel",
     "aliase": ["Kindertisch", "Nebentisch", "Extratisch"],
     "koeder": [
-      "Ein gepolsterter Hocker am Kachelofen",
+      "Ein gepolsterter Hocker neben dem Kachelofen",
       "Ein Brett für Blumentöpfe vor dem Fenster"
     ],
     "erklaerung": "Früher saßen dort bei Festen die Kinder. Wer heute „am Katzentisch sitzen“ muss, fühlt sich zurückgesetzt."
@@ -245,7 +257,7 @@
     "antwort": "Die nachrichtenarme Zeit im Hochsommer",
     "aliase": ["Nachrichtenflaute", "Sommerloch"],
     "koeder": [
-      "Schlechte Laune nach dem Ende des Urlaubs",
+      "Die schlechte Laune nach dem Ende des Urlaubs",
       "Ein Fest im Spreewald zum Ende der Ernte"
     ],
     "erklaerung": "In der Ferienzeit passiert wenig, also füllen Zeitungen ihre Seiten mit Kuriosem. Heute sagt man oft „Sommerloch“."
@@ -263,7 +275,7 @@
     "begriff": "Nasenfahrrad",
     "antwort": "Scherzhaft für eine Brille",
     "aliase": ["Brille", "Augengläser"],
-    "koeder": ["Ein Tretroller mit drei Rädern", "Kindersprache für einen kräftigen Nieser"],
+    "koeder": ["Scherzhaft für einen Schnupfen", "Kindersprache für einen Nieser"],
     "erklaerung": "Der Bügel über der Nase und die zwei runden Gläser sehen aus wie ein kleines Fahrrad, das auf der Nase parkt."
   },
   {
@@ -279,7 +291,7 @@
     "begriff": "Flohkiste",
     "antwort": "Scherzhaft für das Bett",
     "aliase": ["Bett", "Schlafstatt", "Falle"],
-    "koeder": ["Ein alter Schrank auf dem Dachboden", "Das Körbchen eines Hofhundes"],
+    "koeder": ["Scherzhaft für einen Zirkus", "Scherzhaft für den Dachboden"],
     "erklaerung": "Ein salopper Ausdruck: „Ab in die Flohkiste!“ heißt nichts anderes als „Ab ins Bett!“"
   },
   {
@@ -295,7 +307,7 @@
     "begriff": "Dackelblick",
     "antwort": "Ein treuherzig bittender Blick",
     "aliase": ["Hundeblick", "Bettelblick", "Treuherziger Blick"],
-    "koeder": ["Eine sehr niedrige Kameraposition beim Film", "Ein Fenster knapp über dem Gehweg"],
+    "koeder": ["Eine sehr tiefe Kameraposition", "Ein Fenster knapp über dem Gehweg"],
     "erklaerung": "Mit großen Augen schauen wie ein Dackel, der um ein Stück Wurst bettelt. Wer ihn aufsetzt, will meist etwas erreichen."
   },
   {
@@ -311,7 +323,10 @@
     "begriff": "Hallodri",
     "antwort": "Ein leichtsinniger, unzuverlässiger Mensch, ein Luftikus",
     "aliase": ["Luftikus", "Leichtfuß", "Windhund", "Filou"],
-    "koeder": ["Ein lauter Jodelruf von Alm zu Alm", "Ein Tanz im Dreivierteltakt auf Dorffesten"],
+    "koeder": [
+      "Ein lauter Jodelruf, der von Alm zu Alm weitergegeben wird",
+      "Ein würziger Bergkäse, der im Kupferkessel gerührt wird"
+    ],
     "erklaerung": "Ein Wort aus Bayern und Österreich. Ein Hallodri ist eher liebenswert als böse, aber verlassen sollte man sich nicht auf ihn."
   },
   {
@@ -343,7 +358,7 @@
     "begriff": "Blindschleiche",
     "antwort": "Eine Echse ohne Beine",
     "aliase": ["Beinlose Echse", "Echse ohne Beine"],
-    "koeder": ["Ein schmaler, dunkler Gang unter einer Burg", "Ein Wurm, der unter Steinen lebt"],
+    "koeder": ["Ein dunkler Geheimgang", "Ein Spiel im Dunkeln"],
     "erklaerung": "Sie ist weder blind noch eine Schlange, sondern eine Echse, die wie Eidechsen ihren Schwanz abwerfen kann. Der Name meint vermutlich „glänzend“."
   },
   {
@@ -360,8 +375,8 @@
     "antwort": "Ein Spinnentier mit winzigem Körper und sehr langen Beinen",
     "aliase": ["Langbeinspinne", "Kanker", "Schneider"],
     "koeder": [
-      "Ein Vogel, der kunstvolle Hängenester baut",
-      "Ein Riegel, der ein Scheunentor verschließt"
+      "Ein Holzgestell, auf dem man Garn und schwere Stoffrollen lagerte",
+      "Ein Riegel, mit dem man ein Scheunentor von innen verschließt"
     ],
     "erklaerung": "Weberknechte sind Spinnentiere, aber keine Spinnen: Sie haben keine Giftdrüsen und spinnen keine Netze."
   },
@@ -378,7 +393,7 @@
     "begriff": "Hagebutte",
     "antwort": "Die Frucht der Rose",
     "aliase": ["Rosenfrucht", "Frucht von Rosen"],
-    "koeder": ["Ein kleines Holzfass für Butter", "Ein Pfahl in einer Weidehecke"],
+    "koeder": ["Das Holzfass für Butter", "Ein Pfahl im Weidezaun"],
     "erklaerung": "Die roten Früchte wilder Rosen geben Tee und Marmelade. Aus den haarigen Kernen machten Kinder früher Juckpulver."
   },
   {
@@ -394,7 +409,7 @@
     "begriff": "Altweibersommer",
     "antwort": "Eine sonnige Schönwetterzeit im Frühherbst",
     "aliase": ["Spätsommer", "Schönwetter im Herbst", "Indian Summer"],
-    "koeder": ["Ein Dorffest mit Tanz unter der Linde", "Die schwülen Wochen kurz vor der Ernte"],
+    "koeder": ["Ein Dorffest mit Musik unter der Linde", "Die schwülen Wochen kurz vor der Ernte"],
     "erklaerung": "Der Name kommt wohl von den Spinnfäden, die dann durch die Luft fliegen und an graues Haar erinnern."
   },
   {
@@ -410,7 +425,7 @@
     "begriff": "Schafskälte",
     "antwort": "Ein Kälteeinbruch um Mitte Juni",
     "aliase": ["Kälterückfall im Juni", "Kälte im Juni"],
-    "koeder": ["Der erste Frost nach dem Almabtrieb", "Ein dicker Wollmantel für Schäfer"],
+    "koeder": ["Ein Wollfett für Hirtenstiefel", "Ein Stall ohne Dach für die Herde"],
     "erklaerung": "Kühle Luft aus dem Norden bringt oft Mitte Juni noch einmal Kälte. Dann frieren frisch geschorene Schafe."
   },
   {
@@ -426,7 +441,10 @@
     "begriff": "Hundstage",
     "antwort": "Die heißesten Wochen des Sommers, etwa Ende Juli bis Ende August",
     "aliase": ["Hochsommer", "Heißeste Sommertage"],
-    "koeder": ["Der erste Frost im November", "Ein Markt, auf dem man Welpen verkaufte"],
+    "koeder": [
+      "Die Wochen im Herbst, in denen Jäger ihre jungen Hunde ausbilden",
+      "Ein Markt im Frühjahr, auf dem Bauern früher ihre Welpen verkauften"
+    ],
     "erklaerung": "Benannt nach dem Stern Sirius im Sternbild Großer Hund, der in der Antike um diese Zeit mit der Sonne aufging."
   },
   {
@@ -442,7 +460,10 @@
     "begriff": "Priel",
     "antwort": "Eine Wasserrinne im Watt, die auch bei Ebbe Wasser führt",
     "aliase": ["Wattrinne", "Rinne im Watt"],
-    "koeder": ["Ein schmaler Sandhügel hinter dem Deich", "Ein hölzerner Steg über eine Salzwiese"],
+    "koeder": [
+      "Ein schmaler Sandhügel, der sich hinter dem Deich auftürmt",
+      "Ein Seevogel, der seine Eier in flache Sandmulden legt"
+    ],
     "erklaerung": "Durch die Priele strömt das Wasser bei Flut zuerst zurück. Wattwanderer müssen sie deshalb genau im Blick behalten."
   },
   {
@@ -458,7 +479,10 @@
     "begriff": "Hallig",
     "antwort": "Eine kleine Insel im Wattenmeer ohne schützenden Deich",
     "aliase": ["Insel ohne Deich", "Marschinsel"],
-    "koeder": ["Ein Leuchtfeuer auf einer Sandbank", "Ein Ruf, mit dem Fischer Möwen verscheuchen"],
+    "koeder": [
+      "Ein Leuchtfeuer, das Schiffe vor einer Sandbank warnt",
+      "Ein Ruf, mit dem Fischer die Möwen vom Fang verscheuchen"
+    ],
     "erklaerung": "Die Halligen liegen in Nordfriesland. Die Häuser stehen auf aufgeschütteten Hügeln, den Warften; bei Sturmflut heißt es „Land unter“."
   },
   {
@@ -494,8 +518,8 @@
     "antwort": "Ein großer Felsblock, den Gletscher der Eiszeit mitgebracht haben",
     "aliase": ["Eiszeitlicher Felsblock", "Irrblock", "Erratischer Block"],
     "koeder": [
-      "Ein Stein, der aus dem Weltall gefallen ist",
-      "Ein Pilz, den man nur zufällig im Wald entdeckt"
+      "Ein Hund, der darauf abgerichtet ist, verlorene Dinge aufzuspüren",
+      "Ein Pilz, der so selten ist, dass man ihn nur zufällig im Wald findet"
     ],
     "erklaerung": "In Norddeutschland liegen viele Findlinge aus Skandinavien. Das Eis hat sie über Hunderte Kilometer transportiert."
   },
@@ -512,7 +536,10 @@
     "begriff": "Kaventsmann",
     "antwort": "Seemännisch für eine besonders hohe Welle",
     "aliase": ["Riesenwelle", "Monsterwelle", "Große Welle"],
-    "koeder": ["Der Koch auf einem Segelschiff", "Ein Kartenspiel der Hafenarbeiter"],
+    "koeder": [
+      "Seemännisch für den Koch auf einem Segler",
+      "Scherzhaft für einen sehr strengen Lehrer"
+    ],
     "erklaerung": "Allgemein heißt Kaventsmann auch ein Prachtexemplar. Auf See meint man damit eine Welle, die viel höher ist als die anderen."
   },
   {
@@ -525,12 +552,12 @@
     "tags": [],
     "version": 1,
     "quelle": "Wikipedia „Fuchsschwanz (Säge)“",
-    "begriff": "Fuchsschwanz",
+    "begriff": "Fuchsschwanz (Werkstatt)",
     "antwort": "Eine Handsäge mit breitem Blatt und Griff an einem Ende",
     "aliase": ["Handsäge", "Säge"],
     "koeder": [
-      "Ein Pinsel aus Tierhaar für Lackarbeiten",
-      "Ein Knoten, mit dem Segler Leinen sichern"
+      "Ein Pinsel aus Tierhaar für Lack und feine Lasuren",
+      "Ein weicher Besen, mit dem man Späne von der Hobelbank fegt"
     ],
     "erklaerung": "Die breite, sich verjüngende Form des Sägeblatts erinnert an einen Fuchsschwanz. So heißt auch eine Zierpflanze."
   },
@@ -544,10 +571,13 @@
     "tags": [],
     "version": 1,
     "quelle": "Wikipedia „Kuhfuß“",
-    "begriff": "Kuhfuß",
+    "begriff": "Kuhfuß (Werkstatt)",
     "antwort": "Ein Brecheisen mit gespaltener Spitze zum Nägelziehen",
     "aliase": ["Brecheisen", "Nageleisen", "Nagelzieher"],
-    "koeder": ["Ein dreibeiniger Hocker zum Melken", "Eine Stelle im Bach, an der Vieh trinkt"],
+    "koeder": [
+      "Ein Hammer mit zwei Köpfen zum Richten von Blech",
+      "Eine Zange mit langen Griffen zum Kappen von Draht"
+    ],
     "erklaerung": "Die gespaltene Spitze sieht aus wie ein Kuhhuf. Damit hebelt man Bretter auf und zieht Nägel heraus."
   },
   {
@@ -560,10 +590,13 @@
     "tags": [],
     "version": 1,
     "quelle": "Wikipedia „Engländer (Werkzeug)“",
-    "begriff": "Engländer",
+    "begriff": "Engländer (Werkstatt)",
     "antwort": "Ein Schraubenschlüssel mit verstellbarer Maulweite",
     "aliase": ["Verstellbarer Schraubenschlüssel", "Rollgabelschlüssel"],
-    "koeder": ["Ein Hobel für besonders feine Leisten", "Ein Spielzug beim Tischfußball"],
+    "koeder": [
+      "Ein Hobel für besonders feine Leisten und Kanten",
+      "Eine Feile mit sehr grobem Hieb für weiches Holz"
+    ],
     "erklaerung": "Werkzeug, kein Mensch: Mit einem Rad verstellt man die Weite. Woher der Name kommt, ist nicht sicher geklärt."
   },
   {
@@ -580,7 +613,7 @@
     "antwort": "Eine Klemme zum Verbinden von Stromkabeln",
     "aliase": ["Kabelklemme", "Verbindungsklemme"],
     "koeder": [
-      "Ein Haken, an dem ein Kronleuchter hängt",
+      "Ein Krampf im Kiefer nach langem Lachen",
       "Ein Halter für Kerzen am Weihnachtsbaum"
     ],
     "erklaerung": "Den Namen hat sie, weil man damit früher vor allem Lampen und Kronleuchter, also Lüster, anschloss."
@@ -598,7 +631,10 @@
     "begriff": "Senklot",
     "antwort": "Ein Gewicht an einer Schnur, das die Senkrechte anzeigt",
     "aliase": ["Lot", "Senkblei", "Richtlot"],
-    "koeder": ["Ein Abfluss im Kellerboden", "Ein Haken zum Absenken schwerer Lasten"],
+    "koeder": [
+      "Ein Abfluss im Kellerboden, durch den Regenwasser abläuft",
+      "Ein Haken am Kran, mit dem schwere Lasten abgesenkt werden"
+    ],
     "erklaerung": "Die Schwerkraft zieht das Gewicht genau nach unten. So prüfen Maurer seit der Antike, ob eine Wand gerade steht."
   },
   {
@@ -615,8 +651,8 @@
     "antwort": "Das Aufleuchten ferner Blitze, deren Donner man nicht hört",
     "aliase": ["Ferne Blitze ohne Donner", "Blitze in der Ferne"],
     "koeder": [
-      "Ein grüner Schimmer am Horizont bei Sonnenuntergang",
-      "Das Glitzern von Eiskristallen in kalter Luft"
+      "Die Laterne, die man bei Sturm ins Fenster stellte",
+      "Ein Brauch, bei dem Bauern vor der Ernte Kerzen anzünden"
     ],
     "erklaerung": "Das Gewitter ist so weit weg, dass der Donner nicht mehr bis zu einem dringt. Man sieht nur den hellen Schein am Himmel."
   },
@@ -631,11 +667,11 @@
     "version": 1,
     "quelle": "Wikipedia „Hungerast“",
     "begriff": "Hungerast",
-    "antwort": "Ein plötzlicher Leistungseinbruch beim Ausdauersport durch Energiemangel",
+    "antwort": "Ein plötzlicher Einbruch der Kräfte beim Ausdauersport",
     "aliase": ["Energieeinbruch", "Leistungseinbruch"],
     "koeder": [
-      "Der letzte steile Anstieg vor dem Ziel",
-      "Ein Startplatz ganz hinten beim Marathon"
+      "Der letzte steile Anstieg kurz vor dem Ziel einer Etappe",
+      "Ein dürrer Zweig, an dem im Winter keine Knospe mehr sitzt"
     ],
     "erklaerung": "Sind die Kohlenhydratspeicher leer, geht beim Radfahren oder Laufen plötzlich nichts mehr. Dagegen hilft nur rechtzeitiges Essen."
   },
@@ -653,7 +689,7 @@
     "antwort": "Eine stark angeschnittene Flanke im Fußball",
     "aliase": ["Angeschnittene Flanke", "Gebogene Flanke"],
     "koeder": [
-      "Ein Schuss, der vom Pfosten zurückprallt",
+      "Eine Rutsche im Freibad mit langer Kurve",
       "Die gelbe Seitenlinie beim Hallenfußball"
     ],
     "erklaerung": "Der Ball fliegt in einer Kurve wie eine Banane. Berühmt dafür war Manfred Kaltz vom HSV, dessen Flanken Horst Hrubesch oft einköpfte."
@@ -672,7 +708,7 @@
     "antwort": "Ein Team, das oft zwischen zwei Ligen auf- und absteigt",
     "aliase": ["Fahrstuhlverein", "Fahrstuhlclub"],
     "koeder": [
-      "Die Monteure, die Aufzüge in Hochhäusern warten",
+      "Die Monteure, die Aufzüge in Hochhäusern warten und prüfen",
       "Spieler, die erst kurz vor Schluss eingewechselt werden"
     ],
     "erklaerung": "Mal oben, mal unten, wie ein Fahrstuhl: In der Bundesliga trugen etliche Vereine diesen Ruf."
@@ -690,7 +726,10 @@
     "begriff": "Rote Laterne",
     "antwort": "Der letzte Platz in einer Tabelle oder einem Rennen",
     "aliase": ["Letzter Platz", "Tabellenletzter", "Schlusslicht"],
-    "koeder": ["Eine Strafe für grobes Foulspiel", "Ein Gasthaus für Fuhrleute an der Landstraße"],
+    "koeder": [
+      "Die Strafe für grobes Foul oder Meckern im Handball",
+      "Ein Gasthaus für Fuhrleute an der Landstraße"
+    ],
     "erklaerung": "Der Ausdruck kommt vom roten Schlusslicht am letzten Wagen eines Zuges. Bei der Tour de France heißt der Letzte „Lanterne rouge“."
   },
   {
@@ -707,8 +746,8 @@
     "antwort": "Eine schmerzhafte Prellung am Oberschenkel durch Knie oder Tritt",
     "aliase": ["Oberschenkelprellung", "Prellung am Oberschenkel"],
     "koeder": [
-      "Ein Torjubel, bei dem man den Rasen küsst",
-      "Ein flacher Schuss, der über den Boden hüpft"
+      "Ein Torjubel, bei dem der Schütze auf die Knie fällt und den Rasen küsst",
+      "Ein Brauch, bei dem der Reiter sein Pferd nach dem Sieg umarmt"
     ],
     "erklaerung": "Der Name kommt vom Tritt eines Pferdes, der genauso wehtut. Im Fußball passiert es oft, wenn ein Knie den Oberschenkel trifft."
   },
@@ -726,8 +765,8 @@
     "antwort": "Eine Fernsehsendung, die so beliebt ist, dass die Straßen leer sind",
     "aliase": ["Quotenhit", "Publikumsmagnet"],
     "koeder": [
-      "Ein Film, der nach wenigen Tagen aus dem Kino fliegt",
-      "Ein starker Herbstwind in engen Gassen"
+      "Ein Sonderangebot, das so billig ist, dass sich Schlangen bilden",
+      "Ein Herbstwind, der so stark ist, dass er das Laub aus den Gassen fegt"
     ],
     "erklaerung": "Berühmt waren die Krimis von Francis Durbridge in den 1960ern: Während sie liefen, blieb fast jeder vor dem Fernseher. Wörtlich heißt es auch Straßenkehrer."
   },
@@ -745,8 +784,8 @@
     "antwort": "Ein rührseliger, kitschiger Film, Roman oder Schlager",
     "aliase": ["Schnulze", "Rührstück", "Kitsch"],
     "koeder": [
-      "Ein zerrissener Lumpen zum Polieren von Schuhen",
-      "Ein Taschentuch, das man im Kino vergisst"
+      "Ein zerrissener Lumpen zum Putzen oder Polieren von Schuhen",
+      "Ein Stück Brot, mit dem man den Teller sauber wischt"
     ],
     "erklaerung": "Von „schmachten“, sich sehnen: Im Schmachtfetzen wird viel geseufzt, geweint und geküsst, und am Ende ist meist alles gut."
   },
@@ -763,7 +802,10 @@
     "begriff": "Kintopp",
     "antwort": "Veraltet und umgangssprachlich für das Kino",
     "aliase": ["Kino", "Lichtspielhaus", "Lichtspiele"],
-    "koeder": ["Ein alter Spielautomat auf dem Jahrmarkt", "Ein Kinderkarussell mit Holzpferden"],
+    "koeder": [
+      "Veraltet und umgangssprachlich für einen Kochtopf",
+      "Ein Kinderkarussell mit Holzpferden"
+    ],
     "erklaerung": "Ein Berliner Wort aus der Stummfilmzeit, vermutlich aus „Kinematograph“ und dem Wort „Topp“. Man ging „in den Kintopp“."
   },
   {
@@ -779,7 +821,7 @@
     "begriff": "Quetschkommode",
     "antwort": "Scherzhaft für das Akkordeon",
     "aliase": ["Akkordeon", "Ziehharmonika", "Schifferklavier"],
-    "koeder": ["Ein enger Schrank für Bettwäsche", "Eine Saftpresse für Äpfel"],
+    "koeder": ["Scherzhaft für einen engen Schrank", "Scherzhaft für eine Saftpresse"],
     "erklaerung": "Beim Spielen wird der Balg zusammengedrückt und auseinandergezogen, das Instrument sieht aus wie eine kleine Kommode."
   },
   {
@@ -797,7 +839,7 @@
     "aliase": ["Schlager", "Ohrwurm", "Volkslied"],
     "koeder": [
       "Ein Trommler, der nachts die Stunden schlägt",
-      "Ein Tanz, bei dem man auf den Boden stampft"
+      "Ein Kuchen, den man auf Jahrmärkten aus der Hand isst"
     ],
     "erklaerung": "Ursprünglich hieß so, wer nachts durch die Gassen zog. Später wurde daraus das Wort für ein populäres Lied."
   },
@@ -814,7 +856,10 @@
     "begriff": "Maultrommel",
     "antwort": "Ein Metallbügel mit Zunge, den man an den Mund hält und zupft",
     "aliase": ["Brummeisen", "Mundharfe"],
-    "koeder": ["Eine kleine Trommel, die man am Gürtel trägt", "Ein Zaumzeug für unruhige Pferde"],
+    "koeder": [
+      "Ein Futtersack, den man Pferden umhängt und mit Hafer füllt",
+      "Eine Schwellung der Wange, die bei Zahnschmerzen entsteht"
+    ],
     "erklaerung": "Der Mund dient als Klangraum: Wer die Form verändert, ändert den Ton. Das Instrument ist auf der ganzen Welt verbreitet."
   },
   {
@@ -849,7 +894,7 @@
     "begriff": "Schrippe",
     "antwort": "Berlinerisch für ein Brötchen",
     "aliase": ["Brötchen", "Semmel", "Weck"],
-    "koeder": ["Eine dünne Bratwurst vom Grill", "Sächsisch für eine Schramme am Knie"],
+    "koeder": ["Berlinerisch für eine Bratwurst", "Sächsisch für eine Schramme"],
     "erklaerung": "Der Name kommt vermutlich vom Einschnitt oben auf dem Brötchen, alt „schripfen“ für ritzen. In Bayern sagt man Semmel."
   },
   {
@@ -865,7 +910,7 @@
     "begriff": "Paradeiser",
     "antwort": "Österreichisch für die Tomate",
     "aliase": ["Tomate", "Paradeisapfel"],
-    "koeder": ["Ein Vogel mit langen, bunten Schwanzfedern", "Bairisch für einen festlichen Umzug"],
+    "koeder": ["Bairisch für einen Festumzug", "Österreichisch für einen Angeber"],
     "erklaerung": "Der Name kommt vom „Paradiesapfel“. In Österreich heißt die Aprikose übrigens Marille."
   },
   {
@@ -881,10 +926,7 @@
     "begriff": "Fleischpflanzerl",
     "antwort": "Bairisch für eine Frikadelle",
     "aliase": ["Frikadelle", "Bulette", "Fleischküchle"],
-    "koeder": [
-      "Eine fleischfressende Pflanze im Moor",
-      "Schwäbisch für einen Grillspieß mit Paprika"
-    ],
+    "koeder": ["Bairisch für ein Gemüsebeet", "Schwäbisch für einen Grillspieß"],
     "erklaerung": "Dasselbe Gericht hat viele Namen: Bulette in Berlin, Frikadelle im Norden, Fleischküchle in Schwaben."
   },
   {
@@ -900,7 +942,10 @@
     "begriff": "Arme Ritter",
     "antwort": "In Milch und Ei getränkte, gebratene Brotscheiben",
     "aliase": ["Armer Ritter", "French Toast", "Pofesen"],
-    "koeder": ["Mit Apfelmus gefüllte Pfannkuchenröllchen", "Ein Kinderspiel mit Holzschwertern"],
+    "koeder": [
+      "Als Bettler und Mönche verkleidete Kinder an der Tür",
+      "Bauern, die ihrem Herrn die Abgaben schuldig blieben"
+    ],
     "erklaerung": "Ein altes Resteessen: Aus trockenem Brot wird mit Ei, Milch, Zucker und Zimt eine süße Mahlzeit."
   },
   {
@@ -916,7 +961,10 @@
     "begriff": "Kalter Hund",
     "antwort": "Ein Kuchen aus Butterkeksen und Schokoladencreme, ohne Backen",
     "aliase": ["Kekskuchen", "Kalte Schnauze", "Lukullus"],
-    "koeder": ["Ein frostiger Nordwind im Februar", "Ein Eis am Stiel mit Waffelmantel"],
+    "koeder": [
+      "Ein frostiger Nordwind, der im Februar über das flache Land zieht",
+      "Ein Ofen, der am Morgen ausgegangen ist und neu angeheizt wird"
+    ],
     "erklaerung": "Butterkekse werden mit Schokoladencreme geschichtet und im Kühlschrank fest. Ein Klassiker auf Kindergeburtstagen."
   },
   {
@@ -932,7 +980,10 @@
     "begriff": "Halve Hahn",
     "antwort": "Kölsch für ein Roggenbrötchen mit Käse, Senf und Zwiebeln",
     "aliase": ["Käsebrötchen", "Roggenbrötchen mit Käse"],
-    "koeder": ["Ein halbes Brathähnchen mit Pommes", "Ein kleines Glas Altbier in Düsseldorf"],
+    "koeder": [
+      "Kölsch für ein halbes Brathähnchen mit Pommes und Salat",
+      "Kölsch für ein kleines Glas Bier, das nur halb gefüllt wird"
+    ],
     "erklaerung": "Wer in Köln einen halben Hahn bestellt, bekommt kein Hähnchen, sondern Käse. Woher der Name kommt, ist nicht geklärt."
   },
   {
@@ -948,7 +999,10 @@
     "begriff": "Knust",
     "antwort": "Norddeutsch für das Endstück eines Brotes",
     "aliase": ["Kanten", "Brotende", "Anschnitt", "Ränftl"],
-    "koeder": ["Ein Hefegebäck mit Rosinen", "Ein knorriger Ast im Kaminholz"],
+    "koeder": [
+      "Norddeutsch für einen Streit unter Nachbarn",
+      "Norddeutsch für einen kurzen Regenschauer"
+    ],
     "erklaerung": "Fast jede Region hat ein eigenes Wort dafür: Kanten, Scherzl, Ränftl oder Knäppchen. Um den Knust wird in manchen Familien gestritten."
   },
   {
@@ -965,8 +1019,8 @@
     "antwort": "Ein Bild mit sehr vielen Figuren und Szenen zum Entdecken",
     "aliase": ["Wimmelbuch", "Suchbild"],
     "koeder": [
-      "Eine Postkarte, die beim Kippen ihr Motiv wechselt",
-      "Ein Mosaik aus winzigen bunten Steinen"
+      "Eine Postkarte, die beim Kippen Motiv und Farbe wechselt",
+      "Ein Ameisenhaufen, den man durch eine Glasscheibe beobachtet"
     ],
     "erklaerung": "Auf einem Wimmelbild wimmelt es von Menschen und Dingen. Bekannt sind die Bücher von Ali Mitgutsch und Rotraut Susanne Berner."
   },
@@ -983,7 +1037,10 @@
     "begriff": "Souffleur",
     "antwort": "Jemand, der auf der Bühne vergessenen Text zuflüstert",
     "aliase": ["Einflüsterer", "Souffleuse"],
-    "koeder": ["Ein Ofenrohr, das heiße Luft verteilt", "Der Konditor für Eierschaumspeisen"],
+    "koeder": [
+      "Ein Ofenrohr, das heiße Luft in alle Zimmer verteilt",
+      "Der Konditor, der in der Küche für Eierspeisen sorgt"
+    ],
     "erklaerung": "Von französisch „souffler“, hauchen. Im Theater sitzt er oft in einem kleinen Kasten vorne an der Bühne."
   },
   {
@@ -999,7 +1056,10 @@
     "begriff": "Rampensau",
     "antwort": "Jemand, der auf der Bühne erst richtig aufblüht",
     "aliase": ["Bühnentier", "Rampentier"],
-    "koeder": ["Ein Lastwagen mit kaputter Ladeklappe", "Ein Skateboard-Trick auf der Halfpipe"],
+    "koeder": [
+      "Jemand, der beim Verladen von Kisten hilft",
+      "Ein Trick, den Skater auf der Halfpipe zeigen"
+    ],
     "erklaerung": "Die Rampe ist der vordere Rand der Bühne. Eine Rampensau sucht das Licht und das Publikum, gemeint ist das anerkennend."
   },
   {
@@ -1015,7 +1075,10 @@
     "begriff": "Rohrpost",
     "antwort": "Kapseln, die mit Luftdruck durch Röhren geschickt werden",
     "aliase": ["Druckluftpost", "Pneumatische Post"],
-    "koeder": ["Briefe, die in hohlen Spazierstöcken reisen", "Ein Hochsitz aus Schilf am Seeufer"],
+    "koeder": [
+      "Briefe, die in hohlen Spazierstöcken geschmuggelt werden",
+      "Ein Hochsitz aus Schilf, von dem aus man Enten beobachtet"
+    ],
     "erklaerung": "Berlin hatte ab 1865 ein großes Rohrpostnetz für Briefe. In Krankenhäusern schickt man so bis heute Proben hin und her."
   },
   {
@@ -1031,7 +1094,7 @@
     "begriff": "Bergfried",
     "antwort": "Der hohe Hauptturm einer Burg",
     "aliase": ["Burgturm", "Hauptturm", "Wehrturm"],
-    "koeder": ["Ein Friedhof hoch oben am Hang", "Ein Friedensvertrag zwischen zwei Bergdörfern"],
+    "koeder": ["Der Friedhof hoch oben am Hang", "Ein Frieden zwischen Bergdörfern"],
     "erklaerung": "Der Bergfried war meist der höchste und stärkste Turm einer Burg und diente als letzte Zuflucht. Bewohnt war er nur selten."
   },
   {
@@ -1045,9 +1108,12 @@
     "version": 1,
     "quelle": "Wikipedia „Bader“",
     "begriff": "Bader",
-    "antwort": "Betreiber eines Badehauses, der auch Haare schnitt und Wunden versorgte",
+    "antwort": "Der Betreiber eines Badehauses, der auch Wunden versorgte",
     "aliase": ["Badehausbetreiber", "Wundarzt"],
-    "koeder": ["Ein Diener, der Fürsten das Badewasser trug", "Ein Hirtenhund aus dem Allgäu"],
+    "koeder": [
+      "Der Bäcker, der nur Brezeln und kleine Brötchen backt",
+      "Ein Hirtenhund aus dem Allgäu, der Kühe zusammentreibt"
+    ],
     "erklaerung": "Im Mittelalter rasierte der Bader, ließ zur Ader und zog Zähne. Daher kommt der Familienname Bader."
   },
   {
@@ -1063,7 +1129,10 @@
     "begriff": "Sommerfrische",
     "antwort": "Ein Erholungsaufenthalt auf dem Land oder in den Bergen",
     "aliase": ["Sommerurlaub auf dem Land", "Landaufenthalt", "Erholungsurlaub"],
-    "koeder": ["Ein kühles Getränk aus Holunderblüten", "Das erste Baden im See nach dem Winter"],
+    "koeder": [
+      "Ein kühler Keller für Milch, Butter und Käse im Sommer",
+      "Das erste Bad im See, wenn das Eis endlich getaut ist"
+    ],
     "erklaerung": "Im 19. Jahrhundert flohen Städter im Sommer aus der heißen Stadt aufs Land, etwa ins Salzkammergut."
   },
   {
@@ -1080,8 +1149,8 @@
     "antwort": "Die Flugzeuge, die 1948/49 West-Berlin aus der Luft versorgten",
     "aliase": ["Flugzeuge der Luftbrücke", "Luftbrücke"],
     "koeder": [
-      "Ein Traktor, der Weinberge besprüht",
-      "Ein Rosinenkuchen, der beim Backen aufplatzt"
+      "Die Traktoren, die im Sommer die Reben am Weinberg besprühen",
+      "Ein Rosinenkuchen, der beim Backen oben weit aufplatzt"
     ],
     "erklaerung": "Während der Blockade warfen Piloten an kleinen Fallschirmen Süßigkeiten für Kinder ab. Daher der Spitzname."
   },
@@ -1150,8 +1219,8 @@
     "antwort": "Das helle, halbmondförmige Feld am Grund des Fingernagels",
     "aliase": ["Nagelmond", "Nagelmöndchen", "Halbmond am Nagel"],
     "koeder": [
-      "Die feine Hautfalte am inneren Augenwinkel",
-      "Die kleine Mulde in der Mitte des Kinns"
+      "Das Wiegenlied, das vom Mond und seinen Schafen erzählt",
+      "Eine Laterne aus Papier, die Kinder im Herbst tragen"
     ],
     "erklaerung": "Lateinisch für „kleiner Mond“. Am Daumen ist die Lunula meist am deutlichsten zu sehen."
   },
@@ -1170,7 +1239,7 @@
     "aliase": ["Furchenschrift", "Wendeschrift"],
     "koeder": [
       "Ein Rennen mit Ochsengespannen im alten Griechenland",
-      "Ein Tempel mit zwei gegenüberliegenden Eingängen"
+      "Ein Tempel, dessen zwei Eingänge einander genau gegenüberliegen"
     ],
     "erklaerung": "Griechisch für „wie der Ochse wendet“: Die Schrift läuft hin und her wie der Pflug auf dem Acker. So schrieb man in frühen griechischen Inschriften."
   },
@@ -1188,7 +1257,7 @@
     "antwort": "Der erste Tag eines Monats im römischen Kalender",
     "aliase": ["Monatserster", "Erster Tag des Monats"],
     "koeder": [
-      "Gebetbücher für jeden Wochentag",
+      "Gebetbücher mit einem Text für jeden Wochentag",
       "Die Steuereinnehmer in den Provinzen des Kaisers"
     ],
     "erklaerung": "Davon kommt das Wort „Kalender“. „Ad calendas graecas“ heißt „niemals“, weil die Griechen keine Kalenden kannten."

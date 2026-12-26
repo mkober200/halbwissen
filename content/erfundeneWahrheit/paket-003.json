@@ -12,10 +12,7 @@
     "begriff": "Drahtesel",
     "antwort": "Scherzhaft für ein Fahrrad",
     "aliase": ["Fahrrad", "Rad", "Velo"],
-    "koeder": [
-      "Ein störrischer Mensch, der nicht nachgibt",
-      "Ein altes Gestell zum Wäschetrocknen"
-    ],
+    "koeder": ["Scherzhaft für einen Sturkopf", "Scherzhaft für ein Klappbett"],
     "erklaerung": "„Drahtesel“ ist ein scherzhaftes Wort für das Fahrrad: ein Lasttier aus Draht, das einen trägt."
   },
   {
@@ -31,7 +28,10 @@
     "begriff": "Ohrwurm",
     "antwort": "Eine Melodie, die einem nicht aus dem Kopf geht",
     "aliase": ["Lied, das man nicht mehr loswird", "eingängige Melodie"],
-    "koeder": ["Jemand, der gern an Türen lauscht", "Ein Ohrring in Form einer Spirale"],
+    "koeder": [
+      "Jemand, der heimlich an fremden Türen lauscht",
+      "Ein Ohrring, der wie eine Spirale geformt ist"
+    ],
     "erklaerung": "Ein Ohrwurm ist eine eingängige Melodie, die man immer wieder im Kopf hört. Ursprünglich heißt so ein Insekt."
   },
   {
@@ -83,7 +83,7 @@
     "antwort": "Ein Merksatz oder Trick, um sich etwas zu merken",
     "aliase": ["Merkhilfe", "Merksatz", "Gedächtnisstütze"],
     "koeder": [
-      "Ein schmaler Steg, den nur Fußgänger benutzen",
+      "Ein Feldweg, auf dem Karren oder Wagen stecken bleiben",
       "Eine billige Notlösung bei einer Reparatur"
     ],
     "erklaerung": "Eine Eselsbrücke hilft beim Merken, etwa „Nie ohne Seife waschen“ für die Himmelsrichtungen. Der Esel scheut Wasser und braucht eine Brücke."
@@ -99,11 +99,11 @@
     "version": 1,
     "quelle": "Duden „Brückentag“",
     "begriff": "Brückentag",
-    "antwort": "Ein Arbeitstag zwischen Feiertag und Wochenende, an dem viele freinehmen",
+    "antwort": "Ein Arbeitstag zwischen einem Feiertag und dem Wochenende",
     "aliase": ["Tag zwischen Feiertag und Wochenende", "Fenstertag"],
     "koeder": [
-      "Die feierliche Eröffnung eines neuen Übergangs",
-      "Eine Sperrung der Autobahn für Bauarbeiten"
+      "Der Tag, an dem eine neue Brücke gesegnet und eröffnet wird",
+      "Eine Sperrung der Autobahn wegen Bauarbeiten am Wochenende"
     ],
     "erklaerung": "Fällt ein Feiertag auf einen Donnerstag, ist der Freitag ein Brückentag: Wer ihn freinimmt, hat ein langes Wochenende. In Österreich sagt man Fenstertag."
   },
@@ -139,7 +139,10 @@
     "begriff": "Katzenwäsche",
     "antwort": "Ein flüchtiges, oberflächliches Waschen",
     "aliase": ["schnelles Waschen", "flüchtiges Waschen"],
-    "koeder": ["Ein gründliches Bad am Samstagabend", "Ein Pflegeshampoo für langhaarige Tiere"],
+    "koeder": [
+      "Ein kurzer Streit, der schnell vergessen ist",
+      "Ein Pflegeshampoo für langhaarige Tiere"
+    ],
     "erklaerung": "Eine Katzenwäsche ist ein kurzes, flüchtiges Waschen, etwa nur Gesicht und Hände, so wie sich Katzen mit der Pfote putzen."
   },
   {
@@ -155,7 +158,10 @@
     "begriff": "Milchmädchenrechnung",
     "antwort": "Eine Rechnung oder Erwartung, die auf einem Denkfehler beruht",
     "aliase": ["naive Rechnung", "Trugschluss", "falsche Rechnung"],
-    "koeder": ["Ein Zettel mit dem Wocheneinkauf", "Die Strichliste des Bauern beim Melken"],
+    "koeder": [
+      "Ein Zettel, auf dem Preise oder Schulden notiert sind",
+      "Die Strichliste, die ein Bauer beim Melken für jede Kuh führt"
+    ],
     "erklaerung": "Eine Milchmädchenrechnung geht nicht auf, weil sie etwas Wichtiges übersieht. Das Wort geht wohl auf eine Fabel über eine Milchfrau zurück, die schon im Voraus mit dem Erlös plant."
   },
   {
@@ -190,7 +196,10 @@
     "begriff": "Tausendsassa",
     "antwort": "Ein Mensch, der vieles kann und sich überall zu helfen weiß",
     "aliase": ["Alleskönner", "Multitalent", "Allrounder"],
-    "koeder": ["Ein Kraut mit winzigen gelben Blüten", "Ein Händler, der alles Mögliche verkauft"],
+    "koeder": [
+      "Ein Kraut, das auf Wiesen wächst und unzählige gelbe Blüten trägt",
+      "Ein Feuerwerk, das mit einem besonders lauten Knall endet"
+    ],
     "erklaerung": "Ein Tausendsassa ist ein vielseitig begabter Mensch. „Sa sa!“ war ein alter Anfeuerungsruf, etwa bei der Jagd."
   },
   {
@@ -206,7 +215,7 @@
     "begriff": "Zankapfel",
     "antwort": "Etwas, worüber man sich streitet",
     "aliase": ["Streitpunkt", "Streitobjekt", "Grund für Streit"],
-    "koeder": ["Eine besonders saure Wildfrucht", "Ein Wanderpreis bei einem Dorfturnier"],
+    "koeder": ["Etwas, das sehr sauer schmeckt", "Ein Wanderpreis bei einem Dorfturnier"],
     "erklaerung": "Ein Zankapfel ist der Anlass eines Streits. Das Wort geht auf den goldenen Apfel der griechischen Sage zurück, um den drei Göttinnen stritten."
   },
   {
@@ -222,7 +231,10 @@
     "begriff": "Grünschnabel",
     "antwort": "Ein junger, unerfahrener Mensch, der vorlaut ist",
     "aliase": ["Neuling", "unerfahrener junger Mensch"],
-    "koeder": ["Eine Gießkanne mit langem Ausguss", "Ein Singvogel aus dem Regenwald"],
+    "koeder": [
+      "Eine Gießkanne mit besonders langem Ausguss",
+      "Ein Singvogel, der im Regenwald Südamerikas lebt"
+    ],
     "erklaerung": "Ein Grünschnabel ist jung und unerfahren, tut aber oft so, als wüsste er Bescheid. Das Bild stammt wohl von Jungvögeln mit noch weichem, hellem Schnabel."
   },
   {
@@ -238,10 +250,7 @@
     "begriff": "Fracksausen",
     "antwort": "Große Angst vor etwas",
     "aliase": ["Angst", "Bammel", "Muffensausen"],
-    "koeder": [
-      "Ein schneller Tanz bei feierlichen Bällen",
-      "Ein kalter Wind, der unter die Kleidung fährt"
-    ],
+    "koeder": ["Große Eile beim Aufbruch", "Ein eisiger Zugwind"],
     "erklaerung": "Wer Fracksausen hat, hat Angst, ähnlich wie bei „Muffensausen“. Das Wort ist umgangssprachlich."
   },
   {
@@ -257,7 +266,7 @@
     "begriff": "Kuddelmuddel",
     "antwort": "Ein großes Durcheinander",
     "aliase": ["Durcheinander", "Wirrwarr", "Chaos"],
-    "koeder": ["Ein norddeutscher Eintopf aus Resten", "Ein Kinderspiel mit verbundenen Augen"],
+    "koeder": ["Ein Eintopf aus Resten", "Ein Kinderreim zum Abzählen"],
     "erklaerung": "Kuddelmuddel ist ein umgangssprachliches Wort aus dem Norddeutschen für ein heilloses Durcheinander."
   }
 ]
