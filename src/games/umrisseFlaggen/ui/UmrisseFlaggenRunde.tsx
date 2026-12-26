@@ -16,6 +16,7 @@ import {
   WeiterKnopf,
   Zeilen,
   Block,
+  useWinzig,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
@@ -44,6 +45,11 @@ const BILD_HOEHE = 220;
  * der Bildschirm gesetzt ist, desto kleiner (DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“).
  */
 const BILD_HOEHE_WER = [188, 168, 150, 112] as const;
+/**
+ * Kleinstes Android-Handy, sehr knapp gesetzt: Mit sechs Spielern lag „Niemand hat es gewusst“
+ * sonst 31 pt unter dem Bildschirm. Das Bild war vorher groß zu sehen, jetzt zählt die Lösung.
+ */
+const BILD_HOEHE_WER_WINZIG = 72;
 /** Lobby: Unter dem Bild stehen vier Antworten, darum ist es dort kleiner. */
 const BILD_HOEHE_LOBBY = 150;
 /** Lobby: In der Lösung steht darunter die Liste aller Spieler. */
@@ -106,6 +112,7 @@ export function BildKarte({
       <View
         style={styles.mitteBox}
         onLayout={(e: LayoutChangeEvent) => setBreite(e.nativeEvent.layout.width)}
+        testID="uf-bild-mitte"
       >
         {breite > 0 && xml ? (
           <View
@@ -129,6 +136,7 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
   const { t } = useTranslation();
   const [rater, setRater] = useState<SpielerId | null>(null);
   const enge = useEnge();
+  const winzig = useWinzig();
   const r = aktuellesBild(z);
   const schritt = umrisseFlaggen.schritt(z);
   if (!r) return null;
@@ -155,7 +163,12 @@ function Raten({ zustand: z, spieler, pausiert, senden }: Props) {
           ) : null}
         </View>
       </BandBlock>
-      <BildKarte bild={r} hoechstens={aufgedeckt ? BILD_HOEHE_WER[enge] : BILD_HOEHE} />
+      <BildKarte
+        bild={r}
+        hoechstens={
+          aufgedeckt ? (winzig ? BILD_HOEHE_WER_WINZIG : BILD_HOEHE_WER[enge]) : BILD_HOEHE
+        }
+      />
       {aufgedeckt ? (
         <>
           <Merkzettel

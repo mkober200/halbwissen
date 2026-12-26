@@ -17,6 +17,7 @@ import {
   WeiterKnopf,
   Zeilen,
   Block,
+  useSehrEng,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { RUECKMELDUNG_MS, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -268,6 +269,9 @@ function Eintrag({ ereignis, art }: { ereignis: Ereignis; art?: 'richtig' | 'fal
   const { t } = useTranslation();
   const { farben } = useTheme();
   const band = useBandFarbe();
+  // Passt der Zeitstrahl nicht auf den Bildschirm, sind die liegenden Ereignisse flacher: zwei
+  // Zeilen Text statt drei, das Jahr schmaler (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“).
+  const sehrEng = useSehrEng();
   const farbe = art === 'richtig' ? plusFlaeche : art === 'falsch' ? minusFlaeche : band.basis;
   return (
     <View
@@ -279,12 +283,17 @@ function Eintrag({ ereignis, art }: { ereignis: Ereignis; art?: 'richtig' | 'fal
       accessibilityLabel={`${jahrText(t, ereignis.jahr)}: ${ereignis.ereignis}`}
       testID={`zs-eintrag-${ereignis.id}`}
     >
-      <View style={[styles.jahr, { backgroundColor: farbe }]}>
+      <View style={[styles.jahr, sehrEng && styles.jahrEng, { backgroundColor: farbe }]}>
         <Schrift art="textFett" farbe={textAufFlaeche} style={ziffernTabellarisch}>
           {jahrText(t, ereignis.jahr)}
         </Schrift>
       </View>
-      <Schrift art="klein" style={styles.flex} numberOfLines={3}>
+      <Schrift
+        art="klein"
+        style={styles.flex}
+        numberOfLines={sehrEng ? 2 : 3}
+        testID={`zs-eintrag-text-${ereignis.id}`}
+      >
         {ereignis.ereignis}
       </Schrift>
     </View>
@@ -313,7 +322,11 @@ function Luecke({
   const { t } = useTranslation();
   const { farben } = useTheme();
   const band = useBandFarbe();
+  const sehrEng = useSehrEng();
   if (neu) return <Eintrag ereignis={neu.ereignis} art={neu.richtig ? 'richtig' : 'falsch'} />;
+  // Sehr knapp: Solange die Rückmeldung steht, entfallen die gesperrten Lücken. So bleiben
+  // „Gut zu wissen“ und die Leiste zusammen im Bild.
+  if (gewaehlt !== null && sehrEng) return null;
   const label = t('zeitstrahl.hierHinA11y', {
     vorher: vorher ? jahrText(t, vorher.jahr) : t('zeitstrahl.anfang'),
     nachher: nachher ? jahrText(t, nachher.jahr) : t('zeitstrahl.ende'),
@@ -407,6 +420,7 @@ const styles = StyleSheet.create({
     minWidth: 96,
     paddingHorizontal: abstand.s,
   },
+  jahrEng: { minWidth: 76 },
   luecke: {
     minHeight: TIPPFLAECHE_MIN,
     alignItems: 'center',

@@ -18,6 +18,8 @@ import {
   Zeilen,
   Block,
   useSehrEng,
+  useWinzig,
+  ZU_ZWEIT_AB_WINZIG,
 } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
@@ -314,6 +316,10 @@ function Aufloesung(props: Props) {
   const nutzhoehe = useNutzhoehe();
   const grosseSchrift = useSchriftFaktor() > 1;
   const hinterKnopf = sehrEng && (nutzhoehe < KURZ_UNTER || grosseSchrift);
+  // Kleinstes Android-Handy (360 × 640 mit Leisten, etwa 568 pt nutzbar): Mit sechs Spielern lag
+  // „Weiter“ selbst dann bis 53 pt unter dem Bildschirm. Dort stehen die Spieler schon ab sechs
+  // in zwei Spalten.
+  const zuZweit = useWinzig();
   const [erklaerungOffen, setErklaerungOffen] = useState(false);
   const offen = ansicht(z);
   const auf = offen.aufgedeckt;
@@ -440,7 +446,7 @@ function Aufloesung(props: Props) {
           {auf.erklaerung}
         </Schrift>
       )}
-      <Zeilen>
+      <Zeilen zuZweitAb={zuZweit ? ZU_ZWEIT_AB_WINZIG : undefined}>
         {alle.map((id) => {
           const p = spielerMitId(spieler, id);
           return (

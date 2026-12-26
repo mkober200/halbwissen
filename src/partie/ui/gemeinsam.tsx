@@ -17,6 +17,7 @@ import { jokerTimer, jokerZusatz } from '@/engine/joker';
 import { type BasisAktion, LOBBY_BEREIT_MS } from '@/engine/minispiel';
 import type { Spieler, SpielerId } from '@/engine/typen';
 import { Avatar } from '@/ui/Avatar';
+import { Dialog } from '@/ui/Dialog';
 import { WEITER_SPERRE_MS } from '@/ui/zeichnen';
 import { BandFuss, OhneBandHoch, useBandFarbe, useBandVoll } from '@/ui/Kopfband';
 import { SpielChip } from '@/ui/SpielChip';
@@ -52,7 +53,7 @@ import { LOBBY_WEITER_SPERRE_MS, useLobbyHostWeiter, useWartenAuf } from './Weit
 import { useAbgabeVorFristende, useZeitende, ZeitendeKontext } from './Zeitende';
 import { FLACH_AB, FlachProvider, ZWEI_SPALTEN_AB, ZweiSpaltenProvider } from './zweiSpalten';
 import { Taste } from '@/ui/Taste';
-import { ENGE_KNAPP, ENGE_MAX, KURZ_UNTER, useEnge } from '@/ui/enge';
+import { ENGE_KNAPP, ENGE_MAX, KURZ_UNTER, useEnge, WINZIG_UNTER } from '@/ui/enge';
 import { useNutzhoehe } from '@/ui/fenster';
 
 /**
@@ -72,6 +73,18 @@ export function useSehrEng(): boolean {
 }
 
 /**
+ * `true` auf dem kleinsten Android-Handy (unter 600 pt nutzbar), wenn der Bildschirm selbst sehr
+ * knapp gesetzt nicht passt: Dann greifen die letzten Kürzungen.
+ */
+export function useWinzig(): boolean {
+  const sehrEng = useSehrEng();
+  return useNutzhoehe() < WINZIG_UNTER && sehrEng;
+}
+
+/** Ab so vielen Zeilen stehen die Spieler einer vollen Auflösung auf dem winzigen Handy zu zweit. */
+export const ZU_ZWEIT_AB_WINZIG = 6;
+
+/**
  * Bausteine eines Spielbildschirms untereinander. Der Abstand richtet sich danach, wie knapp der
  * Bildschirm gesetzt ist: Passt er nicht, rücken die Bausteine zusammen, bevor gescrollt werden
  * muss (DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“).
@@ -85,7 +98,15 @@ export function Block({
   eng?: boolean;
 }) {
   const enge = useEnge();
-  const gap = enge >= ENGE_MAX ? abstand.xs + 2 : enge >= 1 || eng ? abstand.s : abstand.m;
+  // Auf dem kleinsten Android-Handy rücken die Bausteine noch 2 pt näher zusammen.
+  const winzig = useWinzig();
+  const gap = winzig
+    ? abstand.xs
+    : enge >= ENGE_MAX
+      ? abstand.xs + 2
+      : enge >= 1 || eng
+        ? abstand.s
+        : abstand.m;
   return <View style={[{ gap }, style]} {...rest} />;
 }
 
@@ -615,19 +636,44 @@ export function Bereit({
 
 /**
  * „Gut zu wissen: …“ nach der Auflösung (DECISIONS.md „Gut zu wissen nach der Auflösung“). Ohne
- * Text steht nichts da.
+ * Text steht nichts da. Mit `hinterKnopf` steht der Satz hinter dem Knopf „Gut zu wissen lesen“
+ * in einem Fenster, wie bei Fachgebiet (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im
+ * Bild“).
  */
 export function GutZuWissen({
   text,
   klein,
+  hinterKnopf,
   testID = 'gut-zu-wissen',
 }: {
   text?: string | null;
   klein?: boolean;
+  hinterKnopf?: boolean;
   testID?: string;
 }) {
   const { t } = useTranslation();
+  const [offen, setOffen] = useState(false);
   if (!text) return null;
+  if (hinterKnopf)
+    return (
+      <>
+        <Knopf
+          art="text"
+          titel={t('partie.gutZuWissenKnopf')}
+          onPress={() => setOffen(true)}
+          style={styles.wissenKnopf}
+          testID={`${testID}-knopf`}
+        />
+        <Dialog
+          sichtbar={offen}
+          titel={t('partie.gutZuWissenTitel')}
+          text={text}
+          haupt={{ titel: t('partie.schliessen'), onPress: () => setOffen(false) }}
+          onSchliessen={() => setOffen(false)}
+          testID={`${testID}-fenster`}
+        />
+      </>
+    );
   return (
     <Schrift art={klein ? 'klein' : undefined} testID={testID}>
       {t('partie.gutZuWissen', { text })}
@@ -697,12 +743,19 @@ export function Merkzettel({
  * Spielerzeilen mit engem Abstand, z. B. in einer Auflösung: untereinander, ab 8 Zeilen in zwei
  * Spalten (DECISIONS.md „Auflösung in zwei Spalten ab 8 Spielern“).
  */
-export function Zeilen({ children }: { children: ReactNode }) {
+export function Zeilen({
+  children,
+  zuZweitAb = ZWEI_SPALTEN_AB,
+}: {
+  children: ReactNode;
+  /** Ab so vielen Zeilen zwei Spalten (Standard 8). Eine sehr volle Auflösung nimmt weniger. */
+  zuZweitAb?: number;
+}) {
   const alle = Children.toArray(children);
   const sehrEng = useSehrEng();
   const kleinesHandy = useNutzhoehe() < KURZ_UNTER;
   // Wenige Spieler: untereinander. Ab 8 passen sie sonst nicht mehr auf den Bildschirm.
-  if (alle.length < ZWEI_SPALTEN_AB) {
+  if (alle.length < zuZweitAb) {
     // Sechs oder sieben Zeilen auf einem kleinen Handy: sehr knapp so flach wie möglich.
     const flach = sehrEng && kleinesHandy && alle.length >= FLACH_AB;
     return (
@@ -806,14 +859,23 @@ export function WeiterKnopf({
 /** Ab so vielen Zeichen steht die Frage in der kleineren Überschrift-Schrift. */
 const FRAGE_LANG = 70;
 
+/** Ab so vielen Zeichen braucht eine Frage auf dem kleinsten Handy meist drei Zeilen. */
+const FRAGE_DREI_ZEILEN = 50;
+
 /**
- * Schrift einer langen Frage auf der knappsten Stufe: über 70 Zeichen 19 pt, über 115 Zeichen
- * 17 pt (so groß wie der Fließtext), über 145 Zeichen 16 pt. Kurze Fragen bleiben, wie sie sind.
+ * Schrift einer langen Frage auf der knappsten Stufe: über 50 Zeichen (ab da meist drei Zeilen)
+ * 19 pt, über 115 Zeichen 17 pt (so groß wie der Fließtext), über 145 Zeichen 16 pt. Kurze Fragen
+ * bleiben, wie sie sind.
  */
-export function frageSchriftEng(zeichen: number): { groesse: number; zeile: number } | null {
+export function frageSchriftEng(
+  zeichen: number,
+  winzig = false,
+): { groesse: number; zeile: number } | null {
   if (zeichen > 145) return { groesse: 16, zeile: 20 };
   if (zeichen > 115) return { groesse: schriftgroesse.text, zeile: 21 };
-  if (zeichen > FRAGE_LANG) return { groesse: 19, zeile: 24 };
+  // Kleinstes Android-Handy: Eine Frage über 70 Zeichen (meist vier Zeilen) steht 1 pt kleiner.
+  if (winzig && zeichen > FRAGE_LANG) return { groesse: 18, zeile: 22 };
+  if (zeichen > FRAGE_DREI_ZEILEN) return { groesse: 19, zeile: 24 };
   return null;
 }
 
@@ -838,11 +900,12 @@ export function FrageKopf({
   const { farben, modus } = useTheme();
   const band = useBandFarbe();
   const faktor = useSchriftFaktor();
+  const winzig = useWinzig();
   const sehrEng = useSehrEng();
   if (kurz) {
     // Passt der Bildschirm selbst knapp gesetzt nicht, steht eine lange Frage kleiner da, damit
     // der Knopf darunter im Bild bleibt (nie unter 15 pt).
-    const stufe = sehrEng ? frageSchriftEng(frage.length) : null;
+    const stufe = sehrEng ? frageSchriftEng(frage.length, winzig) : null;
     return (
       <Schrift
         art="ueberschrift"
@@ -923,8 +986,9 @@ export function spaltenFuer(anzahl: number, kurz: boolean, sehrEng = false): 1 |
   // Passt der Bildschirm sonst nicht, stehen zwei oder drei Spieler nebeneinander in einer Zeile
   // statt untereinander (DECISIONS.md „Schätz & Wette: Knöpfe auf dem kleinsten Handy im Bild“).
   if (anzahl <= 3) return sehrEng && anzahl >= 2 ? (anzahl as 2 | 3) : 1;
-  // Passt der Bildschirm sonst nicht, stehen schon fünf bis acht Spieler zu dritt nebeneinander.
-  if (anzahl <= 8) return sehrEng && anzahl >= 5 ? 3 : 2;
+  // Passt der Bildschirm sonst nicht, stehen schon fünf und sechs Spieler zu dritt nebeneinander,
+  // sieben und acht zu viert: So sind es höchstens zwei Reihen.
+  if (anzahl <= 8) return sehrEng ? (anzahl >= 7 ? 4 : anzahl >= 5 ? 3 : 2) : 2;
   if (anzahl <= 9 || !kurz) return 3;
   return 4;
 }
@@ -952,6 +1016,7 @@ export function SpielerWahl({
   const { farben, modus } = useTheme();
   const kurz = useKurzerBildschirm();
   const sehrEng = useSehrEng();
+  const winzig = useWinzig();
   // Bis sechs Spieler: große Kacheln mit der Figur oben, drei nebeneinander.
   const hochkant = raster && hochkantFuer(spieler.length, kurz);
   const spalten = hochkant ? 3 : raster ? spaltenFuer(spieler.length, kurz, sehrEng) : 1;
@@ -1021,7 +1086,14 @@ export function SpielerWahl({
         // Im Raster steckt jede Kachel in einer Zelle mit fester Breite: So bleibt die
         // Spaltenzahl gleich, egal wie breit der Bildschirm ist.
         return raster ? (
-          <View key={s.id} style={[styles.zelle, { width: SPALTEN_BREITE[spalten] }]}>
+          <View
+            key={s.id}
+            style={[
+              styles.zelle,
+              winzig && spalten === 4 && styles.zelleWinzig,
+              { width: SPALTEN_BREITE[spalten] },
+            ]}
+          >
             {kachel}
           </View>
         ) : (
@@ -1133,6 +1205,9 @@ const styles = StyleSheet.create({
   },
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
   zelle: { padding: abstand.xs },
+  // Kleinstes Android-Handy, vier Spalten (viele Spieler): Die Reihen rücken 4 pt zusammen.
+  wissenKnopf: { marginVertical: -abstand.xs },
+  zelleWinzig: { paddingVertical: 2 },
   klein: { minHeight: TIPPFLAECHE_MIN, gap: abstand.s, paddingHorizontal: abstand.s },
   winzig: { gap: abstand.xs, paddingHorizontal: abstand.xs },
   aus: { opacity: 0.4 },

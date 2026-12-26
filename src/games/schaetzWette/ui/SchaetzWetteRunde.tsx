@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { istGleichstand } from '@/engine/siegerwette';
 import type { SpielerId } from '@/engine/typen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
@@ -19,6 +20,7 @@ import {
   Zeilen,
   Block,
   useSehrEng,
+  useWinzig,
   GutZuWissen,
 } from '@/partie/ui/gemeinsam';
 import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
@@ -140,6 +142,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   // Sehr knapp: Die Quelle entfällt, damit alle Schätzungen auf den Bildschirm passen.
   const sehrEng = useSehrEng();
+  // Kleinstes Handy mit Gleichstand: Der Wissenssatz steht hinter einem Knopf, damit „Weiter“
+  // ganz im Bild ist.
+  const winzig = useWinzig();
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
   const { frage } = ergebnis;
@@ -160,7 +165,10 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
       />
       {frage.zusatzfakt || (frage.quelle && !sehrEng) ? (
         <View style={styles.antwort}>
-          <GutZuWissen text={frage.zusatzfakt} />
+          <GutZuWissen
+            text={frage.zusatzfakt}
+            hinterKnopf={winzig && istGleichstand(ergebnis.gewinner, ergebnis.geklaut)}
+          />
           {frage.quelle && !sehrEng ? (
             <Schrift art="klein" gedaempft>
               {t('partie.quelle', { quelle: frage.quelle })}

@@ -117,6 +117,9 @@ function Wetten({ zustand: z, spieler, senden, wer }: Props & { wer: SpielerId }
 type Phase = 'bereit' | 'antworten';
 
 function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: SpielerId }) {
+  // Passt der Bildschirm selbst mit flachen Kacheln nicht, rückt alles zusammen, und der Satz
+  // „Unten fehlt eines davon“ entfällt: Die Überschrift fragt schon „Was fehlt unten?“.
+  const sehrEng = useSehrEng();
   const { t } = useTranslation();
   const { farben } = useTheme();
   const haptik = useHaptik();
@@ -211,7 +214,7 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
 
   const richtig = getippt !== null || zeitUm ? aufgabe.loesung : null;
   return (
-    <View style={styles.zug} testID="md-antworten">
+    <View style={[styles.zug, sehrEng && styles.zugEng]} testID="md-antworten">
       <Kopf
         key="antworten"
         titel={aufgabe.variante === 'neu' ? t('merkDirDas.frageNeu') : t('merkDirDas.frageFehlt')}
@@ -287,10 +290,14 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
             gesperrt={versuche}
             testID="md-oben"
           />
-          <Schrift art="klein" gedaempft>
-            {t('merkDirDas.waehleFehlt')}
-          </Schrift>
-          <Raster ids={aufgabe.nachher} klein testID="md-unten" />
+          {sehrEng ? null : (
+            <Schrift art="klein" gedaempft testID="md-waehle-fehlt">
+              {t('merkDirDas.waehleFehlt')}
+            </Schrift>
+          )}
+          <View style={sehrEng ? styles.untenEng : null}>
+            <Raster ids={aufgabe.nachher} klein testID="md-unten" />
+          </View>
         </>
       )}
     </View>
@@ -353,7 +360,7 @@ function Raster({
   const kurz = useKurzerBildschirm();
   const sehrEng = useSehrEng();
   const spalten = Math.max(4, Math.ceil(ids.length / 4));
-  const groesse = Math.round(((klein || kurz ? 30 : 40) * 4) / spalten);
+  const groesse = Math.round(((klein && sehrEng ? 26 : klein || kurz ? 30 : 40) * 4) / spalten);
   // Passt es nicht (z. B. 16 Symbole auf einem normalen iPhone), werden die Kacheln flacher
   // statt schmaler; antippbare bleiben mindestens 48 pt hoch (DECISIONS.md „Kein Scrollen“).
   const form = klein
@@ -530,6 +537,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   zug: { flex: 1, gap: abstand.m },
+  zugEng: { gap: abstand.s },
+  // Ohne den Satz dazwischen: etwas Luft, damit die beiden Gruppen getrennt bleiben.
+  untenEng: { marginTop: abstand.s },
   dran: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
   flex: { flex: 1 },
   raster: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: -abstand.xs },
@@ -550,7 +560,7 @@ const styles = StyleSheet.create({
   flach: { aspectRatio: 1.3 },
   flachSehr: { aspectRatio: 1.6 },
   flachKlein: { aspectRatio: 2 },
-  flachKleinSehr: { aspectRatio: 2.6 },
+  flachKleinSehr: { aspectRatio: 3 },
   optionen: { flexDirection: 'row', marginHorizontal: -abstand.xs },
   option: { flex: 1, padding: abstand.xs },
 });

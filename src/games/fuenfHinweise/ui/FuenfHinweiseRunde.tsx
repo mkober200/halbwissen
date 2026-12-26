@@ -18,6 +18,7 @@ import {
   Zeilen,
   Block,
   GutZuWissen,
+  useWinzig,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -27,7 +28,14 @@ import { Schrift } from '@/ui/Schrift';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useTheme } from '@/ui/theme';
 import { Timer } from '@/ui/Timer';
-import { abstand, kraeftigerRand, radius, schriftgroesse, textAufFlaeche } from '@/ui/tokens';
+import {
+  abstand,
+  kraeftigerRand,
+  radius,
+  schriftfamilie,
+  schriftgroesse,
+  textAufFlaeche,
+} from '@/ui/tokens';
 import {
   ansicht,
   fuenfHinweise,
@@ -36,6 +44,9 @@ import {
 } from '../logic';
 
 type Props = RundenProps<FuenfHinweiseZustand, FuenfHinweiseAktion>;
+
+/** Bis zu so vielen Namen stehen die Namens-Kacheln sehr knapp in höchstens zwei Reihen. */
+const NAMEN_ZWEI_REIHEN = 8;
 
 /**
  * Fünf Hinweise (DECISIONS.md „Fünf Hinweise: Ablauf und Sonderfälle“): Alle 10 Sekunden kommt
@@ -75,8 +86,12 @@ export function FuenfHinweiseRunde(props: Props) {
 }
 
 /** Kopf mit Nummer, Art und Uhr, darunter die Hinweise bis jetzt; der neueste hervorgehoben. */
-function Hinweise({ zustand: z, rechts }: Pick<Props, 'zustand'> & { rechts?: React.ReactNode }) {
-  return <HinweisListe offen={ansicht(z)} rechts={rechts} />;
+function Hinweise({
+  zustand: z,
+  rechts,
+  dicht,
+}: Pick<Props, 'zustand'> & { rechts?: React.ReactNode; dicht?: boolean }) {
+  return <HinweisListe offen={ansicht(z)} rechts={rechts} dicht={dicht} />;
 }
 
 /**
@@ -86,9 +101,12 @@ function Hinweise({ zustand: z, rechts }: Pick<Props, 'zustand'> & { rechts?: Re
 export function HinweisListe({
   offen,
   rechts,
+  dicht,
 }: {
   offen: ReturnType<typeof ansicht>;
   rechts?: React.ReactNode;
+  /** Kleinstes Handy mit drei Reihen Namen: Der neue Hinweis steht fett in der kleinen Schrift. */
+  dicht?: boolean;
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
@@ -109,7 +127,7 @@ export function HinweisListe({
           {rechts}
         </View>
       </BandBlock>
-      <View style={styles.liste} testID="fh-hinweise">
+      <View style={[styles.liste, enge >= ENGE_MAX && styles.listeEng]} testID="fh-hinweise">
         {offen.hinweise.map((h, i) => {
           const neu = i === offen.hinweise.length - 1 && offen.schritt !== 'aufloesung';
           return (
@@ -125,15 +143,21 @@ export function HinweisListe({
                 enge >= ENGE_MAX && (neu ? styles.hinweisNeuEng : styles.hinweisEng),
               ]}
             >
-              <View style={[styles.nummer, { backgroundColor: neu ? band.basis : farben.linien }]}>
+              <View
+                style={[
+                  styles.nummer,
+                  enge >= ENGE_MAX && styles.nummerEng,
+                  { backgroundColor: neu ? band.basis : farben.linien },
+                ]}
+              >
                 <Schrift art="klein" farbe={neu ? textAufFlaeche : farben.text}>
                   {String(i + 1)}
                 </Schrift>
               </View>
               <Schrift
-                art={neu ? 'textFett' : 'klein'}
+                art={neu && !dicht ? 'textFett' : 'klein'}
                 numberOfLines={neu ? undefined : alteZeilen}
-                style={styles.flex}
+                style={[styles.flex, neu && dicht && styles.fett]}
                 testID={`fh-hinweis-${i}`}
               >
                 {h}
@@ -154,6 +178,12 @@ function Raten(props: Props) {
   const offen = ansicht(z);
   const schritt = fuenfHinweise.schritt(z);
   const letzter = offen.hinweis >= 4;
+  // Sehr knapp: Die Uhr ist etwas kleiner, damit das Band nicht höher ist als sein Text.
+  const sehrEng = useEnge() >= ENGE_MAX;
+  // Kleinstes Handy und mehr als acht Namen (drei Reihen): Der neue Hinweis steht kleiner da und
+  // die Zeile „Jetzt richtig“ entfällt, damit der Knopf darunter ganz im Bild ist.
+  const winzig = useWinzig();
+  const dicht = winzig && !lobby && z.teilnehmer.length > NAMEN_ZWEI_REIHEN;
   // Lobby: Die Uhr zeigt nur an, der nächste Hinweis kommt vom Host.
   const uhr =
     schritt.timerMs !== null ? (
@@ -166,7 +196,7 @@ function Raten(props: Props) {
             ? undefined
             : () => senden({ typ: 'zeitAbgelaufen', spieler: z.teilnehmer[0] ?? '' })
         }
-        groesse={56}
+        groesse={sehrEng ? 48 : 56}
         gefuellt
         testID="fh-timer"
       />
@@ -178,10 +208,12 @@ function Raten(props: Props) {
   const ich = lobby?.ich ?? null;
   return (
     <Block eng>
-      <Hinweise zustand={z} rechts={uhr} />
-      <Schrift art="klein" gedaempft mittig testID="fh-jetzt">
-        {t('fuenfHinweise.jetzt', { chips: offen.jetzt })}
-      </Schrift>
+      <Hinweise zustand={z} rechts={uhr} dicht={dicht} />
+      {dicht ? null : (
+        <Schrift art="klein" gedaempft mittig testID="fh-jetzt">
+          {t('fuenfHinweise.jetzt', { chips: offen.jetzt })}
+        </Schrift>
+      )}
       {lobby ? (
         ich && !(ich in offen.geraten) ? (
           <Feld
@@ -227,10 +259,13 @@ function Feld({
   onRaten,
   pausiert,
   autoFocus = false,
+  daneben,
 }: {
   onRaten: (text: string) => void;
   pausiert: boolean;
   autoFocus?: boolean;
+  /** Sehr knapp: Dieser Knopf („Doch nicht“) steht links neben „Raten“ statt darunter. */
+  daneben?: React.ReactNode;
 }) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
@@ -265,12 +300,27 @@ function Feld({
           },
         ]}
       />
-      <Knopf
-        titel={t('fuenfHinweise.raten')}
-        deaktiviert={text.trim() === '' || pausiert}
-        onPress={raten}
-        testID="fh-raten"
-      />
+      {daneben ? (
+        <View style={styles.knoepfe} testID="fh-knoepfe">
+          <View style={styles.flex}>{daneben}</View>
+          <View style={styles.flex}>
+            <Knopf
+              titel={t('fuenfHinweise.raten')}
+              kompakt
+              deaktiviert={text.trim() === '' || pausiert}
+              onPress={raten}
+              testID="fh-raten"
+            />
+          </View>
+        </View>
+      ) : (
+        <Knopf
+          titel={t('fuenfHinweise.raten')}
+          deaktiviert={text.trim() === '' || pausiert}
+          onPress={raten}
+          testID="fh-raten"
+        />
+      )}
     </>
   );
 }
@@ -280,6 +330,18 @@ function Eingabe(props: Props & { wer: SpielerId }) {
   const { zustand: z, pausiert, senden, wer } = props;
   const { t } = useTranslation();
   const offen = ansicht(z);
+  // Sehr knapp (kleinstes Handy): „Doch nicht“ steht neben „Raten“ statt darunter, sonst läge es
+  // bei fünf Hinweisen außerhalb des Bildes.
+  const sehrEng = useEnge() >= ENGE_MAX;
+  const dochNicht = (
+    <Knopf
+      titel={t('fuenfHinweise.dochNicht')}
+      art="zweit"
+      kompakt
+      onPress={() => senden({ typ: 'abbrechen' })}
+      testID="fh-doch-nicht"
+    />
+  );
   return (
     <Block eng>
       <Hinweise zustand={z} />
@@ -290,14 +352,9 @@ function Eingabe(props: Props & { wer: SpielerId }) {
         onRaten={(text) => senden({ typ: 'raten', spieler: wer, text })}
         pausiert={pausiert}
         autoFocus
+        daneben={sehrEng ? dochNicht : undefined}
       />
-      <Knopf
-        titel={t('fuenfHinweise.dochNicht')}
-        art="zweit"
-        kompakt
-        onPress={() => senden({ typ: 'abbrechen' })}
-        testID="fh-doch-nicht"
-      />
+      {sehrEng ? null : dochNicht}
     </Block>
   );
 }
@@ -352,8 +409,11 @@ function Aufloesung(props: Props) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  fett: { fontFamily: schriftfamilie.textFett },
   kopf: { flexDirection: 'row', alignItems: 'center', gap: abstand.m },
+  knoepfe: { flexDirection: 'row', gap: abstand.s, alignItems: 'center' },
   liste: { gap: abstand.xs },
+  listeEng: { gap: 2 },
   hinweis: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -365,7 +425,9 @@ const styles = StyleSheet.create({
   },
   hinweisNeu: { borderWidth: 2, paddingVertical: abstand.s },
   hinweisEng: { paddingVertical: 1 },
-  hinweisNeuEng: { paddingVertical: abstand.xs },
+  hinweisNeuEng: { paddingVertical: 2 },
+  // Sehr knapp: kleinere Nummern, so sind die alten Hinweise nur noch eine Textzeile hoch.
+  nummerEng: { width: 22, height: 22, borderRadius: 11 },
   nummer: {
     width: 26,
     height: 26,

@@ -12,6 +12,9 @@ import {
   Spannung,
   spielerMitId,
   useKurzerBildschirm,
+  useSehrEng,
+  useWinzig,
+  ZU_ZWEIT_AB_WINZIG,
   WeiterKnopf,
   Zeilen,
   Block,
@@ -128,6 +131,9 @@ export function Plaetze({
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
   const kurz = useKurzerBildschirm();
+  // Auflösung, sehr knapp: Antwort und Finder stehen enger untereinander, damit „Weiter“ im Bild
+  // bleibt. Beide Zeilen bleiben.
+  const eng = useSehrEng() && !!alle;
   const spalten = [plaetze.slice(0, 5), plaetze.slice(5, 10)];
   return (
     <View style={styles.liste} testID="tz-liste">
@@ -148,6 +154,7 @@ export function Plaetze({
                 style={[
                   styles.platz,
                   kurz && styles.platzKurz,
+                  eng && styles.platzEng,
                   {
                     borderColor: gefunden ? farben.akzent : kraeftigerRand[modus],
                     backgroundColor: gefunden ? gewaehltFlaeche[modus] : farben.flaeche,
@@ -162,11 +169,17 @@ export function Plaetze({
                     art={p.antwort ? 'textFett' : 'klein'}
                     gedaempft={!p.antwort}
                     numberOfLines={1}
+                    style={eng ? styles.antwortEng : null}
                   >
                     {p.antwort ?? `+${chipsFuerRang(p.rang)}`}
                   </Schrift>
                   {alle && p.von ? (
-                    <Schrift art="klein" gedaempft numberOfLines={1}>
+                    <Schrift
+                      art="klein"
+                      gedaempft
+                      numberOfLines={1}
+                      style={eng ? styles.finderEng : null}
+                    >
                       {spielerMitId(spieler, p.von).name}
                     </Schrift>
                   ) : null}
@@ -360,11 +373,14 @@ function Aufloesung(props: Props) {
   const gefunden = Object.keys(z.gefunden).length;
   const anzahl = (id: SpielerId) => Object.values(z.gefunden).filter((x) => x === id).length;
   const reihe = [...z.teilnehmer].sort((a, b) => (chips[b] ?? 0) - (chips[a] ?? 0));
+  // Kleinstes Android-Handy: Mit sechs Spielern lag „Weiter“ unter dem Bildschirm. Dort stehen
+  // die Spieler schon ab sechs in zwei Spalten.
+  const winzig = useWinzig();
   return (
     <Block eng testID="aufloesung">
       <ErgebnisKopf wert={t('topZehn.ende', { anzahl: gefunden })} klein />
       <Liste {...props} alle />
-      <Zeilen>
+      <Zeilen zuZweitAb={winzig ? ZU_ZWEIT_AB_WINZIG : undefined}>
         {reihe.map((id) => {
           const p = spielerMitId(spieler, id);
           const n = anzahl(id);
@@ -402,6 +418,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.kachel - 6,
   },
   platzKurz: { minHeight: 34 },
+  platzEng: { minHeight: 0, paddingVertical: 0 },
+  antwortEng: { lineHeight: 21 },
+  finderEng: { lineHeight: 18 },
   rang: { minWidth: 20, textAlign: 'right' },
   feld: {
     minHeight: 52,

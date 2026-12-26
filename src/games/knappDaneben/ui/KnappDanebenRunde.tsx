@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -21,6 +21,7 @@ import { Schrift } from '@/ui/Schrift';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
 import { ERGEBNIS_ZEIGEN_MS } from '@/ui/zeichnen';
+import { useSchriftFaktor } from '@/ui/zugang';
 import {
   abstand,
   gewaehltFlaeche,
@@ -29,6 +30,7 @@ import {
   plusFlaeche,
   radius,
   schriftfamilie,
+  schriftgroesse,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
@@ -159,14 +161,35 @@ function Schluss(props: Props & { onWeiter: () => void }) {
   );
 }
 
+/** Ab so vielen Zeichen braucht der Titel auf dem kleinsten Handy mehr als zwei Zeilen. */
+const TITEL_LANG = 56;
+const TITEL_ZEILE_ENG = 19;
+
 /** Die Frage der Liste; bei zwei Listen mit „Liste 1:“ davor, damit jeder seinen Tisch erkennt. */
 export function Titel({ ansicht: a }: { ansicht: Ansicht }) {
   const { t } = useTranslation();
+  const faktor = useSchriftFaktor();
+  const text =
+    a.tischAnzahl > 1 ? t('knappDaneben.titelListe', { nr: a.tisch + 1, titel: a.titel }) : a.titel;
+  // Sehr knapp: Ein langer Titel (drei Zeilen) steht in der kleinsten erlaubten Schrift, damit
+  // die letzte Reihe des Feldes im Bild bleibt.
+  const sehrEng = useSehrEng();
+  const klein = sehrEng && (text?.length ?? 0) > TITEL_LANG;
   return (
-    <Schrift art="textFett" mittig testID="kd-titel">
-      {a.tischAnzahl > 1
-        ? t('knappDaneben.titelListe', { nr: a.tisch + 1, titel: a.titel })
-        : a.titel}
+    <Schrift
+      art="textFett"
+      mittig
+      style={
+        klein
+          ? {
+              fontSize: schriftgroesse.minimum * faktor,
+              lineHeight: TITEL_ZEILE_ENG * faktor,
+            }
+          : null
+      }
+      testID="kd-titel"
+    >
+      {text}
     </Schrift>
   );
 }
@@ -179,9 +202,15 @@ export function Lage({ kacheln, naechster }: { kacheln: Kacheln; naechster: numb
   const { t } = useTranslation();
   const verdeckt = kacheln.filter((k) => k.art === null).length;
   const nieten = NIETEN - kacheln.filter((k) => k.art === 'niete').length;
+  // Sehr knapp: dieselben drei Zahlen in einer Zeile, damit „Aussteigen“ im Bild bleibt.
+  const eng = useSehrEng();
   return (
     <Schrift art="klein" gedaempft mittig testID="kd-lage">
-      {t('knappDaneben.lage', { count: nieten, kacheln: verdeckt, naechster })}
+      {t(eng ? 'knappDaneben.lageKurz' : 'knappDaneben.lage', {
+        count: nieten,
+        kacheln: verdeckt,
+        naechster,
+      })}
     </Schrift>
   );
 }
@@ -195,10 +224,16 @@ export function KachelFeld({
   spieler,
   onTippen,
   deaktiviert,
+  danach,
 }: Pick<Props, 'spieler'> & {
   kacheln: Kacheln;
   onTippen?: (index: number) => void;
   deaktiviert?: boolean;
+  /**
+   * Sehr knapp: Was sonst unter dem Feld stünde („Aussteigen“), steht in der letzten Reihe neben
+   * der 13. Kachel, dort sind zwei Plätze frei.
+   */
+  danach?: ReactNode;
 }) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
@@ -222,13 +257,22 @@ export function KachelFeld({
             <Schrift
               art={eng ? 'klein' : 'textFett'}
               mittig
-              numberOfLines={eng ? 3 : 2}
+              // Sehr knapp: Eine verdeckte Kachel zeigt ihren Text ganz (drei Zeilen), eine offene
+              // höchstens zwei, weil darunter noch Platz und Name stehen. So ist keine Reihe höher
+              // als drei Zeilen und „Aussteigen“ bleibt im Bild.
+              numberOfLines={eng && !offen ? 3 : 2}
               style={[styles.kachelText, eng && styles.kachelTextEng, { color: schrift }]}
+              testID={`kd-kachel-text-${i}`}
             >
               {k.text}
             </Schrift>
             {offen ? (
-              <Schrift art="klein" mittig numberOfLines={1} style={{ color: schrift }}>
+              <Schrift
+                art="klein"
+                mittig
+                numberOfLines={1}
+                style={[eng && styles.kachelZeileEng, { color: schrift }]}
+              >
                 {k.art === 'treffer'
                   ? t('knappDaneben.platz', { rang: k.rang })
                   : t('knappDaneben.niete', { rang: k.rang })}
@@ -276,6 +320,11 @@ export function KachelFeld({
           </View>
         );
       })}
+      {danach ? (
+        <View style={styles.danach} testID="kd-danach">
+          {danach}
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -287,11 +336,14 @@ export function LetzterZug({
   gross,
 }: { zug: KdZug | undefined; gross?: boolean } & Pick<Props, 'spieler'>) {
   const { t } = useTranslation();
+  // Sehr knapp: Auch der große Satz am Ende der Liste steht in Textgröße, damit der Knopf
+  // darunter im Bild bleibt.
+  const sehrEng = useSehrEng();
   if (!zug) return null;
   const name = spielerMitId(spieler, zug.spieler).name;
   return (
     <Schrift
-      art={gross ? 'ueberschrift' : 'klein'}
+      art={gross ? (sehrEng ? 'textFett' : 'ueberschrift') : 'klein'}
       gedaempft={!gross && zug.ausgang !== 'treffer'}
       mittig
       accessibilityLiveRegion="polite"
@@ -312,6 +364,21 @@ function Tippen(props: Props & { wer: SpielerId }) {
   const { t } = useTranslation();
   const a = ansicht(z);
   const beutel = a.beutel[wer] ?? 0;
+  // Sehr knapp (kleinstes Handy): „Aussteigen“ steht in der letzten Reihe neben der 13. Kachel
+  // statt in einer eigenen Zeile darunter, damit nichts scrollt.
+  const eng = useSehrEng();
+  const aussteigen = (
+    <Knopf
+      titel={
+        beutel > 0 ? t('knappDaneben.aussteigenMit', { beutel }) : t('knappDaneben.aussteigen')
+      }
+      art="zweit"
+      kompakt={eng}
+      deaktiviert={pausiert}
+      onPress={() => senden({ typ: 'aussteigen', spieler: wer })}
+      testID="kd-aussteigen"
+    />
+  );
   return (
     <Block eng>
       <Titel ansicht={a} />
@@ -321,17 +388,11 @@ function Tippen(props: Props & { wer: SpielerId }) {
         spieler={spieler}
         deaktiviert={pausiert}
         onTippen={(kachel) => senden({ typ: 'tippen', spieler: wer, kachel })}
+        danach={eng ? aussteigen : undefined}
       />
-      <LetzterZug zug={a.letzterZug} spieler={spieler} />
-      <Knopf
-        titel={
-          beutel > 0 ? t('knappDaneben.aussteigenMit', { beutel }) : t('knappDaneben.aussteigen')
-        }
-        art="zweit"
-        deaktiviert={pausiert}
-        onPress={() => senden({ typ: 'aussteigen', spieler: wer })}
-        testID="kd-aussteigen"
-      />
+      {/* Sehr knapp: Wer getroffen hat, steht schon auf der Kachel. */}
+      {eng ? null : <LetzterZug zug={a.letzterZug} spieler={spieler} />}
+      {eng ? null : aussteigen}
     </Block>
   );
 }
@@ -392,6 +453,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.kachel - 6,
   },
   kachelEng: { flexBasis: '31.5%' },
+  // Zwei Plätze breit, neben der letzten Kachel.
+  danach: { flexBasis: '64%', justifyContent: 'center' },
   kachelText: { lineHeight: 18 },
   kachelTextEng: { fontFamily: schriftfamilie.textFett, lineHeight: 16 },
+  kachelZeileEng: { lineHeight: 17 },
 });

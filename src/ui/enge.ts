@@ -20,6 +20,14 @@ export const ENGE_MAX: Enge = 3;
  */
 export const KURZ_UNTER = 720;
 
+/**
+ * Unter dieser nutzbaren Höhe gilt ein Handy als winzig: ein Android-Handy mit 360 × 640, dem
+ * Status- und Navigationsleiste etwa 70 pt nehmen (rund 568 pt bleiben). Dort greifen, sehr knapp
+ * gesetzt, noch ein paar weitere Kürzungen (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im
+ * Bild“).
+ */
+export const WINZIG_UNTER = 600;
+
 const EngeKontext = createContext<Enge>(0);
 
 /** Gibt den Bausteinen eines Bildschirms seine Stufe vor. */

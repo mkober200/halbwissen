@@ -1,7 +1,7 @@
 import '@/i18n';
 
 import { render, screen } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import type { Avatar, Spieler } from '@/engine/typen';
 import { type Enge, EngeProvider } from '@/ui/enge';
@@ -17,7 +17,9 @@ import {
   FrageKopf,
   frageSchriftEng,
   SpielerWahl,
+  useWinzig,
   Zeilen,
+  ZU_ZWEIT_AB_WINZIG,
 } from './gemeinsam';
 import { SpielerZeile } from './SpielerZeile';
 
@@ -152,10 +154,16 @@ describe('knapp gesetzte Bildschirme', () => {
       StyleSheet.flatten(screen.getByText(text).props.style)?.fontSize;
 
     it('wird je nach Länge kleiner, aber nie kleiner als 15 pt', () => {
-      expect(frageSchriftEng(70)).toBeNull();
-      expect(frageSchriftEng(71)).toEqual({ groesse: 19, zeile: 24 });
+      expect(frageSchriftEng(50)).toBeNull();
+      expect(frageSchriftEng(51)).toEqual({ groesse: 19, zeile: 24 });
+      expect(frageSchriftEng(115)).toEqual({ groesse: 19, zeile: 24 });
       expect(frageSchriftEng(116)).toEqual({ groesse: 17, zeile: 21 });
       expect(frageSchriftEng(146)).toEqual({ groesse: 16, zeile: 20 });
+      // Kleinstes Android-Handy: über 70 Zeichen noch 1 pt kleiner, sonst gleich.
+      expect(frageSchriftEng(70, true)).toEqual({ groesse: 19, zeile: 24 });
+      expect(frageSchriftEng(71, true)).toEqual({ groesse: 18, zeile: 22 });
+      expect(frageSchriftEng(116, true)).toEqual({ groesse: 17, zeile: 21 });
+      expect(frageSchriftEng(40, true)).toBeNull();
       for (let zeichen = 0; zeichen <= 400; zeichen += 1)
         expect(frageSchriftEng(zeichen)?.groesse ?? 22).toBeGreaterThanOrEqual(15);
     });
@@ -265,6 +273,94 @@ describe('knapp gesetzte Bildschirme', () => {
       </Schirm>,
     );
     expect(hoehe('zeile-0')).toBe(4);
+  });
+
+  describe('kleinstes Android-Handy (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“)', () => {
+    function Probe() {
+      return <Text testID="winzig">{useWinzig() ? 'ja' : 'nein'}</Text>;
+    }
+    const winzig = async (enge: Enge, hoehe: number) => {
+      const ansicht = await render(
+        <Schirm enge={enge} hoehe={hoehe}>
+          <Probe />
+        </Schirm>,
+      );
+      const text = screen.getByTestId('winzig').props.children as string;
+      await ansicht.unmount();
+      return text;
+    };
+
+    it('gilt nur unter 600 pt nutzbarer Höhe und nur auf der knappsten Stufe', async () => {
+      expect(await winzig(3, 568)).toBe('ja');
+      expect(await winzig(3, 599)).toBe('ja');
+      // 360 × 640 in der Web-Vorschau und das iPhone SE: nicht winzig.
+      expect(await winzig(3, 640)).toBe('nein');
+      expect(await winzig(3, 667)).toBe('nein');
+      // Passt der Bildschirm auf Stufe 2, bleibt er, wie er ist.
+      expect(await winzig(2, 568)).toBe('nein');
+    });
+
+    it('rückt die Bausteine und die Reihen von vier Spalten Spielern enger zusammen', async () => {
+      const zwoelf: Spieler[] = Array.from({ length: 12 }, (_, i) => ({
+        id: `p${i}`,
+        name: `Sp ${i + 1}`,
+        avatar: AVATAR,
+        chips: 1000,
+      }));
+      const schirm = (hoehe: number) => (
+        <Schirm enge={3} hoehe={hoehe}>
+          <Block testID="block">
+            <SpielerWahl
+              spieler={zwoelf}
+              gewaehlt={null}
+              onWahl={() => undefined}
+              beschriftung="Wer?"
+              raster
+              testID="wahl"
+            />
+          </Block>
+        </Schirm>
+      );
+      const zelle = () =>
+        StyleSheet.flatten(screen.getByTestId('wahl-p0').parent?.props.style) as {
+          paddingVertical?: number;
+          width?: string;
+        };
+      const ansicht = await render(schirm(640));
+      expect(StyleSheet.flatten(screen.getByTestId('block').props.style).gap).toBe(abstand.xs + 2);
+      expect(zelle().width).toBe('25%');
+      expect(zelle().paddingVertical).toBeUndefined();
+      await ansicht.rerender(schirm(568));
+      expect(StyleSheet.flatten(screen.getByTestId('block').props.style).gap).toBe(abstand.xs);
+      expect(zelle().paddingVertical).toBe(2);
+    });
+
+    it('eine volle Auflösung kann schon sechs Zeilen in zwei Spalten stellen', async () => {
+      const zeilen = (ab?: number) => (
+        <Schirm enge={3} hoehe={568}>
+          <Zeilen zuZweitAb={ab}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <SpielerZeile key={i} name={`Spieler ${i + 1}`} avatar={AVATAR} />
+            ))}
+          </Zeilen>
+        </Schirm>
+      );
+      const ansicht = await render(zeilen());
+      expect(screen.queryByTestId('zeilen-zwei-spalten')).toBeNull();
+      await ansicht.rerender(zeilen(ZU_ZWEIT_AB_WINZIG));
+      expect(screen.getByTestId('zeilen-zwei-spalten')).toBeTruthy();
+      // Fünf Zeilen bleiben auch dann untereinander.
+      await ansicht.rerender(
+        <Schirm enge={3} hoehe={568}>
+          <Zeilen zuZweitAb={ZU_ZWEIT_AB_WINZIG}>
+            {Array.from({ length: 5 }, (_, i) => (
+              <SpielerZeile key={i} name={`Spieler ${i + 1}`} avatar={AVATAR} />
+            ))}
+          </Zeilen>
+        </Schirm>,
+      );
+      expect(screen.queryByTestId('zeilen-zwei-spalten')).toBeNull();
+    });
   });
 
   it('der Gleichstand-Hinweis ist ab Stufe 1 ein kurzer Satz', async () => {

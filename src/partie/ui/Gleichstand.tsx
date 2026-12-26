@@ -26,11 +26,17 @@ export function GleichstandHinweis({
   spieler,
   geklaut,
   ohneBonus = false,
+  ohneNamen = false,
 }: {
   vorn: readonly SpielerId[];
   spieler: readonly Spieler[];
   geklaut?: Geklaut;
   ohneBonus?: boolean;
+  /**
+   * Die Namen stehen schon in der Überschrift darüber: Der Hinweis nennt sie nicht noch einmal
+   * (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“).
+   */
+  ohneNamen?: boolean;
 }) {
   const { t } = useTranslation();
   // Passt der Bildschirm nicht, steht der Hinweis in einem kurzen Satz da.
@@ -39,7 +45,9 @@ export function GleichstandHinweis({
   const namen = vorn.map((id) => spielerMitId(spieler, id).name).join(', ');
   const text = ohneBonus
     ? t(enge >= 1 ? 'gleichstand.hinweisKurz' : 'gleichstand.hinweis', { namen })
-    : t(enge >= 1 ? 'gleichstand.geteiltKurz' : 'gleichstand.geteilt', { namen });
+    : ohneNamen
+      ? t('gleichstand.geteiltOhneNamen')
+      : t(enge >= 1 ? 'gleichstand.geteiltKurz' : 'gleichstand.geteilt', { namen });
   return (
     <Schrift art={enge >= ENGE_MAX ? 'klein' : 'textFett'} style={styles.fett} testID="gleichstand">
       {text}

@@ -34,6 +34,7 @@ import {
   textAufGold,
 } from '@/ui/tokens';
 import { useBewegungReduziert, useHaptik } from '@/ui/zugang';
+import { ENGE_KNAPP, ENGE_MAX, useEnge } from '@/ui/enge';
 
 /* eslint-disable @typescript-eslint/no-require-imports */
 const { LightningIcon } = require('phosphor-react-native/src/icons/Lightning') as {
@@ -133,6 +134,11 @@ export function ChaosAnkuendigung({
   const klang = useKlang();
   const haptik = useHaptik();
   const ruhig = useBewegungReduziert();
+  // Passt die Ansage nicht auf den Bildschirm, rücken Stempel und Karte zusammen, damit „Weiter“
+  // im Bild bleibt (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“).
+  const enge = useEnge();
+  const knapp = enge >= ENGE_KNAPP;
+  const sehrEng = enge >= ENGE_MAX;
 
   const wackeln = useSharedValue(0);
   const stempel = useSharedValue(ruhig ? 1 : 0);
@@ -228,8 +234,19 @@ export function ChaosAnkuendigung({
 
   const werte = chaosWerte();
   return (
-    <View style={styles.wurzel} testID={`chaos-ankuendigung-${regel}`}>
-      <Animated.View style={[styles.buehne, wackelStil]}>
+    <View
+      style={[styles.wurzel, knapp && styles.wurzelKnapp]}
+      testID={`chaos-ankuendigung-${regel}`}
+    >
+      <Animated.View
+        style={[
+          styles.buehne,
+          knapp && styles.buehneKnapp,
+          sehrEng && styles.buehneEng,
+          wackelStil,
+        ]}
+        testID="chaos-buehne"
+      >
         {vorab ? (
           <Schrift art="ueberschrift" mittig>
             {vorab(t)}
@@ -243,7 +260,7 @@ export function ChaosAnkuendigung({
               ))}
         </View>
         <Animated.View
-          style={[styles.stempel, stempelStil]}
+          style={[styles.stempel, sehrEng && styles.stempelEng, stempelStil]}
           accessible
           accessibilityRole="header"
           accessibilityLabel={t('chaos.titel')}
@@ -258,7 +275,10 @@ export function ChaosAnkuendigung({
             {t('chaos.titel')}
           </Schrift>
         </Animated.View>
-        <Animated.View style={[styles.karte, karteStil]} testID="chaos-regel">
+        <Animated.View
+          style={[styles.karte, knapp && styles.karteKnapp, karteStil]}
+          testID="chaos-regel"
+        >
           {/* Fenster der Walze: Die Regeln laufen von unten nach oben durch, die geloste bleibt
               stehen. Links und rechts zeigen Pfeile auf die Mitte. */}
           <View style={styles.fensterZeile}>
@@ -380,6 +400,11 @@ export function ChaosHinweis({ regel }: { regel: ChaosRegel }) {
 const styles = StyleSheet.create({
   wurzel: { flex: 1, gap: abstand.m, paddingBottom: abstand.m },
   buehne: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: abstand.xl },
+  wurzelKnapp: { gap: abstand.s, paddingBottom: abstand.s },
+  buehneKnapp: { gap: abstand.m },
+  buehneEng: { gap: abstand.s },
+  stempelEng: { paddingVertical: abstand.s },
+  karteKnapp: { padding: abstand.m },
   chipsEbene: {
     position: 'absolute',
     top: 0,

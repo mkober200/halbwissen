@@ -18,6 +18,7 @@ import {
   Zeilen,
   Block,
   GutZuWissen,
+  useWinzig,
 } from '@/partie/ui/gemeinsam';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { AntwortOption, RueckmeldungZeile, useRueckmeldung } from '@/partie/ui/Rueckmeldung';
@@ -312,6 +313,9 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const nutzhoehe = useNutzhoehe();
   const grosseSchrift = useSchriftFaktor() > 1;
   const ohneZusatz = sehrEng && (nutzhoehe < KURZ_UNTER || grosseSchrift);
+  // Kleinstes Handy: Bei Gleichstand stehen die Namen schon in der Überschrift, der Hinweis nennt
+  // sie nicht noch einmal, und der Knopf „Gut zu wissen lesen“ rückt enger an seine Nachbarn.
+  const winzig = useWinzig();
   const [zusatzOffen, setZusatzOffen] = useState(false);
   const e = z.ergebnis;
   if (!e || !z.thema) return null;
@@ -334,7 +338,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         }
         klein
       />
-      <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} />
+      <GleichstandHinweis vorn={e.beste} spieler={spieler} geklaut={e.geklaut} ohneNamen={winzig} />
       {/* Die richtigen Antworten kurz in einer Zeile pro Frage, damit die Spieler darunter Platz haben. */}
       <View style={styles.loesungen}>
         {fragen.map((f, i) => (
@@ -359,6 +363,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             art="text"
             titel={t('partie.gutZuWissenKnopf')}
             onPress={() => setZusatzOffen(true)}
+            style={winzig ? styles.zusatzKnopfEng : undefined}
             testID="fg-zusatz-knopf"
           />
           <Dialog
@@ -427,6 +432,7 @@ function FachZeile({
 }
 
 const styles = StyleSheet.create({
+  zusatzKnopfEng: { marginVertical: -abstand.xs },
   loesungen: { gap: abstand.xs },
   fett: { fontFamily: schriftfamilie.textFett },
   marken: { flexDirection: 'row', gap: 3 },

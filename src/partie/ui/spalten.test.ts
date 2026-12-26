@@ -10,9 +10,12 @@ describe('Spieler-Kacheln passen sich der Spielerzahl an', () => {
   });
 
   // DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“
-  it('sehr knapp gesetzt stehen schon 5 bis 8 Spieler zu dritt nebeneinander', () => {
-    expect([4, 5, 7, 8, 9].map((n) => spaltenFuer(n, true, true))).toEqual([2, 3, 3, 3, 3]);
-    expect([4, 5, 8, 12].map((n) => spaltenFuer(n, false, true))).toEqual([2, 3, 3, 3]);
+  it('sehr knapp gesetzt stehen 5 und 6 Spieler zu dritt, 7 und 8 zu viert nebeneinander', () => {
+    expect([4, 5, 6, 7, 8, 9].map((n) => spaltenFuer(n, true, true))).toEqual([2, 3, 3, 4, 4, 3]);
+    expect([4, 5, 8, 12].map((n) => spaltenFuer(n, false, true))).toEqual([2, 3, 4, 3]);
+    // Nie mehr als zwei Reihen bis acht Spieler.
+    for (let n = 2; n <= 8; n += 1)
+      expect(Math.ceil(n / spaltenFuer(n, true, true))).toBeLessThanOrEqual(2);
   });
 
   // DECISIONS.md „Schätz & Wette: Knöpfe auf dem kleinsten Handy im Bild“

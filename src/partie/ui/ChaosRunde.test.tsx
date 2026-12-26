@@ -1,11 +1,12 @@
 import '@/i18n';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { Text } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 
 import { neuePartie, type PartieZustand } from '@/engine/partie';
 import { testInhalte } from '@/engine/simulation';
 import { ok } from '@/engine/testhilfen';
 import { CHAOS_REGELN } from '@/engine/chaos';
+import { ENGE_KNAPP, ENGE_MAX, EngeProvider } from '@/ui/enge';
 import {
   CHAOS_ABLAUF,
   CHAOS_LESEN_MS,
@@ -90,6 +91,30 @@ describe('Chaos-Runde in der Oberfläche (DECISIONS.md „Chaos-Runde“)', () =
     ]);
     await fireEvent.press(screen.getByTestId('chaos-weiter'));
     expect(weiter).toHaveBeenCalled();
+  });
+
+  it('rückt auf dem kleinsten Handy zusammen, damit „Weiter“ im Bild bleibt (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“)', async () => {
+    const abstandVon = () =>
+      (StyleSheet.flatten(screen.getByTestId('chaos-buehne').props.style) as { gap?: number }).gap;
+    const normal = await render(<ChaosAnkuendigung regel="jackpot" onWeiter={jest.fn()} />);
+    const weit = abstandVon()!;
+    await normal.unmount();
+    const knapp = await render(
+      <EngeProvider value={ENGE_KNAPP}>
+        <ChaosAnkuendigung regel="jackpot" onWeiter={jest.fn()} />
+      </EngeProvider>,
+    );
+    const mittel = abstandVon()!;
+    await knapp.unmount();
+    await render(
+      <EngeProvider value={ENGE_MAX}>
+        <ChaosAnkuendigung regel="jackpot" onWeiter={jest.fn()} />
+      </EngeProvider>,
+    );
+    expect(mittel).toBeLessThan(weit);
+    expect(abstandVon()!).toBeLessThan(mittel);
+    // Der Regeltext bleibt ganz stehen.
+    expect(screen.getByTestId('chaos-regel-text')).toHaveTextContent(/zusätzlich 200 Chips/);
   });
 
   it('die Walze endet immer auf der gelosten Regel und läuft durch alle', () => {

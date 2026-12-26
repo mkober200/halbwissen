@@ -1243,6 +1243,7 @@
     "geteilt": "Gleichstand an der Spitze: {{namen}}. Sie teilen sich die Chips ihres Platzes. Wer auf einen von ihnen gesetzt hat, bekommt seinen Einsatz zurück.",
     "hinweisKurz": "Gleichstand an der Spitze: {{namen}}. Kein Bonus, Einsätze auf sie zurück.",
     "geteiltKurz": "Gleichstand an der Spitze: {{namen}}. Sie teilen sich die Chips, Einsätze auf sie zurück.",
+    "geteiltOhneNamen": "Chips geteilt, Einsätze auf sie zurück.",
     "zurueck": "{{betrag}} Chips auf {{name}}: Gleichstand, Einsatz zurück"
   },
   "glaubstDuMir": {
@@ -1828,6 +1829,8 @@
     "zurListe": "Weiter zu Liste {{nr}}",
     "lage_one": "Noch 1 Niete unter {{kacheln}} Kacheln · nächster Treffer +{{naechster}}",
     "lage_other": "Noch {{count}} Nieten unter {{kacheln}} Kacheln · nächster Treffer +{{naechster}}",
+    "lageKurz_one": "Noch 1 Niete · {{kacheln}} Kacheln · Treffer +{{naechster}}",
+    "lageKurz_other": "Noch {{count}} Nieten · {{kacheln}} Kacheln · Treffer +{{naechster}}",
     "aussteigen": "Aussteigen",
     "aussteigenMit": "Aussteigen, {{beutel}} Chips behalten",
     "platz": "Platz {{rang}}",
@@ -2070,6 +2073,7 @@
     "einstellenFrage": "{{name}}, stelle ein, wie ihr teilt",
     "einstellenHinweis": "Stelle ein, was jeder von den {{betrag}} bekommt, wenn alle teilen, so wie ihr es ausgemacht habt. Danach sagen die anderen, ob es passt. Ohne Einigung wird gleich geteilt.",
     "einstellenHinweisPaar": "Stelle ein, was jeder von den {{betrag}} bekommt, wenn ihr beide teilt, so wie ihr es ausgemacht habt. Danach sagt {{name}}, ob es passt. Ohne Einigung wird gleich geteilt.",
+    "einstellenHinweisKurz": "Ohne Einigung wird gleich geteilt.",
     "vorschlagen": "Weiter zum Absegnen",
     "absegnenFrage": "{{name}}, passt das so?",
     "absegnenHinweis": "So hat {{name}} es eingestellt. Ist es so, wie ihr es ausgemacht habt?",

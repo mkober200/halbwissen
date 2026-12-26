@@ -15,6 +15,7 @@ import {
   WeiterKnopf,
   Zeilen,
   Block,
+  useSehrEng,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
@@ -214,6 +215,8 @@ function Verhandeln(props: Props & { warten?: boolean }) {
   const offen = ansicht(z);
   const schritt = halbeHalbe.schritt(z);
   const ich = lobby?.ich ?? null;
+  // Passt der Bildschirm sonst nicht, entfällt die Regel: Sie steht auf der Spielkarte.
+  const sehrEng = useSehrEng();
   return (
     <Block eng>
       <BandBlock>
@@ -244,9 +247,11 @@ function Verhandeln(props: Props & { warten?: boolean }) {
           ) : null}
         </View>
       </BandBlock>
-      <Schrift art="klein" gedaempft mittig>
-        {t('halbeHalbe.regel')}
-      </Schrift>
+      {sehrEng ? null : (
+        <Schrift art="klein" gedaempft mittig testID="hh-regel">
+          {t('halbeHalbe.regel')}
+        </Schrift>
+      )}
       <GruppenListe offen={offen} spieler={spieler} ich={ich} />
       {!warten ? (
         <Schrift art="klein" gedaempft mittig>
@@ -288,6 +293,9 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
     ids.map((id, i) => [id, i < werte.length ? werte[i]! : ganz - vergeben]),
   );
   const name = (id: SpielerId) => spielerMitId(spieler, id).name;
+  // Passt der Bildschirm sonst nicht, bleibt von der Erklärung nur der Satz, der nicht auf der
+  // Spielkarte steht (DECISIONS.md „Kleinstes Android-Handy: Knöpfe ganz im Bild“).
+  const sehrEng = useSehrEng();
   return (
     <Block eng testID="hh-aufteilen">
       <BandBlock>
@@ -311,14 +319,16 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
           {t('halbeHalbe.willAnders', { name: name(gruppe.geaendertVon) })}
         </Schrift>
       ) : null}
-      <Schrift art="klein" gedaempft mittig>
+      <Schrift art="klein" gedaempft mittig testID="hh-einstellen-hinweis">
         {/* Zu zweit gibt es nur einen anderen: „Danach sagt Ben, ob es passt“ (Prüfung 26.12.2026). */}
-        {ids.length === 2
-          ? t('halbeHalbe.einstellenHinweisPaar', {
-              betrag: formatiereZahl(ganz),
-              name: name(ids.find((id) => id !== wer) ?? wer),
-            })
-          : t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
+        {sehrEng
+          ? t('halbeHalbe.einstellenHinweisKurz')
+          : ids.length === 2
+            ? t('halbeHalbe.einstellenHinweisPaar', {
+                betrag: formatiereZahl(ganz),
+                name: name(ids.find((id) => id !== wer) ?? wer),
+              })
+            : t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
       </Schrift>
       {werte.map((wert, i) => {
         const id = ids[i]!;
@@ -466,6 +476,9 @@ function Waehlen(props: Props & { wer: SpielerId }) {
     erste: namen.slice(0, -1).join(', '),
     letzter: namen[namen.length - 1],
   });
+  // Passt der Bildschirm sonst nicht, entfällt die Regel unter den Karten: Sie steht auf der
+  // Spielkarte, und unter jeder Karte steht, was sie bringt.
+  const sehrEng = useSehrEng();
   const breite = Math.min(150, Math.round((fenster.width - abstand.m * 3 - abstand.l * 2) / 2));
   const texte: Record<Wahl, string> = {
     teilen: t('halbeHalbe.teilenText', {
@@ -530,9 +543,11 @@ function Waehlen(props: Props & { wer: SpielerId }) {
           );
         })}
       </View>
-      <Schrift art="klein" gedaempft mittig>
-        {t('halbeHalbe.regel')}
-      </Schrift>
+      {sehrEng ? null : (
+        <Schrift art="klein" gedaempft mittig testID="hh-regel">
+          {t('halbeHalbe.regel')}
+        </Schrift>
+      )}
       <Knopf
         titel={t(wahl === null ? 'halbeHalbe.waehleKarte' : 'halbeHalbe.ablegen')}
         deaktiviert={pausiert || wahl === null}
@@ -555,6 +570,7 @@ function Aufloesung(props: Props) {
   const { zustand: z, spieler, senden } = props;
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
+  const sehrEng = useSehrEng();
   const offen = ansicht(z);
   const chips = offen.verlauf[offen.verlauf.length - 1] ?? {};
   // Wer keine Karte gelegt hat, hat nicht geteilt und bekommt nichts (DECISIONS.md
@@ -590,7 +606,11 @@ function Aufloesung(props: Props) {
   // Erste Karte jeder Gruppe in der Reihenfolge des Aufdeckens.
   // Viele Gruppen stehen in zwei Spalten: dort kurze Texte und keine Karte vorn in der Zeile, sonst
   // passt der Name nicht mehr (Lobby-Test 24.12. mit 12 Spielern).
-  const zwei = offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN;
+  // Sehr knapp (kleinstes Handy) stehen schon drei Gruppen so: Sonst läge „Weiter“ mit sechs
+  // Spielern unter dem Bildschirm.
+  const zwei =
+    offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN ||
+    (sehrEng && offen.gruppen.length >= ZWEI_SPALTEN_GRUPPEN_ENG);
   const starts = offen.gruppen.map((_, i) =>
     offen.gruppen.slice(0, i).reduce((n, g) => n + g.spieler.length, 0),
   );
@@ -685,6 +705,7 @@ function Aufloesung(props: Props) {
 
 /** Ab so vielen Gruppen (8 Spieler) stehen sie in zwei Spalten, sonst scrollt die Auflösung. */
 const ZWEI_SPALTEN_GRUPPEN = 4;
+const ZWEI_SPALTEN_GRUPPEN_ENG = 3;
 
 /**
  * Viele Gruppen: links die vordere Hälfte, rechts die hintere, jede Zeile knapp wie in zwei
