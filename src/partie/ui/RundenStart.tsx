@@ -77,6 +77,7 @@ export function RundenStart({
       <Auslosung
         ziel={plan.id}
         runde={z.rundeIndex}
+        aus={z.waehlbar}
         onFertig={() => {
           setGelost(true);
           onGelost?.();

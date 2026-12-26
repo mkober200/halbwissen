@@ -75,7 +75,11 @@ export function reihenfolgeFehler(spiele: readonly AuswahlSpiel[]): number {
  * Ergebnis kürzer (SPEC 4.3 Punkt 6).
  */
 export function waehleSpiele(eingabe: AuswahlEingabe, zufall: Zufall): SpielId[] {
-  const kandidaten = eingabe.spiele.filter((s) => s.minSpieler <= eingabe.spielerzahl);
+  const passend = eingabe.spiele.filter((s) => s.minSpieler <= eingabe.spielerzahl);
+  // Reichen die übrigen Spiele, kommt keines der letzten Partie wieder, z. B. in der Revanche
+  // (DECISIONS „Vorschläge aus dem Prüfbericht“, 8). Sonst kommen sie nur seltener.
+  const neue = passend.filter((s) => !eingabe.verlauf.letzte.includes(s.id));
+  const kandidaten = neue.length >= eingabe.anzahl ? neue : passend;
   const uebrig = [...kandidaten];
   const gezogen: AuswahlSpiel[] = [];
 

@@ -850,7 +850,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         key={partie.rundeIndex}
         ziel={plan.id}
         runde={partie.rundeIndex}
-        aus={LOBBY_SPIELE}
+        aus={partie.waehlbar?.filter((id) => LOBBY_SPIELE.includes(id)) ?? LOBBY_SPIELE}
         fest={!istHost}
         hinweis={istHost ? t('lobby.walzeHost') : undefined}
         anhalten={nachlauf}

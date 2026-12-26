@@ -91,16 +91,32 @@ describe('Rundenauswahl (SPEC 4.3)', () => {
     expect(gewicht({ ...s, dauer: 360 }, eingabe())).toBeCloseTo(0.5);
   });
 
-  it('zieht Spiele der letzten Partie seltener', () => {
-    let gezogen = 0;
-    for (let seed = 1; seed <= 400; seed += 1) {
+  it('lässt die Spiele der letzten Partie ganz weg, wenn genug andere da sind (Vorschlag 8)', () => {
+    const letzte = ['w2', 'b1', 's1'];
+    for (let seed = 1; seed <= 200; seed += 1) {
       const ids = waehleSpiele(
-        eingabe({ anzahl: 4, verlauf: { letzte: ['w2'], vorletzte: [] } }),
+        eingabe({ anzahl: 5, verlauf: { letzte, vorletzte: [] } }),
         new Zufall(seed),
       );
-      if ((ids as string[]).includes('w2')) gezogen += 1;
+      expect(ids).toHaveLength(5);
+      for (const id of letzte) expect(ids).not.toContain(id);
     }
-    // Ohne Gewicht wäre w2 als eines von 3 Wissensspielen etwa in jeder dritten Partie dabei.
-    expect(gezogen / 400).toBeLessThan(0.2);
+  });
+
+  it('zieht Spiele der letzten Partie nur seltener, wenn sonst zu wenige übrig sind', () => {
+    const letzte = ['w2', 'b1', 'b2', 's1', 's2', 'k2'];
+    let w1 = 0;
+    let w2 = 0;
+    for (let seed = 1; seed <= 400; seed += 1) {
+      const ids = waehleSpiele(
+        eingabe({ anzahl: 4, verlauf: { letzte, vorletzte: [] } }),
+        new Zufall(seed),
+      ) as string[];
+      expect(ids).toHaveLength(4);
+      if (ids.includes('w1')) w1 += 1;
+      if (ids.includes('w2')) w2 += 1;
+    }
+    // w1 und w2 sind beide Wissensspiele, nur w2 lief in der letzten Partie.
+    expect(w2).toBeLessThan(w1 * 0.6);
   });
 });

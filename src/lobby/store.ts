@@ -8,7 +8,12 @@ import { create } from 'zustand';
 
 import { inhaltsQuelle } from '../content/ziehen';
 import { setzeEinstellung, setzeEinstellungen, useEinstellungsStore } from '../einstellungen/store';
-import { gesehenInRunde, neuePartie, type PartieAktion } from '../engine/partie';
+import {
+  gesehenInRunde,
+  neuePartie,
+  type PartieAktion,
+  type PartieZustand,
+} from '../engine/partie';
 import { TEMPI } from '../engine/timer';
 import { type Ergebnis, erfolg, fehler } from '../engine/typen';
 import type { LobbyDienst, RaumZugang } from '../net/dienst';
@@ -16,7 +21,7 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
-import { holeDienste, merkeVerlauf, usePartieStore } from '../partie/store';
+import { holeDienste, merkePlanAenderung, merkeVerlauf, usePartieStore } from '../partie/store';
 import { warneBeiWortfilter } from '../partie/wortfilterHinweis';
 import { zeigeHinweis } from '../ui/HinweisEinblendung';
 import { type Profil, type RaumEinstellungen, spielerIm } from './raum';
@@ -66,6 +71,8 @@ let gesehenBis = -1;
 /** IDs, die der Host in dieser Runde schon gemerkt hat. */
 let gemerkt = new Set<string>();
 let regelnAbmelden: (() => void) | null = null;
+/** Der volle Stand beim letzten Blick des Hosts: daran sieht er, ob ein Veto den Plan geändert hat. */
+let planVorher: PartieZustand | null = null;
 
 /** Die Hausregeln dieses Handys, wie sie in der Lobby gelten. */
 function eigeneRegeln(): LobbyRegeln {
@@ -130,6 +137,9 @@ function merkeGesehen(): void {
   const sitzung = verbindung?.aktuell;
   if (!(sitzung instanceof HostSitzung)) return;
   const z = sitzung.vollerZustand();
+  // Nach einem Veto das Ersatzspiel in den Verlauf (Vorschlag 28).
+  if (z && planVorher && z !== planVorher) merkePlanAenderung(planVorher, z);
+  planVorher = z;
   if (!z || z.phase !== 'spiel') return;
   if (z.rundeIndex !== gesehenBis) {
     gesehenBis = z.rundeIndex;

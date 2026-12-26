@@ -267,39 +267,53 @@ function Zug({ zustand: z, spieler, pausiert, senden, wer }: Props & { wer: Spie
           {'\u00a0'}
         </Schrift>
       )}
-      {aufgabe.variante === 'neu' ? (
-        <>
-          <Raster ids={aufgabe.nachher} klein />
-          <Schrift art="textFett">{t('merkDirDas.waehleNeu')}</Schrift>
-          <Optionen
-            aufgabe={aufgabe}
-            onTippen={tippen}
-            getippt={getippt}
-            richtig={richtig}
-            gesperrt={versuche}
-          />
-        </>
-      ) : (
-        <>
-          {/* Oben alle Symbole zum Antippen, unten dieselben ohne eines (nur zum Vergleichen). */}
-          <Raster
-            ids={aufgabe.vorher}
-            onTippen={tippen}
-            getippt={getippt}
-            richtig={richtig}
-            gesperrt={versuche}
-            testID="md-oben"
-          />
-          {sehrEng ? null : (
-            <Schrift art="klein" gedaempft testID="md-waehle-fehlt">
-              {t('merkDirDas.waehleFehlt')}
+      <View style={styles.aufgabe}>
+        {aufgabe.variante === 'neu' ? (
+          <>
+            <Raster ids={aufgabe.nachher} klein />
+            <Schrift art="textFett">{t('merkDirDas.waehleNeu')}</Schrift>
+            <Optionen
+              aufgabe={aufgabe}
+              onTippen={tippen}
+              getippt={getippt}
+              richtig={richtig}
+              gesperrt={versuche}
+            />
+          </>
+        ) : (
+          <>
+            {/* Oben alle Symbole zum Antippen, unten dieselben ohne eines (nur zum Vergleichen). */}
+            <Raster
+              ids={aufgabe.vorher}
+              onTippen={tippen}
+              getippt={getippt}
+              richtig={richtig}
+              gesperrt={versuche}
+              testID="md-oben"
+            />
+            {sehrEng ? null : (
+              <Schrift art="klein" gedaempft testID="md-waehle-fehlt">
+                {t('merkDirDas.waehleFehlt')}
+              </Schrift>
+            )}
+            <View style={sehrEng ? styles.untenEng : null}>
+              <Raster ids={aufgabe.nachher} klein testID="md-unten" />
+            </View>
+          </>
+        )}
+        {/* In der Pause liegt ein Schild über der Aufgabe: Sonst könnte man in Ruhe suchen und
+          danach sofort tippen (DECISIONS „Vorschläge aus dem Prüfbericht“, 22). */}
+        {pausiert && getippt === null && !zeitUm ? (
+          <View
+            style={[styles.schild, { backgroundColor: farben.flaeche, borderColor: farben.text }]}
+            testID="md-pause-schild"
+          >
+            <Schrift art="ueberschrift" mittig>
+              {t('merkDirDas.pauseSchild')}
             </Schrift>
-          )}
-          <View style={sehrEng ? styles.untenEng : null}>
-            <Raster ids={aufgabe.nachher} klein testID="md-unten" />
           </View>
-        </>
-      )}
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -537,6 +551,20 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
 
 const styles = StyleSheet.create({
   zug: { flex: 1, gap: abstand.m },
+  aufgabe: { gap: abstand.m },
+  schild: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: abstand.l,
+    borderWidth: 2,
+    borderBottomWidth: kante.kachel,
+    borderRadius: radius.kachel,
+  },
   zugEng: { gap: abstand.s },
   // Ohne den Satz dazwischen: etwas Luft, damit die beiden Gruppen getrennt bleiben.
   untenEng: { marginTop: abstand.s },

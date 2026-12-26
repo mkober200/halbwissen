@@ -1478,6 +1478,7 @@
     "nichtGespielt": "nicht gespielt"
   },
   "merkDirDas": {
+    "pauseSchild": "Pause. Die Aufgabe ist verdeckt, bis es weitergeht.",
     "bereit": "Gib das Handy {{name}}.",
     "wetteFrage": "Wer liegt am Ende vorn?",
     "setzenMit": "{{betrag}} Chips auf {{name}}",

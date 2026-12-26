@@ -126,6 +126,28 @@ describe('Hausregel Wortfilter (SPEC 15.4)', () => {
     expect(istGefiltert('Scheibe')).toBe(false);
   });
 
+  it('merkt sich für die Walze nur die Spiele, die gelost werden können (Vorschlag 20)', () => {
+    const drei = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'kurz',
+        spieler: spieler.slice(0, 3),
+        seed: 3,
+        inhalte: testInhalte(),
+        nurSpiele: ['schaetzWette', 'fachgebiet', 'zeitstrahl', 'werVonUns'],
+      }),
+    );
+    // „Wer von uns …?“ braucht 4 Spieler: Zu dritt läuft es nicht auf der Walze mit.
+    expect([...drei.waehlbar!].sort()).toEqual(['fachgebiet', 'schaetzWette', 'zeitstrahl']);
+    const vier = lobby(['schaetzWette', 'fachgebiet', 'zeitstrahl', 'werVonUns']);
+    expect([...vier.waehlbar!].sort()).toEqual([
+      'fachgebiet',
+      'schaetzWette',
+      'werVonUns',
+      'zeitstrahl',
+    ]);
+  });
+
   it('filtert nur das Textfeld einer Spielaktion', () => {
     expect(mitWortfilter({ typ: 'schreiben', spieler: 's1', text: 'Fick dich' })).toEqual({
       typ: 'schreiben',

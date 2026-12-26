@@ -262,6 +262,7 @@ function verbinde(start: PartieZustand): void {
     merkeGesehen(angezeigteInhalte(vorher, zustand));
     merkeStand(vorher, zustand);
     merkeGespielt(vorher, zustand);
+    merkePlanAenderung(vorher, zustand);
     vorher = zustand;
     usePartieStore.setState({ zustand });
   });
@@ -307,13 +308,37 @@ export function verwerfeSpielstand(): Promise<void> {
   return schlange;
 }
 
+function spieleIm(partie: PartieZustand): SpielId[] {
+  return partie.plan.map((p) => p.id).filter((id): id is SpielId => id !== 'finale');
+}
+
+const gleicheListe = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((id, i) => id === b[i]);
+
+/**
+ * Nach einem Veto: Der Verlauf nennt das Ersatzspiel statt des abgewählten, damit in der nächsten
+ * Partie das gespielte seltener kommt (DECISIONS „Vorschläge aus dem Prüfbericht“, 28). Nur wenn
+ * der Verlauf gerade diese Partie beschreibt.
+ */
+export function merkePlanAenderung(vorher: PartieZustand, nachher: PartieZustand): void {
+  if (vorher.plan === nachher.plan) return;
+  const alt = spieleIm(vorher);
+  const neu = spieleIm(nachher);
+  if (gleicheListe(alt, neu)) return;
+  const { verlauf } = usePartieStore.getState();
+  if (!gleicheListe(verlauf.letzte, alt)) return;
+  const neuerVerlauf: Verlauf = { ...verlauf, letzte: neu };
+  usePartieStore.setState({ verlauf: neuerVerlauf });
+  inSchlange((speicher) => speicher.speichereVerlauf(neuerVerlauf), 'Verlauf speichern');
+}
+
 /**
  * Schreibt auf, welche Spiele diese Partie bringt, damit die nächsten beiden Partien andere
  * auslosen (SPEC 4.3). Gilt für Ein Handy und für die Lobby (dort auf dem Handy der Spielleitung;
  * Lobby-Test 25.12., A10: Ohne das kam in der Revanche dasselbe Spiel dreimal).
  */
 export function merkeVerlauf(partie: PartieZustand): void {
-  const gespielt = partie.plan.map((p) => p.id).filter((id): id is SpielId => id !== 'finale');
+  const gespielt = spieleIm(partie);
   const neuerVerlauf: Verlauf = {
     letzte: gespielt,
     vorletzte: usePartieStore.getState().verlauf.letzte,

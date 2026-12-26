@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { spielerListe, spieleRunde } from '@/engine/testhilfen';
 import { Zufall } from '@/engine/zufall';
@@ -100,5 +100,35 @@ describe('Merk dir das: Auflösung, wenn der Schnellste eine Aufgabe verpasst ha
     for (const platz of [1, 2, 3, 4, 5]) expect(screen.getByText(`Platz ${platz}`)).toBeTruthy();
     expect(screen.queryByText(/^Platz 1: \d/)).toBeNull();
     expect(screen.queryByText('Platz 6')).toBeNull();
+  });
+});
+
+describe('Merk dir das: Pause deckt die Aufgabe ab (Vorschlag 22)', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  it('legt in der Pause ein Schild über die Symbole und nimmt es danach wieder weg', async () => {
+    const z = spieleRunde(
+      merkDirDas,
+      merkDirDas.start({ spieler: leute, modus: 'einHandy' }, [], new Zufall(3)),
+      leute,
+      leute.map((s) => ({ typ: 'wette', spieler: s.id, auf: null, einsatz: 0 }) as const),
+    ).zustand;
+    const ansicht = await render(
+      <MerkDirDasRunde zustand={z} spieler={leute} pausiert={false} senden={() => {}} />,
+    );
+    await fireEvent.press(screen.getByTestId('md-start'));
+    expect(screen.getByTestId('md-antworten')).toBeTruthy();
+    expect(screen.queryByTestId('md-pause-schild')).toBeNull();
+    await ansicht.rerender(
+      <MerkDirDasRunde zustand={z} spieler={leute} pausiert senden={() => {}} />,
+    );
+    expect(screen.getByTestId('md-pause-schild')).toHaveTextContent(
+      'Pause. Die Aufgabe ist verdeckt, bis es weitergeht.',
+    );
+    await ansicht.rerender(
+      <MerkDirDasRunde zustand={z} spieler={leute} pausiert={false} senden={() => {}} />,
+    );
+    expect(screen.queryByTestId('md-pause-schild')).toBeNull();
   });
 });

@@ -164,6 +164,12 @@ export type PartieZustand = {
   /** Spiele mit Inhalt, die nicht im Plan sind: daraus zieht das Veto (SPEC 8). */
   reserve: RundenPlan[];
   /**
+   * Alle Spiele, die in dieser Partie gelost werden konnten (an, mit Inhalt, für diese
+   * Spielerzahl): Nur sie laufen auf der Walze durch (DECISIONS „Vorschläge aus dem
+   * Prüfbericht“, 20). Fehlt bei älteren Ständen; dann alle.
+   */
+  waehlbar?: SpielId[];
+  /**
    * Hausregel „Tempo“ (SPEC 4.8, 15.2): Faktor für die Timer, 0,75, 1 oder 1,5. Fehlt bei
    * Partien, die vor der Hausregel gespeichert wurden; dann 1.
    */
@@ -437,6 +443,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
       erlaubteJoker(plan),
     ),
     reserve,
+    waehlbar: [...inhalteFuer.keys()].filter((id) => MINISPIELE[id].minSpieler <= n),
     tempo: e.tempo ?? 1,
     wortfilter: e.wortfilter ?? false,
     schwierigkeit: e.schwierigkeit ?? 2,

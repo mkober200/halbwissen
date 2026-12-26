@@ -1,7 +1,7 @@
 import { FluechtigerGesehenSpeicher } from '../content/gesehen';
 import { useEinstellungsStore } from '../einstellungen/store';
 import { STANDARD_EINSTELLUNGEN } from '../einstellungen/schema';
-import { setzeDienste, usePartieStore } from '../partie/store';
+import { merkePlanAenderung, setzeDienste, usePartieStore } from '../partie/store';
 import { legePartieAn } from './store';
 
 const spieler = ['Ana', 'Ben', 'Cem', 'Dan', 'Eva'].map((name, i) => ({
@@ -31,6 +31,22 @@ describe('Lobby: Die Revanche lost andere Spiele aus (SPEC 4.3)', () => {
     expect(usePartieStore.getState().verlauf).toEqual({ letzte: eins, vorletzte: [] });
     const zwei = spiele(await legePartieAn({ spieler, einstellungen }));
     expect(usePartieStore.getState().verlauf).toEqual({ letzte: zwei, vorletzte: eins });
+  });
+
+  it('nennt nach einem Veto das Ersatzspiel statt des abgewählten (Vorschlag 28)', async () => {
+    const vorher = await legePartieAn({ spieler, einstellungen });
+    if (!vorher.ok) throw new Error(vorher.grund);
+    const alt: string[] = spiele(vorher);
+    const ersatz = vorher.wert.reserve.find((r) => !alt.includes(r.id))!.id;
+    const plan = vorher.wert.plan.map((p, i) => (i === 1 ? { ...p, id: ersatz } : p));
+    merkePlanAenderung(vorher.wert, { ...vorher.wert, plan });
+    const neu: string[] = [...alt];
+    neu[1] = ersatz;
+    expect(usePartieStore.getState().verlauf).toEqual({ letzte: neu, vorletzte: [] });
+    // Gehört der Verlauf nicht mehr zu dieser Partie, bleibt er, wie er ist.
+    usePartieStore.setState({ verlauf: { letzte: ['zeitstrahl'], vorletzte: [] } });
+    merkePlanAenderung(vorher.wert, { ...vorher.wert, plan: [...plan] });
+    expect(usePartieStore.getState().verlauf.letzte).toEqual(['zeitstrahl']);
   });
 
   it('bringt in drei Partien nacheinander deutlich seltener ein Spiel doppelt als ohne Verlauf', async () => {
