@@ -38,8 +38,17 @@ export type HalbeHalbeZustand = {
   vorgeschlagen?: SpielerId[];
   /** Wer die eingestellte Aufteilung seiner Gruppe schon abgesegnet hat. */
   zugestimmt?: SpielerId[];
+  /** Wer zuletzt „Ändern“ getippt hat, bis der Einsteller neu vorschlägt (für den Hinweis). */
+  geaendert?: SpielerId[];
+  /** Gruppen (alle Mitglieder), bei denen die Zeit ablief: gleich geteilt (für den Hinweis). */
+  zeitUm?: SpielerId[];
   /** Zählt Einstellen und Absegnen mit, damit jeder neue Schritt eine frische Uhr bekommt. */
   aufteilZug?: number;
+  /**
+   * Lobby: dasselbe je Gruppe (Schlüssel: Nummer der Gruppe in dieser Runde). Nur die Gruppe, in
+   * der etwas passiert, bekommt eine frische Uhr (Lobby-Test A17).
+   */
+  gruppenZug?: Record<string, number>;
   /** Geheim bis zur Auflösung. */
   wahlen: Record<SpielerId, Wahl>;
   /**
@@ -183,10 +192,52 @@ function aktuelle(z: HalbeHalbeZustand): SpielerId[][] {
     .filter((g) => g.length > 0);
 }
 
-/** Gruppen, die ihre Aufteilung noch nicht festgelegt haben. */
+/**
+ * Wer allein in seiner Gruppe übrig ist (der Partner hat das Spiel verlassen), muss nichts
+ * einstellen und nichts wählen: Er bekommt seinen Teil, 100 (Lobby-Test A16).
+ */
+function allein(z: HalbeHalbeZustand): Set<SpielerId> {
+  return new Set(
+    aktuelle(z)
+      .filter((g) => g.length === 1)
+      .flat(),
+  );
+}
+
+/** Gruppen, die ihre Aufteilung noch nicht festgelegt haben (ohne die, die allein sind). */
 function ohneAufteilung(z: HalbeHalbeZustand): SpielerId[][] {
   const fest = new Set(z.festgelegt ?? []);
-  return aktuelle(z).filter((g) => !g.some((id) => fest.has(id)));
+  return aktuelle(z).filter((g) => g.length > 1 && !g.some((id) => fest.has(id)));
+}
+
+/** Nummer der Gruppe in dieser Runde (für die Uhr je Gruppe). */
+function gruppenNummer(z: HalbeHalbeZustand, gruppe: readonly SpielerId[]): string {
+  const i = (z.gruppen[z.runde] ?? []).findIndex((g) => gruppe.some((id) => g.includes(id)));
+  return String(i);
+}
+
+/** Frische Uhr für diese Gruppe (und den alten Zähler für das eine Handy). */
+function naechsterZug(
+  z: HalbeHalbeZustand,
+  gruppe: readonly SpielerId[],
+): Pick<HalbeHalbeZustand, 'aufteilZug' | 'gruppenZug'> {
+  const nr = gruppenNummer(z, gruppe);
+  return {
+    aufteilZug: (z.aufteilZug ?? 0) + 1,
+    gruppenZug: { ...(z.gruppenZug ?? {}), [nr]: (z.gruppenZug?.[nr] ?? 0) + 1 },
+  };
+}
+
+/**
+ * Bleibt in einem Schritt niemand übrig, der etwas tun muss (etwa weil alle allein sind), geht es
+ * gleich weiter, damit nichts hängt.
+ */
+function fortsetzen(z: HalbeHalbeZustand): Schrittergebnis<HalbeHalbeZustand> {
+  let neu = z;
+  if (neu.schritt === 'aufteilen' && ohneAufteilung(neu).length === 0)
+    neu = { ...neu, schritt: 'waehlen' };
+  if (neu.schritt === 'waehlen' && offene(neu).length === 0) return aufloesen(neu);
+  return { zustand: neu };
 }
 
 /** Wer in dieser Gruppe die Aufteilung einstellt. */
@@ -218,7 +269,7 @@ function legeFest(
     festgelegt: [...(z.festgelegt ?? []), ...gruppe],
     vorgeschlagen: (z.vorgeschlagen ?? []).filter((id) => !gruppe.includes(id)),
     zugestimmt: (z.zugestimmt ?? []).filter((id) => !gruppe.includes(id)),
-    aufteilZug: (z.aufteilZug ?? 0) + 1,
+    ...naechsterZug(z, gruppe),
   };
   return ohneAufteilung(neu).length === 0 ? { ...neu, schritt: 'waehlen' } : neu;
 }
@@ -240,6 +291,9 @@ function zumAufteilen(z: HalbeHalbeZustand): HalbeHalbeZustand {
     zugestimmt: [],
     einsteller: aktuelle(z).map((g) => g[0]!),
     aufteilZug: 0,
+    gruppenZug: {},
+    geaendert: [],
+    zeitUm: [],
   };
 }
 
@@ -249,7 +303,8 @@ function reihenfolge(z: HalbeHalbeZustand): SpielerId[] {
 }
 
 function offene(z: HalbeHalbeZustand): SpielerId[] {
-  return reihenfolge(z).filter((id) => !(id in z.wahlen));
+  const einzeln = allein(z);
+  return reihenfolge(z).filter((id) => !(id in z.wahlen) && !einzeln.has(id));
 }
 
 function aufloesen(z: HalbeHalbeZustand): Schrittergebnis<HalbeHalbeZustand> {
@@ -283,6 +338,14 @@ export function ansicht(z: HalbeHalbeZustand) {
       /** Wer die Aufteilung einstellt, und ob sie auf das Absegnen wartet. */
       einsteller: einstellerDer(z, g),
       vorgeschlagen: istVorgeschlagen(z, g),
+      /** Wer noch absegnen muss (für den Wartetext). */
+      nochAbsegnen: istVorgeschlagen(z, g) ? offenInGruppe(z, g) : [],
+      /** Wer „Ändern“ getippt hat, bis neu vorgeschlagen wird. */
+      geaendertVon: g.find((id) => (z.geaendert ?? []).includes(id)) ?? null,
+      /** Die Zeit lief ab, es wird gleich geteilt. */
+      zeitUm: g.some((id) => (z.zeitUm ?? []).includes(id)),
+      /** Der Partner ist weg: bekommt seinen Teil ohne Wahl. */
+      allein: g.length === 1,
       ...(aufgeloest ? werteGruppe(g, z.wahlen, z.anteile, z.ohneKarte) : {}),
     })),
     /** Wer noch wählen muss (Lobby: alle anderen warten). */
@@ -338,8 +401,9 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
       // gleichzeitig. Pro Gruppe stellt einer ein, dann segnen die anderen ab (Lars 25.12.2026).
       // Jeder Zug bekommt eine frische Uhr.
       if (z.modus === 'lobby') {
+        // Die Uhr je Gruppe steht in `zug`.
         return {
-          name: `aufteilen-${z.runde}-${zug}`,
+          name: `aufteilen-${z.runde}`,
           offen: gruppen.flatMap((g) => offenInGruppe(z, g)),
           geheim: false,
           timerMs: HALBE_HALBE.aufteilenMs,
@@ -371,7 +435,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
     switch (aktion.typ) {
       case 'verhandelt':
         if (z.schritt !== 'verhandeln') return fehler('falscher-schritt');
-        return erfolg({ zustand: zumAufteilen(z) });
+        return erfolg(fortsetzen(zumAufteilen(z)));
       case 'aufteilen': {
         if (z.schritt !== 'aufteilen') return fehler('falscher-schritt');
         if (!halbeHalbe.schritt(z).offen.includes(aktion.spieler)) return fehler('nicht-offen');
@@ -390,7 +454,8 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
             anteile: { ...(z.anteile ?? {}), ...anteile },
             vorgeschlagen: [...(z.vorgeschlagen ?? []), ...gruppe],
             zugestimmt: (z.zugestimmt ?? []).filter((id) => !gruppe.includes(id)),
-            aufteilZug: (z.aufteilZug ?? 0) + 1,
+            geaendert: (z.geaendert ?? []).filter((id) => !gruppe.includes(id)),
+            ...naechsterZug(z, gruppe),
           },
         });
       }
@@ -414,7 +479,11 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
             ...z,
             vorgeschlagen: (z.vorgeschlagen ?? []).filter((id) => !gruppe.includes(id)),
             zugestimmt: (z.zugestimmt ?? []).filter((id) => !gruppe.includes(id)),
-            aufteilZug: (z.aufteilZug ?? 0) + 1,
+            geaendert: [
+              ...(z.geaendert ?? []).filter((id) => !gruppe.includes(id)),
+              aktion.spieler,
+            ],
+            ...naechsterZug(z, gruppe),
           },
         });
       }
@@ -430,14 +499,19 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
           // Lobby: Die Zeit läuft nur beim Host ab (`ablauf`), er schickt dann „weiter“.
           return z.modus === 'lobby'
             ? fehler('falscher-schritt')
-            : erfolg({ zustand: zumAufteilen(z) });
+            : erfolg(fortsetzen(zumAufteilen(z)));
         }
         if (z.schritt === 'aufteilen') {
           // Keine Aufteilung eingestellt oder nicht abgesegnet: gleich verteilt.
           if (!halbeHalbe.schritt(z).offen.includes(aktion.spieler)) return fehler('nicht-offen');
           const gruppe = aktuelle(z).find((g) => g.includes(aktion.spieler));
           if (!gruppe) return fehler('nicht-offen');
-          return erfolg({ zustand: legeFest(z, gruppe, gleichVerteilt(gruppe)) });
+          return erfolg(
+            fortsetzen({
+              ...legeFest(z, gruppe, gleichVerteilt(gruppe)),
+              zeitUm: [...new Set([...(z.zeitUm ?? []), ...gruppe])],
+            }),
+          );
         }
         if (z.schritt !== 'waehlen') return fehler('falscher-schritt');
         // Wer keine Karte legt, bekommt nichts; für die anderen zählt es wie „Teilen“.
@@ -452,7 +526,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
       case 'weiter':
         // Lobby: Die Verhandlungszeit des Hosts ist um (`ablauf`).
         if (z.schritt === 'verhandeln' && z.modus === 'lobby') {
-          return erfolg({ zustand: zumAufteilen(z) });
+          return erfolg(fortsetzen(zumAufteilen(z)));
         }
         if (z.schritt !== 'aufloesung') return fehler('falscher-schritt');
         return erfolg({
@@ -466,6 +540,8 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
                   ohneKarte: [],
                   anteile: {},
                   festgelegt: [],
+                  geaendert: [],
+                  zeitUm: [],
                 }
               : { ...z, schritt: 'fertig' },
         });
@@ -494,18 +570,16 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
         einsteller: z.einsteller.map((id) => (id === spieler ? (nachfolger ?? id) : id)),
         vorgeschlagen: (z.vorgeschlagen ?? []).filter((id) => !alte.includes(id)),
         zugestimmt: (neu.zugestimmt ?? []).filter((id) => !alte.includes(id)),
-        aufteilZug: (z.aufteilZug ?? 0) + 1,
+        ...naechsterZug(z, alte),
       };
     }
     if (z.schritt === 'aufteilen') {
       // Segnet in der Gruppe niemand mehr ab, gilt die eingestellte Aufteilung.
       const gruppe = aktuelle(neu).find((g) => g.includes(nachfolger ?? ''));
       if (gruppe && !warEinsteller) neu = nachAbsegnen(neu, gruppe);
-      if (neu.schritt === 'aufteilen' && ohneAufteilung(neu).length === 0)
-        return { zustand: { ...neu, schritt: 'waehlen' } };
-      return { zustand: neu };
     }
-    if (z.schritt === 'waehlen' && offene(neu).length === 0) return aufloesen(neu);
+    // Wer jetzt allein in der Gruppe ist, bekommt seinen Teil ohne weitere Fragen.
+    if (z.schritt === 'aufteilen' || z.schritt === 'waehlen') return fortsetzen(neu);
     return { zustand: neu };
   },
 
@@ -526,6 +600,23 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
       }
     }
     return liste;
+  },
+
+  /**
+   * Lobby beim Einstellen und Absegnen: Jede Gruppe hat ihre eigene Uhr. Sie beginnt nur neu, wenn
+   * in dieser Gruppe etwas passiert (Lobby-Test A17).
+   */
+  zug(z, spieler) {
+    const schritt = halbeHalbe.schritt(z);
+    if (!schritt.offen.includes(spieler)) return null;
+    if (z.modus !== 'lobby' || z.schritt !== 'aufteilen')
+      return { name: schritt.name, timerMs: schritt.timerMs, festeZeit: schritt.festeZeit };
+    const gruppe = aktuelle(z).find((g) => g.includes(spieler)) ?? [spieler];
+    const nr = gruppenNummer(z, gruppe);
+    return {
+      name: `aufteilen-${z.runde}-${nr}-${z.gruppenZug?.[nr] ?? 0}`,
+      timerMs: HALBE_HALBE.aufteilenMs,
+    };
   },
 
   ablauf(z) {

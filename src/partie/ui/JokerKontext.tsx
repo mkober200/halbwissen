@@ -15,7 +15,7 @@ export type JokerWirkung = {
   doppelt: ReadonlySet<SpielerId>;
   /**
    * Chaos-Runde „Sicherheitsnetz“ läuft: Verluste dieser Runde kommen am Ende zurück. Die
-   * Auflösungen zeigen sie darum als „−300 · Netz“ (Lars 25.12.2026).
+   * Auflösungen zeigen sie darum grau als „−300 · vorerst“ (Lars 25.12.2026, Lobby-Test A15).
    */
   netz?: boolean;
 };

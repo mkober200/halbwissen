@@ -30,14 +30,14 @@ describe('Chaos-Runde „Sicherheitsnetz“: Verluste in den Auflösungen (Lars 
     netz,
   });
 
-  it('zeigt „−300 · Netz“, Gewinne bleiben wie sonst', async () => {
+  it('zeigt „−300 · vorerst“, Gewinne bleiben wie sonst', async () => {
     await render(
       <JokerKontext.Provider value={wirkung(true)}>
         <ChipDelta betrag={-300} testID="minus" />
         <ChipDelta betrag={150} testID="plus" />
       </JokerKontext.Provider>,
     );
-    expect(screen.getByTestId('minus')).toHaveTextContent(/300 · Netz/);
+    expect(screen.getByTestId('minus')).toHaveTextContent(/300 · vorerst/);
     expect(screen.getByTestId('plus')).toHaveTextContent('+150');
   });
 

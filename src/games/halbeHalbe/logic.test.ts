@@ -13,6 +13,7 @@ import {
   type Wahl,
   loseGruppen,
   anteileDerGruppe,
+  gleichVerteilt,
   pruefeAufteilung,
   topf,
   werteGruppe,
@@ -379,14 +380,16 @@ describe('Halbe-halbe: Aufteilung aushandeln', () => {
       ).ok,
     ).toBe(false);
     expect(spiel.reduce(z, { typ: 'absegnen', spieler: g1[1]!, ok: true }, k4).ok).toBe(false);
-    const vorher = spiel.schritt(z).name;
+    const vorher = spiel.zug!(z, g1[0]!)!.name;
+    const andereGruppe = spiel.zug!(z, g2[0]!)!.name;
     z = tu(z, {
       typ: 'aufteilen',
       spieler: g1[0]!,
       anteile: { [g1[0]!]: 120, [g1[1]!]: 80 },
     }).zustand;
-    // Frische Uhr für den, der absegnet.
-    expect(spiel.schritt(z).name).not.toBe(vorher);
+    // Frische Uhr für den, der absegnet; die andere Gruppe behält ihre Uhr (Lobby-Test A17).
+    expect(spiel.zug!(z, g1[1]!)!.name).not.toBe(vorher);
+    expect(spiel.zug!(z, g2[0]!)!.name).toBe(andereGruppe);
     expect([...spiel.schritt(z).offen].sort()).toEqual([g1[1]!, g2[0]!].sort());
     // Die Aufteilung ist für alle sichtbar, auch in der Sicht eines anderen Handys.
     expect(spiel.lokal!(z, g2[0]!).anteile).toMatchObject({ [g1[0]!]: 120, [g1[1]!]: 80 });
@@ -450,16 +453,50 @@ describe('Halbe-halbe: Aufteilung aushandeln', () => {
   });
 
   it('geht der Einsteller, stellt der Nächste der Gruppe ein', () => {
-    let z = tu(neu(6, 'lobby'), { typ: 'weiter' }).zustand;
-    const [g1] = z.gruppen[0] as [string[]];
+    let z = tu(neu(5, 'lobby'), { typ: 'weiter' }).zustand;
+    const g = (z.gruppen[0] as string[][]).find((x) => x.length === 3)!;
     z = tu(z, {
       typ: 'aufteilen',
-      spieler: g1[0]!,
-      anteile: { [g1[0]!]: 150, [g1[1]!]: 50 },
+      spieler: g[0]!,
+      anteile: { [g[0]!]: 150, [g[1]!]: 50, [g[2]!]: 100 },
     }).zustand;
+    z = spiel.spielerEntfernt!(z, g[0]!, k4).zustand;
+    expect(spiel.schritt(z).offen).toContain(g[1]);
+    expect(ansicht(z).gruppen.find((x) => x.spieler.includes(g[1]!))?.einsteller).toBe(g[1]);
+  });
+
+  it('wer allein in der Gruppe bleibt, muss nichts tun und bekommt seinen Teil (Lobby-Test A16)', () => {
+    let z = tu(neu(6, 'lobby'), { typ: 'weiter' }).zustand;
+    const [g1, g2, g3] = z.gruppen[0] as [string[], string[], string[]];
     z = spiel.spielerEntfernt!(z, g1[0]!, k4).zustand;
-    expect(spiel.schritt(z).offen).toContain(g1[1]);
-    expect(ansicht(z).gruppen.find((g) => g.spieler.includes(g1[1]!))?.einsteller).toBe(g1[1]);
+    // Der Partner ist allein: nicht mehr dran, weder beim Einstellen noch beim Wählen.
+    expect(spiel.schritt(z).offen).not.toContain(g1[1]);
+    expect(ansicht(z).gruppen.find((x) => x.spieler.includes(g1[1]!))).toMatchObject({
+      allein: true,
+      topf: 100,
+    });
+    for (const g of [g2, g3]) {
+      z = tu(z, { typ: 'aufteilen', spieler: g[0]!, anteile: gleichVerteilt(g) }).zustand;
+      z = tu(z, { typ: 'absegnen', spieler: g[1]!, ok: true }).zustand;
+    }
+    expect(z.schritt).toBe('waehlen');
+    expect(spiel.schritt(z).offen).not.toContain(g1[1]);
+    let r: { zustand: HalbeHalbeZustand; chips?: Record<string, number> } = { zustand: z };
+    for (const id of [...g2, ...g3])
+      r = tu(r.zustand, { typ: 'waehlen', spieler: id, wahl: 'teilen' });
+    expect(r.zustand.schritt).toBe('aufloesung');
+    expect(r.chips?.[g1[1]!]).toBe(100);
+  });
+
+  it('Lobby: läuft bei zwei Gruppen gleichzeitig die Zeit ab, teilen beide gleich (Lobby-Test A17)', () => {
+    let z = tu(neu(4, 'lobby'), { typ: 'weiter' }).zustand;
+    const [g1, g2] = z.gruppen[0] as [string[], string[]];
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: g1[0]! }).zustand;
+    // Die zweite Gruppe behält ihre Uhr und läuft genauso ab.
+    expect(spiel.zug!(z, g2[0]!)!.name).toBe(`aufteilen-0-1-0`);
+    z = tu(z, { typ: 'zeitAbgelaufen', spieler: g2[0]! }).zustand;
+    expect(z.schritt).toBe('waehlen');
+    expect(ansicht(z).gruppen.every((g) => g.zeitUm)).toBe(true);
   });
 
   it('Spieler geht beim Aufteilen: Rest der Gruppe teilt gleich, das Spiel geht weiter', () => {
@@ -473,10 +510,11 @@ describe('Halbe-halbe: Aufteilung aushandeln', () => {
     // Aus der ersten Gruppe geht einer: Die Absprache passt nicht mehr zum Topf.
     const r = spiel.spielerEntfernt!(z, g1[1]!, k4);
     expect(ansicht(r.zustand).gruppen[0]!.anteile).toEqual({ [g1[0]!]: 100 });
-    // Aus der zweiten Gruppe gehen beide: Dann ist niemand mehr offen.
-    let y = spiel.spielerEntfernt!(r.zustand, g2[0]!, k4).zustand;
-    y = spiel.spielerEntfernt!(y, g2[1]!, k4).zustand;
-    expect(y.schritt).toBe('waehlen');
+    // Geht auch aus der zweiten Gruppe einer, ist jeder allein: Niemand muss mehr etwas tun, jeder
+    // bekommt seinen Teil.
+    const ende = spiel.spielerEntfernt!(r.zustand, g2[0]!, k4);
+    expect(ende.zustand.schritt).toBe('aufloesung');
+    expect(ende.chips).toEqual({ [g1[0]!]: 100, [g2[1]!]: 100 });
   });
 
   it('ältere gespeicherte Stände ohne Aufteilung werden gleich geteilt', () => {

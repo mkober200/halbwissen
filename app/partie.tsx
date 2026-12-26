@@ -165,7 +165,7 @@ export default function Partie() {
 
   // Joker dieser Runde für Timer und Chip-Anzeigen (SPEC 8).
   const jokerRunde = z?.joker.runde;
-  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· Netz“ (Lars 25.12.2026).
+  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· vorerst“ (Lars 25.12.2026, Lobby-Test A15).
   const netz = z?.phase === 'spiel' && chaosDerRunde(z)?.regel === 'sicherheitsnetz';
   const jokerSpieler = z?.spieler;
   const jokerWirkung = useMemo(

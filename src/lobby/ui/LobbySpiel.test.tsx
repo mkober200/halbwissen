@@ -449,6 +449,52 @@ describe('Chipturm auf dem eigenen Handy', () => {
     expect(nachher.wert.zustand.schritt).toBe('aufloesung');
   });
 
+  it('meldet einen vorbeigefallenen Chip erst nach der Pause (Lobby-Test A2, Chipturm)', async () => {
+    const z = beimBauen();
+    const { senden, neu } = await zeige(ChipturmRunde, chipturm.lokal!(z, 'c'), 'c');
+    await vor(50);
+    await vor(LOBBY_BEREIT_MS + 200);
+    await fireEvent(screen.getByTestId('ct-feld'), 'layout', {
+      nativeEvent: { layout: { width: 320, height: 420 } },
+    });
+    // Der erste Chip liegt auf dem Tisch; der zweite fällt ganz daneben, sobald er weit genug
+    // geglitten ist.
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+    await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+    await vor(600);
+    const erster = senden.mock.calls.find((c) => c[0].typ === 'chip')?.[0];
+    expect(erster).toBeDefined();
+    const z1 = chipturm.reduce(z, erster, KONTEXT);
+    if (!z1.ok) throw new Error(z1.grund);
+    const nachErstem = chipturm.lokal!(z1.wert.zustand, 'c');
+    await neu(nachErstem);
+    senden.mockClear();
+    // Warten, bis der Chip weit genug vom Turm weg ist, dann tippen und sofort pausieren.
+    let versuche = 0;
+    while (versuche < 40 && !screen.queryByTestId('ct-vorbei')) {
+      await vor(120);
+      await fireEvent(screen.getByTestId('ct-feld'), 'pressIn');
+      await fireEvent(screen.getByTestId('ct-feld'), 'pressOut');
+      if (!screen.queryByTestId('ct-vorbei')) {
+        // Er lag auf dem Turm: Stand übernehmen und weiter versuchen.
+        const c = senden.mock.calls.find((x) => x[0].typ === 'chip')?.[0];
+        senden.mockClear();
+        if (c) {
+          const weiter = chipturm.reduce(chipturm.lokal!(z1.wert.zustand, 'c'), c, KONTEXT);
+          if (weiter.ok) await neu(chipturm.lokal!(weiter.wert.zustand, 'c'));
+        }
+      }
+      versuche += 1;
+    }
+    expect(screen.getByTestId('ct-vorbei')).toBeOnTheScreen();
+    await neu(nachErstem, true);
+    await vor(3_000);
+    expect(senden.mock.calls.filter((c) => c[0].typ === 'chip')).toHaveLength(0);
+    await neu(nachErstem, false);
+    await vor(50);
+    expect(senden.mock.calls.filter((c) => c[0].typ === 'chip')).toHaveLength(1);
+  });
+
   it('zeigt von den Türmen der anderen nichts', () => {
     let z = beimBauen();
     const neu = chipturm.reduce(z, { typ: 'chip', spieler: 'a', versatz: 0 }, KONTEXT);
@@ -1606,7 +1652,7 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     for (let i = 0; i < 10; i += 1) await vor(1_100);
     const name = (id: string) => SPIELER.find((s) => s.id === id)!.name;
     expect(screen.getByTestId(`hh-ausgang-${erste[0]}`)).toHaveTextContent(
-      new RegExp(`Geteilt, aber ohne Karte gibt es nichts für ${name(erste[1]!)}`),
+      new RegExp(`Keine Karte von ${name(erste[1]!)}: Wer keine Karte legt, bekommt nichts`),
     );
     expect(screen.getByTestId(`hh-ausgang-${zweite[0]}`)).toHaveTextContent(
       'Niemand hat eine Karte gelegt: keine Chips',

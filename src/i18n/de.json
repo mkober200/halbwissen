@@ -850,7 +850,7 @@
       "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale. Es kommt immer eine Regel, die zum Spiel passt.",
       "p2": "Wie viele Chaos-Runden es gibt, stellt ihr in den Hausregeln ein: Aus, Auto oder 1 bis 5. Auto heißt: bei 6 Runden eine, bei 8 oder 10 Runden zwei, bei mehr Runden mehr.",
       "p3": "Alles doppelt (nur in Spielen mit Wette): Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
-      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Niemand verliert Chips. Verluste stehen während der Runde mit „Netz“ da und kommen am Ende der Runde zurück.",
+      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Wer die Runde mit weniger Chips beendet als vorher, bekommt den Verlust am Ende zurück. Gewinne und Verluste der Runde werden dafür zusammengezählt. Verluste stehen während der Runde grau mit „vorerst“ da.",
       "p5": "Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne doppelt. Verlorene Wetten zählen nur einfach.",
       "p6": "Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 dazu. Bei Gleichstand wird geteilt.",
       "p7": "Der Taschendieb rechnet zum Schluss, also mit allem, was die Chaos-Runde gebracht hat."
@@ -1547,7 +1547,6 @@
     "feld": "Spielfeld. Tippen lässt den Chip fallen.",
     "hoehe_one": "{{count}} Chip",
     "hoehe_other": "{{count}} Chips",
-    "daneben": "Daneben! Der Zug ist vorbei.",
     "hoechster": "Höchster Turm",
     "zweiter": "Zweiter",
     "niemand": "Niemand hat einen Chip gestapelt.",
@@ -1626,7 +1625,7 @@
       },
       "sicherheitsnetz": {
         "name": "Sicherheitsnetz",
-        "text": "In dieser Runde verliert niemand Chips. Wer im Minus landet, bekommt alles zurück."
+        "text": "Wer diese Runde mit weniger Chips beendet als vorher, bekommt den Verlust am Ende der Runde zurück. Gewinne und Verluste werden dafür zusammengezählt."
       },
       "aufholjagd": {
         "name": "Aufholjagd",
@@ -1641,8 +1640,8 @@
     "wirkungPlus": "{{name}} bekommt {{betrag}} Chips dazu.",
     "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
     "nichts": "Diesmal hat sie nichts verändert.",
-    "netzDelta": "{{betrag}} · Netz",
-    "netzBeschriftung": "{{betrag}} Chips. Das Sicherheitsnetz gibt diesen Verlust am Ende der Runde zurück.",
+    "netzDelta": "{{betrag}} · vorerst",
+    "netzBeschriftung": "{{betrag}} Chips, vorerst. Liegst du am Ende der Runde im Minus, gibt das Sicherheitsnetz den Verlust zurück.",
     "imKopf": "Chaos",
     "welche": "Welche Regel gilt diesmal?"
   },
@@ -2014,7 +2013,8 @@
       "geteilt": "Alle haben geteilt, wie abgesprochen",
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
       "leer": "Mehrere haben genommen: alle gehen leer aus",
-      "teilsOhneKarte": "Geteilt, aber ohne Karte gibt es nichts für {{namen}}",
+      "teilsOhneKarte": "Keine Karte von {{namen}}: Wer keine Karte legt, bekommt nichts",
+      "allein": "Allein übrig: bekommt seinen Teil ohne Wahl",
       "ohneKarte": "Niemand hat eine Karte gelegt: keine Chips"
     },
     "ausgangKurz": {
@@ -2022,6 +2022,7 @@
       "genommen": "{{name}} nimmt {{betrag}}",
       "leer": "Alle gehen leer aus",
       "teilsOhneKarte": "Nichts für {{namen}}",
+      "allein": "Allein übrig",
       "ohneKarte": "Keine Karten, keine Chips"
     },
     "verdecktKurz": "Verdeckt",
@@ -2045,6 +2046,9 @@
     "aendern": "Ändern",
     "stelltEin": "{{name}} stellt eure Aufteilung ein",
     "segnetAb": "Warte auf das Okay von {{namen}}",
+    "willAnders": "{{name}} möchte es anders. Stelle es neu ein.",
+    "zeitUmGleich": "Die Zeit war um, darum wird gleich geteilt.",
+    "allein": "Dein Partner ist weg. Du bekommst deinen Teil, ohne zu wählen.",
     "aufteilenWarten": "Die anderen Gruppen teilen noch auf",
     "aufteilenWartenZuschauer": "Die Gruppen teilen noch auf"
   },

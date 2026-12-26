@@ -161,7 +161,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
 
   // Joker dieser Runde für die Chip-Anzeigen (SPEC 8).
   const jokerRunde = partie?.joker.runde;
-  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· Netz“ (Lars 25.12.2026).
+  // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· vorerst“ (Lars 25.12.2026, Lobby-Test A15).
   const netz = partie?.phase === 'spiel' && chaosDerRunde(partie)?.regel === 'sicherheitsnetz';
   const jokerSpieler = partie?.spieler;
   // Wer mir die Zeit halbiert hat, steht bis zur Auflösung nur in meiner eigenen Sicht: Das Ziel

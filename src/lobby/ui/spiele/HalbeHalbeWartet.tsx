@@ -30,8 +30,9 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
           ? t('halbeHalbe.stelltEin', { name: name(eigene.einsteller) })
           : eigene && !eigene.festgelegt && eigene.vorgeschlagen
             ? t('halbeHalbe.segnetAb', {
-                namen: eigene.spieler
-                  .filter((id) => id !== eigene.einsteller)
+                // Nur wer noch nicht „Passt“ getippt hat (Lobby-Test B12).
+                namen: eigene.nochAbsegnen
+                  .filter((id) => id !== ich)
                   .map(name)
                   .join(' und '),
               })
@@ -57,7 +58,13 @@ export function HalbeHalbeWartet({ ansicht, zustand, ich, spieler }: WartetProps
         <View style={styles.kopf}>
           <View style={styles.flex}>
             <Schrift art="ueberschrift">
-              {t(zustand === null ? 'halbeHalbe.wartenZuschauer' : 'halbeHalbe.warten')}
+              {t(
+                zustand === null
+                  ? 'halbeHalbe.wartenZuschauer'
+                  : a.gruppen.find((g) => g.spieler.includes(ich))?.allein
+                    ? 'halbeHalbe.allein'
+                    : 'halbeHalbe.warten',
+              )}
             </Schrift>
           </View>
         </View>

@@ -212,6 +212,7 @@ function Zug(props: Props & { wer: SpielerId }) {
       <Spielfeld
         turm={turm}
         laeuft={!pausiert && !turm.fertig}
+        pausiert={pausiert}
         onFallen={(versatz) => {
           if (lobby) setEigener(chipFaellt(turm, versatz));
           senden({ typ: 'chip', spieler: wer, versatz });
@@ -285,10 +286,12 @@ type Rest = {
 function Spielfeld({
   turm,
   laeuft,
+  pausiert,
   onFallen,
 }: {
   turm: Turm;
   laeuft: boolean;
+  pausiert: boolean;
   onFallen: (versatz: number) => void;
 }) {
   const { t } = useTranslation();
@@ -345,11 +348,22 @@ function Spielfeld({
 
   // Zur Sicherheit: Wächst der Turm doch weiter, ist der vorbeigefallene Chip erledigt, und das Feld
   // nimmt wieder Tipps an.
-  const [vorbeiBei, setVorbeiBei] = useState(turm.hoehe);
-  if (vorbeiBei !== turm.hoehe) {
-    setVorbeiBei(turm.hoehe);
+  // Ebenso, wenn das Lobby-Handy den Stand des Hosts übernimmt und der Zug dort noch läuft.
+  const turmStand = `${turm.hoehe}:${turm.fertig ? 1 : 0}`;
+  const [vorbeiBei, setVorbeiBei] = useState(turmStand);
+  if (vorbeiBei !== turmStand) {
+    setVorbeiBei(turmStand);
     if (!turm.fertig && vorbei) setVorbei(null);
   }
+  // Ist der Chip vorbeigefallen, während pausiert ist, geht die Meldung erst nach der Pause ab:
+  // In der Pause lehnt der Host jede Eingabe ab (Lobby-Test A2, Chipturm).
+  const meldungWartet = useRef<number | null>(null);
+  useEffect(() => {
+    const versatz = meldungWartet.current;
+    if (versatz === null || pausiert) return;
+    meldungWartet.current = null;
+    onFallen(versatz);
+  }, [pausiert, onFallen]);
 
   const fallenLassen = () => {
     if (vorbei) return;
@@ -471,7 +485,9 @@ function Spielfeld({
                 breite={inPt(turm.breite)}
                 farbe={vorbei.farbe}
                 seite={vorbei.versatz > 0 ? 1 : -1}
-                onFertig={() => onFallen(vorbei.versatz)}
+                onFertig={() =>
+                  pausiert ? (meldungWartet.current = vorbei.versatz) : onFallen(vorbei.versatz)
+                }
               />
             ) : (
               /* Der gleitende Chip, so breit wie der oberste Chip des Turms. */

@@ -96,6 +96,48 @@ export function HalbeHalbeRunde(props: Props) {
   return null;
 }
 
+/**
+ * Die Uhr für den, der gerade dran ist. In der Lobby läuft die Zeit beim Host ab (je Gruppe eine
+ * eigene Uhr, Lobby-Test A17); die Uhr hier zeigt sie nur an. Am einen Handy misst sie selbst.
+ */
+function ZugUhr({
+  schrittName,
+  timerMs,
+  pausiert,
+  onAbgelaufen,
+}: {
+  schrittName: string;
+  timerMs: number | null;
+  pausiert: boolean;
+  onAbgelaufen: () => void;
+}) {
+  const lobby = useLobbyZug();
+  if (lobby) {
+    return lobby.frist ? (
+      <Timer
+        key={lobby.frist.name}
+        dauerMs={lobby.frist.dauerMs}
+        festeZeit
+        laeuft={lobby.frist.endet !== null}
+        groesse={56}
+        gefuellt
+        testID="hh-timer"
+      />
+    ) : null;
+  }
+  return timerMs !== null ? (
+    <Timer
+      key={schrittName}
+      dauerMs={timerMs}
+      laeuft={!pausiert}
+      onAbgelaufen={onAbgelaufen}
+      groesse={56}
+      gefuellt
+      testID="hh-timer"
+    />
+  ) : null;
+}
+
 /** Alle Gruppen mit Topf, die eigene hervorgehoben; auch für die Lobby-Ansicht der Wartenden. */
 export function GruppenListe({
   offen,
@@ -231,7 +273,6 @@ function Verhandeln(props: Props & { warten?: boolean }) {
 function Aufteilen(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
   const { t } = useTranslation();
-  const lobby = useLobbyZug();
   const schritt = halbeHalbe.schritt(z);
   const gruppe = ansicht(z).gruppen.find((g) => g.spieler.includes(wer));
   const ids = gruppe?.spieler ?? [wer];
@@ -257,21 +298,19 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
               {t('halbeHalbe.einstellenFrage', { name: name(wer) })}
             </Schrift>
           </View>
-          {schritt.timerMs !== null ? (
-            <Timer
-              key={schritt.name}
-              dauerMs={schritt.timerMs}
-              laeuft={!pausiert}
-              onAbgelaufen={
-                lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })
-              }
-              groesse={56}
-              gefuellt
-              testID="hh-timer"
-            />
-          ) : null}
+          <ZugUhr
+            schrittName={schritt.name}
+            timerMs={schritt.timerMs}
+            pausiert={pausiert}
+            onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+          />
         </View>
       </BandBlock>
+      {gruppe?.geaendertVon ? (
+        <Schrift art="textFett" mittig testID="hh-geaendert">
+          {t('halbeHalbe.willAnders', { name: name(gruppe.geaendertVon) })}
+        </Schrift>
+      ) : null}
       <Schrift art="klein" gedaempft mittig>
         {t('halbeHalbe.einstellenHinweis', { betrag: formatiereZahl(ganz) })}
       </Schrift>
@@ -346,7 +385,6 @@ function Aufteilen(props: Props & { wer: SpielerId }) {
 function Absegnen(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
   const { t } = useTranslation();
-  const lobby = useLobbyZug();
   const schritt = halbeHalbe.schritt(z);
   const gruppe = ansicht(z).gruppen.find((g) => g.spieler.includes(wer));
   if (!gruppe) return null;
@@ -361,19 +399,12 @@ function Absegnen(props: Props & { wer: SpielerId }) {
               {t('halbeHalbe.absegnenFrage', { name: name(wer) })}
             </Schrift>
           </View>
-          {schritt.timerMs !== null ? (
-            <Timer
-              key={schritt.name}
-              dauerMs={schritt.timerMs}
-              laeuft={!pausiert}
-              onAbgelaufen={
-                lobby ? undefined : () => senden({ typ: 'zeitAbgelaufen', spieler: wer })
-              }
-              groesse={56}
-              gefuellt
-              testID="hh-timer"
-            />
-          ) : null}
+          <ZugUhr
+            schrittName={schritt.name}
+            timerMs={schritt.timerMs}
+            pausiert={pausiert}
+            onAbgelaufen={() => senden({ typ: 'zeitAbgelaufen', spieler: wer })}
+          />
         </View>
       </BandBlock>
       <Schrift art="klein" gedaempft mittig>
@@ -410,6 +441,7 @@ function Absegnen(props: Props & { wer: SpielerId }) {
 function Waehlen(props: Props & { wer: SpielerId }) {
   const { zustand: z, spieler, pausiert, senden, wer } = props;
   const { t } = useTranslation();
+  const lobby = useLobbyZug();
   const { farben, modus } = useTheme();
   const fenster = useFenster();
   const offen = ansicht(z);
@@ -440,9 +472,25 @@ function Waehlen(props: Props & { wer: SpielerId }) {
       <Schrift art="etikett" gedaempft mittig>
         {t('halbeHalbe.mit', { namen: andere })}
       </Schrift>
-      <Schrift art="ueberschrift" mittig>
-        {t('halbeHalbe.frage')}
-      </Schrift>
+      {lobby ? (
+        // In der Lobby sieht der Wählende die Uhr des Hosts (Lobby-Test A3); am einen Handy zeigt
+        // sie das Weitergeben.
+        <View style={styles.kopf}>
+          <Schrift art="ueberschrift" style={styles.flex}>
+            {t('halbeHalbe.frage')}
+          </Schrift>
+          <ZugUhr schrittName="" timerMs={null} pausiert={pausiert} onAbgelaufen={() => {}} />
+        </View>
+      ) : (
+        <Schrift art="ueberschrift" mittig>
+          {t('halbeHalbe.frage')}
+        </Schrift>
+      )}
+      {gruppe?.zeitUm ? (
+        <Schrift art="klein" gedaempft mittig testID="hh-zeit-um">
+          {t('halbeHalbe.zeitUmGleich')}
+        </Schrift>
+      ) : null}
       <View style={styles.karten}>
         {(['teilen', 'nehmen'] as const).map((w) => {
           const gewaehlt = wahl === w;
@@ -508,11 +556,15 @@ function Aufloesung(props: Props) {
   const ohneKarte = (g: (typeof offen.gruppen)[number]) =>
     g.spieler.filter((id) => offen.keineKarte.includes(id));
   const ausgangVon = (g: (typeof offen.gruppen)[number]) => {
+    // Der Partner ist weg: Er hat nicht gewählt und bekommt seinen Teil (Lobby-Test A16).
+    if (g.allein) return 'allein';
     if (g.ausgang !== 'geteilt') return g.ausgang;
     const ohne = ohneKarte(g).length;
     return ohne === 0 ? 'geteilt' : ohne === g.spieler.length ? 'ohneKarte' : 'teilsOhneKarte';
   };
-  const einig = offen.gruppen.filter((g) => ausgangVon(g) === 'geteilt').length;
+  // Wer allein übrig war, hat nicht gewählt und zählt hier nicht mit.
+  const gewertet = offen.gruppen.filter((g) => !g.allein);
+  const einig = gewertet.filter((g) => ausgangVon(g) === 'geteilt').length;
   const gesamt = offen.gruppen.reduce((n, g) => n + g.spieler.length, 0);
   // Wie viele Karten schon offen liegen (alle, wenn Bewegung reduziert ist).
   const [offenZahl, setOffenZahl] = useState(reduziert ? gesamt : 0);
@@ -537,9 +589,9 @@ function Aufloesung(props: Props) {
         // Erst wenn alle Karten offen liegen, sonst nimmt der Kopf das Ergebnis vorweg.
         wert={
           offenZahl >= gesamt
-            ? offen.gruppen.length === 1
+            ? gewertet.length <= 1
               ? t(einig === 1 ? 'halbeHalbe.eineGruppeGeteilt' : 'halbeHalbe.eineGruppeNicht')
-              : t('halbeHalbe.einig', { count: einig, anzahl: offen.gruppen.length })
+              : t('halbeHalbe.einig', { count: einig, anzahl: gewertet.length })
             : t('halbeHalbe.umdrehen')
         }
         klein
