@@ -20,7 +20,8 @@ describe('PassenderName', () => {
     expect(nameFaktor('Maximilian', breit * 0.9, pt)).toBeCloseTo(0.9, 5);
   });
 
-  it('wird nie kleiner als 80 %, danach kürzt die Zeile mit „…“', () => {
+  it('wird nie kleiner als die kleinste Schrift der App (15 pt), danach kürzt die Zeile mit „…“', () => {
+    expect(pt * NAME_KLEINSTES).toBeCloseTo(schriftgroesse.minimum, 5);
     expect(nameFaktor('Maximilian', breit * 0.4, pt)).toBe(NAME_KLEINSTES);
     expect(nameFaktor('Maximilian', 0, pt)).toBe(NAME_KLEINSTES);
   });
@@ -29,13 +30,12 @@ describe('PassenderName', () => {
     expect(gemeinsamerNameFaktor(['Mia', 'Ben'], breit * 0.9, pt)).toBe(1);
     expect(gemeinsamerNameFaktor(['Mia', 'Maximilian'], breit * 0.9, pt)).toBeCloseTo(0.9, 5);
     expect(gemeinsamerNameFaktor(['Mia', 'Maximilian'], null, pt)).toBe(1);
-    expect(nameFaktor('Maximilian', breit * 0.4, pt, 0.85)).toBe(0.85);
   });
 
   it('nimmt den festen Faktor, wenn einer vorgegeben ist', async () => {
-    await render(<PassenderName name="Mia" faktor={0.8} testID="name" />);
+    await render(<PassenderName name="Mia" faktor={0.9} testID="name" />);
     expect(StyleSheet.flatten(screen.getByTestId('name').props.style).fontSize).toBeCloseTo(
-      pt * 0.8,
+      pt * 0.9,
       3,
     );
   });

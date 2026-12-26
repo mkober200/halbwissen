@@ -34,6 +34,7 @@ import { useTheme } from '@/ui/theme';
 import { symbol } from '@/ui/symbole';
 import { abstand, minusFlaeche, plusFlaeche, schriftfamilie, textAufFlaeche } from '@/ui/tokens';
 import { formatiereSekunden } from '@/ui/zahlen';
+import { useSchriftFaktor } from '@/ui/zugang';
 import { fachgebiet, type FachgebietAktion, type FachgebietZustand } from '../logic';
 
 type Props = RundenProps<FachgebietZustand, FachgebietAktion>;
@@ -306,8 +307,11 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   // 25.12.: 360×640 mit 5 Spielern scrollte 110 pt). Dort fällt der Zusatz weg, die Spieler gehen
   // vor (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘ auf kleinen Handys“). Die Sätze stehen dann hinter
   // einem Knopf statt ganz zu fehlen (Lars 25.12.2026: „bei Android keine Fakten“).
+  // Mit der Schriftgröße „Groß“ gilt das auch auf großen Handys: Dort rollte die knappste Fassung
+  // mit 7 Spielern noch gut 100 pt (Prüfung 26.12.2026).
   const nutzhoehe = useNutzhoehe();
-  const ohneZusatz = sehrEng && nutzhoehe < KURZ_UNTER;
+  const grosseSchrift = useSchriftFaktor() > 1;
+  const ohneZusatz = sehrEng && (nutzhoehe < KURZ_UNTER || grosseSchrift);
   const [zusatzOffen, setZusatzOffen] = useState(false);
   const e = z.ergebnis;
   if (!e || !z.thema) return null;

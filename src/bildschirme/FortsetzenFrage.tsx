@@ -59,10 +59,15 @@ export function FortsetzenFrage() {
 
   useEffect(() => {
     if (schonGefragt) return;
-    schonGefragt = true;
     let aktiv = true;
     void fortsetzbarePartie().then((gefunden) => {
-      if (aktiv) setStand(gefunden);
+      // Als gefragt gilt es erst, wenn die Antwort einen sichtbaren Startbildschirm erreicht.
+      // Baut sich der Startbildschirm während des Ladens neu auf (in der Web-Vorschau nach dem
+      // Neuladen gesehen, Prüfung 26.12.2026), fragt der neue noch einmal, statt dass die Frage
+      // still verloren geht.
+      if (!aktiv || schonGefragt) return;
+      schonGefragt = true;
+      setStand(gefunden);
     });
     return () => {
       aktiv = false;

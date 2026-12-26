@@ -2,6 +2,8 @@ import '@/i18n';
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
+import { STANDARD_EINSTELLUNGEN } from '@/einstellungen/schema';
+import { useEinstellungsStore } from '@/einstellungen/store';
 import { spielerListe, spieleRunde } from '@/engine/testhilfen';
 import { Zufall } from '@/engine/zufall';
 import type { FachgebietThema } from '../inhalt';
@@ -173,6 +175,24 @@ describe('Fachgebiet: Gut zu wissen (DECISIONS.md „Gut zu wissen nach der Aufl
       expect(screen.getByTestId('fg-loesung-1')).toBeOnTheScreen();
       expect(!!screen.queryByTestId('fg-zusatz-1')).toBe(da);
     }
+    // Schriftgröße „Groß“: Auch auf dem großen Handy steht der Zusatz in der knappsten Fassung
+    // hinter dem Knopf (Prüfung 26.12.2026).
+    const vorher = useEinstellungsStore.getState();
+    useEinstellungsStore.setState({
+      werte: { ...STANDARD_EINSTELLUNGEN, schriftgroesse: 'gross' },
+      geladen: true,
+    });
+    await render(
+      <FensterProvider value={{ width: 390, height: 926 }}>
+        <EngeProvider value={ENGE_MAX}>
+          <FachgebietRunde zustand={zustand} spieler={spieler} pausiert={false} senden={() => {}} />
+        </EngeProvider>
+      </FensterProvider>,
+    );
+    await warte(3000);
+    expect(screen.queryByTestId('fg-zusatz-1')).toBeNull();
+    expect(screen.getByText('Gut zu wissen lesen')).toBeOnTheScreen();
+    useEinstellungsStore.setState(vorher);
     // Öffentlich erst in der Auflösung.
     const ergebnis = fachgebiet.oeffentlich(zustand) as {
       ergebnis?: { loesungen: { zusatz: string | null }[] };

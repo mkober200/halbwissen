@@ -310,8 +310,10 @@ function Aufloesung(props: Props) {
   // 26.12.2026: 360 × 640 mit 6 Spielern scrollte bis 46 pt, seit die Köder länger sind). Dort steht
   // die Erklärung hinter einem Knopf, wie bei Fachgebiet (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘
   // auf kleinen Handys“).
+  // Mit der Schriftgröße „Groß“ gilt das auch auf großen Handys.
   const nutzhoehe = useNutzhoehe();
-  const hinterKnopf = sehrEng && nutzhoehe < KURZ_UNTER;
+  const grosseSchrift = useSchriftFaktor() > 1;
+  const hinterKnopf = sehrEng && (nutzhoehe < KURZ_UNTER || grosseSchrift);
   const [erklaerungOffen, setErklaerungOffen] = useState(false);
   const offen = ansicht(z);
   const auf = offen.aufgedeckt;

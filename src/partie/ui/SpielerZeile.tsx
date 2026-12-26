@@ -27,12 +27,6 @@ import { useFenster } from '@/ui/fenster';
 import { PassenderName } from '@/ui/PassenderName';
 import { NORMALE_SCHRIFT_BREITE, zeilenBreite } from '@/ui/trennung';
 
-/**
- * Normale Zeile: Ein langer Name wird höchstens so viel kleiner, bevor er gekürzt wird. Weniger
- * als in den Kacheln, weil die Namen einer Liste sonst sichtbar verschieden groß wären.
- */
-export const ZEILE_NAME_KLEINSTES = 0.85;
-
 /** So weit wird der Zusatz in der dichten Zeile höchstens verkleinert, bevor er abgeschnitten wird. */
 export const DICHT_KLEINSTES = 0.78;
 /** Reicht das nicht, wird auch der Name ein wenig kleiner. */
@@ -259,7 +253,7 @@ export function SpielerZeile({
       ) : (
         <>
           <View style={styles.name}>
-            <PassenderName name={name} kleinstes={ZEILE_NAME_KLEINSTES} />
+            <PassenderName name={name} />
             {kurz ? (
               <Schrift art="klein" gedaempft numberOfLines={2}>
                 {kurz}
