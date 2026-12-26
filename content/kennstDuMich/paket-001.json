@@ -726,7 +726,7 @@
     "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
-    "tags": [],
+    "tags": ["ruhend"],
     "version": 1,
     "frage": "Bei der Rechnung im Restaurant: lieber getrennt oder einer zahlt alles?",
     "optionen": ["Getrennt", "Einer zahlt alles"]

@@ -1338,7 +1338,7 @@
     "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
-    "tags": [],
+    "tags": ["ruhend"],
     "version": 1,
     "frage": "Lieber Freunden Geld leihen oder nie, aus Prinzip?",
     "optionen": ["Leihen", "Nie"]
@@ -1374,7 +1374,7 @@
     "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
-    "tags": [],
+    "tags": ["ruhend"],
     "version": 1,
     "frage": "Lieber getrennte Kasse in der Beziehung oder alles gemeinsam?",
     "optionen": ["Getrennte Kasse", "Alles gemeinsam"]
@@ -1542,7 +1542,7 @@
     "schwierigkeit": 1,
     "altersstufe": "familie",
     "sprache": "de",
-    "tags": [],
+    "tags": ["ruhend"],
     "version": 1,
     "frage": "Lieber Gehalt offenlegen im Team oder alles geheim?",
     "optionen": ["Offenlegen", "Geheim"]
