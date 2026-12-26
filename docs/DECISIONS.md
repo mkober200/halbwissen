@@ -4382,3 +4382,9 @@ Format pro Eintrag:
   - **Faktencheck:** Der Helfer `faktencheck` hat alle 84 inhaltlich geänderten Einträge getrennt geprüft. Seine sechs Einwände sind eingearbeitet (fg-000834 nennt auch die Kaulitz-Brüder 2026, fg-000544 und fg-000541 verraten die nächste Antwort nicht mehr, fg-000861 fragt „Was wird … am schnellsten?“, fg-000568, fh-001036).
   - Geänderte Einträge haben `version` +1, alle Kennungen bleiben.
 - **Begründung:** Der Nutzer am 26.12.2026 zu den 107 Vorschlägen der Textprüfung: „ja die video texte auch“. Keine Regel und kein Chipwert ändert sich.
+
+## 2026-12-26 · Erklärvideos: Finale ohne „vom Letzten zum Ersten“, neue Kartenbilder
+
+- **Betrifft:** DECISIONS „Rückmeldungen vom 25.12. abends …“ (Finale deckt in zufälliger Reihenfolge auf) und „Prüfung am 25.12.: klare Fehler aus der Textprüfung“ (neuer Satz auf der Karte von Höher oder tiefer); `assets/erklaerungen/finale/` (`ton.mp3`, `1-karte.jpg`, `4-aufdecken.jpg`), `assets/erklaerungen/hoeherOderTiefer/1-karte.jpg`, `data/erklaerungen/skripte.json`, `zeiten.json`.
+- **Entscheidung:** Im Finale-Video heißt die vierte Szene nur noch „Am Ende wird aufgedeckt.“ Die Worte „vom Letzten zum Ersten“ sind in zwei Sprechpausen aus der Tonspur geschnitten (1,75 Sekunden, Schnittstellen unter −55 dB), ohne neue Sprachausgabe. Das Bild dazu zeigt die neue Überschrift „Aufdecken“, das Kartenbild den neuen dritten Schritt. Das Kartenbild im Video von Höher oder tiefer zeigt den neuen zweiten Schritt. Das Kartenbild im Video von Halbe-halbe folgt, wenn die Arbeit an Halbe-halbe im anderen Thread abgeschlossen ist.
+- **Begründung:** Dauerregel des Nutzers vom 21.12.2026: Ändert sich ein Spiel, passt auch sein Erklärvideo dazu. Neue Sprachausgabe gibt es nur mit seinem Ja, deshalb der Schnitt.
