@@ -68,6 +68,14 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
     const acht = { ...petrichor, antwort: 'Eine Kurve in Form einer liegenden Acht', aliase: [] };
     expect(zuNah('Eine Kurve, die wie eine liegende Acht aussieht', acht)).toBe(true);
     expect(zuNah('Eine Kurve in Form einer offenen Spirale', acht)).toBe(false);
+    // „ein“ ist ein Füllwort wie „eine“ (Lobby-Test 25.12., A6).
+    const krach = {
+      ...petrichor,
+      antwort: 'Ein Krach, ein Durcheinander oder Skandal',
+      aliase: [],
+    };
+    expect(zuNah('Ein Krach oder Skandal', krach)).toBe(true);
+    expect(zuNah('Ein Tanz aus Polen', krach)).toBe(false);
   });
 
   it('baut drei Bedeutungen; ohne Erfindung zwei Köder; nie ein Köder gleich der Erfindung', () => {
@@ -156,7 +164,18 @@ describe('Erfundene Wahrheit (SPEC 6.8, umgebaut)', () => {
       z = tu(z, { typ: 'weiter' });
     }
     expect(spiel.fertig(z)).toBe(true);
-    expect(spiel.durchgang!(neu())).toEqual({ art: 'begriffe', nummer: 1, anzahl: 4 });
+    // Beim Schreiben bleibt die Zeile oben leer (alle arbeiten an ihrem eigenen Wort), danach nicht.
+    expect(spiel.durchgang!(neu())).toEqual({
+      art: 'begriffe',
+      nummer: 1,
+      anzahl: 4,
+      still: true,
+    });
+    expect(spiel.durchgang!(alleSchreiben(neu()))).toEqual({
+      art: 'begriffe',
+      nummer: 1,
+      anzahl: 4,
+    });
   });
 
   it('verrät weder Wahrheiten noch Erfindungen, bevor sie dran sind', () => {
@@ -429,7 +448,11 @@ describe('Erfundene Wahrheit: Erfindung glätten (Lars 25.12.2026)', () => {
     expect(glaetteErfindung('  ein   alter Hut ,den man trägt.  ')).toBe(
       'Ein alter Hut, den man trägt',
     );
-    expect(glaetteErfindung('über die Straße!!')).toBe('Über die Straße!');
+    expect(glaetteErfindung('über die Straße!!')).toBe('Über die Straße');
+    expect(glaetteErfindung('EIN ALTER TANZ AUS POLEN!')).toBe('Ein alter tanz aus polen');
+    expect(glaetteErfindung('Ein Gerät der NASA')).toBe('Ein Gerät der NASA');
+    expect(glaetteErfindung('Wirklich wahr?')).toBe('Wirklich wahr?');
+    expect(glaetteErfindung('UFO')).toBe('UFO');
     expect(glaetteErfindung('Zahl 1,5 mal')).toBe('Zahl 1,5 mal');
     expect(glaetteErfindung('   ')).toBe('');
   });

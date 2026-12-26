@@ -172,4 +172,49 @@ describe('Erfundene Wahrheit: jeder erfindet zu seinem eigenen Wort', () => {
     expect(screen.queryByText(new RegExp(w1.begriff))).toBeNull();
     expect(screen.queryByText(/Kutscher/)).toBeNull();
   });
+
+  it('sagt in der Auflösung „hat nichts erfunden“, wenn dem Erfinder nichts einfiel (Lobby-Test 25.12., B3)', async () => {
+    const kontext = { spieler: SPIELER, chips: {} };
+    const tu = (
+      z: ErfundeneWahrheitZustand,
+      aktion: Parameters<typeof erfundeneWahrheit.reduce>[1],
+    ) => {
+      const r = erfundeneWahrheit.reduce(z, aktion, kontext);
+      if (!r.ok) throw new Error(r.grund);
+      return r.wert.zustand;
+    };
+    const spiele = async (text: string) => {
+      let z = neu();
+      const erfinder = erfundeneWahrheit.schritt(z).offen[0]!;
+      // „Mir fällt nichts ein“ schickt dasselbe wie eine abgelaufene Zeit.
+      z = tu(
+        z,
+        text === ''
+          ? { typ: 'zeitAbgelaufen', spieler: erfinder }
+          : { typ: 'erfinden', spieler: erfinder, text },
+      );
+      // Alle anderen wählen die erste Erklärung.
+      for (let n = 0; n < 6 && erfundeneWahrheit.schritt(z).offen.length > 0; n += 1) {
+        const wer = erfundeneWahrheit.schritt(z).offen[0]!;
+        z = tu(z, { typ: 'waehlen', spieler: wer, option: 0 });
+      }
+      const ansicht = await render(
+        <ErfundeneWahrheitRunde
+          zustand={z}
+          spieler={SPIELER}
+          pausiert={false}
+          senden={jest.fn()}
+        />,
+      );
+      await vor(3_000);
+      const name = SPIELER.find((s) => s.id === erfinder)!.name;
+      return { ansicht, name };
+    };
+    const leer = await spiele('');
+    expect(screen.getByTestId('aufloesung')).toHaveTextContent(/hat nichts erfunden/);
+    expect(screen.queryByText(/hat niemanden hereingelegt/)).toBeNull();
+    await leer.ansicht.unmount();
+    await spiele('Ein Hut für Kutscher');
+    expect(screen.queryByText(/hat nichts erfunden/)).toBeNull();
+  });
 });

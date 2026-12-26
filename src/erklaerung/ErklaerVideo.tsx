@@ -31,6 +31,12 @@ export const TON_WARTEN_MS = 2_000;
 export const TON_NEU_MS = 1_000;
 export const TON_NEU_VERSUCHE = 3;
 
+/**
+ * Vor dem Spiel: So lange bleibt das letzte Bild nach dem Ende stehen, dann schließt sich das
+ * Video von selbst und die Spielkarte kommt (DECISIONS.md „Vor dem Spiel: Video oder Anleitung“).
+ */
+export const AM_ENDE_ZU_MS = 2_000;
+
 type Zustand = 'laeuft' | 'pause' | 'fertig';
 
 /**
@@ -55,6 +61,12 @@ type Props = {
    * schaltet den Ton bei Bedarf ein. Die Bilder laufen trotzdem im Takt der Stimme.
    */
   tonAus?: boolean;
+  /**
+   * Vor dem Spiel: Ist das Video zu Ende, schließt es sich nach kurzer Zeit von selbst. Sonst
+   * warteten in der Lobby alle auf jemanden, der nur noch das letzte Bild vor sich hat
+   * (Lobby-Test 25.12., A5). Wer in der Zeit „Noch einmal ansehen“ tippt, schaut weiter.
+   */
+  schliesstAmEnde?: boolean;
 };
 
 export function ErklaerVideo({ sichtbar, ...rest }: Props) {
@@ -77,6 +89,7 @@ function Abspieler({
   onSchliessen,
   vonVorn = false,
   tonAus = false,
+  schliesstAmEnde = false,
 }: Omit<Props, 'sichtbar'>) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
@@ -131,6 +144,16 @@ function Abspieler({
   }, [video.ton]);
 
   const dauer = video.dauer;
+
+  const schliessen = useRef(onSchliessen);
+  useEffect(() => {
+    schliessen.current = onSchliessen;
+  }, [onSchliessen]);
+  useEffect(() => {
+    if (!schliesstAmEnde || zustand !== 'fertig') return;
+    const id = setTimeout(() => schliessen.current(), AM_ENDE_ZU_MS);
+    return () => clearTimeout(id);
+  }, [schliesstAmEnde, zustand]);
 
   // Takt: Zeit vom Spieler lesen. Ohne Spieler (Test, kein Ton) läuft eine eigene Uhr.
   useEffect(() => {

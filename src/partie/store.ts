@@ -307,6 +307,21 @@ export function verwerfeSpielstand(): Promise<void> {
   return schlange;
 }
 
+/**
+ * Schreibt auf, welche Spiele diese Partie bringt, damit die nächsten beiden Partien andere
+ * auslosen (SPEC 4.3). Gilt für Ein Handy und für die Lobby (dort auf dem Handy der Spielleitung;
+ * Lobby-Test 25.12., A10: Ohne das kam in der Revanche dasselbe Spiel dreimal).
+ */
+export function merkeVerlauf(partie: PartieZustand): void {
+  const gespielt = partie.plan.map((p) => p.id).filter((id): id is SpielId => id !== 'finale');
+  const neuerVerlauf: Verlauf = {
+    letzte: gespielt,
+    vorletzte: usePartieStore.getState().verlauf.letzte,
+  };
+  usePartieStore.setState({ verlauf: neuerVerlauf });
+  inSchlange((speicher) => speicher.speichereVerlauf(neuerVerlauf), 'Verlauf speichern');
+}
+
 /** Legt eine Partie an (SPEC 4.1) und merkt die Mitspieler für das nächste Mal (SPEC 3.2). */
 export async function starteEinHandyPartie(
   einrichtung: Einrichtung,
@@ -340,12 +355,8 @@ export async function starteEinHandyPartie(
   });
   if (!ergebnis.ok) return ergebnis;
 
-  const gespielt = ergebnis.wert.plan
-    .map((p) => p.id)
-    .filter((id): id is SpielId => id !== 'finale');
-  const neuerVerlauf: Verlauf = { letzte: gespielt, vorletzte: verlauf.letzte };
-  usePartieStore.setState({ einrichtung, verlauf: neuerVerlauf });
-  inSchlange((speicher) => speicher.speichereVerlauf(neuerVerlauf), 'Verlauf speichern');
+  usePartieStore.setState({ einrichtung });
+  merkeVerlauf(ergebnis.wert);
   verbinde(ergebnis.wert);
   try {
     await (await dienste.mitspieler()).merke(einrichtung.spieler, dienste.jetzt());

@@ -37,6 +37,22 @@ describe('Endstand mit Podium', () => {
     expect(onZumStart).toHaveBeenCalled();
   });
 
+  it('sperrt die Revanche mit Hinweis, wenn zu wenige Spieler im Raum sind (Lobby-Test 25.12., A11)', async () => {
+    const onRevanche = jest.fn();
+    await render(
+      <Endstand
+        zustand={zustand}
+        onRevanche={onRevanche}
+        revancheGesperrt="Für eine Revanche braucht ihr mindestens 3 Spieler."
+        onZumStart={jest.fn()}
+      />,
+    );
+    expect(screen.getByTestId('revanche')).toBeDisabled();
+    await fireEvent.press(screen.getByTestId('revanche'));
+    expect(onRevanche).not.toHaveBeenCalled();
+    expect(screen.getByTestId('revanche-gesperrt')).toHaveTextContent(/mindestens 3 Spieler/);
+  });
+
   it('zeigt mit dem Podium darunter die Ehrungen nacheinander, ohne Knopf', async () => {
     jest.useFakeTimers();
     await render(<Endstand zustand={zustand} onRevanche={jest.fn()} onZumStart={jest.fn()} />);

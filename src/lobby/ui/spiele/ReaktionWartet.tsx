@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -96,12 +96,31 @@ function useLivePhase(aktuell: number, live: Live): Phase {
   const [jetzt, setJetzt] = useState(angekommen);
   const passend = uhr && uhr.name.endsWith(`duell-${aktuell}-${live.durchgang}`) ? uhr : null;
   const steht = passend !== null && passend.endet === null;
+  const signalAb = LOBBY_VORLAUF_MS + live.signalNachMs;
+  // Nach einer Pause beginnen die beiden Spieler den Abschnitt neu, in dem sie standen („Achtung“
+  // oder das Warten aufs Signal). Die Zuschauenden tun dasselbe, sonst sähen sie „JETZT!“ früher
+  // als die beiden und könnten es rufen (Lobby-Test 25.12., A9). `ab` ist null, solange es steht.
+  const [neu, setNeu] = useState<{ von: number; ab: number | null } | null>(null);
   const vergangen = (jetzt: number) => {
+    if (neu) return neu.ab === null ? neu.von : neu.von + (jetzt - neu.ab);
     if (!passend) return jetzt - angekommen;
     if (passend.endet === null) return passend.dauerMs - passend.restMs;
     return jetzt - (passend.endet - passend.dauerMs);
   };
-  const signalAb = LOBBY_VORLAUF_MS + live.signalNachMs;
+  const messe = useRef(vergangen);
+  useEffect(() => {
+    messe.current = vergangen;
+  });
+  useEffect(() => {
+    if (steht) {
+      const v = messe.current(Date.now());
+      const von = v < LOBBY_VORLAUF_MS ? 0 : v < signalAb ? LOBBY_VORLAUF_MS : v;
+      setNeu((alt) => (alt?.ab === null ? alt : { von, ab: null }));
+    } else {
+      setNeu((alt) => (alt?.ab === null ? { von: alt.von, ab: Date.now() } : alt));
+      setJetzt(Date.now());
+    }
+  }, [steht, signalAb]);
   // Wer gültig getippt hat, hat das Signal schon gesehen.
   const gueltig = Object.values(live.getippt).some((z) => z !== null && !istFehlstart(z));
   const v = vergangen(jetzt);

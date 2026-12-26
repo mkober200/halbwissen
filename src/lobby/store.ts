@@ -16,7 +16,7 @@ import { HostSitzung } from '../net/HostSitzung';
 import { LobbyVerbindung } from '../net/LobbyVerbindung';
 import type { LobbySicht, PartieAnleger, SitzungsEnde } from '../net/sitzung';
 import { echteUhr } from '../net/uhr';
-import { holeDienste, usePartieStore } from '../partie/store';
+import { holeDienste, merkeVerlauf, usePartieStore } from '../partie/store';
 import { warneBeiWortfilter } from '../partie/wortfilterHinweis';
 import { zeigeHinweis } from '../ui/HinweisEinblendung';
 import { type Profil, type RaumEinstellungen, spielerIm } from './raum';
@@ -91,7 +91,7 @@ export const legePartieAn: PartieAnleger = async ({
   } catch (grund) {
     console.warn('Gesehen-Verlauf nicht geladen.', grund);
   }
-  return neuePartie({
+  const ergebnis = neuePartie({
     modus: 'lobby',
     laenge: einstellungen.laenge,
     // Eigene Rundenzahl (Hausregel der Vollversion).
@@ -114,6 +114,9 @@ export const legePartieAn: PartieAnleger = async ({
     wortfilter: hausregeln.wortfilter,
     chaos: hausregeln.chaos,
   });
+  // Wie am einen Handy: Die nächste Partie (Revanche) lost andere Spiele aus.
+  if (ergebnis.ok) merkeVerlauf(ergebnis.wert);
+  return ergebnis;
 };
 
 /** Der Host merkt sich, welche Inhalte gezeigt wurden, damit sie nicht gleich wiederkommen. */

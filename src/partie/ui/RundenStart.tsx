@@ -130,6 +130,7 @@ export function RundenStart({
             sichtbar
             onSchliessen={() => setWahl('karte')}
             vonVorn
+            schliesstAmEnde
           />
         ) : null}
       </>

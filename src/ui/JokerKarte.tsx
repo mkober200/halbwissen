@@ -50,7 +50,7 @@ export function JokerKarte({ typ, breite }: { typ: JokerTyp; breite: number }) {
           numberOfLines={2}
           adjustsFontSizeToFit
           minimumFontScale={0.75}
-          style={[styles.name, { color: farben.text, fontSize: nameGroesse(breite) }]}
+          style={[styles.name, { color: farben.text, fontSize: nameGroesse(breite, name) }]}
         >
           {name}
         </Text>
@@ -61,15 +61,22 @@ export function JokerKarte({ typ, breite }: { typ: JokerTyp; breite: number }) {
 
 const RAHMEN_ABSTAND = 6;
 const NAME_RAND = RAHMEN_ABSTAND + abstand.s;
-/** Längstes Wort eines Joker-Namens („Doppelter“) mal mittlere Zeichenbreite der Titelschrift. */
-const NAME_ZEICHEN = 9 * 0.66;
+/** Mittlere Zeichenbreite der Titelschrift, im Verhältnis zur Schriftgröße. */
+const ZEICHEN_BREITE = 0.66;
+/** Längstes Wort der kurzen Joker-Namen („Doppelter“). */
+const NAME_ZEICHEN = 9;
 
 /**
  * Schriftgröße des Namens: so, dass das längste Wort auch auf einer schmalen Karte in eine Zeile
- * passt und nie ein Buchstabe allein in die nächste rutscht.
+ * passt und nie ein Buchstabe allein in die nächste rutscht. Mit `name` zählt sein längstes Wort
+ * („Taschendieb“ hat 11 Buchstaben und brach bei 360 pt zu „Taschendie/b“ um, Lobby-Test 25.12.).
  */
-export function nameGroesse(breite: number): number {
-  return Math.min(schriftgroesse.minimum + 2, Math.floor((breite - 2 * NAME_RAND) / NAME_ZEICHEN));
+export function nameGroesse(breite: number, name?: string): number {
+  const laengstes = Math.max(NAME_ZEICHEN, ...(name ?? '').split(/\s+/).map((w) => w.length));
+  return Math.min(
+    schriftgroesse.minimum + 2,
+    Math.floor((breite - 2 * NAME_RAND) / (laengstes * ZEICHEN_BREITE)),
+  );
 }
 
 const styles = StyleSheet.create({

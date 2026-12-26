@@ -213,8 +213,12 @@ export function darfSenden(aktion: PartieAktion, von: SpielerId, hostId: Spieler
       const innen = aktion.aktion as { typ?: unknown; spieler?: unknown } | null | undefined;
       // Von einem anderen Handy kann alles kommen, auch Unsinn.
       if (typeof innen !== 'object' || innen === null) return false;
-      // Aktionen ohne Spieler steuern den Ablauf (z. B. „weiter“ nach der Auflösung).
-      if (innen.spieler === undefined) return istHost;
+      // Aktionen ohne Spieler steuern den Ablauf (z. B. „weiter“ nach der Auflösung). Ausnahme:
+      // Im Finale deckt ein Tipp auf irgendeinem Handy das nächste Ergebnis für alle auf
+      // (DECISIONS.md „Finale, Aufdecken“; Lobby-Test 25.12., A19: Der Knopf stand bei allen,
+      // wirkte aber nur bei der Spielleitung). Andere Spiele lehnen die Aktion in der Lobby ab.
+      if (innen.spieler === undefined)
+        return istHost || (aktion.typ === 'runde' && innen.typ === 'aufdecken');
       return innen.spieler === von;
     }
     default:

@@ -56,6 +56,8 @@ import type { Uhr } from './uhr';
  * bestätigt hat (5 Sekunden Takt + 2 Sekunden Spielraum).
  */
 const ENTSCHEIDEN_MS = HERZSCHLAG_MS + HAENGER_MS;
+/** So viele Eingaben aus einer Pause merkt sich die Spielleitung höchstens (12 Spieler, Reserve). */
+const IN_PAUSE_HOECHSTENS = 100;
 
 type LaufendeFrist = Frist & {
   abbrechen: (() => void) | null;
@@ -138,6 +140,12 @@ export class HostSitzung implements Sitzung {
   private zwischenspeicher: LobbySicht | null = null;
   /** Wann zuletzt eine Aktion mit kurzer Sperre angenommen wurde (Wundertüte: Gebot). */
   private gesperrtBis = Number.NEGATIVE_INFINITY;
+  /**
+   * Eingaben, die während der Pause ankamen (Lobby-Test 25.12., A2): Manche Spiele zeigen erst
+   * „Richtig!“ und schicken das Ergebnis kurz danach. Pausiert die Spielleitung in dieser Zeit,
+   * ging es bisher verloren. Jetzt zählt es, sobald es weitergeht.
+   */
+  private inPauseAngekommen: { von: string; aktion: PartieAktion; nr: number | null }[] = [];
 
   constructor(o: HostOptionen) {
     this.dienst = o.dienst;
@@ -627,8 +635,27 @@ export class HostSitzung implements Sitzung {
     const sperre = aktionsSperreMs(z, aktion);
     if (sperre !== null && this.uhr.jetzt() < this.gesperrtBis) return ablehnen('gesperrt');
     const ergebnis = this.wende(aktion);
-    if (!ergebnis.ok) return ablehnen(ergebnis.grund);
+    if (!ergebnis.ok) {
+      // In der Pause nimmt die Engine nichts an. Eingaben im Spiel und im Stechen warten, bis es
+      // weitergeht; alles andere (z. B. „Weiter“) verfällt wie bisher.
+      if (
+        ergebnis.grund === 'pausiert' &&
+        (aktion.typ === 'runde' || aktion.typ === 'stechen') &&
+        this.inPauseAngekommen.length < IN_PAUSE_HOECHSTENS
+      ) {
+        this.inPauseAngekommen.push({ von, aktion, nr });
+        return;
+      }
+      return ablehnen(ergebnis.grund);
+    }
     if (sperre !== null) this.gesperrtBis = this.uhr.jetzt() + sperre;
+  }
+
+  /** Nach der Pause: Was in der Pause ankam, kommt jetzt in der alten Reihenfolge an die Reihe. */
+  private holePauseNach(): void {
+    const wartend = this.inPauseAngekommen;
+    this.inPauseAngekommen = [];
+    for (const { von, aktion, nr } of wartend) this.verarbeite(von, aktion, nr);
   }
 
   /** Führt eine Aktion in der Engine aus. Ungültiges ändert nichts. */
@@ -671,6 +698,7 @@ export class HostSitzung implements Sitzung {
     }
     if (neu.phase === 'endstand') this.setzeStatus('beendet');
     this.melde();
+    if (vorher?.pausiert && !neu.pausiert) this.holePauseNach();
   }
 
   // ---------------------------------------------------------------- Timer

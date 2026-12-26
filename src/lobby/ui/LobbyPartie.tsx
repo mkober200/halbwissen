@@ -13,6 +13,7 @@ import {
   spielerzahlZumStart,
 } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
+import { SPIELER_MIN } from '@/engine/scoring';
 import { ZWISCHENSTAND_LOBBY_MS } from '@/engine/timer';
 import type { OeffentlichePartie } from '@/engine/sicht';
 import type { FinaleAnsicht, FinaleEigenes } from '@/games/finale/logic';
@@ -21,11 +22,12 @@ import type { SchaetzWetteAnsicht, SchaetzWetteEigenes } from '@/games/schaetzWe
 import type { WerVonUnsAnsicht, WerVonUnsEigenes } from '@/games/werVonUns/logic';
 import type { LobbySicht } from '@/net/sitzung';
 import { MINISPIELE } from '@/games';
+import { spielerIm } from '@/lobby/raum';
 import { LOBBY_SPIELE } from '@/lobby/spiele';
 import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
 import { Auslosung } from '@/partie/ui/Auslosung';
 import { Endstand } from '@/partie/ui/Endstand';
-import { Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
+import { merkeAussetzende, Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
 import { JokerErklaerung } from '@/partie/ui/Joker';
 import { JokerKontext } from '@/partie/ui/JokerKontext';
@@ -145,6 +147,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const [schildPlatz, setSchildPlatz] = useState<number | null>(null);
   const schriftFaktor = useSchriftFaktor();
   useHintergrundmusik(true);
+  // Chips oben: der Stand von vor der Auflösung, solange sie läuft (Lobby-Test 25.12., A4: Die
+  // Zahl sprang schon beim Trommelwirbel und verriet das Ergebnis vor dem Aufdecken).
+  const [chipsVorher, setChipsVorher] = useState<number | null>(null);
+  /** Die Runde, deren Zwischenstand schon zu sehen ist (nach Ansage und Trommelwirbel). */
+  const [standGezeigt, setStandGezeigt] = useState<number | null>(null);
 
   const partie = sicht.partie;
   const phase = partie?.phase;
@@ -228,6 +235,15 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
     : [...partie.wartend, ...(partie.abwesend ?? [])].find(
         (s) => s.id === ich && s.chips !== undefined,
       );
+  // Solange eine Auflösung läuft (niemand muss etwas eingeben) und bis der Zwischenstand wirklich
+  // zu sehen ist, bleibt oben der alte Stand stehen. Das Finale regelt es selbst (siehe unten).
+  const aufloesungLaeuft =
+    (partie.phase === 'spiel' &&
+      partie.runde?.id !== 'finale' &&
+      partie.runde?.anzeige !== undefined) ||
+    (partie.phase === 'zwischenstand' && standGezeigt !== partie.rundeIndex);
+  const meineChips = selbst?.chips ?? null;
+  if (!aufloesungLaeuft && chipsVorher !== meineChips) setChipsVorher(meineChips);
   // Finale: Beim Aufdecken stehen die neuen Chips schon fest. Oben steht bis zum Weiter der Stand
   // davor, sonst verrät er das eigene Ergebnis vor dem Aufdecken (10b).
   const finaleAufdeckung =
@@ -246,6 +262,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const letztesSpielLaeuft =
     partie.phase === 'stechen' ||
     (partie.phase === 'spiel' && partie.rundeIndex >= partie.plan.length - 1);
+  // Wer aussetzt, behält in der laufenden Auflösung Namen und Bild (A18).
+  merkeAussetzende(aussetzendeVon(partie));
   const abwesend = (partie.abwesend ?? []).filter((s) => s.id !== ich);
   const abwesendSchluessel = abwesend.map((s) => s.id).join(',');
   // Melden (DECISIONS.md „Melden in der Lobby“): den Inhalt der laufenden Runde oder jemanden im Raum.
@@ -273,7 +291,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
           ? t('partie.finale')
           : // Kurz, damit neben Chips, Musik, „?“ und Menü alles in eine Zeile passt.
             t('lobby.rundeKurz', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
-  const durchgang = partie.runde?.durchgang ?? null;
+  const durchgangRoh = partie.runde?.durchgang ?? null;
+  const durchgang = durchgangRoh?.still ? null : durchgangRoh;
   const durchgangText = durchgang
     ? t(`partie.durchgang.${durchgang.art}`, { nummer: durchgang.nummer, anzahl: durchgang.anzahl })
     : '';
@@ -370,7 +389,11 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               {gross ? null : selbst || aussetzer ? (
                 <View style={[styles.chips, { backgroundColor: farben.flaeche }]}>
                   <ChipAnzeige
-                    betrag={(selbst?.chips ?? aussetzer?.chips ?? 0) - (selbst ? finaleNoch : 0)}
+                    betrag={
+                      selbst && aufloesungLaeuft && chipsVorher !== null
+                        ? chipsVorher
+                        : (selbst?.chips ?? aussetzer?.chips ?? 0) - (selbst ? finaleNoch : 0)
+                    }
                     testID="lobby-meine-chips"
                   />
                 </View>
@@ -493,9 +516,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                 <Banner
                   key={abwesendSchluessel}
                   art="info"
-                  text={t(abwesend.length === 1 ? 'lobby.offlineEiner' : 'lobby.offlineMehrere', {
-                    namen: abwesend.map((s) => s.name).join(', '),
-                  })}
+                  text={abwesendText(t, abwesend, raum)}
                   dauerMs={OFFLINE_HINWEIS_MS}
                   onFertig={() => setGemeldet(abwesendSchluessel)}
                   testID="lobby-offline"
@@ -555,6 +576,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
                                 onVerlassen={onVerlassen}
                                 zuschauer={zuschauer}
                                 gross={gross}
+                                onStandGezeigt={() => setStandGezeigt(partie.rundeIndex)}
                               />
                             </WarteUhrKontext.Provider>
                           </BandMitte>
@@ -901,6 +923,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
           sichtbar
           onSchliessen={() => setWahl('karte')}
           vonVorn
+          schliesstAmEnde
         />
       ) : null}
       <SpielkartenAnsicht
@@ -1042,7 +1065,14 @@ function Inhalt({
   onVerlassen,
   zuschauer,
   gross,
-}: TeilProps & { onVerlassen: () => void; zuschauer: boolean; gross: boolean }) {
+  onStandGezeigt,
+}: TeilProps & {
+  onVerlassen: () => void;
+  zuschauer: boolean;
+  gross: boolean;
+  /** Der Zwischenstand ist jetzt wirklich zu sehen: Ab da zeigt der Kopf die neuen Chips. */
+  onStandGezeigt: () => void;
+}) {
   const { t } = useTranslation();
   const { istHost, ich, privat, frist, raum } = sicht;
   const partie = sicht.partie!;
@@ -1075,6 +1105,7 @@ function Inhalt({
           vonSelbst
         >
           <Spannung trommel>
+            <BeimErscheinen tu={onStandGezeigt} />
             {/* Beim Host geht es nach 7 Sekunden von selbst weiter; seine Sitzung zählt mit. */}
             <Zwischenstand
               zustand={z}
@@ -1103,6 +1134,11 @@ function Inhalt({
           <Endstand
             zustand={z}
             onRevanche={istHost ? () => void starteLobbyPartie() : undefined}
+            revancheGesperrt={
+              spielerIm(sicht.raum).length < SPIELER_MIN
+                ? t('lobby.revancheZuWenige', { anzahl: SPIELER_MIN })
+                : undefined
+            }
             onZumStart={zumStartNachWerbung}
           />
           {/* Zuschauer gehen nach einer Weile von selbst zum Start, außer sie schauen weiter zu;
@@ -1191,6 +1227,50 @@ function Inhalt({
     default:
       return null;
   }
+}
+
+/** Meldet einmal, sobald es zu sehen ist (z. B. der Zwischenstand nach dem Trommelwirbel). */
+function BeimErscheinen({ tu }: { tu: () => void }) {
+  useEffect(() => {
+    tu();
+    // Nur einmal beim Erscheinen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  return null;
+}
+
+/**
+ * Wer aussetzt: Wer selbst „Raum verlassen“ getippt hat, ist nicht „offline“, sondern gegangen
+ * (Lobby-Test 25.12., B15). Im Raum steht er dann nicht mehr.
+ */
+export function abwesendText(
+  t: TFunction,
+  abwesend: readonly { id: string; name: string }[],
+  raum: LobbySicht['raum'],
+): string {
+  const imRaum = new Set(raum.mitglieder.map((m) => m.id));
+  const namen = (liste: readonly { name: string }[]) => liste.map((s) => s.name).join(', ');
+  const gegangen = abwesend.filter((s) => !imRaum.has(s.id));
+  const offline = abwesend.filter((s) => imRaum.has(s.id));
+  const saetze: string[] = [];
+  if (gegangen.length > 0)
+    saetze.push(
+      t(gegangen.length === 1 ? 'lobby.gegangenEiner' : 'lobby.gegangenMehrere', {
+        namen: namen(gegangen),
+      }),
+    );
+  if (offline.length > 0)
+    saetze.push(
+      t(offline.length === 1 ? 'lobby.offlineEiner' : 'lobby.offlineMehrere', {
+        namen: namen(offline),
+      }),
+    );
+  return saetze.join(' ');
+}
+
+/** Alle, die gerade nicht mitspielen, aber im laufenden Spiel noch genannt werden können. */
+function aussetzendeVon(partie: OeffentlichePartie) {
+  return [...(partie.abwesend ?? []), ...partie.wartend];
 }
 
 /** Innenrand des Rundenschilds links und rechts. */

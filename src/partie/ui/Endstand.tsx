@@ -27,6 +27,7 @@ export function Endstand({
   zustand: z,
   onRevanche,
   revancheLaedt = false,
+  revancheGesperrt,
   onZumStart,
 }: {
   zustand: PartieZustand;
@@ -34,6 +35,11 @@ export function Endstand({
   onRevanche?: () => void;
   /** Die Revanche wird gerade zusammengestellt: Drehkreis auf dem Knopf. */
   revancheLaedt?: boolean;
+  /**
+   * Lobby: Die Revanche geht gerade nicht (zu wenige Spieler im Raum). Der Knopf ist gesperrt und
+   * dieser Satz steht darunter (Lobby-Test 25.12., A11: Der Knopf tat nichts und sagte nichts).
+   */
+  revancheGesperrt?: string;
   onZumStart: () => void;
 }) {
   const { t } = useTranslation();
@@ -97,6 +103,7 @@ export function Endstand({
               onRevanche();
             }}
             laedt={revancheLaedt}
+            deaktiviert={revancheGesperrt !== undefined}
             kompakt={fertig}
             style={fertig ? styles.flex : undefined}
             testID="revanche"
@@ -116,6 +123,11 @@ export function Endstand({
           testID="zum-start"
         />
       </View>
+      {onRevanche && revancheGesperrt ? (
+        <Schrift art="klein" gedaempft mittig testID="revanche-gesperrt">
+          {revancheGesperrt}
+        </Schrift>
+      ) : null}
     </View>
   );
 }

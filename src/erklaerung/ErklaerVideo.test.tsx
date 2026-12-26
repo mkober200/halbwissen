@@ -3,7 +3,13 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { ErklaerKnopf } from './ErklaerKnopf';
 import { AppState } from 'react-native';
 
-import { ErklaerVideo, TON_NEU_MS, TON_NEU_VERSUCHE, TON_WARTEN_MS } from './ErklaerVideo';
+import {
+  AM_ENDE_ZU_MS,
+  ErklaerVideo,
+  TON_NEU_MS,
+  TON_NEU_VERSUCHE,
+  TON_WARTEN_MS,
+} from './ErklaerVideo';
 import { erklaervideo } from './videos';
 
 const audio = jest.requireMock('expo-audio') as {
@@ -72,6 +78,56 @@ describe('Erklärvideo', () => {
     await fireEvent.press(screen.getByTestId('erklaervideo-schliessen'));
     expect(audio.__player.remove).toHaveBeenCalled();
     expect(screen.queryByTestId('erklaervideo')).toBeNull();
+  });
+
+  it('schließt sich vor dem Spiel am Ende von selbst, außer man schaut noch einmal (Lobby-Test 25.12., A5)', async () => {
+    const video = erklaervideo('schaetzWette')!;
+    const zu = jest.fn();
+    await render(
+      <ErklaerVideo
+        video={video}
+        titel="Schätz & Wette"
+        sichtbar
+        onSchliessen={zu}
+        vonVorn
+        schliesstAmEnde
+      />,
+    );
+    await act(async () => {
+      jest.advanceTimersByTime(video.dauer * 1000 + 300);
+    });
+    expect(screen.getByText('erklaerung.nochmal')).toBeTruthy();
+    expect(zu).not.toHaveBeenCalled();
+    // Noch einmal ansehen: Das Video bleibt offen.
+    await fireEvent.press(screen.getByTestId('erklaervideo-knopf'));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    await act(async () => {
+      jest.advanceTimersByTime(AM_ENDE_ZU_MS + 1_000);
+    });
+    expect(zu).not.toHaveBeenCalled();
+    // Wieder am Ende und niemand tippt: Es schließt sich.
+    await act(async () => {
+      jest.advanceTimersByTime(video.dauer * 1000);
+    });
+    await act(async () => {
+      jest.advanceTimersByTime(AM_ENDE_ZU_MS + 100);
+    });
+    expect(zu).toHaveBeenCalledTimes(1);
+  });
+
+  it('bleibt am Ende offen, wenn man es selbst auf der Spielkarte geöffnet hat', async () => {
+    const video = erklaervideo('schaetzWette')!;
+    const zu = jest.fn();
+    await render(<ErklaerVideo video={video} titel="Schätz & Wette" sichtbar onSchliessen={zu} />);
+    await act(async () => {
+      jest.advanceTimersByTime(video.dauer * 1000 + 300);
+    });
+    await act(async () => {
+      jest.advanceTimersByTime(AM_ENDE_ZU_MS + 5_000);
+    });
+    expect(zu).not.toHaveBeenCalled();
   });
 
   it('hält an, wenn man die App verlässt, und steht danach nicht am Ende', async () => {

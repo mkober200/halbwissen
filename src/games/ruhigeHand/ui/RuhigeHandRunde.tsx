@@ -355,7 +355,9 @@ function Spielfeld({
         l.spielMs += dt * 1000;
         setBild({ chip: { ...l.chip }, ziel, drin });
         const rest = Math.max(0, Math.ceil((RUHIGE_HAND.dauerMs - l.spielMs) / 1000));
-        const drinMs = Math.floor(l.drinMs / 100) * 100;
+        // Gerundet wie das Ergebnis darunter: Sonst stand oben „0,6 s“ und unten „0,7 s“
+        // (Lobby-Test 25.12., B10).
+        const drinMs = angezeigteZeit(l.drinMs);
         setAnzeige((a) => (a.rest === rest && a.drinMs === drinMs ? a : { rest, drinMs }));
         if (l.spielMs >= RUHIGE_HAND.dauerMs && !l.fertig) {
           l.fertig = true;

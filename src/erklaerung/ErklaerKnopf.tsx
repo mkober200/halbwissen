@@ -54,6 +54,8 @@ export function ErklaerKnopf({
         titel={name}
         sichtbar={offen}
         onSchliessen={() => setOffen(false)}
+        // Lobby vor dem Spiel: Die anderen warten, also schließt es sich am Ende von selbst.
+        schliesstAmEnde={onOffen !== undefined}
       />
     </>
   );

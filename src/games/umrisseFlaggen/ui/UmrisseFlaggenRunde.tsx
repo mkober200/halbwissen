@@ -280,6 +280,14 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
     stimmt(id) ? (runde.getippt[id]?.zeitMs ?? 0) : Number.POSITIVE_INFINITY;
   const reihe = [...z.teilnehmer].sort((a, b) => rang(a) - rang(b));
   const letztes = z.index + 1 >= z.bilder.length;
+  // Nach dem letzten Bild steckt im Betrag auch der Bonus für die meisten Chips aus allen Bildern.
+  // Er steht dazu, sonst sieht es aus, als hätte ein falscher Tipp Chips gebracht (Lobby-Test
+  // 25.12., B4: „tippte Panama · +50“).
+  const bonus = (id: SpielerId) =>
+    (runde.posten?.[id] ?? [])
+      .filter((p) => p.art === 'platz')
+      .reduce((summe, p) => summe + p.betrag, 0);
+  const beste = reihe.filter((id) => bonus(id) > 0);
   return (
     <Block testID="aufloesung">
       <BildKarte bild={r} hoechstens={BILD_HOEHE_LOESUNG} />
@@ -294,24 +302,42 @@ function Loesung({ zustand: z, spieler, senden }: Props) {
           const p = spielerMitId(spieler, id);
           const tipp = runde.getippt[id];
           const antwort = tipp && tipp.option !== null ? optionen[tipp.option] : undefined;
+          const zumTipp =
+            antwort === undefined
+              ? t('umrisseFlaggen.lobbyKeineAntwort')
+              : stimmt(id)
+                ? t('umrisseFlaggen.lobbyRichtig', { sekunden: sekunden(tipp?.zeitMs ?? 0) })
+                : t('umrisseFlaggen.lobbyGetippt', { antwort });
+          const zumBonus =
+            bonus(id) > 0 ? t('umrisseFlaggen.lobbyBesteKurz', { chips: bonus(id) }) : null;
           return (
             <SpielerZeile
               key={id}
               name={p.name}
               avatar={p.avatar}
+              // Ohne Treffer kommt der ganze Betrag vom Bonus: Dann steht er vorn.
               zusatz={
-                antwort === undefined
-                  ? t('umrisseFlaggen.lobbyKeineAntwort')
+                zumBonus === null
+                  ? zumTipp
                   : stimmt(id)
-                    ? t('umrisseFlaggen.lobbyRichtig', { sekunden: sekunden(tipp?.zeitMs ?? 0) })
-                    : t('umrisseFlaggen.lobbyGetippt', { antwort })
+                    ? `${zumTipp} · ${zumBonus}`
+                    : `${zumBonus} · ${zumTipp}`
               }
+              mehrZeigen={zumBonus !== null}
               hinten={<ChipDelta betrag={runde.chips[id] ?? 0} spieler={id} />}
               hervorgehoben={stimmt(id)}
             />
           );
         })}
       </Zeilen>
+      {beste.length > 0 ? (
+        <Schrift art="klein" mittig testID="uf-beste">
+          {t('umrisseFlaggen.lobbyBeste', {
+            namen: beste.map((id) => spielerMitId(spieler, id).name).join(', '),
+            chips: bonus(beste[0]!),
+          })}
+        </Schrift>
+      ) : null}
       <WeiterKnopf
         titel={letztes ? undefined : t('umrisseFlaggen.lobbyNaechstes')}
         onPress={() => senden({ typ: 'weiter' })}

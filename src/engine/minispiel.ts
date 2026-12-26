@@ -109,7 +109,13 @@ export type DurchgangArt =
   | 'geraeusche';
 
 /** Der laufende Durchgang eines Spiels, z. B. „Frage 2 von 3“ (`nummer` zählt ab 1). */
-export type Durchgang = { art: DurchgangArt; nummer: number; anzahl: number };
+export type Durchgang = {
+  art: DurchgangArt;
+  nummer: number;
+  anzahl: number;
+  /** Gerade nicht in der Kopfzeile zeigen, z. B. solange alle gleichzeitig schreiben. */
+  still?: true;
+};
 
 /** Durchgang aus einem Index ab 0; null, wenn das Spiel nur einen einzigen Durchgang hat. */
 export function durchgangAus(art: DurchgangArt, index: number, anzahl: number): Durchgang | null {

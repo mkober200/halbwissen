@@ -16,6 +16,8 @@ import type { Uhr } from './uhr';
 /** So oft und in diesem Abstand versucht ein neuer Host, den gesicherten Stand zu laden. */
 export const SNAPSHOT_VERSUCHE = 6;
 export const SNAPSHOT_NOCHMAL_MS = 1_000;
+/** So viele Eingaben merkt sich ein Handy höchstens, während es gerade Spielleitung wird. */
+const BEIM_WECHSEL_HOECHSTENS = 20;
 
 export type VerbindungsOptionen = {
   dienst: LobbyDienst;
@@ -37,6 +39,14 @@ export class LobbyVerbindung implements Sitzung {
    * der Raum damit weiter, bis hier jemand die eigenen Hausregeln ändert.
    */
   private geerbt: LobbyRegeln | null = null;
+  /**
+   * Dieses Handy wird gerade Spielleitung: Der Server führt es schon als Host, der gesicherte
+   * Stand wird aber noch geladen. Was in dieser kurzen Lücke eingetippt wird, wartet hier und
+   * zählt, sobald die neue Spielleitung steht (Lobby-Test 25.12., A7: Ein Tipp genau im Moment
+   * des Wechsels ging verloren).
+   */
+  private wirdHost = false;
+  private beimWechsel: PartieAktion[] = [];
 
   constructor(o: VerbindungsOptionen) {
     this.o = o;
@@ -102,6 +112,7 @@ export class LobbyVerbindung implements Sitzung {
 
   /** `claim_host` hat geklappt: letzten Snapshot laden und als Host weiterspielen (SPEC 18.4). */
   private async werdeHost(raum: Raum): Promise<void> {
+    this.wirdHost = true;
     // Klappt das Laden gerade nicht (kurz kein Netz), noch einmal versuchen: Ein neuer Host ohne
     // Stand würde die Partie für alle beenden.
     let snapshot = await this.o.dienst.ladeSnapshot(raum.code);
@@ -114,6 +125,10 @@ export class LobbyVerbindung implements Sitzung {
     // Gibt es keinen Snapshot, beginnt der Raum wieder im Warteraum.
     this.sitzung = this.alsHost(raum, snapshot.ok ? snapshot.wert : null);
     this.haengeAn();
+    this.wirdHost = false;
+    const wartend = this.beimWechsel;
+    this.beimWechsel = [];
+    for (const aktion of wartend) this.sitzung.sende(aktion);
     this.melde();
   }
 
@@ -121,6 +136,8 @@ export class LobbyVerbindung implements Sitzung {
   private werdeGast(): void {
     if (this.geschlossen) return;
     const raum = this.sitzung.sicht().raum;
+    this.wirdHost = false;
+    this.beimWechsel = [];
     this.sitzung = this.alsGast(raum);
     this.haengeAn();
     this.melde();
@@ -138,6 +155,13 @@ export class LobbyVerbindung implements Sitzung {
   }
 
   sende(aktion: PartieAktion): void {
+    // Auch schon, wenn der Raum dieses Handy als Host nennt, die Übernahme aber noch läuft.
+    const schonHost =
+      this.sitzung instanceof GastSitzung && this.sitzung.sicht().raum.hostId === this.o.zugang.ich;
+    if (this.wirdHost || schonHost) {
+      if (this.beimWechsel.length < BEIM_WECHSEL_HOECHSTENS) this.beimWechsel.push(aktion);
+      return;
+    }
     this.sitzung.sende(aktion);
   }
 

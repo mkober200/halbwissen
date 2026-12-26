@@ -35,6 +35,12 @@ type Props = {
    * Angabe steht dort der erste Teil des Zusatzes (`kurzerZusatz`).
    */
   zusatzSchmal?: string;
+  /**
+   * Kurzfassung für sehr knappe Bildschirme, auf denen Name und Zusatz in einer Zeile stehen
+   * (kleine Handys): Dort wurde ein langer Zusatz abgeschnitten („hat 1 Spieler herei…“,
+   * Lobby-Test 25.12., B2). Gilt auch in zwei Spalten, wenn `zusatzSchmal` fehlt.
+   */
+  zusatzKnapp?: string;
   /** Mehrere Teile im Zusatz: „(und 1 mehr)“ anhängen statt den Rest still wegzulassen. */
   mehrZeigen?: boolean;
   /** Links vor dem Avatar, z. B. der Platz. */
@@ -69,6 +75,7 @@ export function SpielerZeile({
   avatar,
   zusatz,
   zusatzSchmal,
+  zusatzKnapp,
   mehrZeigen = false,
   vorne,
   hinten,
@@ -168,7 +175,7 @@ export function SpielerZeile({
           </View>
           {zusatz && !dicht ? (
             <Schrift art="klein" gedaempft numberOfLines={1}>
-              {zusatzSchmal ?? kurzerZusatz(kurz ?? '')}
+              {zusatzSchmal ?? zusatzKnapp ?? kurzerZusatz(kurz ?? '')}
             </Schrift>
           ) : null}
         </View>
@@ -180,7 +187,7 @@ export function SpielerZeile({
             </Schrift>
             {kurz ? (
               <Schrift art="klein" gedaempft numberOfLines={1} style={styles.name}>
-                {kurz}
+                {zusatzKnapp ?? kurz}
               </Schrift>
             ) : null}
           </View>

@@ -139,6 +139,11 @@ describe('Durchgänge im Spiel (DECISIONS.md „Durchgänge im Spiel“)', () =>
     expect(screen.getByTestId('partie-durchgang')).toHaveTextContent('Durchgang 3 von 3');
     await rerender(<DurchgangZeile durchgang={null} />);
     expect(screen.queryByTestId('partie-durchgang')).toBeNull();
+    // Solange alle gleichzeitig schreiben, bleibt die Zeile leer (Lobby-Test 25.12., B6).
+    await rerender(
+      <DurchgangZeile durchgang={{ art: 'begriffe', nummer: 1, anzahl: 3, still: true }} />,
+    );
+    expect(screen.queryByTestId('partie-durchgang')).toBeNull();
   });
 });
 

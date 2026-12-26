@@ -274,20 +274,25 @@ function Aufloesung(props: Props) {
     const i = auf.wer.findIndex((ids) => (ids ?? []).includes(id));
     return i < 0 ? null : (auf.arten[i] ?? 'koeder');
   };
-  const zusatz = (id: string) => {
+  // Wem nichts eingefallen ist, der hat nichts erfunden (statt „hat niemanden hereingelegt“).
+  const erfunden = auf.arten.includes('erfunden');
+  const zusatz = (id: string, knapp = false) => {
+    const k = knapp ? 'Knapp' : '';
     if (id === offen.erfinderId) {
       const n = (chips[id] ?? 0) / EW.reingelegt;
       return n > 0
-        ? t('erfundeneWahrheit.reingelegt', { count: n })
-        : t('erfundeneWahrheit.niemandReingelegt');
+        ? t(`erfundeneWahrheit.reingelegt${k}`, { count: n })
+        : erfunden
+          ? t(`erfundeneWahrheit.niemandReingelegt${k}`)
+          : t('erfundeneWahrheit.nichtsErfunden');
     }
     const art = wahlVon(id);
     return art === 'wahr'
-      ? t('erfundeneWahrheit.gefunden')
+      ? t(`erfundeneWahrheit.gefunden${k}`)
       : art === 'erfunden'
-        ? t('erfundeneWahrheit.aufErfindung', { name: erfinder })
+        ? t(`erfundeneWahrheit.aufErfindung${k}`, { name: erfinder })
         : art === 'koeder'
-          ? t('erfundeneWahrheit.aufKoeder')
+          ? t(`erfundeneWahrheit.aufKoeder${k}`)
           : t('partie.keineEingabe');
   };
   return (
@@ -367,6 +372,7 @@ function Aufloesung(props: Props) {
               name={p.name}
               avatar={p.avatar}
               zusatz={zusatz(id)}
+              zusatzKnapp={zusatz(id, true)}
               hinten={<ChipDelta betrag={chips[id] ?? 0} spieler={id} />}
               hervorgehoben={(chips[id] ?? 0) > 0}
             />

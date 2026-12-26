@@ -59,7 +59,8 @@ export function begriffeAnzahl(spielerzahl: number, modus: Modus): number {
 /**
  * Bringt eine Erfindung in die Form der echten Bedeutungen und Köder (Lars 25.12.2026: „Grammatik-
  * Korrektur, wenn man schreibt“): Leerzeichen geordnet, kein Leerzeichen vor Satzzeichen, eins nach
- * dem Komma, großer Anfangsbuchstabe, kein Punkt am Ende, keine doppelten Satzzeichen. So verrät
+ * dem Komma, großer Anfangsbuchstabe, kein Punkt und kein Ausrufezeichen am Ende, keine doppelten
+ * Satzzeichen, keine durchgehende Großschrift (Lobby-Test 25.12., B17). So verrät
  * die Schreibweise nicht, welche Erklärung ein Mitspieler getippt hat. Rechtschreibung prüft die
  * Tastatur des Handys (Autokorrektur), die App schickt den Text an keinen Dienst.
  */
@@ -70,15 +71,21 @@ export function glaetteErfindung(roh: string): string {
     .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/([,;:])(?=[^\s\d])/g, '$1 ')
     .replace(/([!?.,;:])\1+/g, '$1')
-    .replace(/[.]+$/, '')
+    .replace(/[.!]+$/, '')
     .trim();
+  // Durchgehende Großschrift fällt neben den echten Erklärungen sofort auf: normal schreiben.
+  // (Welche Wörter Hauptwörter sind, weiß die App nicht; das bleibt Sache der Tastatur.)
+  const buchstaben = text.replace(/[^\p{L}]/gu, '');
+  if (buchstaben.length >= 4 && buchstaben === buchstaben.toLocaleUpperCase('de-DE')) {
+    text = text.toLocaleLowerCase('de-DE');
+  }
   if (text.length > 0) text = text.charAt(0).toLocaleUpperCase('de-DE') + text.slice(1);
   return text;
 }
 
 /** Füllwörter, die beim Vergleich mit der Wahrheit nicht zählen. */
 const FUELLWOERTER = new Set(
-  'eine einer einem einen eines der die das den dem des von vom mit fuer und oder auf aus bei '
+  'ein eine einer einem einen eines der die das den dem des von vom mit fuer und oder auf aus bei '
     .concat('sich wird ist sind wie im in am an zu zum zur so dass als nach ueber unter etwas man')
     .split(' '),
 );
@@ -448,7 +455,13 @@ export const erfundeneWahrheit: Minispiel<
   },
 
   fertig: (z) => z.schritt === 'fertig',
-  durchgang: (z) => durchgangAus('begriffe', z.index, z.begriffe.length),
+  // Beim Schreiben arbeiten alle an ihrem eigenen Wort (in der Lobby gleichzeitig): Da stimmt
+  // „Begriff 1 von 3“ nicht (Lobby-Test 25.12., B6). Die Zeile oben bleibt dann leer, gezählt wird
+  // weiter ab 1, damit Fortschritt und Blöcke am Stück stimmen.
+  durchgang: (z) => {
+    const d = durchgangAus('begriffe', z.index, z.begriffe.length);
+    return d && z.schritt === 'erfinden' ? { ...d, still: true } : d;
+  },
 
   statistik(z) {
     const werte: Record<SpielerId, Record<string, number>> = {};

@@ -14,4 +14,13 @@ describe('JokerKarte: Größe des Namens', () => {
     // 9 Zeichen mal mittlere Zeichenbreite passen in die Karte ohne Rand und Rahmen.
     expect(9 * 0.66 * schrift).toBeLessThanOrEqual(breite - 28);
   });
+
+  it('macht „Taschendieb“ so klein, dass das ganze Wort in eine Zeile passt', () => {
+    for (const breite of [104, 120, 140, 156]) {
+      const schrift = nameGroesse(breite, 'Taschendieb');
+      expect(11 * 0.66 * schrift).toBeLessThanOrEqual(breite - 28);
+      expect(schrift).toBeLessThanOrEqual(nameGroesse(breite, 'Veto'));
+    }
+    expect(nameGroesse(104, 'Zeit halbieren')).toBe(nameGroesse(104));
+  });
 });

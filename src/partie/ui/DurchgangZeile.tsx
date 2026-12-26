@@ -21,7 +21,7 @@ export function DurchgangZeile({
   kurz?: boolean;
 }) {
   const { t } = useTranslation();
-  if (!durchgang) return null;
+  if (!durchgang || durchgang.still) return null;
   return (
     // Passt die Zeile nicht ins Schild, wird sie etwas kleiner statt abgeschnitten („Durchgang …“,
     // Rückmeldung des Nutzers 22.12.2026).

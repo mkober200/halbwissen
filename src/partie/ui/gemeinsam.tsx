@@ -95,8 +95,23 @@ export type RundenProps<Z, A> = {
   senden: (aktion: A | BasisAktion) => void;
 };
 
+/**
+ * Lobby: Wer mitten im Spiel aussetzt (offline), fehlt in der Spielerliste des Spiels. Die
+ * Auflösung nennt ihn trotzdem weiter, deshalb stehen Name und Bild hier zum Nachschlagen
+ * (Lobby-Test 25.12., A18: „? hat gelogen.“). Für Wertung und Auswahl zählt die Liste nicht.
+ */
+let aussetzende: readonly Pick<Spieler, 'id' | 'name' | 'avatar'>[] = [];
+
+/** Die Lobby meldet, wer gerade aussetzt oder wartet. */
+export function merkeAussetzende(liste: readonly Pick<Spieler, 'id' | 'name' | 'avatar'>[]): void {
+  aussetzende = liste;
+}
+
 export function spielerMitId(spieler: readonly Spieler[], id: SpielerId): Spieler {
-  return spieler.find((s) => s.id === id) ?? { id, name: '?', avatar: null, chips: 0 };
+  const da = spieler.find((s) => s.id === id);
+  if (da) return da;
+  const aus = aussetzende.find((s) => s.id === id);
+  return { id, name: aus?.name ?? '?', avatar: aus?.avatar ?? null, chips: 0 };
 }
 
 type ReihumProps = {

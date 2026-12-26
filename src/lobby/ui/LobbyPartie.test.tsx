@@ -83,6 +83,55 @@ describe('Partie auf dem eigenen Handy', () => {
     expect(wartet).toBeGreaterThan(0);
   }, 30_000); // Zeigt jede Lage einer ganzen Partie, dauert unter Last länger als 5 s.
 
+  it('zeigt die neuen Chips oben erst, wenn der Zwischenstand zu sehen ist (Lobby-Test 25.12., A4)', async () => {
+    const sichten = await sammleSichten('gast', 3);
+    const chips = (s: LobbySicht) => s.partie!.spieler.find((x) => x.id === s.ich)!.chips;
+    // Die erste Auflösung, in der sich die eigenen Chips ändern.
+    const i = sichten.findIndex(
+      (s, n) =>
+        n > 0 &&
+        s.partie?.phase === 'spiel' &&
+        s.partie.runde?.id !== 'finale' &&
+        s.partie.runde?.anzeige !== undefined &&
+        chips(s) !== chips(sichten[n - 1]!),
+    );
+    expect(i).toBeGreaterThan(0);
+    const vorher = chips(sichten[i - 1]!);
+    const nachher = chips(sichten[i]!);
+    const stand = sichten.findIndex((s, n) => n > i && s.partie?.phase === 'zwischenstand');
+    expect(stand).toBeGreaterThan(i);
+    const zahl = (n: number) => n.toLocaleString('de-DE');
+    jest.useFakeTimers();
+    try {
+      const ansicht = await render(<LobbyPartie sicht={sichten[i - 1]!} onVerlassen={() => {}} />);
+      await act(async () => {
+        jest.advanceTimersByTime(4_000);
+      });
+      expect(screen.getByTestId('lobby-meine-chips')).toHaveTextContent(zahl(vorher));
+      // Die Auflösung läuft: oben steht noch der alte Stand.
+      await ansicht.rerender(<LobbyPartie sicht={sichten[i]!} onVerlassen={() => {}} />);
+      await act(async () => {
+        jest.advanceTimersByTime(4_000);
+      });
+      expect(screen.getByTestId('lobby-meine-chips')).toHaveTextContent(zahl(vorher));
+      // Zwischenstand: während des Trommelwirbels noch der alte Stand, danach der neue.
+      await ansicht.rerender(<LobbyPartie sicht={sichten[stand]!} onVerlassen={() => {}} />);
+      expect(screen.getByTestId('lobby-meine-chips')).toHaveTextContent(zahl(vorher));
+      for (let n = 0; n < 3; n += 1) {
+        await act(async () => {
+          jest.advanceTimersByTime(2_500);
+        });
+      }
+      expect(screen.getByTestId('lobby-meine-chips')).toHaveTextContent(
+        zahl(chips(sichten[stand]!)),
+      );
+      expect(chips(sichten[stand]!)).not.toBe(vorher);
+      expect(nachher).not.toBe(vorher);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('zeigt als Host jede Lage, mit „Weiter“ in den Auflösungen', async () => {
     const sichten = await sammleSichten('host', 11);
     let weiter = 0;

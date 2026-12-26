@@ -560,7 +560,9 @@ function SpielerSpalte({ sicht }: { sicht: LobbySicht }) {
       <View style={viele ? styles.zeilenEng : styles.zeilen}>
         {partie.spieler.map((s) => {
           const wartet = offen?.includes(s.id) ?? false;
-          const weg = mitglieder.get(s.id)?.anwesend === false;
+          // Blass: wer gerade nicht verbunden ist oder den Raum verlassen hat (Lobby-Test 25.12., B9).
+          const mitglied = mitglieder.get(s.id);
+          const weg = !mitglied || mitglied.anwesend === false;
           return (
             <View
               key={s.id}

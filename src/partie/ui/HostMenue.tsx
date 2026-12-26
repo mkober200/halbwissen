@@ -136,7 +136,14 @@ export function HostMenue({
                 </Schrift>
                 {entfernen ? (
                   <>
-                    <Schrift gedaempft>{t('partie.entfernenHinweis')}</Schrift>
+                    {/* Lobby: Gesperrt ist der ganze Raum, auch für die Revanche (Lobby-Test 25.12., B8). */}
+                    <Schrift gedaempft testID="entfernen-hinweis">
+                      {t(
+                        z.modus === 'lobby'
+                          ? 'partie.entfernenHinweisLobby'
+                          : 'partie.entfernenHinweis',
+                      )}
+                    </Schrift>
                     {/* Auch wer in der Lobby offline ist und aussetzt, lässt sich ganz entfernen. */}
                     {[...z.spieler, ...z.wartend, ...(z.abwesend ?? [])].map((s) => (
                       <SpielerZeile

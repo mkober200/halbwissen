@@ -178,6 +178,39 @@ describe('Lobby: Uhren der Spielleitung hängen (DECISIONS.md)', () => {
     for (const g of gaeste) expect(antworten(z, g.ich)[0]?.wahl).toBe(3);
   });
 
+  it('wertet einen Tipp, der genau beim Wechsel der Spielleitung kommt (Lobby-Test 25.12., A7)', async () => {
+    const { w, uhr, host, gaeste } = await welt();
+    const code = host.verbindung.sicht().raum.code;
+    // Das Laden des gesicherten Stands dauert: So lange ist das neue Handy schon Host beim
+    // Server, hat aber noch keine Spielleitung, die zuhört.
+    let oeffne = () => {};
+    const tor = new Promise<void>((weiter) => (oeffne = weiter));
+    for (const g of gaeste) {
+      const laden = g.dienst.ladeSnapshot.bind(g.dienst);
+      g.dienst.ladeSnapshot = async (raum) => {
+        await tor;
+        return laden(raum);
+      };
+    }
+    await w.vor(5_000);
+    uhr.haengt = true;
+    w.server.vermittler.setzeVerbunden(code, host.ich, false);
+    let neu: (typeof gaeste)[number] | undefined;
+    for (let s = 0; s < 40 && !neu; s += 1) {
+      await w.vor(1_000);
+      const raum = await gaeste[0]!.dienst.ladeRaum(code);
+      neu = gaeste.find((g) => raum.ok && raum.wert.hostId === g.ich);
+    }
+    expect(neu).toBeDefined();
+    expect(neu!.verbindung.sicht().istHost).toBe(false);
+    neu!.verbindung.sende(runde({ typ: 'antwort', spieler: neu!.ich, wahl: 1, zeitMs: 9_000 }));
+    await w.setze();
+    oeffne();
+    await w.setze();
+    expect(neu!.verbindung.sicht().istHost).toBe(true);
+    expect(antworten(vollerZustand(neu!)!, neu!.ich)[0]?.wahl).toBe(1);
+  });
+
   it('lässt keine Frist ablaufen, bevor ihre Zeit um ist, auch wenn der Wecker zu früh klingelt', async () => {
     const { w, uhr, host, alle } = await welt();
     uhr.frueh = 0.3;

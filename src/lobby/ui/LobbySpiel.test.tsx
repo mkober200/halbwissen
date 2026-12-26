@@ -333,6 +333,48 @@ describe('Reaktion auf dem eigenen Handy', () => {
     expect(screen.getByTestId(`re-zuschauen-text-${duell.a}`)).toHaveTextContent('JETZT!');
   });
 
+  it('beginnt nach einer Pause das Warten neu wie bei den beiden Spielern (Lobby-Test 25.12., A9)', async () => {
+    const { z, wartezeit } = imDuell('erster');
+    const duell = z.duelle[z.aktuell]!;
+    const wartender = SPIELER.find((s) => s.id !== duell.a && s.id !== duell.b)!;
+    const dauerMs = 12_000;
+    const name = `0:spiel:duell-${z.aktuell}-0`;
+    const zeigen = (uhr: {
+      name: string;
+      dauerMs: number;
+      endet: number | null;
+      restMs: number;
+    }) => (
+      <WarteUhrKontext.Provider value={uhr}>
+        <ReaktionWartet
+          ansicht={reaktion.oeffentlich(z)}
+          zustand={reaktion.lokal!(z, wartender.id)}
+          ich={wartender.id}
+          spieler={SPIELER}
+        />
+      </WarteUhrKontext.Provider>
+    );
+    const text = () => screen.getByTestId(`re-zuschauen-text-${duell.a}`);
+    const ansicht = await render(
+      zeigen({ name, dauerMs, endet: Date.now() + dauerMs, restMs: dauerMs }),
+    );
+    // Mitten im Warten aufs Signal pausiert die Spielleitung.
+    const bisPause = LOBBY_VORLAUF_MS + wartezeit - 200;
+    await vor(bisPause);
+    expect(text()).toHaveTextContent('Warten …');
+    await ansicht.rerender(zeigen({ name, dauerMs, endet: null, restMs: dauerMs - bisPause }));
+    await vor(5_000);
+    expect(text()).toHaveTextContent('Warten …');
+    // Weiter: Die beiden Spieler warten wieder die ganze Wartezeit, die Zuschauenden auch.
+    await ansicht.rerender(
+      zeigen({ name, dauerMs, endet: Date.now() + dauerMs - bisPause, restMs: dauerMs - bisPause }),
+    );
+    await vor(wartezeit - 100);
+    expect(text()).toHaveTextContent('Warten …');
+    await vor(200);
+    expect(text()).toHaveTextContent('JETZT!');
+  });
+
   it('zeigt dem Duellanten nach seinem Tipp die eigene Zeit, bis der andere getippt hat', async () => {
     const { z } = imDuell('erster');
     const duell = z.duelle[z.aktuell]!;
@@ -713,6 +755,27 @@ describe('Umrisse & Flaggen auf dem eigenen Handy', () => {
     expect(screen.getByText('+35')).toBeOnTheScreen();
     await fireEvent(screen.getByText('Nächstes Bild'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'weiter' });
+    // Noch nicht das letzte Bild: kein Bonus.
+    expect(screen.queryByTestId('uf-beste')).toBeNull();
+  });
+
+  it('nennt nach dem letzten Bild den Bonus für die meisten Chips eigens (Lobby-Test 25.12., B4)', async () => {
+    let z = start();
+    // Bild 1: nur b ist richtig. Bild 2 (das letzte): b tippt daneben, bekommt aber den Bonus.
+    z = tu(z, { typ: 'antwort', spieler: 'b', option: richtig(z), zeitMs: 1_000 });
+    for (const id of ['a', 'c', 'd']) z = tu(z, { typ: 'zeitAbgelaufen', spieler: id });
+    z = tu(z, { typ: 'weiter' });
+    const daneben = (richtig(z) + 1) % 4;
+    z = tu(z, { typ: 'antwort', spieler: 'b', option: daneben, zeitMs: 2_000 });
+    for (const id of ['a', 'c', 'd']) z = tu(z, { typ: 'zeitAbgelaufen', spieler: id });
+    expect(z.schritt).toBe('loesung');
+    await zeige(UmrisseFlaggenRunde, umrisseFlaggen.lokal!(z, null), 'c', { istHost: true });
+    expect(screen.getByTestId('uf-beste')).toHaveTextContent(
+      'Meiste Chips aus allen Bildern: Spieler B +50',
+    );
+    // In der Zeile steht der Bonus vorn, nicht der falsche Tipp.
+    expect(screen.getByText(/^meiste Chips \+50/)).toBeOnTheScreen();
+    expect(screen.queryByText(`tippte ${z.optionen[1]![daneben]}`)).toBeNull();
   });
 });
 

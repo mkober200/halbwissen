@@ -53,6 +53,11 @@ type Props = {
 /** Ab hier warnt der Timer (SPEC 4.8: letzte 5 Sekunden): rot und jede Sekunde eine Vibration. */
 export const WARNZEIT_MS = 5000;
 const TAKT_MS = 100;
+/**
+ * Lobby: Weicht die Uhr des Handys um mehr als so viel von der Frist der Spielleitung ab, stellt
+ * sie sich nach. Kleinere Unterschiede kommen nur vom Weg durchs Netz und bleiben, wie sie sind.
+ */
+export const NACHSTELLEN_AB_MS = 1000;
 const STRICH = 8;
 
 const KEINE_HAPTIK = () => {};
@@ -91,13 +96,13 @@ function TimerRing({
   const haptik = leise ? KEINE_HAPTIK : haptikAn;
   const klangAn = useKlang();
   const klang = leise ? KEINE_HAPTIK : klangAn;
-  const [anfang] = useState(() => {
-    const start = !bis ? dauerMs : bis.endet !== null ? bis.endet - Date.now() : bis.restMs;
-    return Math.max(0, Math.min(dauerMs, start));
-  });
+  const [anfang] = useState(() => restAus(bis, dauerMs));
   const [restMs, setRestMs] = useState(anfang);
   const rest = useRef(anfang);
   const fertig = useRef(false);
+  /** Der neue Rest, wenn die Spielleitung die Frist neu gestellt hat; die Zahl stößt den Neustart an. */
+  const nachgestellt = useRef<number | null>(null);
+  const [nachgestelltNr, setNachgestellt] = useState(0);
   /** Die Sekunde, für die schon vibriert wurde: so kommt jede Sekunde genau eine Vibration. */
   const gewarnt = useRef<number | null>(null);
   const anteil = useSharedValue(dauerMs > 0 ? anfang / dauerMs : 0);
@@ -107,7 +112,30 @@ function TimerRing({
     beiAblauf.current = onAbgelaufen;
   }, [onAbgelaufen]);
 
+  // Lobby: Die Spielleitung kann dieselbe Frist neu stellen, etwa wenn ein anderes Handy die
+  // Spielleitung übernimmt oder dieses Handy nach dem Neuladen erst einen alten Stand bekam.
+  // Dann folgt die Uhr der neuen Zeit, statt mit der alten weiterzuzählen (Lobby-Test 25.12., A8).
+  const fristEndet = bis ? bis.endet : undefined;
+  const fristRest = bis ? bis.restMs : undefined;
   useEffect(() => {
+    if (fristEndet === undefined || fristRest === undefined) return;
+    const soll = restAus({ endet: fristEndet, restMs: fristRest }, dauerMs);
+    if (Math.abs(soll - rest.current) <= NACHSTELLEN_AB_MS) return;
+    nachgestellt.current = soll;
+    setNachgestellt((n) => n + 1);
+  }, [fristEndet, fristRest, dauerMs]);
+
+  useEffect(() => {
+    if (nachgestellt.current !== null) {
+      rest.current = nachgestellt.current;
+      nachgestellt.current = null;
+      setRestMs(rest.current);
+      // Gibt es wieder Zeit, läuft die Uhr noch einmal, auch wenn sie schon bei 0 stand.
+      if (rest.current > 0) fertig.current = false;
+      gewarnt.current = null;
+      cancelAnimation(anteil);
+      anteil.set(rest.current / dauerMs);
+    }
     if (!laeuft || fertig.current) {
       cancelAnimation(anteil);
       anteil.set(rest.current / dauerMs);
@@ -144,7 +172,7 @@ function TimerRing({
       clearInterval(takt);
       rest.current = Math.max(0, ende - Date.now());
     };
-  }, [laeuft, dauerMs, anteil, haptik, klang, leise, zeitUm]);
+  }, [laeuft, dauerMs, anteil, haptik, klang, leise, zeitUm, nachgestelltNr]);
 
   const sekunden = Math.ceil(restMs / 1000);
   const warnung = restMs <= WARNZEIT_MS;
@@ -198,6 +226,12 @@ function TimerRing({
       </View>
     </View>
   );
+}
+
+/** Was von der Zeit noch übrig ist: ohne Frist die ganze Dauer, sonst der Rest der Frist. */
+function restAus(bis: Props['bis'], dauerMs: number): number {
+  const start = !bis ? dauerMs : bis.endet !== null ? bis.endet - Date.now() : bis.restMs;
+  return Math.max(0, Math.min(dauerMs, start));
 }
 
 const styles = StyleSheet.create({

@@ -55,6 +55,22 @@ async function rueckkehrerWirdHost() {
 describe('Lobby: Anzeige, wenn jemand offline ist', () => {
   afterEach(() => jest.useRealTimers());
 
+  it('sagt „hat den Raum verlassen“, wenn jemand selbst gegangen ist (Lobby-Test 25.12., B15)', async () => {
+    const w = testwelt(7, { erstesSpiel: 'schaetzWette', joker: false });
+    const { host, gaeste } = await w.raumMit(5);
+    ok(await host.verbindung.starte());
+    await w.setze();
+    host.verbindung.sende({ typ: 'gelost' });
+    host.verbindung.sende({ typ: 'losGehts' });
+    await w.setze();
+    await gaeste[3]!.verbindung.verlasse();
+    await w.vor(OFFLINE_RAUS_MS + 1_000);
+    const sicht = gaeste[0]!.verbindung.sicht();
+    expect(sicht.partie?.abwesend?.map((s) => s.name)).toEqual(['Gast 4']);
+    await render(<LobbyPartie sicht={sicht} onVerlassen={() => {}} />);
+    expect(screen.getByTestId('lobby-offline')).toHaveTextContent('Gast 4 hat den Raum verlassen.');
+  });
+
   it('sagt den anderen kurz, wer aussetzt', async () => {
     const { waehrend, danach } = await nachOffline();
     jest.useFakeTimers();

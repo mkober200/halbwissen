@@ -314,6 +314,36 @@ describe('Partie in der Lobby (SPEC 18.4)', () => {
     expect(zuschauer.verbindung.sicht().abgelehnt?.grund).toBe('kein-spieler');
   });
 
+  it('wertet nach der Pause, was in der Pause ankam (Lobby-Test 25.12., A2)', async () => {
+    const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });
+    const { host, gaeste } = await w.raumMit(3);
+    await insSpiel(w, host);
+    const [a, b] = gaeste as [Handy, Handy];
+
+    host.verbindung.sende({ typ: 'pause' });
+    await w.setze();
+    // Kommt mitten in der Pause an (z. B. ein Ergebnis, das das Handy erst nach „Richtig!“ schickt).
+    a.verbindung.sende(runde({ typ: 'abgabe', spieler: a.ich, stimme: b.ich, einsatz: 0 }));
+    host.verbindung.sende(runde({ typ: 'abgabe', spieler: host.ich, stimme: b.ich, einsatz: 0 }));
+    await w.setze();
+    expect(a.verbindung.sicht().abgelehnt).toBeNull();
+    expect(host.verbindung.sicht().partie?.runde?.ansicht).toMatchObject({
+      offen: [host.ich, a.ich, b.ich],
+    });
+    // „Weiter“ und Ähnliches verfällt in der Pause wie bisher.
+    host.verbindung.sende({ typ: 'weiter' });
+    await w.setze();
+
+    host.verbindung.sende({ typ: 'fortsetzen' });
+    await w.setze();
+    for (const handy of [host, a, b]) {
+      expect(handy.verbindung.sicht().partie?.pausiert).toBe(false);
+      expect(handy.verbindung.sicht().partie?.runde?.ansicht).toMatchObject({ offen: [b.ich] });
+    }
+    expect(a.verbindung.sicht().frist).toBeNull();
+    expect(a.verbindung.sicht().abgelehnt).toBeNull();
+  });
+
   it('lässt die Zeit beim Host ablaufen: Wer nichts eingibt, hat keine Antwort (SPEC 4.7)', async () => {
     const w = testwelt(3, { erstesSpiel: 'werVonUns', joker: false });
     const { host, gaeste } = await w.raumMit(3);
