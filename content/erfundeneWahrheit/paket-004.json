@@ -79,7 +79,7 @@
     "begriff": "Anrainer",
     "antwort": "Ein Anwohner, dessen Grundstück angrenzt",
     "aliase": ["Anwohner", "Anlieger", "Grundstücksnachbar"],
-    "koeder": ["Ein Förster, der die Waldränder pflegt", "Ein Bauer, der Wiesen am Bach pachtet"],
+    "koeder": ["Ein Förster, der die Waldränder pflegt", "Ein feiner Sprühregen am frühen Morgen"],
     "erklaerung": "Vor allem in Österreich und Süddeutschland üblich, etwa auf Schildern: „ausgenommen Anrainer“. Ein Rain ist ein Grenzstreifen zwischen Feldern."
   },
   {
@@ -95,10 +95,7 @@
     "begriff": "Apanage",
     "antwort": "Regelmäßiges Geld für Angehörige eines Fürstenhauses",
     "aliase": ["Unterhalt für Adlige", "Jahresgeld für Prinzen"],
-    "koeder": [
-      "Jährliche Abgabe der Bauern auf jedes Fass Wein",
-      "Geschenktes Land für treue Diener eines Königs"
-    ],
+    "koeder": ["Eine Garnitur aus Spitze am Ärmel", "Der Pagendienst am Hof eines Herzogs"],
     "erklaerung": "Aus dem Französischen. Prinzen ohne Aussicht auf den Thron bekamen so ihren Lebensunterhalt. Manche Königshäuser zahlen bis heute eine Apanage."
   },
   {
@@ -133,7 +130,7 @@
     "begriff": "Bembel",
     "antwort": "Ein bauchiger Steinkrug für Apfelwein",
     "aliase": ["Apfelweinkrug", "Steinzeugkrug für Ebbelwoi"],
-    "koeder": ["Ein kleines Glas für klaren Schnaps", "Ein großer Löffel zum Bowle schöpfen"],
+    "koeder": ["Ein kleines Glas für klaren Schnaps", "Ein großer Löffel zum Schöpfen von Bowle"],
     "erklaerung": "Typisch hessisch: Der graue Krug mit blauer Bemalung steht in Frankfurter Apfelweinlokalen auf jedem Tisch."
   },
   {
@@ -149,10 +146,7 @@
     "begriff": "Beletage",
     "antwort": "Das vornehme erste Obergeschoss eines Hauses",
     "aliase": ["Erstes Obergeschoss", "Hauptgeschoss", "Vornehmstes Stockwerk"],
-    "koeder": [
-      "Der prunkvolle Treppenaufgang eines Hauses",
-      "Der überdachte Innenhof eines Stadtpalais"
-    ],
+    "koeder": ["Ein schöner Ausblick vom Balkon", "Eine Tortenplatte mit drei Stufen"],
     "erklaerung": "Französisch „bel étage“, schönes Stockwerk. Dort wohnten früher die Besitzer: weg vom Straßenlärm, aber ohne viele Treppen."
   },
   {
@@ -168,7 +162,7 @@
     "begriff": "Bodden",
     "antwort": "Eine flache Bucht an der Ostseeküste",
     "aliase": ["Flaches Küstengewässer", "Flache Ostseebucht", "Lagune an der Ostsee"],
-    "koeder": ["Eine sumpfige Wiese hinter dem Deich", "Ein schmaler Sandweg durch die Dünen"],
+    "koeder": ["Der Lehmboden in einer alten Bauernküche", "Ein schmaler Sandweg durch die Dünen"],
     "erklaerung": "Typisch für Mecklenburg-Vorpommern, etwa um Fischland-Darß-Zingst. Bodden sind durch Inseln und Halbinseln fast vom offenen Meer getrennt."
   },
   {
@@ -219,10 +213,7 @@
     "begriff": "Vertiko",
     "antwort": "Ein halbhoher Schrank mit Schublade und Aufsatz",
     "aliase": ["Kleiner Zierschrank", "Halbhoher Schrank", "Schränkchen mit Aufsatz"],
-    "koeder": [
-      "Ein schmales Regal mit Fächern für Schallplatten",
-      "Ein hoher Hocker mit drehbarem, gepolstertem Sitz"
-    ],
+    "koeder": ["Ein Schwindelgefühl beim Blick in die Tiefe", "Ein Kletterseil mit Knoten"],
     "erklaerung": "Beliebt von etwa 1860 bis 1910. Der Name geht vermutlich auf den Berliner Tischler Otto Vertikow zurück, gesichert ist das nicht."
   },
   {
@@ -238,7 +229,7 @@
     "begriff": "Bückling",
     "antwort": "Ein geräucherter Hering",
     "aliase": ["Räucherhering", "Geräucherter Fisch"],
-    "koeder": ["Ein eingelegter Kabeljau", "Ein gesalzener Tintenfisch"],
+    "koeder": ["Ein Pflanzenstab für Tomaten", "Ein Gebäck aus gebogenem Mürbeteig"],
     "erklaerung": "Ein Klassiker an der Küste, oft direkt aus dem Räucherofen. Scherzhaft nennt man auch eine übertrieben tiefe Verbeugung einen Bückling."
   },
   {
@@ -254,10 +245,7 @@
     "begriff": "Bully",
     "antwort": "Das Anspiel im Eishockey zwischen zwei Spielern",
     "aliase": ["Anspiel im Eishockey", "Einwurf des Pucks", "Puckeinwurf"],
-    "koeder": [
-      "Die Strafbank für Spieler im Eishockey",
-      "Die Pause zwischen zwei Dritteln im Eishockey"
-    ],
+    "koeder": ["Ein Schlagstock aus Hartgummi", "Ein kurzer Bürstenhaarschnitt"],
     "erklaerung": "Der Schiedsrichter lässt den Puck zwischen zwei Gegenspielern aufs Eis fallen, beide versuchen ihn zu erobern. Das Wort kommt aus dem Englischen."
   },
   {
@@ -359,7 +347,7 @@
     "begriff": "Fatzke",
     "antwort": "Ein eingebildeter, angeberischer Mensch",
     "aliase": ["Angeber", "Wichtigtuer", "Eingebildeter Kerl"],
-    "koeder": ["Ein ungeschickter, tollpatschiger Mensch", "Ein schüchterner, wortkarger Mensch"],
+    "koeder": ["Ein Schöpflöffel aus Blech", "Ein Teigkloß in klarer Brühe"],
     "erklaerung": "Ein abwertendes Wort, besonders im Berliner Raum. Ein Fatzke spielt sich auf und hält sich für etwas Besseres."
   },
   {
@@ -407,7 +395,7 @@
     "begriff": "Fleppe",
     "antwort": "Umgangssprachlich für den Führerschein",
     "aliase": ["Führerschein", "Lappen", "Ausweis"],
-    "koeder": ["Umgangssprachlich für den Regenschirm", "Umgangssprachlich für die Sonnenbrille"],
+    "koeder": ["Ein Regenumhang für Radfahrer", "Ein flacher Fisch aus der Elbe"],
     "erklaerung": "Vermutlich aus dem Rotwelschen, der alten Gaunersprache, wo es für Papiere und Ausweise stand."
   },
   {
@@ -423,7 +411,7 @@
     "begriff": "Förde",
     "antwort": "Eine lange, schmale Meeresbucht an der Ostsee",
     "aliase": ["Schmale Meeresbucht", "Lange Bucht", "Meeresarm"],
-    "koeder": ["Ein breiter Sandstrand an der Nordsee", "Ein flacher Graben zwischen zwei Äckern"],
+    "koeder": ["Ein Holzsteg für Fährschiffe im Hafen", "Ein flacher Graben zwischen zwei Äckern"],
     "erklaerung": "Typisch für Schleswig-Holstein, etwa die Kieler oder die Flensburger Förde. Gletscher der Eiszeit haben sie ausgeschürft."
   },
   {
@@ -455,7 +443,7 @@
     "begriff": "Gabelfrühstück",
     "antwort": "Ein kleiner Imbiss am späten Vormittag",
     "aliase": ["Zweites Frühstück", "Imbiss am Vormittag", "Vormittagsimbiss"],
-    "koeder": ["Ein Abendessen nur aus kalten Speisen", "Ein Frühstück, das man im Stehen isst"],
+    "koeder": ["Ein Abendessen nur aus kalten Speisen", "Ein Werkzeug zum Wenden von Heu"],
     "erklaerung": "Früher aß man dabei etwas, für das man eine Gabel brauchte, etwa Würstchen. In Österreich sagt man dazu auch Jause."
   },
   {
@@ -509,7 +497,7 @@
     "begriff": "gnatzig",
     "antwort": "Schlecht gelaunt und leicht gereizt",
     "aliase": ["Mürrisch", "Knurrig", "Übellaunig", "Quengelig"],
-    "koeder": ["Übertrieben eifrig und zappelig", "Leicht beschwipst und kichernd"],
+    "koeder": ["Übertrieben eifrig und zappelig", "Etwas verlegen und kichernd"],
     "erklaerung": "Ein norddeutsches Wort. Wer gnatzig ist, ist mürrisch und knurrig, oft weil er müde oder hungrig ist."
   },
   {
@@ -544,7 +532,7 @@
     "begriff": "Heiermann",
     "antwort": "Umgangssprachlich für das Fünfmarkstück",
     "aliase": ["Fünfmarkstück", "Fünf-Mark-Münze", "Fünfer"],
-    "koeder": ["Umgangssprachlich für den Briefträger", "Umgangssprachlich für einen Taxifahrer"],
+    "koeder": ["Der Briefträger auf dem Land", "Ein Matrose, der gerade angeheuert hat"],
     "erklaerung": "Vor allem in Norddeutschland gebräuchlich, bis die Mark vom Euro abgelöst wurde. Woher der Name kommt, ist umstritten."
   },
   {
@@ -560,10 +548,7 @@
     "begriff": "Heimchen",
     "antwort": "Eine kleine Grille, die gern in Häusern lebt",
     "aliase": ["Hausgrille", "Grille", "Insekt, das zirpt"],
-    "koeder": [
-      "Ein kleiner Vogel, der unter Dächern brütet",
-      "Eine Maus, die in Scheunen Vorräte sammelt"
-    ],
+    "koeder": ["Ein Schwalbennest unter dem Dachvorsprung", "Ein Puppenhaus aus Holz"],
     "erklaerung": "Heimchen zirpen vor allem nachts. Früher lebten sie oft in warmen Backstuben und Küchen, daher der Name."
   },
   {
@@ -611,13 +596,10 @@
     "tags": [],
     "version": 1,
     "quelle": "Wikipedia „Hackbrett“",
-    "begriff": "Hackbrett",
+    "begriff": "Hackbrett (Musik)",
     "antwort": "Ein Saiteninstrument, das man mit Klöppeln schlägt",
     "aliase": ["Saiteninstrument mit Klöppeln", "Zimbal", "Hammered Dulcimer"],
-    "koeder": [
-      "Ein Blasinstrument mit vielen kurzen Rohren",
-      "Ein Tasteninstrument mit Glocken statt Saiten"
-    ],
+    "koeder": ["Eine Panflöte mit vielen kurzen Rohren", "Ein Spielbrett für Mühle und Dame"],
     "erklaerung": "Beliebt in der alpenländischen Volksmusik. Die Saiten liegen über einem flachen Holzkasten und werden mit kleinen Hämmerchen angeschlagen."
   },
   {
@@ -633,7 +615,7 @@
     "begriff": "Hexenring",
     "antwort": "Ein Kreis aus Pilzen auf einer Wiese",
     "aliase": ["Pilzkreis", "Ring aus Pilzen", "Feenring"],
-    "koeder": ["Ein Kreis aus Steinen um einen alten Baum", "Ein Kreis aus Moos an einem Felsen"],
+    "koeder": ["Eine Tanzfläche für die Walpurgisnacht", "Ein Schmuckstück mit schwarzem Stein"],
     "erklaerung": "Das Pilzgeflecht im Boden wächst gleichmäßig nach außen. Früher glaubte man, hier hätten Hexen nachts getanzt."
   },
   {
@@ -735,10 +717,7 @@
     "begriff": "Bänkelsänger",
     "antwort": "Ein Sänger, der auf Jahrmärkten Schauergeschichten vortrug",
     "aliase": ["Moritatensänger", "Jahrmarktsänger"],
-    "koeder": [
-      "Ein Sänger, der in Wirtshäusern gegen Freibier auftrat",
-      "Ein Sänger, der im Chor nur die tiefsten Töne sang"
-    ],
+    "koeder": ["Ein Schreiner, der Kirchenbänke baut", "Ein Singvogel, der auf Zaunlatten sitzt"],
     "erklaerung": "Er stand auf einer kleinen Bank und zeigte mit einem Stab auf Bildtafeln, wovon seine Moritaten handelten."
   },
   {
@@ -771,8 +750,8 @@
     "antwort": "Kaffee, der viel zu dünn geraten ist",
     "aliase": ["Dünner Kaffee", "Schwacher Kaffee", "Plörre"],
     "koeder": [
-      "Kaffee mit einem Schuss Holundersirup",
-      "Kaffee, der mit Veilchenblüten verziert wird"
+      "Ein Teeaufguss aus getrockneten Wiesenblüten",
+      "Ein Nachmittagstreffen älterer Damen im Garten"
     ],
     "erklaerung": "So dünn, dass man durch den Kaffee hindurch das Blümchenmuster am Boden der Tasse sehen kann."
   },
@@ -789,8 +768,11 @@
     "begriff": "Ribisel",
     "antwort": "Das österreichische Wort für Johannisbeere",
     "aliase": ["Johannisbeere", "Träuble"],
-    "koeder": ["Das österreichische Wort für Rosenkohl", "Das österreichische Wort für Pflaume"],
-    "erklaerung": "Das Wort kam über das Italienische „ribes“ ins Österreichische. Ribiselmarmelade ist dort ein Klassiker."
+    "koeder": [
+      "Ein kleiner Reibekuchen aus geriebenen Kartoffeln",
+      "Bayerisch für ein Kinderspiel mit bunten Murmeln"
+    ],
+    "erklaerung": "Das Wort kam über das italienische „ribes“ ins Österreichische. Ribiselmarmelade ist dort ein Klassiker."
   },
   {
     "id": "ew-000362",
@@ -806,8 +788,8 @@
     "antwort": "Ein Fabelwesen aus der Pfalz, eine Art Vogel",
     "aliase": ["Fabelwesen", "Pfälzer Fabeltier", "Sagenhafter Vogel"],
     "koeder": [
-      "Ein Tanzlied aus der Pfalz im Dreiertakt",
-      "Ein Kartenspiel aus der Pfalz mit Würfeln"
+      "Ein elsässischer Weißwein mit leicht süßem Abgang",
+      "Ein Gerät zum Ausstechen von Weihnachtsplätzchen"
     ],
     "erklaerung": "Das Gegenstück zum bayerischen Wolpertinger. Gutgläubige Gäste schickt man nachts mit Sack und Laterne auf die Elwetritsche-Jagd."
   },
@@ -825,8 +807,8 @@
     "antwort": "Ein Wanderhändler mit einem Korb auf dem Rücken",
     "aliase": ["Wanderhändler", "Hausierer", "Händler mit Rückentrage"],
     "koeder": [
-      "Ein Holzfäller mit einer großen Säge auf der Schulter",
-      "Ein Nachtwächter mit einer Laterne in der Hand"
+      "Ein westfälischer Eintopf mit dicken Bohnen",
+      "Spitzname für den Leuchtturmwärter an der Küste"
     ],
     "erklaerung": "Kiepenkerle trugen Eier, Butter und Geflügel in die Städte und Salz und Neuigkeiten aufs Land, vor allem im Münsterland."
   },
@@ -843,7 +825,10 @@
     "begriff": "Birdie",
     "antwort": "Im Golf ein Schlag weniger als vorgesehen",
     "aliase": ["Ein Schlag unter Par", "Eins unter Par"],
-    "koeder": ["Im Golf ein Ball, der im Wasser landet", "Im Golf ein Schlag aus dem Sandbunker"],
+    "koeder": [
+      "Ein Pfiff, mit dem der Schiedsrichter das Spiel beendet",
+      "Kosename für den jüngsten Spieler einer Mannschaft"
+    ],
     "erklaerung": "Von englisch „bird“, Vogel. Zwei Schläge weniger heißen Eagle (Adler), drei weniger sogar Albatros."
   },
   {
@@ -859,7 +844,10 @@
     "begriff": "Dolly",
     "antwort": "Ein fahrbarer Wagen für die Filmkamera",
     "aliase": ["Kamerawagen", "Kamerafahrwagen"],
-    "koeder": ["Ein Double für gefährliche Stunts", "Ein Mikrofon an einer langen Stange"],
+    "koeder": [
+      "Ein Lockenwickler aus weichem Schaumstoff",
+      "Eine kurze Drehpause, in der das Licht umgebaut wird"
+    ],
     "erklaerung": "Oft auf Schienen gleitet der Dolly ruhig neben den Schauspielern her. So eine Kamerafahrt heißt deshalb auch Dollyfahrt."
   },
   {
@@ -875,7 +863,10 @@
     "begriff": "Gaffer (beim Film)",
     "antwort": "Der Chef-Beleuchter bei einem Filmdreh",
     "aliase": ["Oberbeleuchter", "Chefbeleuchter", "Leiter der Beleuchtung"],
-    "koeder": ["Der Aufpasser für die Requisiten beim Dreh", "Der Fahrer der Filmstars beim Dreh"],
+    "koeder": [
+      "Ein Fehler im Bild, der beim Schnitt übersehen wurde",
+      "Die Person, die Neugierige vom Drehort fernhält"
+    ],
     "erklaerung": "Ein englischer Begriff, der oft im Abspann steht. Mit dem deutschen Wort Gaffer für Schaulustige hat er nichts zu tun."
   },
   {
@@ -892,8 +883,8 @@
     "antwort": "Ein Hochsprung, bei dem man rückwärts über die Latte geht",
     "aliase": ["Rückwärtssprung über die Latte", "Flop", "Hochsprung rücklings"],
     "koeder": [
-      "Ein Weitsprung, bei dem man sich in der Luft dreht",
-      "Ein Kopfsprung, bei dem man flach ins Wasser taucht"
+      "Ein misslungener Elfmeter, der weit über das Tor fliegt",
+      "Eine Wende beim Brustschwimmen unter Wasser"
     ],
     "erklaerung": "Benannt nach dem Amerikaner Dick Fosbury, der damit bei den Olympischen Spielen 1968 Gold gewann. Heute springen fast alle so."
   },
@@ -911,8 +902,8 @@
     "antwort": "Ein Schaukasten mit Figuren vor gemaltem Hintergrund",
     "aliase": ["Schaukasten", "Nachgebaute Szene im Kasten"],
     "koeder": [
-      "Ein Scherenschnitt, der eine ganze Landschaft zeigt",
-      "Ein Fenster aus vielen kleinen, bunten Glasstücken"
+      "Eine Brille mit zwei Bildern für räumliches Sehen",
+      "Eine griechische Tragödie mit zwei Chören"
     ],
     "erklaerung": "In Naturkundemuseen zeigen Dioramen oft ausgestopfte Tiere in ihrer nachgebauten Landschaft, als wäre man mittendrin."
   },
@@ -930,8 +921,8 @@
     "antwort": "Eine kleine Feier zum Ende einer Ausstellung",
     "aliase": ["Abschlussfeier einer Ausstellung", "Ausstellungsende"],
     "koeder": [
-      "Ein Vorabrundgang für Sammler vor der Eröffnung",
-      "Der goldene Rahmen um ein wertvolles Bild"
+      "Eine Haarkur, die Spliss an den Spitzen verhindert",
+      "Ein Weinbrand aus der Gegend um Cognac"
     ],
     "erklaerung": "Das Gegenstück zur Vernissage, der Eröffnung. Das Wort kommt vom französischen „finir“, beenden."
   },
@@ -948,7 +939,10 @@
     "begriff": "Fjell",
     "antwort": "Eine kahle Hochfläche in Skandinavien",
     "aliase": ["Hochfläche", "Kahles Hochland", "Hochebene über der Baumgrenze"],
-    "koeder": ["Ein tiefer Meeresarm in Skandinavien", "Ein Sumpfgebiet im Norden Skandinaviens"],
+    "koeder": [
+      "Ein norwegischer Schlitten mit langen Kufen",
+      "Ein Ruf, mit dem Hirten ihre Rentiere sammeln"
+    ],
     "erklaerung": "Oberhalb der Baumgrenze wachsen dort nur Moose, Flechten und Zwergsträucher. Das Wort ist norwegisch und heißt Berg."
   },
   {
@@ -964,7 +958,10 @@
     "begriff": "Bache",
     "antwort": "Ein weibliches Wildschwein",
     "aliase": ["Wildsau", "Weibliches Wildschwein", "Wildschweinmutter"],
-    "koeder": ["Ein ausgewachsener Dachs", "Ein weiblicher Rotfuchs"],
+    "koeder": [
+      "Ein flacher Backtrog aus Holz",
+      "Ein Riemen am Sattel, mit dem man ihn festschnallt"
+    ],
     "erklaerung": "Das Männchen heißt Keiler, die Jungen heißen Frischlinge. Eine Bache mit Frischlingen sollte man im Wald nie stören."
   },
   {
@@ -981,8 +978,8 @@
     "antwort": "Ein früher Kunststoff, etwa für alte Telefone",
     "aliase": ["Früher Kunststoff", "Kunstharz", "Phenoplast"],
     "koeder": [
-      "Ein früher Stahl für Eisenbahnschienen",
-      "Ein früher Klebstoff für Möbel und Rahmen"
+      "Ein schwarzes Vulkangestein für Grabsteine",
+      "Ein Bindemittel aus Kalk für alte Fassaden"
     ],
     "erklaerung": "Benannt nach dem Erfinder Leo Baekeland. Bakelit ist hart und hitzefest, daraus waren Telefone, Radios und Lichtschalter."
   },
@@ -1000,8 +997,8 @@
     "antwort": "Nachts durchs Fenster zur Liebsten steigen",
     "aliase": ["Zur Geliebten ins Fenster steigen", "Nächtlicher Besuch am Fenster"],
     "koeder": [
-      "Bei Nachbarn neugierig durchs Fenster schauen",
-      "Im Winter mit Zeitung die Fenster putzen"
+      "Beim Kartenspiel heimlich in fremde Karten schauen",
+      "Einen Raum kurz und kräftig durchlüften"
     ],
     "erklaerung": "Ein alter Brauch aus Bayern und Österreich: Der Bursche stieg mit einer Leiter zur Kammer seiner Angebeteten hinauf."
   },
@@ -1018,7 +1015,10 @@
     "begriff": "Zilpzalp",
     "antwort": "Ein kleiner, grünlich brauner Singvogel",
     "aliase": ["Singvogel", "Vogel", "Laubsänger"],
-    "koeder": ["Ein kleiner Kreisel aus bemaltem Holz", "Ein kurzes Kinderlied zum Abzählen"],
+    "koeder": [
+      "Ein Brummkreisel aus buntem Blech",
+      "Ein Reim, mit dem Kinder beim Fangen abzählen"
+    ],
     "erklaerung": "Der Zilpzalp heißt nach seinem Gesang, der wie „zilp zalp zilp“ klingt. Er gehört zu den Laubsängern."
   },
   {
@@ -1039,10 +1039,7 @@
       "Telemarkschwung",
       "Skischwung im Ausfallschritt"
     ],
-    "koeder": [
-      "Eine Drehung beim Eiskunstlauf auf einem Bein",
-      "Eine tiefe Hocke, in der Abfahrtsläufer schneller werden"
-    ],
+    "koeder": ["Ein früher Fernschreiber für Telegramme", "Die Grenzlinie, die beim Curling zählt"],
     "erklaerung": "Benannt nach der Region Telemark in Norwegen. Auch ein Skischwung im Ausfallschritt heißt so. Wer beim Skispringen ohne Telemark landet, bekommt Abzüge bei der Haltungsnote."
   },
   {
@@ -1058,7 +1055,10 @@
     "begriff": "Salchow",
     "antwort": "Ein Sprung im Eiskunstlauf",
     "aliase": ["Eiskunstlaufsprung", "Sprung auf dem Eis"],
-    "koeder": ["Ein Griff beim Ringen", "Ein Schlag beim Tennis"],
+    "koeder": [
+      "Ein Gericht aus Weißkohl und Schweinefleisch",
+      "Eine Haltung beim Reiten, die das Pferd antreibt"
+    ],
     "erklaerung": "Benannt nach dem Schweden Ulrich Salchow, der ihn als Erster zeigte. Man springt rückwärts von einer Kante ab und dreht sich in der Luft."
   },
   {
@@ -1076,7 +1076,7 @@
     "aliase": ["Pilz", "Speisepilz", "Fette Henne"],
     "koeder": [
       "Eine dicke Strickjacke mit geflochtenem Muster",
-      "Ein flacher Napfkuchen mit gewelltem Rand"
+      "Ein Kinderspiel, bei dem alle im Kreis hocken"
     ],
     "erklaerung": "Der Pilz wächst am Fuß von Kiefern und kann mehrere Kilo schwer werden. Er heißt auch Fette Henne."
   },
@@ -1093,7 +1093,7 @@
     "begriff": "Tusch",
     "antwort": "Ein kurzer, schmetternder Musikgruß",
     "aliase": ["Kurzes Musiksignal", "Fanfarenstoß", "Schmetternder Akkord"],
-    "koeder": ["Ein langer, leiser Trommelwirbel", "Ein tiefer, brummender Basston"],
+    "koeder": ["Ein leichter Klaps auf die Schulter", "Plötzlicher Regenguss an einem Sommertag"],
     "erklaerung": "Bekannt aus dem Karneval: Nach jeder Pointe in der Bütt spielt die Kapelle einen Tusch."
   },
   {
@@ -1110,8 +1110,8 @@
     "antwort": "Eine Woche mit Spieltagen auch unter der Woche",
     "aliase": ["Woche mit mehreren Spielen", "Drei Spiele in einer Woche"],
     "koeder": [
-      "Eine Woche ohne Spiele vor einem Turnier",
-      "Eine Woche, in der Spieler wechseln dürfen"
+      "Ein Urlaub mit Tee jeden Nachmittag um fünf",
+      "Sieben Tage mit Schulunterricht nur auf Englisch"
     ],
     "erklaerung": "Der Ausdruck kommt aus dem englischen Fußball, wo Vereine früh mehrmals pro Woche spielen mussten. In England selbst nennt man das nicht so."
   },
@@ -1128,7 +1128,10 @@
     "begriff": "Okarina",
     "antwort": "Eine kleine Flöte aus Ton in Eiform",
     "aliase": ["Gefäßflöte", "Tonflöte", "Flöte aus Ton"],
-    "koeder": ["Eine kleine Geige mit nur drei Saiten", "Eine kleine Trommel mit Schellen"],
+    "koeder": [
+      "Ein italienischer Mandelkeks zum Espresso",
+      "Eine Tänzerin, die nur auf Zehenspitzen auftritt"
+    ],
     "erklaerung": "Italienisch für Gänschen, wegen der Form. Sie hat Grifflöcher, aber keine lange Röhre wie eine normale Flöte."
   },
   {
@@ -1144,7 +1147,10 @@
     "begriff": "Gstanzl",
     "antwort": "Ein kurzes, oft spöttisches Lied aus Bayern",
     "aliase": ["Spottvers", "Schnaderhüpfl", "Kurzes Spottlied"],
-    "koeder": ["Ein flinker, lauter Volkstanz aus Bayern", "Ein kleines Blasinstrument aus Bayern"],
+    "koeder": [
+      "Ein Holzscheit zum Anfeuern des Kachelofens",
+      "Ein Steinkrug mit Zinndeckel für Bier"
+    ],
     "erklaerung": "Kurze Verse, oft aus dem Stegreif gesungen. Gern nimmt man dabei Leute im Saal liebevoll aufs Korn."
   },
   {
@@ -1160,7 +1166,10 @@
     "begriff": "Schmonzette",
     "antwort": "Ein kitschiger, seichter Film oder Roman",
     "aliase": ["Kitschiger Film", "Seichtes Werk", "Rührstück"],
-    "koeder": ["Ein kurzer, witziger Werbefilm fürs Kino", "Ein spannender Kurzkrimi fürs Radio"],
+    "koeder": [
+      "Ein in Schmalz gebackenes Krapfengebäck",
+      "Ein Seidentuch, das man um den Hals knotet"
+    ],
     "erklaerung": "Vermutlich aus dem Jiddischen. Gemeint ist rührselige Unterhaltung ohne viel Anspruch, oft mit Happy End."
   },
   {
@@ -1176,7 +1185,7 @@
     "begriff": "Matinee",
     "antwort": "Eine Vorstellung am Vormittag",
     "aliase": ["Vormittagsvorstellung", "Morgenvorstellung"],
-    "koeder": ["Eine Vorstellung nur für Kinder", "Eine Vorstellung ohne Eintritt"],
+    "koeder": ["Ein Frühstück im Bett mit Croissants", "Ein Seidenstoff mit mattem Schimmer"],
     "erklaerung": "Von französisch „matin“, Morgen. Viele Kinos und Theater laden sonntags vormittags zur Matinee ein."
   },
   {
@@ -1193,8 +1202,8 @@
     "antwort": "Ein künstlicher Hügel für Häuser an der Küste",
     "aliase": ["Wurt", "Aufgeschütteter Hügel", "Wohnhügel"],
     "koeder": [
-      "Ein langer Holzsteg ins Watt für Fischer",
-      "Ein Graben, der Regenwasser ins Meer leitet"
+      "Ein Lagerhaus für Taue und Netze im Hafen",
+      "Die Zeit, die Schiffe vor der Einfahrt ankern müssen"
     ],
     "erklaerung": "Auf den Halligen stehen die Häuser bis heute auf Warften, damit sie bei Sturmflut trocken bleiben. Weiter südlich sagt man Wurt."
   },
@@ -1211,10 +1220,7 @@
     "begriff": "Siel",
     "antwort": "Eine Schleuse im Deich, durch die Wasser abfließt",
     "aliase": ["Deichschleuse", "Durchlass im Deich"],
-    "koeder": [
-      "Ein kleiner Leuchtturm an einer Flussmündung",
-      "Eine Sandbank, die nur bei Ebbe zu sehen ist"
-    ],
+    "koeder": ["Ein Netz zum Fangen von Krabben", "Ein Lied, das Fischer beim Netzflicken singen"],
     "erklaerung": "Bei Ebbe öffnen sich die Tore und Wasser aus dem Hinterland fließt ins Meer. Orte wie Carolinensiel tragen es im Namen."
   },
   {
@@ -1230,7 +1236,10 @@
     "begriff": "Tobel",
     "antwort": "Eine enge Waldschlucht mit einem Bach",
     "aliase": ["Schlucht", "Waldschlucht", "Enges Tal"],
-    "koeder": ["Ein kleines Hochmoor in den Voralpen", "Eine Almhütte mit offener Feuerstelle"],
+    "koeder": [
+      "Ein Wutanfall mit lautem Gebrüll",
+      "Ein Schwarzwälder Kirschbrand in kleinen Flaschen"
+    ],
     "erklaerung": "Ein Wort aus Süddeutschland, Österreich und der Schweiz. Viele Wanderwege führen durch feuchte, moosige Tobel."
   },
   {
@@ -1246,7 +1255,7 @@
     "begriff": "Wadi",
     "antwort": "Ein meist trockenes Flusstal in der Wüste",
     "aliase": ["Trockenes Flusstal", "Trockental", "Ausgetrocknetes Flussbett"],
-    "koeder": ["Ein Brunnen mit Ziehrad in der Wüste", "Eine wandernde Sanddüne in der Wüste"],
+    "koeder": ["Ein arabischer Gruß unter guten Freunden", "Ein Gewürzbrot aus Datteln und Sesam"],
     "erklaerung": "Ein arabisches Wort. Nach starkem Regen kann ein Wadi plötzlich zum reißenden Fluss werden."
   },
   {
@@ -1263,8 +1272,8 @@
     "antwort": "Schaum an Pflanzen, in dem eine Insektenlarve lebt",
     "aliase": ["Schaum der Schaumzikade", "Zikadenschaum"],
     "koeder": [
-      "Schleim, den Schnecken auf Blättern zurücklassen",
-      "Tau, der morgens in feinen Spinnennetzen hängt"
+      "Ein Sirup aus Waldmeister für Limonade",
+      "Leere Versprechungen, die niemand ernst nimmt"
     ],
     "erklaerung": "Die Larve der Schaumzikade baut sich den Schaum als Schutz. Mit dem Kuckuck hat er nichts zu tun, er taucht nur etwa zur selben Zeit auf."
   },
@@ -1281,7 +1290,10 @@
     "begriff": "Turkey (beim Bowling)",
     "antwort": "Drei Strikes direkt hintereinander",
     "aliase": ["Drei Strikes in Folge", "Drei Strikes am Stück"],
-    "koeder": ["Drei Würfe in die Rinne hintereinander", "Ein Strike mit dem allerletzten Wurf"],
+    "koeder": [
+      "Die schwerste Kugel auf der ganzen Bahn",
+      "Ein Wurf, bei dem nur der vorderste Kegel stehen bleibt"
+    ],
     "erklaerung": "Englisch für Truthahn. Vermutlich gab es früher bei manchen Turnieren für drei Strikes in Folge einen Truthahn als Preis."
   },
   {
@@ -1297,10 +1309,7 @@
     "begriff": "Bise",
     "antwort": "Ein kalter Wind aus Nordosten in der Schweiz",
     "aliase": ["Nordostwind", "Kalter Wind", "Schweizer Wind"],
-    "koeder": [
-      "Ein kleiner Bergsee hoch in den Schweizer Alpen",
-      "Ein schmaler Felsgrat in den Schweizer Bergen"
-    ],
+    "koeder": ["Ein Gebäck aus Haselnüssen und Honig", "Die stählerne Kante unter einem Ski"],
     "erklaerung": "Die Bise weht vor allem im Winter zwischen Jura und Alpen. Sie bringt trockenes, klares und oft eisiges Wetter."
   },
   {
@@ -1316,7 +1325,10 @@
     "begriff": "Laterna magica",
     "antwort": "Ein früher Projektor für gemalte Glasbilder",
     "aliase": ["Zauberlaterne", "Früher Bildwerfer", "Projektor"],
-    "koeder": ["Eine frühe Kamera mit gläsernen Platten", "Eine frühe Lampe mit buntem Glasschirm"],
+    "koeder": [
+      "Ein Kartenspiel mit Zauberern und Drachen",
+      "Ein Bühnentrick, bei dem eine Kerze verschwindet"
+    ],
     "erklaerung": "Lateinisch für Zauberlaterne. Schon vor Jahrhunderten warf sie mit Kerzenlicht Bilder an die Wand, ein Vorläufer des Kinos."
   },
   {
@@ -1332,7 +1344,10 @@
     "begriff": "Schnürboden",
     "antwort": "Der Raum über der Bühne für Kulissen und Seile",
     "aliase": ["Raum über der Bühne", "Bühnenboden oben"],
-    "koeder": ["Der Raum unter der Bühne für Falltüren", "Der Raum hinter der Bühne zum Umziehen"],
+    "koeder": [
+      "Ein Tanzparkett mit eingelegtem Muster",
+      "Die Werkstatt, in der Korsetts gebunden werden"
+    ],
     "erklaerung": "Von dort werden Kulissen an Seilen herabgelassen oder in die Höhe gezogen. Früher bewegten Bühnenarbeiter sie von Hand."
   },
   {
@@ -1348,7 +1363,7 @@
     "begriff": "Wingert",
     "antwort": "Ein Hang mit Rebstöcken für Wein",
     "aliase": ["Weinberg", "Weingarten", "Rebhang"],
-    "koeder": ["Ein Garten mit alten Apfelbäumen", "Ein Feld mit Hopfen für Bier"],
+    "koeder": ["Ein Windrad zum Mahlen von Getreide", "Ein Knecht, der im Winter das Holz hackt"],
     "erklaerung": "Ein Mundartwort aus dem Südwesten und der Schweiz, verwandt mit „Weingarten“. Winzer sagen dort: „Ich geh in den Wingert.“"
   },
   {
@@ -1364,7 +1379,10 @@
     "begriff": "Kontor",
     "antwort": "Das Büro eines Kaufmanns",
     "aliase": ["Büro", "Geschäftsraum", "Schreibstube"],
-    "koeder": ["Die Werkstatt eines Schmieds", "Der Laden eines Apothekers"],
+    "koeder": [
+      "Ein Umriss, mit dem man Figuren nachzeichnet",
+      "Ein schneller Gegenangriff beim Fechten"
+    ],
     "erklaerung": "Vom französischen „comptoir“, Zahltisch. Die Hanse unterhielt große Kontore als Handelsstützpunkte, etwa in Bergen und London."
   },
   {
@@ -1380,7 +1398,10 @@
     "begriff": "Walz",
     "antwort": "Die Wanderschaft von Handwerksgesellen",
     "aliase": ["Wanderschaft", "Wanderjahre", "Gesellenwanderung"],
-    "koeder": ["Die Prüfung von Handwerksgesellen", "Die Arbeitskleidung von Zimmerleuten"],
+    "koeder": [
+      "Ein Hefegebäck in Form einer dicken Rolle",
+      "Das Glätten frischer Straßen mit schwerem Gerät"
+    ],
     "erklaerung": "Gesellen auf der Walz ziehen traditionell drei Jahre und einen Tag durch die Welt und dürfen ihrem Heimatort nicht zu nahe kommen."
   },
   {
@@ -1397,8 +1418,8 @@
     "antwort": "Das abendliche Signal zur Nachtruhe für Soldaten",
     "aliase": ["Signal zur Nachtruhe", "Ende des Ausgangs"],
     "koeder": [
-      "Das morgendliche Signal zum Wecken für Soldaten",
-      "Ein Wachwechsel vor dem Tor einer Kaserne"
+      "Ein Streich, bei dem man mit Tannenzapfen wirft",
+      "Eine Markierung, die Förster an Bäume malen"
     ],
     "erklaerung": "Der Name kommt vermutlich daher, dass abends ein Streich auf den Zapfen des Fasses den Ausschank beendete. Der Große Zapfenstreich ist heute eine feierliche Zeremonie."
   },
@@ -1415,7 +1436,7 @@
     "begriff": "Diemen",
     "antwort": "Ein großer Haufen Heu unter freiem Himmel",
     "aliase": ["Heuhaufen", "Strohhaufen", "Heuschober"],
-    "koeder": ["Ein schmaler Steg über einen Graben", "Ein niedriger Deich zwischen zwei Weiden"],
+    "koeder": ["Ein Wetterhahn auf einem Kirchturm", "Eine schwere Kette für Ochsenkarren"],
     "erklaerung": "Ein norddeutsches Wort, auch für Haufen aus Stroh oder Torf. Die genaue Herkunft ist ungeklärt."
   },
   {
@@ -1431,7 +1452,10 @@
     "begriff": "Schwippschwager",
     "antwort": "Der Bruder des eigenen Schwagers",
     "aliase": ["Bruder des Schwagers", "Schwager des Ehepartners"],
-    "koeder": ["Der Sohn der eigenen Patentante", "Der zweite Mann der eigenen Mutter"],
+    "koeder": [
+      "Ein Trauzeuge, der bei der Hochzeit die Ringe hält",
+      "Ein Kellner, der beim Fest Schnaps ausschenkt"
+    ],
     "erklaerung": "Auch den Mann der Schwester des eigenen Partners nennen viele so. Ein Verwandter um zwei Ecken, der oft mit am Festtagstisch sitzt."
   },
   {
@@ -1447,10 +1471,7 @@
     "begriff": "Stövchen",
     "antwort": "Ein Gestell mit Teelicht, das die Teekanne warm hält",
     "aliase": ["Teewärmer mit Kerze", "Warmhalter für die Kanne"],
-    "koeder": [
-      "Ein feines Sieb, das man in die Teekanne hängt",
-      "Ein kleiner Hocker, auf dem man am Ofen sitzt"
-    ],
+    "koeder": ["Eine kleine Stube unter dem Dach", "Ein Schmorgericht aus Bohnen und Speck"],
     "erklaerung": "Besonders in Ostfriesland fehlt es bei keiner Teerunde. Die kleine Flamme im Gestell hält die Kanne stundenlang warm."
   },
   {
@@ -1466,7 +1487,7 @@
     "begriff": "Gumpe",
     "antwort": "Eine tiefe Stelle in einem Bach",
     "aliase": ["Wasserloch", "Tiefe Stelle im Bach", "Kolk"],
-    "koeder": ["Eine kleine Quelle an einem Hang", "Eine Stufe aus Fels in einem Bach"],
+    "koeder": ["Eine Schöpfkelle aus Holz für Suppe", "Ein Brettspiel mit Murmeln und Mulden"],
     "erklaerung": "Ein süddeutsches Wort. In Gumpen unter Wasserfällen baden Wanderer im Sommer gern, weil das Wasser dort tief genug ist."
   },
   {
@@ -1483,8 +1504,8 @@
     "antwort": "Ein Seemannsgericht aus Kartoffeln, Pökelfleisch und Roter Bete",
     "aliase": ["Seemannsgericht", "Kartoffelbrei mit Pökelfleisch"],
     "koeder": [
-      "Ein Seemannsgericht aus Graupen, Speck und Backpflaumen",
-      "Ein Seemannsgericht aus Stockfisch, Sahne und Zwiebeln"
+      "Ein Pullover aus dicker Schafwolle für Matrosen",
+      "Ein Hafenarbeiter, der schwere Säcke schleppt"
     ],
     "erklaerung": "Dazu gibt es oft Spiegelei, Rollmops und Gewürzgurke. Früher machte es haltbare Zutaten auf langen Seereisen schmackhaft."
   },
@@ -1501,10 +1522,7 @@
     "begriff": "Hirtentäschel",
     "antwort": "Ein Wildkraut mit kleinen herzförmigen Früchten",
     "aliase": ["Wildkraut", "Unkraut", "Wildpflanze"],
-    "koeder": [
-      "Ein Moos, das dicke weiche Polster bildet",
-      "Ein Strauch mit essbaren blauen Beeren"
-    ],
+    "koeder": ["Ein Lederbeutel für Brot und Käse", "Eine Flöte aus Holunderholz"],
     "erklaerung": "Die Früchte sehen aus wie die Taschen, die Hirten früher am Gürtel trugen. Das Kraut wächst fast überall am Wegrand."
   },
   {
@@ -1520,10 +1538,7 @@
     "begriff": "Kirschenmichel",
     "antwort": "Ein süßer Auflauf aus altem Brot und Kirschen",
     "aliase": ["Kirschauflauf", "Brotauflauf mit Kirschen", "Kirschmichel"],
-    "koeder": [
-      "Ein kräftiger Schnaps aus vergorenen Kirschen",
-      "Ein Hefezopf mit Mandeln und Rosinen"
-    ],
+    "koeder": ["Pfälzer Spitzname für einen Erntehelfer", "Ein Gartenzwerg mit roter Zipfelmütze"],
     "erklaerung": "Ein Resteessen aus der Pfalz und Baden: Alte Brötchen werden mit Milch, Eiern und Kirschen gebacken. Auch Kirschmichel genannt."
   },
   {
@@ -1539,10 +1554,7 @@
     "begriff": "Wolpertinger",
     "antwort": "Ein erfundenes bayerisches Fabeltier aus Tierteilen",
     "aliase": ["Fabeltier", "Bayerisches Fabelwesen", "Mischwesen"],
-    "koeder": [
-      "Ein bayerischer Waldarbeiter, der Holz flößt",
-      "Ein bayerischer Tanz mit Peitschenknallen"
-    ],
+    "koeder": ["Ein Holzschnitzer, der Kuckucksuhren baut", "Ein dunkles Starkbier aus dem Allgäu"],
     "erklaerung": "Präparatoren setzen ihn aus Teilen von Hase, Ente, Reh und anderen Tieren zusammen. Echte Exemplare gibt es natürlich nicht."
   },
   {
@@ -1559,8 +1571,8 @@
     "antwort": "Ein Eintopf mit Rindfleisch, Spätzle und Kartoffeln",
     "aliase": ["Eintopf", "Spätzleeintopf", "Schwäbischer Eintopf"],
     "koeder": [
-      "Ein Wanderweg rund um einen Stuttgarter Stadtteil",
-      "Ein Tanz im Kreis mit Stampfen und Klatschen"
+      "Ein Militärlied der württembergischen Armee",
+      "Eine Wanderung hinauf zur Ziegenalm"
     ],
     "erklaerung": "Ein schwäbisches Gericht aus dem Stuttgarter Stadtteil Gaisburg. Woher der Name genau kommt, ist umstritten."
   },
@@ -1578,8 +1590,8 @@
     "antwort": "Scherzhaft für die letzte Bahn in der Nacht",
     "aliase": ["Letzte Straßenbahn", "Letzter Bus der Nacht", "Nachtbahn"],
     "koeder": [
-      "Scherzhaft für den ersten Bus am Morgen",
-      "Scherzhaft für den Wagen der Müllabfuhr"
+      "Ein Fangnetz, das beim Fischen den Müll aufnimmt",
+      "Ein Mantel mit besonders vielen Innentaschen"
     ],
     "erklaerung": "Die Bahn sammelt alle ein, die nach dem Feiern übrig geblieben sind. Früher zogen echte Lumpensammler durch die Straßen."
   },
@@ -1596,7 +1608,10 @@
     "begriff": "Raunächte",
     "antwort": "Die zwölf Nächte rund um den Jahreswechsel",
     "aliase": ["Zwölf Nächte", "Nächte zwischen den Jahren"],
-    "koeder": ["Die kürzesten Nächte im Hochsommer", "Die ersten kalten Frostnächte im Herbst"],
+    "koeder": [
+      "Feste, bei denen Pelzhändler ihre Felle versteigern",
+      "Ein Brauch, bei dem im Winter die Schafe geschoren werden"
+    ],
     "erklaerung": "Nach altem Volksglauben zogen in dieser Zeit Geister umher, mancherorts räucherte man Haus und Stall. Die Herkunft des Namens ist umstritten."
   },
   {
@@ -1628,7 +1643,7 @@
     "begriff": "Tinnef",
     "antwort": "Wertloses Zeug, Plunder",
     "aliase": ["Plunder", "Schund", "Kram", "Ramsch"],
-    "koeder": ["Lautes Gezeter, Geschimpfe", "Schlechte Laune, Missmut"],
+    "koeder": ["Ein Tintenfleck auf einem Schulheft", "Ein dünnes Gebäck mit Anis zum Tee"],
     "erklaerung": "Aus dem Jiddischen, wo es ursprünglich Schmutz bedeutete. Auch Unsinn kann man so nennen."
   },
   {
@@ -1644,7 +1659,7 @@
     "begriff": "verballhornen",
     "antwort": "Ein Wort oder einen Text verunstalten",
     "aliase": ["Entstellen", "Verfälschen", "Verschlimmbessern"],
-    "koeder": ["Einen Text heimlich abschreiben", "Einen Ball absichtlich ins Aus schießen"],
+    "koeder": ["Ein Pferd mit neuen Hufeisen beschlagen", "Auf einem Horn falsch und laut blasen"],
     "erklaerung": "Benannt nach dem Lübecker Buchdrucker Johann Balhorn, dessen „verbesserte“ Ausgaben als fehlerhaft galten."
   },
   {
@@ -1660,7 +1675,10 @@
     "begriff": "radebrechen",
     "antwort": "Eine Sprache nur holprig sprechen",
     "aliase": ["Holprig sprechen", "Gebrochen sprechen", "Stockend reden"],
-    "koeder": ["Laut und schnell durcheinanderreden", "Beim Sprechen ständig flüstern"],
+    "koeder": [
+      "Ein Fahrrad in seine Einzelteile zerlegen",
+      "Flachs mit einem Holzgerät von Fasern trennen"
+    ],
     "erklaerung": "Ursprünglich eine grausame Strafe, das Rädern. Heute ist nur das Holpern geblieben: „Er radebrechte auf Französisch.“"
   },
   {
@@ -1676,10 +1694,7 @@
     "begriff": "Klüngel",
     "antwort": "Eine Gruppe, die sich Vorteile zuschanzt",
     "aliase": ["Vetternwirtschaft", "Filz", "Seilschaft"],
-    "koeder": [
-      "Eine Gruppe, die gemeinsam Karneval feiert",
-      "Eine Gruppe, die sonntags zusammen kegelt"
-    ],
+    "koeder": ["Ein Glockenspiel an der Haustür", "Ein Hefegebäck mit Rosinen aus dem Rheinland"],
     "erklaerung": "Typisch Köln: Man kennt sich, man hilft sich. Klüngel meint die Gruppe und auch die Vetternwirtschaft selbst."
   },
   {
@@ -1695,7 +1710,10 @@
     "begriff": "Winker",
     "antwort": "Ein ausklappbarer Blinker an alten Autos",
     "aliase": ["Blinker", "Fahrtrichtungsanzeiger", "Armwinker"],
-    "koeder": ["Ein Hebel zum Öffnen der Motorhaube", "Ein kleiner Spiegel an der Tür alter Autos"],
+    "koeder": [
+      "Ein Kellner, der Gäste an den Tisch führt",
+      "Ein Bremshebel am Lenkrad von Traktoren"
+    ],
     "erklaerung": "Ein leuchtender Arm klappte seitlich aus dem Auto. Ab 1956 waren für neue Autos in Deutschland Blinkleuchten vorgeschrieben."
   },
   {
@@ -1711,7 +1729,7 @@
     "begriff": "Ringelpiez",
     "antwort": "Eine fröhliche Feier mit Tanz",
     "aliase": ["Tanzvergnügen", "Tanzfest", "Feier mit Tanz"],
-    "koeder": ["Eine lange Schlange vor der Kasse", "Ein Nickerchen am Nachmittag"],
+    "koeder": ["Ein Kringel aus Hefeteig, in Fett gebacken", "Ein Nickerchen am Nachmittag"],
     "erklaerung": "Meist in der Wendung „Ringelpiez mit Anfassen“. Die Herkunft ist umstritten, vermutlich steckt der Ringeltanz darin."
   },
   {
@@ -1727,7 +1745,7 @@
     "begriff": "Plötze",
     "antwort": "Ein Fisch, der auch Rotauge heißt",
     "aliase": ["Rotauge", "Süßwasserfisch", "Weißfisch"],
-    "koeder": ["Ein Käfer, der auch Mehlwurm heißt", "Ein Vogel, der auch Rotkehlchen heißt"],
+    "koeder": ["Eine Lücke im Gartenzaun", "Ein plötzlicher Wetterumschwung"],
     "erklaerung": "Die Plötze ist einer der häufigsten Fische in deutschen Seen und Flüssen. Gut zu erkennen ist sie an ihren roten Augen."
   },
   {
@@ -1748,8 +1766,8 @@
       "Hammer mit spitzen Zacken"
     ],
     "koeder": [
-      "Ein Hammer mit langem Stiel zum Einschlagen von Zaunpfählen",
-      "Ein Hammer mit Kopf aus Gummi zum Verlegen von Fliesen"
+      "Ein Spazierstock mit Griff aus Hirschhorn",
+      "Der Holzklotz, auf dem ein Schmied arbeitet"
     ],
     "erklaerung": "Der Kopf des Stockhammers ist mit vielen kleinen Spitzen besetzt. Steinmetze machen damit glatte Steinflächen rau, zum Beispiel bei Treppenstufen."
   },
@@ -1767,8 +1785,8 @@
     "antwort": "Ein spitzes Werkzeug, mit dem man Löcher in Leder sticht",
     "aliase": ["Pfriem", "Lochstecher für Leder", "Spitzer Stechdorn"],
     "koeder": [
-      "Ein flaches Werkzeug, mit dem man Fugen im Bad verstreicht",
-      "Ein kleines Werkzeug, mit dem man Glas sauber anritzt"
+      "Ein Fisch mit langem, schlangenförmigem Körper",
+      "Ein schmaler Feldweg zwischen zwei Äckern"
     ],
     "erklaerung": "Die Ahle ist eines der ältesten Werkzeuge überhaupt. Schuster und Sattler stechen damit vor, bevor sie das Leder nähen."
   },
@@ -1785,10 +1803,7 @@
     "begriff": "Dechsel",
     "antwort": "Ein Beil mit quer stehender Klinge, um Holz auszuhöhlen",
     "aliase": ["Querbeil", "Beil mit querer Schneide"],
-    "koeder": [
-      "Ein Hobel mit gebogener Sohle, um Fassdauben zu glätten",
-      "Eine Säge mit zwei Griffen, um dicke Stämme zu teilen"
-    ],
+    "koeder": ["Ein Deckel aus Ton für Vorratstöpfe", "Ein Tausch von Pferden auf dem Markt"],
     "erklaerung": "Mit Dechseln höhlte man schon in der Steinzeit Einbäume aus. Bootsbauer und Zimmerleute nutzen sie bis heute."
   },
   {
@@ -1804,10 +1819,7 @@
     "begriff": "Ziehklinge",
     "antwort": "Ein dünnes Stahlblatt, mit dem man Holz glatt schabt",
     "aliase": ["Schabklinge", "Stahlschaber für Holz"],
-    "koeder": [
-      "Ein dünnes Stahlband, mit dem man Fässer zusammenhält",
-      "Ein dünner Stahlstift, mit dem man Nägel versenkt"
-    ],
+    "koeder": ["Ein Klingelzug an alten Haustüren", "Eine Bremse an einem hölzernen Handwagen"],
     "erklaerung": "Die Ziehklinge hat einen feinen Grat, der hauchdünne Späne abhebt. Tischler glätten Holz damit oft feiner als mit Schleifpapier."
   },
   {
@@ -1824,8 +1836,8 @@
     "antwort": "Ein schwerer Hammer, mit dem man auf einen Meißel schlägt",
     "aliase": ["Schwerer Handhammer", "Schlägel", "Steinmetzhammer"],
     "koeder": [
-      "Ein dicker Handschuh, mit dem man heiße Eisen anfasst",
-      "Ein kurzer Griff, mit dem man eine Säge fester führt"
+      "Eine kleine Rangelei unter Schulkindern",
+      "Ein Brötchen, das man mit der Faust formt"
     ],
     "erklaerung": "Der Fäustel wird mit einer Hand, also mit der Faust, geführt. Steinmetze und Bergleute treiben damit Meißel ins Gestein."
   },
@@ -1842,10 +1854,7 @@
     "begriff": "Esse",
     "antwort": "Die offene Feuerstelle in einer Schmiede",
     "aliase": ["Schmiedefeuer", "Schmiedeherd", "Schornstein", "Feuerstelle des Schmieds"],
-    "koeder": [
-      "Der große Wasserbottich in einer Gerberei",
-      "Die schwere Steinwalze in einer Ölmühle"
-    ],
+    "koeder": ["Eine Hochzeitsfeier mit großem Festessen", "Ein Würfelspiel mit fünf Würfeln"],
     "erklaerung": "In der Esse bringt der Schmied das Eisen zum Glühen. Regional, vor allem in Sachsen, heißt auch ein gewöhnlicher Schornstein Esse."
   },
   {
@@ -1861,10 +1870,7 @@
     "begriff": "Böttcher",
     "antwort": "Ein Handwerker, der Fässer und Bottiche aus Holz baut",
     "aliase": ["Fassbauer", "Küfer", "Fassbinder", "Schäffler"],
-    "koeder": [
-      "Ein Handwerker, der Kerzen und Seifen aus Talg zieht",
-      "Ein Handwerker, der Körbe und Matten aus Weiden flicht"
-    ],
+    "koeder": ["Ein Bote, der Briefe zu Pferd bringt", "Ein Kahn für den Fischfang auf Seen"],
     "erklaerung": "Das Wort kommt von Bottich. Je nach Region heißt der Beruf auch Küfer, Fassbinder oder Schäffler; in München tanzen die Schäffler alle sieben Jahre."
   },
   {
@@ -1881,8 +1887,8 @@
     "antwort": "Ein Klempner, vor allem in Süddeutschland",
     "aliase": ["Klempner", "Spengler", "Installateur", "Blechner"],
     "koeder": [
-      "Ein Getränkehändler, vor allem in Norddeutschland",
-      "Ein Glasbläser, vor allem im Bayerischen Wald"
+      "Ein ausgehöhlter Kürbis als Wasserbehälter",
+      "Ein Schankwirt, der Wein in Krügen verkauft"
     ],
     "erklaerung": "Flaschner stellten früher Flaschen und Gefäße aus Blech her. In der Schweiz und in Österreich sagt man Spengler, im Norden Klempner."
   },
@@ -1899,10 +1905,7 @@
     "begriff": "kalfatern",
     "antwort": "Die Fugen zwischen den Planken eines Schiffes abdichten",
     "aliase": ["Schiffsfugen abdichten", "Planken abdichten", "Nähte dicht machen"],
-    "koeder": [
-      "Die Segel eines Schiffes für den Winter einfetten",
-      "Die Ladung eines Schiffes gleichmäßig verteilen"
-    ],
+    "koeder": ["Einen Kalbsbraten langsam im Ofen garen", "Laut und lange auf jemanden schimpfen"],
     "erklaerung": "Beim Kalfatern stopft man Werg in die Fugen und gießt heißes Pech darüber. Das Wort kam über das Niederländische, vermutlich aus dem Arabischen."
   },
   {
@@ -1918,10 +1921,7 @@
     "begriff": "Zarge",
     "antwort": "Der feste Rahmen, in dem eine Tür hängt",
     "aliase": ["Türrahmen", "Türzarge", "Rahmen der Tür"],
-    "koeder": [
-      "Die schmale Leiste unten an der Zimmerwand",
-      "Das kleine Fenster oben über einer Tür"
-    ],
+    "koeder": ["Ein zartes Gemüse ähnlich wie Spargel", "Ein Mantel mit Pelzkragen für Kutscher"],
     "erklaerung": "Zargen gibt es nicht nur bei Türen: Auch die Seitenwände einer Geige und der Rahmen unter einer Tischplatte heißen so."
   },
   {
@@ -1937,10 +1937,7 @@
     "begriff": "Gaube",
     "antwort": "Ein Dachfenster mit einem eigenen kleinen Dach",
     "aliase": ["Dachgaube", "Gaupe", "Dachfenster mit Dach"],
-    "koeder": [
-      "Ein Vorbau über der Haustür gegen den Regen",
-      "Ein Abstellraum direkt unter der Treppe"
-    ],
+    "koeder": ["Eine Gabel mit zwei Zinken für Heu", "Ein Strohhut für die Feldarbeit"],
     "erklaerung": "Gauben bringen Licht und mehr Kopfhöhe ins Dachgeschoss. Es gibt sie etwa als Schlepp-, Spitz- oder Fledermausgaube."
   },
   {
@@ -1956,10 +1953,7 @@
     "begriff": "Traufe",
     "antwort": "Die untere Kante eines Daches, von der Regen abtropft",
     "aliase": ["Dachtraufe", "Untere Dachkante", "Tropfkante des Daches"],
-    "koeder": [
-      "Die schmale Rinne neben einem Gehweg aus Pflaster",
-      "Der kleine Lichtschacht vor einem Kellerfenster"
-    ],
+    "koeder": ["Der Ring, den ein Brautpaar tauscht", "Ein Kuchen aus Trauben und Mürbeteig"],
     "erklaerung": "Daher „vom Regen in die Traufe kommen“: Wer sich unter das Dach flüchtet, steht genau dort, wo das Wasser gesammelt herunterläuft."
   },
   {
@@ -1976,8 +1970,8 @@
     "antwort": "Ein spitzer Stahlstift, der vor dem Bohren eine Delle schlägt",
     "aliase": ["Körnerspitze", "Ankörner", "Markierstift für Bohrungen"],
     "koeder": [
-      "Ein spitzer Stahlhaken, der Nägel aus Brettern zieht",
-      "Ein spitzer Stahlkeil, der Schrauben beim Lösen hält"
+      "Ein Schnitzmesser mit gebogener Klinge",
+      "Ein Zollstock aus Holz zum Zusammenklappen"
     ],
     "erklaerung": "Mit Körner und Hammer markiert man den Bohrpunkt. In der kleinen Delle rutscht der Bohrer dann nicht weg."
   },
@@ -1994,7 +1988,7 @@
     "begriff": "Polier",
     "antwort": "Der Vorarbeiter auf einer Baustelle",
     "aliase": ["Bauvorarbeiter", "Vorarbeiter am Bau", "Vorarbeiter"],
-    "koeder": ["Der Glanzputzer in einer Möbelwerkstatt", "Der Wachmann auf einem Fabrikgelände"],
+    "koeder": ["Der Hofnarr an einem Königshof", "Ein Reiterspiel mit langen Schlägern"],
     "erklaerung": "Mit Polieren hat das nichts zu tun: Das Wort kommt von älterem „Parlier“, zu französisch „parler“, sprechen. Der Polier sprach für die Arbeiter."
   },
   {
@@ -2011,8 +2005,8 @@
     "antwort": "Ein besonders hart gebrannter Ziegelstein",
     "aliase": ["Klinkerstein", "Hartbrandziegel", "Harter Ziegel"],
     "koeder": [
-      "Ein besonders breiter Pflasterstein aus Granit",
-      "Ein besonders leichter Baustein aus Bimsstein"
+      "Ein Griff aus Messing an alten Haustüren",
+      "Ein Glöckner, der morgens die Stunden läutet"
     ],
     "erklaerung": "Klinker werden so heiß gebrannt, dass sie kaum Wasser aufnehmen. Der Name kommt vermutlich vom hellen Klang beim Anschlagen."
   },
@@ -2029,10 +2023,7 @@
     "begriff": "schränken",
     "antwort": "Die Zähne einer Säge abwechselnd leicht zur Seite biegen",
     "aliase": ["Sägezähne ausbiegen", "Sägezähne versetzen", "Zähne abwechselnd biegen"],
-    "koeder": [
-      "Die Zähne einer Säge mit einer Feile einzeln nachschärfen",
-      "Die Zähne einer Säge mit heißem Öl gegen Rost schützen"
-    ],
+    "koeder": ["Kleider ordentlich in den Schrank räumen", "Ein Feld mit einem Zaun eingrenzen"],
     "erklaerung": "Durch das Schränken wird der Schnitt etwas breiter als das Sägeblatt. So klemmt die Säge nicht im Holz."
   },
   {
@@ -2048,10 +2039,7 @@
     "begriff": "brünieren",
     "antwort": "Stahl mit einer dunklen Schutzschicht gegen Rost überziehen",
     "aliase": ["Stahl schwärzen", "Brünierung auftragen", "Metall dunkel färben"],
-    "koeder": [
-      "Stahl mit einem feinen Sandstrahl matt und rau machen",
-      "Stahl in kaltem Wasser abschrecken, damit er härter wird"
-    ],
+    "koeder": ["Kaffeebohnen langsam in der Pfanne rösten", "Haare mit Henna in Rotbraun tönen"],
     "erklaerung": "Das Wort kommt vom französischen „brun“ für braun. Brünierte Werkzeuge und Uhrenschrauben glänzen dunkel bis bläulich."
   },
   {
@@ -2067,10 +2055,7 @@
     "begriff": "ziselieren",
     "antwort": "Feine Muster mit Meißel und Hammer in Metall treiben",
     "aliase": ["Metall gravieren", "Metall verzieren", "Muster in Metall schlagen"],
-    "koeder": [
-      "Feine Muster mit Pinsel und Gold auf Porzellan malen",
-      "Feine Muster mit Nadel und Faden in Seide sticken"
-    ],
+    "koeder": ["Leise und zischend durch die Zähne pfeifen", "Wein in kleinen Schlucken genießen"],
     "erklaerung": "Von französisch „ciseler“, meißeln. Goldschmiede ziselieren etwa Becher, Schalen oder Schmuck mit kleinen Punzen."
   },
   {
@@ -2086,10 +2071,7 @@
     "begriff": "Engobe",
     "antwort": "Ein dünner, farbiger Tonbrei zum Verzieren von Keramik",
     "aliase": ["Farbiger Tonschlicker", "Tonüberzug", "Beguss", "Begussmasse"],
-    "koeder": [
-      "Ein dünner, farbloser Lack zum Versiegeln von Holzfiguren",
-      "Ein dünner, weicher Draht zum Abschneiden von Ton"
-    ],
+    "koeder": ["Ein Gewand mit weiten Ärmeln für Richter", "Ein enger Bergpass in den Seealpen"],
     "erklaerung": "Anders als eine Glasur wird eine Engobe beim Brennen nicht glasig. Schon die alten Griechen verzierten ihre Vasen mit dunklem Tonschlicker."
   },
   {
@@ -2105,10 +2087,7 @@
     "begriff": "Kanthaken",
     "antwort": "Eine Stange mit Haken, mit der man Baumstämme wendet",
     "aliase": ["Wendehaken", "Stammwender", "Hebebaum mit Haken"],
-    "koeder": [
-      "Eine Stange mit Haken, mit der man Fensterläden schließt",
-      "Eine Stange mit Haken, mit der man Fische ins Boot zieht"
-    ],
+    "koeder": ["Ein Schachzug, bei dem der Läufer schlägt", "Eine Haarspange mit gebogener Spitze"],
     "erklaerung": "Mit dem Hebel lässt sich ein schwerer Stamm drehen. Man kennt das Wort auch aus der Redensart „jemanden beim Kanthaken nehmen“, also packen und zur Rede stellen."
   },
   {
@@ -2124,10 +2103,7 @@
     "begriff": "Klüse",
     "antwort": "Ein Loch im Schiffsrumpf, durch das die Ankerkette läuft",
     "aliase": ["Ankerklüse", "Kettenöffnung", "Durchlass für die Ankerkette"],
-    "koeder": [
-      "Ein Fach im Schiffsrumpf, in dem die Seekarten liegen",
-      "Eine Luke im Schiffsdeck, durch die Frischluft strömt"
-    ],
+    "koeder": ["Eine winzige Wohnung unter dem Dach", "Ein kleiner Knödel aus Grieß"],
     "erklaerung": "Am Bug sitzen meist zwei Klüsen. Fällt der Anker, rasselt die Kette hindurch, beim Lichten wird sie wieder hereingezogen."
   },
   {
@@ -2144,7 +2120,7 @@
     "antwort": "Eine Winde an Bord, um Taue oder die Ankerkette einzuholen",
     "aliase": ["Ankerwinde", "Gangspill", "Winde für Taue", "Seilwinde"],
     "koeder": [
-      "Eine Kammer tief im Schiffsrumpf für das Schießpulver",
+      "Ein Kreisel, den man mit der Peitsche antreibt",
       "Ein Spiel mit Würfeln, das Matrosen an Deck spielten"
     ],
     "erklaerung": "Beim Gangspill, dem Spill mit senkrechter Trommel, stemmten sich Matrosen früher gegen lange Hölzer und liefen im Kreis. Dazu sangen sie Shantys, um im Takt zu bleiben."
@@ -2163,8 +2139,8 @@
     "antwort": "Ein schwenkbarer Kran an Bord, an dem ein Rettungsboot hängt",
     "aliase": ["Bootskran", "Schwenkkran für Beiboote", "Bootsdavit"],
     "koeder": [
-      "Ein drehbarer Spiegel an Bord, mit dem man Lichtsignale gibt",
-      "Ein hölzerner Pfosten an Land, an dem man Fischernetze trocknet"
+      "Ein Steinwurf mit einer Schleuder",
+      "Ein Schreiben, das vor Gericht als Beweis gilt"
     ],
     "erklaerung": "Davits gibt es meist paarweise: Sie heben das Boot an, schwenken es über die Bordwand und lassen es ins Wasser. Die Herkunft des Namens ist umstritten."
   },
@@ -2181,10 +2157,7 @@
     "begriff": "Ducht",
     "antwort": "Eine Sitzbank, die quer durch ein Ruderboot läuft",
     "aliase": ["Ruderbank", "Sitzbrett im Boot", "Querbank im Boot"],
-    "koeder": [
-      "Eine Leiste, die außen um ein Ruderboot läuft",
-      "Eine Mulde, in der sich in einem Ruderboot Wasser sammelt"
-    ],
+    "koeder": ["Ein schmaler Durchgang zwischen zwei Häusern", "Ein Wollstoff für Wintermäntel"],
     "erklaerung": "Die Ducht ist nicht nur Sitzplatz: Sie versteift auch den Rumpf. In kleinen Booten sitzt man beim Rudern auf ihr."
   },
   {
@@ -2200,10 +2173,7 @@
     "begriff": "Dolle",
     "antwort": "Eine Gabel am Bootsrand, in der das Ruder beim Rudern liegt",
     "aliase": ["Rudergabel", "Riemenhalter", "Ruderdolle", "Auflage für den Riemen"],
-    "koeder": [
-      "Ein Haken am Bootsrand, an dem man nasse Leinen aufhängt",
-      "Eine Kerbe am Bootsrand, in der die Angelrute aufliegt"
-    ],
+    "koeder": ["Eine Holzpuppe mit beweglichen Armen", "Ein besonders gelungener Streich"],
     "erklaerung": "In der Dolle dreht sich das Ruder wie in einem Gelenk. Bei Sportruderbooten sitzt sie weit außen auf einem Ausleger."
   },
   {
@@ -2219,10 +2189,7 @@
     "begriff": "Spant",
     "antwort": "Eine gebogene Rippe, die den Rumpf eines Schiffes formt",
     "aliase": ["Schiffsrippe", "Rippe im Rumpf", "Spanten"],
-    "koeder": [
-      "Eine gebogene Planke, die den Bug eines Schiffes schützt",
-      "Eine gebogene Stange, die das Sonnensegel an Deck hält"
-    ],
+    "koeder": ["Ein dünner Holzsplitter unter der Haut", "Ein Kartenspiel für vier Personen"],
     "erklaerung": "Spanten sind das Gerippe eines Schiffes, auf das die Außenhaut kommt. Auch Flugzeugrümpfe haben Spanten."
   },
   {
@@ -2238,10 +2205,7 @@
     "begriff": "Helling",
     "antwort": "Ein schräger Bauplatz, auf dem Schiffe gebaut werden",
     "aliase": ["Schiffbauplatz", "Slipanlage", "Stapelplatz", "Helgen"],
-    "koeder": [
-      "Ein schmaler Kanal, in dem Schiffe gewendet werden",
-      "Ein gemauerter Turm, von dem Lotsen Schiffe leiten"
-    ],
+    "koeder": ["Eine helle Lichtung mitten im Wald", "Ein Halbling aus nordischen Sagen"],
     "erklaerung": "Ist ein Schiff fertig, rutscht es beim Stapellauf über die schräge Helling ins Wasser. Viele Werften bauen heute stattdessen im Dock."
   },
   {
@@ -2257,10 +2221,7 @@
     "begriff": "Dalben",
     "antwort": "Eingerammte Pfähle im Hafen, an denen Schiffe festmachen",
     "aliase": ["Dalbe", "Duckdalben", "Festmachepfähle", "Pfahlbündel im Hafen"],
-    "koeder": [
-      "Aufgeschüttete Steine im Hafen, die Wellen brechen sollen",
-      "Schwimmende Tonnen im Hafen, die die Fahrrinne zeigen"
-    ],
+    "koeder": ["Kleine Brötchen aus Roggenmehl", "Dachziegel aus gebranntem Schiefer"],
     "erklaerung": "Oft sind mehrere Pfähle zu einem Bündel verbunden. Der Name Duckdalben wird gern auf den Herzog von Alba zurückgeführt, das ist aber umstritten."
   },
   {
@@ -2276,7 +2237,7 @@
     "begriff": "reffen",
     "antwort": "Ein Segel bei starkem Wind verkleinern",
     "aliase": ["Segelfläche verkleinern", "Segel kürzen", "Reff einbinden"],
-    "koeder": ["Ein Segel bei Regen straff spannen", "Ein Segel bei Nacht farbig markieren"],
+    "koeder": ["Einen Faden zu einer Spule aufwickeln", "Laut nach jemandem rufen"],
     "erklaerung": "Beim Reffen bindet man einen Teil des Segels zusammen. So hat der Wind weniger Angriffsfläche, und das Boot legt sich nicht so stark auf die Seite."
   },
   {
@@ -2292,10 +2253,7 @@
     "begriff": "Klampe",
     "antwort": "Ein Beschlag an Deck, an dem man eine Leine festmacht",
     "aliase": ["Belegklampe", "Festmacher an Deck", "Halter für Leinen"],
-    "koeder": [
-      "Ein Haken an Deck, mit dem man Fische an Bord hebt",
-      "Eine Lampe an Deck, die nachts den Bug beleuchtet"
-    ],
+    "koeder": ["Eine Grubenlampe für Bergleute", "Eine Holzklapper, mit der man Vögel verscheucht"],
     "erklaerung": "Eine Klampe sieht aus wie ein kleines Horn mit zwei Enden. Die Leine wird in Achterschlägen darum gelegt und hält dann sicher."
   },
   {
@@ -2311,10 +2269,7 @@
     "begriff": "Logge",
     "antwort": "Ein Gerät, das das Tempo eines Schiffes misst",
     "aliase": ["Log", "Fahrtmesser", "Geschwindigkeitsmesser"],
-    "koeder": [
-      "Ein Gerät, das den Salzgehalt des Meeres misst",
-      "Ein Gerät, das die Neigung eines Schiffes misst"
-    ],
+    "koeder": ["Eine Hütte für Jäger am Waldrand", "Ein Zuschauerplatz im Theater"],
     "erklaerung": "Früher warf man ein Brett an einer Leine mit Knoten über Bord und zählte die Knoten, die abliefen. Daher misst man die Fahrt bis heute in Knoten."
   },
   {
@@ -2330,10 +2285,7 @@
     "begriff": "Hundewache",
     "antwort": "Die Wache auf einem Schiff von Mitternacht bis vier Uhr",
     "aliase": ["Mittelwache", "Nachtwache von 0 bis 4 Uhr", "Wache nach Mitternacht"],
-    "koeder": [
-      "Die Wache auf einem Schiff während eines schweren Sturms",
-      "Die Wache auf einem Schiff für den jüngsten Matrosen"
-    ],
+    "koeder": ["Ein Zwinger im Hof eines Bauernhauses", "Ein Bellen, das vor Einbrechern warnt"],
     "erklaerung": "Sie gilt als die härteste Wache, weil sie den Schlaf zerreißt. Man sagt auch Hundswache oder Mittelwache."
   },
   {
@@ -2349,10 +2301,7 @@
     "begriff": "Bugspriet",
     "antwort": "Ein Rundholz, das vorn schräg über den Bug hinausragt",
     "aliase": ["Schräger Mast am Bug", "Spiere am Bug"],
-    "koeder": [
-      "Ein Rundholz, das quer über dem Deck die Fässer stützt",
-      "Ein Rundholz, das senkrecht am Bug als Rammbock dient"
-    ],
+    "koeder": ["Ein Insektenspray gegen Mücken", "Eine kurze Spritztour an einem Sonntag"],
     "erklaerung": "Am Bugspriet sind die Vorsegel befestigt. Darunter saß bei alten Segelschiffen oft die Galionsfigur."
   },
   {
@@ -2368,10 +2317,7 @@
     "begriff": "Persenning",
     "antwort": "Eine wasserdichte Plane zum Abdecken von Booten",
     "aliase": ["Plane", "Bootsplane", "Abdeckplane", "Segeltuchplane"],
-    "koeder": [
-      "Eine wasserdichte Jacke für Fischer auf hoher See",
-      "Eine wasserdichte Kiste für Karten und Papiere"
-    ],
+    "koeder": ["Ein persischer Teppich mit Blumenmuster", "Ein Haarnetz für die Nacht"],
     "erklaerung": "Das Wort kam vermutlich über das Niederländische ins Deutsche. Auch das schwere, wasserdichte Gewebe selbst heißt Persenning."
   },
   {
@@ -2388,8 +2334,8 @@
     "antwort": "Eine schräge Stange am Mast, an der oben ein Segel hängt",
     "aliase": ["Gaffelbaum", "Rundholz am Mast", "Spiere für das Gaffelsegel"],
     "koeder": [
-      "Eine kurze Stange am Bug, mit der man Taue entwirrt",
-      "Eine lange Stange an Deck, mit der man Boote abstößt"
+      "Ein neugieriger Zuschauer bei einem Unfall",
+      "Ein Stoß mit dem Ellbogen beim Fußball"
     ],
     "erklaerung": "Das Gaffelsegel ist viereckig und hängt oben an der Gaffel. Der Name kommt von „Gabel“, weil sie den Mast mit einer Klaue umfasst."
   },
@@ -2406,10 +2352,7 @@
     "begriff": "Palstek",
     "antwort": "Ein Knoten, der eine feste Schlaufe bildet, die sich nicht zuzieht",
     "aliase": ["Rettungsknoten", "Feste Schlaufe", "Pahlstek", "König der Knoten"],
-    "koeder": [
-      "Ein Knoten, der zwei Seile verbindet, die verschieden dick sind",
-      "Ein Knoten, der ein Seil verkürzt, ohne dass man es durchschneidet"
-    ],
+    "koeder": ["Ein Steak aus der Schweinsschulter", "Ein schneller Schritt beim Paartanz"],
     "erklaerung": "Der Palstek gilt als König der Knoten: Er hält bombenfest und lässt sich trotzdem leicht wieder lösen. Segler und Bergsteiger lernen ihn zuerst."
   },
   {
@@ -2425,10 +2368,7 @@
     "begriff": "Kabbelung",
     "antwort": "Unruhiges Wasser mit kurzen, durcheinanderlaufenden Wellen",
     "aliase": ["Kabbelsee", "Kreuzsee", "Unruhige See", "Kurze steile Wellen"],
-    "koeder": [
-      "Ruhiges Wasser mit langen, gleichmäßig rollenden Wellen",
-      "Trübes Wasser mit feinem, aufgewirbeltem Sand vom Grund"
-    ],
+    "koeder": ["Das Verlegen von Leitungen unter der Erde", "Ein Würfelwurf mit drei Sechsen"],
     "erklaerung": "Kabbelung entsteht, wo Strömungen aufeinandertreffen oder der Wind gegen den Strom weht. „Sich kabbeln“ heißt norddeutsch auch zanken."
   },
   {
@@ -2444,11 +2384,8 @@
     "begriff": "Schapp",
     "antwort": "Norddeutsch und seemännisch für einen kleinen Schrank",
     "aliase": ["Schrank", "Wandschrank", "Spind", "Fach"],
-    "koeder": [
-      "Norddeutsch und seemännisch für einen kräftigen Schnaps",
-      "Norddeutsch und seemännisch für einen kurzen Regenschauer"
-    ],
-    "erklaerung": "An Bord ist jeder Platz knapp, darum gibt es viele kleine Schappe für Kleidung, Seekarten und Werkzeug."
+    "koeder": ["Ein gelungener Fang beim Schlagball", "Ein kurzes Nickerchen nach dem Essen"],
+    "erklaerung": "An Bord ist jeder Platz knapp, darum gibt es viele kleine Schapps für Kleidung, Seekarten und Werkzeug."
   },
   {
     "id": "ew-000454",
@@ -2464,8 +2401,8 @@
     "antwort": "Ein Vogel, der nachts Insekten im Flug fängt",
     "aliase": ["Nachtschwalbe", "Nachtvogel", "Vogel"],
     "koeder": [
-      "Ein Hirtenhund, der Ziegen zusammentreibt",
-      "Ein Hocker mit drei Beinen für den Stall"
+      "Ein Hocker mit drei Beinen für den Stall",
+      "Eine Käserei für Frischkäse aus den Bergen"
     ],
     "erklaerung": "Schon Plinius glaubte, der Vogel sauge nachts Ziegen die Milch aus. In Wahrheit jagt er die Insekten rund um die Tiere."
   },
@@ -2482,10 +2419,7 @@
     "begriff": "Kolk",
     "antwort": "Eine tiefe Mulde, die strömendes Wasser in den Grund spült",
     "aliase": ["Auskolkung", "Strudelloch", "Ausspülung im Flussbett", "Wasserloch"],
-    "koeder": [
-      "Ein flacher Graben, den Bauern zur Entwässerung ausheben",
-      "Ein breiter Damm, den Biber quer durch einen Bach bauen"
-    ],
+    "koeder": ["Ein Holzkrug für frischen Most", "Ein Glucksen, das aus einem leeren Fass kommt"],
     "erklaerung": "Kolke entstehen etwa hinter Brückenpfeilern oder nach Deichbrüchen. Bleibt Wasser darin stehen, wird daraus ein kleiner, oft sehr tiefer See."
   },
   {
@@ -2502,8 +2436,8 @@
     "antwort": "Ein Farbmuster auf Blüten, das Insekten zum Nektar führt",
     "aliase": ["Nektarmal", "Blütenmal", "Wegweiser zum Nektar"],
     "koeder": [
-      "Ein Harztropfen an Bäumen, der Insekten festkleben lässt",
-      "Ein heller Fleck auf Blättern, der Pilzbefall anzeigt"
+      "Eine Presse zum Entsaften von Äpfeln",
+      "Ein Fleck auf der Tischdecke vom Kirschsaft"
     ],
     "erklaerung": "Manche Saftmale sehen nur Bienen, weil sie im ultravioletten Licht leuchten. Für Menschen wirkt die Blüte dann einfarbig."
   },
@@ -2520,10 +2454,7 @@
     "begriff": "Losung",
     "antwort": "In der Jägersprache der Kot von Wildtieren",
     "aliase": ["Wildkot", "Kot des Wildes", "Hinterlassenschaft von Wild", "Motto"],
-    "koeder": [
-      "In der Jägersprache das Ende einer Treibjagd",
-      "In der Jägersprache ein frisch ausgelegter Köder"
-    ],
+    "koeder": ["Ein Fernglas mit eingebautem Kompass", "Der Hochsitz am Rand einer Lichtung"],
     "erklaerung": "An der Losung erkennen Jäger, welches Tier vorbeigekommen ist. Im Alltag bedeutet das Wort sonst ein Motto oder Kennwort."
   },
   {
@@ -2539,10 +2470,7 @@
     "begriff": "Mutzbraten",
     "antwort": "Schweinefleisch, am Spieß über Birkenholz gegart",
     "aliase": ["Schweinebraten vom Spieß", "Spießbraten", "Gegrilltes Schweinefleisch"],
-    "koeder": [
-      "Rindfleisch, in Rotwein und Essig eingelegt",
-      "Lammfleisch, im Lehmofen langsam geschmort"
-    ],
+    "koeder": ["Eine Mütze aus gefilztem Loden", "Ein Kartoffelpuffer mit Apfelmus"],
     "erklaerung": "Eine Spezialität aus Ostthüringen. „Mutz“ heißt dort ein Tier ohne Schwanz, gemeint ist das Schwein. Ketchup dazu ist eher verpönt."
   },
   {
@@ -2558,10 +2486,7 @@
     "begriff": "Kirrung",
     "antwort": "Eine kleine Futterstelle, an der Jäger Wild anlocken",
     "aliase": ["Lockfütterung", "Futterstelle für Wild", "Ankirren"],
-    "koeder": [
-      "Eine kleine Lichtung, auf der Hirsche um Weibchen kämpfen",
-      "Eine kleine Hütte, in der Jäger ihre Beute aufhängen"
-    ],
+    "koeder": ["Ein heiseres Krächzen von Krähen", "Ein knarrendes Geräusch alter Dielen"],
     "erklaerung": "An der Kirrung liegt nur wenig Futter, etwa eine Handvoll Mais. Sie soll nicht satt machen, sondern Wildschweine vor den Hochsitz locken."
   },
   {
@@ -2577,7 +2502,7 @@
     "begriff": "Kobel",
     "antwort": "Das kugelige Nest eines Eichhörnchens",
     "aliase": ["Eichhörnchennest", "Kugelnest", "Nest im Baum"],
-    "koeder": ["Das weiche Winterfell eines Hasen", "Die kleine Vorratskammer eines Hamsters"],
+    "koeder": ["Ein frecher Hausgeist aus alten Sagen", "Ein Holzeimer zum Melken"],
     "erklaerung": "Ein Eichhörnchen baut oft mehrere Kobel aus Zweigen, Moos und Laub. Innen sind sie weich gepolstert, ein Eingang zeigt meist nach unten."
   },
   {
@@ -2593,7 +2518,7 @@
     "begriff": "Weisel",
     "antwort": "Die Königin eines Bienenvolkes",
     "aliase": ["Bienenkönigin", "Königin", "Stockmutter"],
-    "koeder": ["Die Leitstute einer Pferdeherde", "Die Wächterin am Flugloch des Stocks"],
+    "koeder": ["Ein kleines Raubtier mit langem Körper", "Ein Wegweiser aus Holz an Wanderwegen"],
     "erklaerung": "Das Wort hängt mit „weisen“ im Sinn von führen zusammen. Ein Bienenvolk ohne Königin nennen Imker „weisellos“."
   },
   {
@@ -2609,7 +2534,7 @@
     "begriff": "Fähe",
     "antwort": "Ein weiblicher Fuchs",
     "aliase": ["Füchsin", "Fuchsweibchen", "Weibchen des Fuchses"],
-    "koeder": ["Ein junger Dachs", "Ein männlicher Hase"],
+    "koeder": ["Ein flaches Boot für Flussüberfahrten", "Ein Faden aus Flachs"],
     "erklaerung": "Auch Wölfin, Marder- und Dachsweibchen heißen in der Jägersprache Fähe. Ein männlicher Fuchs heißt Rüde."
   },
   {
@@ -2626,8 +2551,8 @@
     "antwort": "Die Paarungszeit von Fuchs, Marder und Dachs",
     "aliase": ["Ranzzeit", "Paarungszeit", "Rollzeit"],
     "koeder": [
-      "Der Fellwechsel von Fuchs, Marder und Dachs",
-      "Die Winterruhe von Fuchs, Marder und Dachs"
+      "Der Geruch von altem Fett in der Küche",
+      "Ein Pfiff, mit dem Hirten die Schafe rufen"
     ],
     "erklaerung": "Beim Rotwild heißt die Paarungszeit Brunft, beim Wildschwein Rauschzeit. Füchse ranzen mitten im Winter, im Januar und Februar."
   },
@@ -2644,10 +2569,7 @@
     "begriff": "Pappus",
     "antwort": "Der Haarschirm, mit dem Samen vom Löwenzahn fliegen",
     "aliase": ["Haarkranz", "Flugschirm", "Fallschirm des Samens", "Haarkelch"],
-    "koeder": [
-      "Der klebrige Saft, der aus dem Stängel vom Löwenzahn tritt",
-      "Der dicke Wurzelstock, aus dem der Löwenzahn neu austreibt"
-    ],
+    "koeder": ["Eine Figur aus dem Kasperletheater", "Ein Brei aus Hafer für Kleinkinder"],
     "erklaerung": "Der Pappus wirkt wie ein Fallschirm und trägt den Samen weit fort. Auch Disteln und Schwarzwurzeln haben einen."
   },
   {
@@ -2663,10 +2585,7 @@
     "begriff": "Hexenbesen",
     "antwort": "Ein dichtes Büschel aus Zweigen in einer Baumkrone",
     "aliase": ["Zweigbüschel", "Donnerbusch", "Wirrzopf"],
-    "koeder": [
-      "Ein langer Riss in der Rinde nach einem Blitzschlag",
-      "Ein runder Pilz, der auf alten Baumstümpfen wächst"
-    ],
+    "koeder": ["Ein Kartenspiel mit Zauberkarten", "Ein Kräuterlikör aus dem Harz"],
     "erklaerung": "Hexenbesen entstehen meist durch Pilze, Milben oder Viren, die den Baum zu wildem Wachstum anregen. Aus der Ferne sehen sie wie Nester aus."
   }
 ]

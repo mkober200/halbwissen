@@ -956,7 +956,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     await screen.unmount();
     await wartet(z, 'zuschauer', true);
     expect(screen.getByTestId('erfunden-erfindet')).toHaveTextContent(
-      /Jeder denkt sich zu seinem eigenen Wort eine falsche Bedeutung aus\./,
+      /Jeder denkt sich zu seinem eigenen Wort eine falsche Erklärung aus\./,
     );
     expect(screen.queryByText(/Petrichor|Wort2/)).toBeNull();
   });
@@ -1017,7 +1017,7 @@ describe('Erfundene Wahrheit auf dem eigenen Handy', () => {
     await vor(2_000);
     expect(screen.getByTestId('aufloesung')).toBeOnTheScreen();
     expect(screen.getByTestId('ew-erklaerung')).toHaveTextContent(BEGRIFF.erklaerung);
-    expect(screen.getAllByText(/hat die wahre Bedeutung gefunden/)).toHaveLength(3);
+    expect(screen.getAllByText(/hat die wahre Erklärung gefunden/)).toHaveLength(3);
   });
 });
 

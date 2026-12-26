@@ -12,7 +12,10 @@
     "begriff": "Lemniskate",
     "antwort": "Eine Kurve in Form einer liegenden Acht",
     "aliase": ["Liegende Acht", "Achterkurve", "Unendlichkeitszeichen"],
-    "koeder": ["Eine Kurve in Form einer offenen Spirale", "Eine Kurve in Form eines Herzens"],
+    "koeder": [
+      "Ein Mineral mit grünlich schimmernden Plättchen",
+      "Ein Tanzschritt, bei dem sich die Beine kreuzen"
+    ],
     "erklaerung": "Von lateinisch „lemniscus“, Schleifenband. Am bekanntesten ist die Lemniskate von Bernoulli, die dem Zeichen für Unendlich gleicht."
   },
   {
@@ -28,7 +31,7 @@
     "begriff": "Quisquilien",
     "antwort": "Kleinigkeiten, belanglose Nebensachen",
     "aliase": ["Kleinigkeiten", "Belanglosigkeiten", "Lappalien", "Nichtigkeiten"],
-    "koeder": ["Feine Risse in alter Ölfarbe", "Gekräuselte Haarsträhnen an den Schläfen"],
+    "koeder": ["Feine Risse in alter Ölfarbe", "Das Zwitschern junger Vögel im Nest"],
     "erklaerung": "Von lateinisch „quisquiliae“ für Abfall, Kehricht. Wer sich mit Quisquilien aufhält, verliert das Wesentliche aus den Augen."
   },
   {
@@ -44,7 +47,10 @@
     "begriff": "Glabella",
     "antwort": "Die glatte Stelle zwischen den Augenbrauen",
     "aliase": ["Stelle zwischen den Augenbrauen", "Bereich zwischen den Brauen"],
-    "koeder": ["Die kleine Kuhle unter der Unterlippe", "Die feine Falte am äußeren Augenwinkel"],
+    "koeder": [
+      "Ein Schmetterling mit fast durchsichtigen Flügeln",
+      "Eine dünne Zuckerglasur auf Zitronenkuchen"
+    ],
     "erklaerung": "Von lateinisch „glaber“ für glatt, haarlos. Ärzte klopfen dort beim Glabellareflex, dann blinzelt man."
   },
   {
@@ -61,8 +67,8 @@
     "antwort": "Die leere Hülle, die ein Tier nach der Häutung zurücklässt",
     "aliase": ["Larvenhaut", "Natternhemd", "Abgestreifte Haut"],
     "koeder": [
-      "Die harte Schale, in der ein Insekt den Winter verbringt",
-      "Der Schleim, den eine Schnecke beim Kriechen hinterlässt"
+      "Ein lateinischer Abschiedsgruß unter Briefen",
+      "Eine Weinrebe, die wild an Mauern emporwächst"
     ],
     "erklaerung": "An Teichufern hängen im Sommer oft die leeren Hüllen von Libellenlarven an Halmen – perfekte Abdrücke des Tieres."
   },
@@ -80,8 +86,8 @@
     "antwort": "Ein Buchstabe, der versehentlich in falscher Schrift gesetzt ist",
     "aliase": ["Buchstabe aus einer falschen Schrift", "Falsche Letter"],
     "koeder": [
-      "Ein Druckfehler, bei dem zwei Zeilen vertauscht sind",
-      "Ein verzierter großer Buchstabe am Kapitelanfang"
+      "Ein Brathering, der in Zwiebelsud eingelegt wird",
+      "Scherzhaft für ein Kind, das schnell weint"
     ],
     "erklaerung": "Ein Begriff aus dem Bleisatz für verirrte Lettern. Bastian Sick benannte später seine Sprachkolumne danach."
   },
@@ -99,8 +105,8 @@
     "antwort": "Regen, der verdunstet, bevor er den Boden erreicht",
     "aliase": ["Fallstreifen", "Verdunstender Niederschlag"],
     "koeder": [
-      "Regen, der aus heiterem Himmel bei Sonnenschein fällt",
-      "Regen, der rötlichen Wüstenstaub mit sich bringt"
+      "Eine Ziegenrasse aus den Bergen Sardiniens",
+      "Ein kleines Segelboot mit nur einem Mast"
     ],
     "erklaerung": "Von lateinisch „virga“ für Rute, Zweig. Unter der Wolke hängen dann graue Schleier, die wie Fransen mitten in der Luft enden."
   },
@@ -117,7 +123,10 @@
     "begriff": "Petrichor",
     "antwort": "Der Geruch von Regen auf trockener Erde",
     "aliase": ["Regengeruch", "Geruch nach Regen"],
-    "koeder": ["Das Knistern von Laub unter den Füßen", "Der Glanz von Tau auf einem Spinnennetz"],
+    "koeder": [
+      "Ein Sängerchor, der nur aus Männerstimmen besteht",
+      "Ein grünlicher Stein, der in Bächen glitzert"
+    ],
     "erklaerung": "Geprägt 1964 von zwei australischen Forschern: aus griechisch „petra“ (Stein) und „ichor“, dem Blut der Götter."
   },
   {
@@ -134,8 +143,8 @@
     "antwort": "In der Typografie: die erste Zeile eines Absatzes allein am Seitenende",
     "aliase": ["Einzelne Zeile am Seitenende", "Verwaiste erste Zeile"],
     "koeder": [
-      "In der Typografie: ein Bindestrich, der am Zeilenende ein Wort trennt",
-      "In der Typografie: ein Buchstabe, der tiefer steht als die übrigen"
+      "Ein Kartenspiel, bei dem man Stiche sammelt",
+      "Ein hölzerner Kreisel mit bunten Ringen"
     ],
     "erklaerung": "Setzern gilt so eine verwaiste Zeile als Fehler. Ihr Gegenstück, die letzte Zeile allein oben auf der neuen Seite, hat einen noch derberen Namen."
   },
@@ -152,7 +161,7 @@
     "begriff": "Philtrum",
     "antwort": "Die kleine Rinne zwischen Nase und Oberlippe",
     "aliase": ["Rinne zwischen Nase und Mund", "Oberlippenrinne"],
-    "koeder": ["Das Knorpelstück zwischen den Nasenlöchern", "Das Hautbändchen unter der Zunge"],
+    "koeder": ["Ein Kaffeefilter aus feinem Baumwollstoff", "Ein Album für gesammelte Briefmarken"],
     "erklaerung": "Vom griechischen „philtron“, Liebeszauber. Warum die Rinne so heißt, ist nicht sicher geklärt."
   },
   {
@@ -169,8 +178,8 @@
     "antwort": "Das Stehlen von Nahrung, die ein anderes Tier erbeutet hat",
     "aliase": ["Futterraub", "Nahrungsraub", "Beuteraub"],
     "koeder": [
-      "Das Nachahmen der Warnfarben eines giftigen Tieres",
-      "Das Zusammenleben zweier Arten zum beiderseitigen Nutzen"
+      "Ein Pilz, der sich von den Wurzeln alter Eichen ernährt",
+      "Das Abschreiben fremder Texte ohne Quellenangabe"
     ],
     "erklaerung": "Fregattvögel jagen anderen Seevögeln im Flug die Beute ab. Möwen am Strand machen es mit Pommes kaum anders."
   },
@@ -187,7 +196,7 @@
     "begriff": "blümerant",
     "antwort": "Flau, schwindelig, leicht unwohl",
     "aliase": ["flau", "schwindlig", "unwohl", "mulmig"],
-    "koeder": ["Übermütig, ausgelassen, albern", "Beleidigt, eingeschnappt, gekränkt"],
+    "koeder": ["Reich mit bunten Blüten verziert", "Feierlich und etwas übertrieben vornehm"],
     "erklaerung": "Vom französischen „bleu mourant“, sterbendes Blau, einem blassen Farbton. Wem blümerant ist, dem wird blass vor Augen."
   },
   {
@@ -204,8 +213,8 @@
     "antwort": "Drei Himmelskörper, die genau auf einer Linie stehen",
     "aliase": ["Himmelskörper in einer Linie"],
     "koeder": [
-      "Zwei Sterne, die einander auf engen Bahnen umkreisen",
-      "Ein Planet, der scheinbar rückwärts am Himmel wandert"
+      "Ein ungarischer Volkstanz mit schnellen Drehungen",
+      "Ein Küchenkraut mit zitronigem Duft"
     ],
     "erklaerung": "Bei Neu- und Vollmond stehen Sonne, Erde und Mond so. Dann sind auch die Gezeiten besonders stark: Es gibt Springtide."
   },
@@ -223,8 +232,8 @@
     "antwort": "Eine Glasröhre, die entsteht, wenn ein Blitz in Sand einschlägt",
     "aliase": ["Blitzröhre", "Blitzsinter"],
     "koeder": [
-      "Ein Kristall, der in heißen Quellen langsam heranwächst",
-      "Ein Stein, der beim Aufprall eines Meteoriten schmilzt"
+      "Ein Feuerwerkskörper, der grell aufleuchtet",
+      "Ein Raubvogel mit rostroten Schwanzfedern"
     ],
     "erklaerung": "Von lateinisch „fulgur“ für Blitz. Der Blitz schmilzt den Sand in Sekundenbruchteilen, zurück bleibt eine hohle, verästelte Glasröhre."
   },
@@ -242,8 +251,8 @@
     "antwort": "Veraltet für einen älteren, eingefleischten Junggesellen",
     "aliase": ["Junggeselle", "Alter Junggeselle"],
     "koeder": [
-      "Veraltet für einen eitlen, stets prahlenden Ritter",
-      "Veraltet für einen besonders sturen Dickkopf"
+      "Eine dornige Hecke rund um einen Bauernhof",
+      "Ein Ehrentitel für den Sieger eines Ritterturniers"
     ],
     "erklaerung": "Ursprünglich der Besitzer eines kleinen Nebenguts, eines „Hags“. Mit dem stolzen Auftreten hat der Name nichts zu tun."
   },
@@ -261,8 +270,8 @@
     "antwort": "Das Aufstellen der Körperhaare",
     "aliase": ["Gänsehaut", "Aufstellen der Haare", "Haaresträuben"],
     "koeder": [
-      "Das Kribbeln von eingeschlafenen Händen und Füßen",
-      "Das Zittern der Lippen bei großer Kälte"
+      "Eine Sammlung von Gruselgeschichten für lange Nächte",
+      "Die Kunst, Heuballen zu hohen Türmen zu stapeln"
     ],
     "erklaerung": "Von lateinisch „horrere“ (sich sträuben) und „pilus“ (Haar). Bei Tieren plustert der Reflex das Fell auf, bei uns bleibt nur die Gänsehaut."
   },
@@ -280,8 +289,8 @@
     "antwort": "Die Verbreitung von Pflanzensamen durch Ameisen",
     "aliase": ["Ameisenverbreitung", "Samenverbreitung durch Ameisen"],
     "koeder": [
-      "Die Bestäubung von Blüten durch Fledermäuse",
-      "Die Verbreitung von Pflanzensamen durch Wasser"
+      "Ein antiker Reigentanz zu Ehren der Ernte",
+      "Eine Heilsalbe aus Myrrhe und Bienenwachs"
     ],
     "erklaerung": "Die Samen tragen ein nahrhaftes Anhängsel. Ameisen schleppen sie fort, fressen das Anhängsel und lassen den Samen liegen – so wird er ausgesät."
   },
@@ -298,7 +307,10 @@
     "begriff": "Pütz",
     "antwort": "Seemännisch für einen Eimer",
     "aliase": ["Eimer", "Pütze", "Kübel"],
-    "koeder": ["Seemännisch für eine Hängematte", "Seemännisch für eine Schiffsglocke"],
+    "koeder": [
+      "Ein Klecks Sahne obenauf auf einer Tasse Kakao",
+      "Ein kurzer, kräftiger Wurf beim Kegeln"
+    ],
     "erklaerung": "Das Wort kam über das Niederländische in die Seemannssprache. Mit der Pütz holte man Seewasser zum Schrubben des Decks."
   },
   {
@@ -314,10 +326,7 @@
     "begriff": "Perihel",
     "antwort": "Der sonnennächste Punkt auf der Bahn eines Himmelskörpers",
     "aliase": ["Sonnennähe", "Sonnennächster Punkt"],
-    "koeder": [
-      "Der höchste Punkt der Sonne am Mittagshimmel",
-      "Der Moment, in dem ein Planet hinter der Sonne steht"
-    ],
+    "koeder": ["Ein Säulengang rund um einen Tempelhof", "Eine schmale Krempe an einem Damenhut"],
     "erklaerung": "Überraschend: Die Erde ist der Sonne Anfang Januar am nächsten, mitten im Winter der Nordhalbkugel. Jahreszeiten entstehen durch die Achsneigung."
   },
   {
@@ -334,8 +343,8 @@
     "antwort": "Eine Gesteinsknolle, die innen hohl und voller Kristalle ist",
     "aliase": ["Kristalldruse", "Druse", "Hohle Kristallknolle"],
     "koeder": [
-      "Ein Kieselstein, den ein Fluss ganz rund geschliffen hat",
-      "Ein versteinerter Baumstamm mit Jahresringen"
+      "Ein Landvermesser mit Messlatte und Fernrohr",
+      "Ein altgriechisches Lied zu Ehren der Erde"
     ],
     "erklaerung": "Von außen sieht sie aus wie ein unscheinbarer Stein. Erst aufgesägt zeigt sie ihr Innenleben, etwa aus Amethyst oder Bergkristall."
   },
@@ -353,8 +362,8 @@
     "antwort": "Veraltet für jemanden, der andere heimlich anschwärzt",
     "aliase": ["Zuträger", "Verleumder", "Einflüsterer"],
     "koeder": [
-      "Veraltet für einen Musikanten auf dem Jahrmarkt",
-      "Veraltet für einen Arzt, der Ohren ausspült"
+      "Ein Blasinstrument mit sehr hohem, schrillem Ton",
+      "Ein kalter Nordwind im späten Herbst"
     ],
     "erklaerung": "Wer anderen etwas ins Ohr bläst, flüstert ihnen Gerüchte zu. Die Wendung „jemandem etwas einblasen“ hat denselben Ursprung."
   },
@@ -371,7 +380,10 @@
     "begriff": "Googol",
     "antwort": "Die Zahl Eins mit hundert Nullen",
     "aliase": ["10 hoch 100", "Eins mit hundert Nullen", "1 mit 100 Nullen"],
-    "koeder": ["Die größte bekannte Primzahl", "Die Zahl der Sandkörner der Sahara"],
+    "koeder": [
+      "Ein Kinderspielzeug, das gurgelnde Geräusche macht",
+      "Eine Eulenart aus den Wäldern Südamerikas"
+    ],
     "erklaerung": "Das Wort erfand der neunjährige Neffe des Mathematikers Edward Kasner. Die Firma Google ist danach benannt, nur anders geschrieben."
   },
   {
@@ -388,8 +400,8 @@
     "antwort": "Eine spiegelnde Schicht im Auge, die Katzenaugen leuchten lässt",
     "aliase": ["Reflektierende Schicht im Auge", "Spiegelschicht im Auge"],
     "koeder": [
-      "Eine Schutzhaut, die Krokodile unter Wasser über das Auge ziehen",
-      "Ein dunkler Fleck im Auge, mit dem Vögel die Sonne meiden"
+      "Eine glänzende Wandbespannung aus Seide",
+      "Ein heller Lichtstreif am Abendhimmel nach Gewittern"
     ],
     "erklaerung": "Lateinisch für „leuchtender Teppich“. Die Schicht schickt Licht ein zweites Mal durch die Netzhaut – so sehen Katzen in der Dämmerung viel besser."
   },
@@ -406,7 +418,7 @@
     "begriff": "Augenpulver",
     "antwort": "Eine winzige, kaum lesbare Schrift",
     "aliase": ["Winzige Schrift", "Kleingedrucktes", "Sehr kleine Schrift"],
-    "koeder": ["Feiner Staub, der im Sonnenlicht tanzt", "Der Sand, den das Sandmännchen streut"],
+    "koeder": ["Feiner Staub, der im Sonnenlicht tanzt", "Ein bitterer Kräutertee gegen Müdigkeit"],
     "erklaerung": "Umgangssprachlich und scherzhaft: Wer so kleine Schrift lesen muss, dem brennen bald die Augen – als hätte man Pulver hineingestreut."
   },
   {
@@ -423,8 +435,8 @@
     "antwort": "Das Maß dafür, wie viel Licht eine Fläche zurückstrahlt",
     "aliase": ["Rückstrahlvermögen", "Reflexionsgrad"],
     "koeder": [
-      "Das Maß dafür, wie schnell sich ein Stern bewegt",
-      "Das Maß dafür, wie dicht die Luft auf einem Planeten ist"
+      "Ein Morgenlied, das Mönche bei Sonnenaufgang singen",
+      "Ein weißer Kittel für Bäcker und Konditoren"
     ],
     "erklaerung": "Von lateinisch „albus“ für weiß. Frischer Schnee wirft fast das ganze Licht zurück, ein dunkler Ozean nur einen kleinen Teil."
   },
@@ -443,7 +455,7 @@
     "aliase": ["Speiballen", "Eulengewölle"],
     "koeder": [
       "Ein Nest aus Moos und Federn, das Eichhörnchen bauen",
-      "Das weiche Winterfell junger Schafe vor der Schur"
+      "Ein Deckengewölbe in alten Klosterkellern"
     ],
     "erklaerung": "Darin stecken Knochen, Haare und Federn der Beute. Forscher untersuchen Gewölle, um herauszufinden, welche Mäuse in einer Gegend leben."
   },
@@ -460,7 +472,7 @@
     "begriff": "fürbass",
     "antwort": "Veraltet für: weiter, vorwärts",
     "aliase": ["weiter", "vorwärts", "fort"],
-    "koeder": ["Veraltet für: tief, weiter unten", "Veraltet für: laut und kräftig"],
+    "koeder": ["Sehr tief und brummend gesungen", "Auf Zehenspitzen und mit großer Vorsicht"],
     "erklaerung": "„Fürbass schreiten“ heißt weitergehen. Das „bass“ hat nichts mit Musik zu tun, sondern ist ein altes Wort für „besser, mehr“ wie in „bass erstaunt“."
   },
   {
@@ -477,8 +489,8 @@
     "antwort": "Norddeutsch für einen Hellseher oder Geisterseher",
     "aliase": ["Hellseher", "Geisterseher"],
     "koeder": [
-      "Norddeutsch für einen Spaßvogel und Witzbold",
-      "Norddeutsch für einen Wächter auf dem Leuchtturm"
+      "Ein Gebäck aus Hefeteig mit Speckwürfeln",
+      "Ein Fernglas für die Beobachtung von Vögeln"
     ],
     "erklaerung": "Plattdeutsch: „Spök“ ist Spuk, „kieken“ heißt schauen. Besonders im Münsterland erzählte man sich von Menschen mit dem „zweiten Gesicht“."
   },
@@ -495,7 +507,7 @@
     "begriff": "Ampersand",
     "antwort": "Das Zeichen & als Abkürzung für „und“",
     "aliase": ["Et-Zeichen", "Und-Zeichen", "Kaufmanns-Und"],
-    "koeder": ["Das Zeichen @ in E-Mail-Adressen", "Das Zeichen § für einen Paragrafen"],
+    "koeder": ["Ein Sandstrand an einem Flussufer", "Eine Hängelampe aus buntem Glas"],
     "erklaerung": "Das Zeichen ist eine verschnörkelte Verbindung der Buchstaben e und t – lateinisch „et“ heißt „und“."
   },
   {
@@ -512,8 +524,8 @@
     "antwort": "Gemüse, in winzige Würfel von ein bis zwei Millimetern geschnitten",
     "aliase": ["Feine Würfel", "Gemüsewürfelchen"],
     "koeder": [
-      "Gemüse, in hauchdünne und lange Streifen geschnitten",
-      "Gemüse, mit Butter und Zucker glänzend geschmort"
+      "Ein Mantel aus braunem, grobem Wollstoff",
+      "Ein höfischer Tanz in langsamem Dreiertakt"
     ],
     "erklaerung": "Vermutlich vom französischen „brun“, braun, weil die Würfelchen früher angebräunt wurden. Gesichert ist die Herkunft nicht."
   },
@@ -531,8 +543,8 @@
     "antwort": "Ein Pausenbrot, das man ungegessen wieder mit heimbringt",
     "aliase": ["Wieder mitgebrachtes Pausenbrot", "Übrig gebliebenes Butterbrot"],
     "koeder": [
-      "Ein Brot mit Möhrenraspeln für die Osterzeit",
-      "Ein Brot mit Kräuterquark und Radieschen für den Osterbrunch"
+      "Ein Fangspiel, bei dem ein Kind im Kreis hoppelt",
+      "Ein kurzes Nickerchen nach dem Mittagessen"
     ],
     "erklaerung": "Scherzhaft hieß es, das Brot stamme von einem Hasen, dem man dafür angeblich Salz auf den Schwanz gestreut habe."
   },
@@ -550,8 +562,8 @@
     "antwort": "Das Hinauswerfen eines Menschen aus dem Fenster",
     "aliase": ["Fenstersturz"],
     "koeder": [
-      "Das Zumauern von Fenstern in einer Festung",
-      "Das Abhängen schwerer Vorhänge im Frühling"
+      "Die Kunst des Fechtens mit zwei Degen",
+      "Ein Erlass, der laute Feste an Sonntagen verbot"
     ],
     "erklaerung": "Von lateinisch „fenestra“ für Fenster. Berühmt ist der Prager Fenstersturz von 1618, den die Hinausgeworfenen überlebten."
   },
@@ -568,10 +580,7 @@
     "begriff": "Plörre",
     "antwort": "Abwertend für ein dünnes, wässriges Getränk",
     "aliase": ["Dünner Kaffee", "Wässriges Getränk"],
-    "koeder": [
-      "Abwertend für zu lange gekochtes Gemüse",
-      "Abwertend für einen klebrigen, zähen Pudding"
-    ],
+    "koeder": ["Ein Holzspielzeug, das sich im Kreis dreht", "Eine dicke Wollmütze mit Bommel"],
     "erklaerung": "Meist ist dünner Kaffee oder lascher Tee gemeint. Das Wort ist umgangssprachlich und abwertend."
   },
   {
@@ -588,8 +597,8 @@
     "antwort": "Eine Tarnung, bei der ein Tier einen Zweig oder ein Blatt nachahmt",
     "aliase": ["Tarnung durch Nachahmung", "Nachahmung von Gegenständen"],
     "koeder": [
-      "Das plötzliche Erstarren eines Tieres, um tot zu wirken",
-      "Das Abwerfen eines Körperteils, um einem Angreifer zu entkommen"
+      "Ein stummes Theaterstück mit weißen Masken",
+      "Ein Gedächtnisspiel mit verdeckten Karten"
     ],
     "erklaerung": "Stabheuschrecken sehen aus wie Ästchen, manche Raupen wie Vogelkot. Anders als bei der Mimikry ahmen sie keine Tiere nach, sondern Dinge."
   },
@@ -607,7 +616,7 @@
     "antwort": "Eine altmodische Verbeugung mit Zurückziehen eines Fußes",
     "aliase": ["Verbeugung", "Diener"],
     "koeder": [
-      "Eine Fußmatte aus Borsten vor dem Hauseingang",
+      "Ein Huhn, das im Hof nach Körnern scharrt",
       "Ein Schlittschuh mit gezackter Spitze zum Bremsen"
     ],
     "erklaerung": "Beim Verbeugen zog man einen Fuß nach hinten über den Boden, das kratzte hörbar. Heute spottet man so über übertriebene Höflichkeit."
@@ -625,10 +634,7 @@
     "begriff": "Gnomon",
     "antwort": "Der schattenwerfende Stab einer Sonnenuhr",
     "aliase": ["Schattenstab", "Schattenwerfer", "Zeiger der Sonnenuhr"],
-    "koeder": [
-      "Das Zahnrad, das in Turmuhren die Glocke auslöst",
-      "Die Nadel eines Kompasses, die nach Norden weist"
-    ],
+    "koeder": ["Ein Gartenzwerg aus gebranntem Ton", "Ein kurzer Merkvers für Schulkinder"],
     "erklaerung": "Griechisch für „Anzeiger“ oder „Kenner“. Schon in der Antike maß man mit einem Gnomon den Sonnenstand zur Mittagszeit."
   },
   {
@@ -644,10 +650,7 @@
     "begriff": "Pürzel",
     "antwort": "In der Jägersprache der Schwanz des Wildschweins",
     "aliase": ["Schwanz des Wildschweins", "Wildschweinschwanz"],
-    "koeder": [
-      "In der Jägersprache der Rüssel des Wildschweins",
-      "In der Jägersprache das Junge des Wildschweins"
-    ],
+    "koeder": ["Ein kleiner Purzelbaum im Turnunterricht", "Ein Kringel aus Laugenteig"],
     "erklaerung": "Jäger haben für fast jedes Körperteil ein eigenes Wort: Beim Hasen heißt der Schwanz „Blume“, beim Wildschwein eben Pürzel."
   },
   {
@@ -664,8 +667,8 @@
     "antwort": "Das hin- und herschwingende Rad in einer mechanischen Uhr",
     "aliase": ["Schwingrad der Uhr", "Schwungrad der Uhr"],
     "koeder": [
-      "Die Feder, die eine Taschenuhr nach dem Aufziehen antreibt",
-      "Das Glöckchen, das in einem Wecker die Zeit schlägt"
+      "Eine Wiege, die man mit dem Fuß schaukelt",
+      "Ein Brettspiel mit springenden Holzfiguren"
     ],
     "erklaerung": "Sie heißt so, weil sie nie zur Ruhe kommt. Zusammen mit einer feinen Spiralfeder gibt sie der Uhr den Takt vor."
   },
@@ -683,8 +686,8 @@
     "antwort": "Auf Schiffen die halben Stunden mit der Glocke anschlagen",
     "aliase": ["Glasen schlagen", "Schiffsglocke schlagen"],
     "koeder": [
-      "Auf Schiffen das Deck mit Sand und Steinen schrubben",
-      "Auf Schiffen die Lampen vor einem Sturm abdunkeln"
+      "Mit offenen Augen vor sich hin träumen",
+      "Eine Wiese mähen, solange noch Tau liegt"
     ],
     "erklaerung": "Früher maß man die Zeit mit Sanduhren, dem „Glas“. War es durchgelaufen, schlug man die Glocke – nach acht Glasen endet eine Wache."
   },
@@ -701,10 +704,7 @@
     "begriff": "Jabot",
     "antwort": "Eine Rüsche aus Spitze, die vorne am Hemdkragen hängt",
     "aliase": ["Spitzenrüsche", "Brustkrause", "Halsrüsche"],
-    "koeder": [
-      "Ein steifer Hut aus Filz mit breiter Krempe",
-      "Ein bestickter Gürtel aus Seide für Festtage"
-    ],
+    "koeder": ["Eine Fischsuppe aus der Provence", "Ein Tanzschritt mit einem kurzen Sprung"],
     "erklaerung": "Französisch eigentlich für den Kropf eines Vogels. Zur Robe tragen manche Richterinnen und Anwältinnen bis heute ein Jabot."
   },
   {
@@ -721,8 +721,8 @@
     "antwort": "Ein Satzzeichen aus Frage- und Ausrufezeichen in einem",
     "aliase": ["Fragausrufezeichen", "Frage-Ausrufezeichen"],
     "koeder": [
-      "Ein Satzzeichen, das Ironie in einem Satz anzeigt",
-      "Ein Satzzeichen für einen abgebrochenen Gedanken"
+      "Ein Verhör, bei dem zwei Polizisten abwechselnd fragen",
+      "Ein lauter Knall beim Feuerwerk"
     ],
     "erklaerung": "1962 von einem US-Werbefachmann erfunden: aus „interrogatio“ (Frage) und „bang“, dem Druckerslang für das Ausrufezeichen."
   },
@@ -740,8 +740,8 @@
     "antwort": "Ein heißes Wasserbad zum schonenden Garen oder Warmhalten",
     "aliase": ["Wasserbad"],
     "koeder": [
-      "Ein Kupferkessel zum Aufschlagen von Sahne und Eischnee",
-      "Ein Marmorbrett zum kühlen Ausrollen von Blätterteig"
+      "Ein Kurort mit warmen Quellen in Südfrankreich",
+      "Ein Kinderlied über eine fleißige Magd"
     ],
     "erklaerung": "Benannt wohl nach der antiken Alchemistin Maria Prophetissa. In der Küche schmilzt man darin Schokolade, ohne dass sie anbrennt."
   },
@@ -759,8 +759,8 @@
     "antwort": "Scherzhaft für einen Einkaufsroller zum Hinterherziehen",
     "aliase": ["Einkaufstrolley", "Einkaufsroller", "Trolley"],
     "koeder": [
-      "Scherzhaft für einen Tretroller für Erwachsene",
-      "Scherzhaft für einen besonders lauten Rasenmäher"
+      "Ein schneller Tanz mit lautem Absatzklappern",
+      "Ein Sportwagen aus Holz für Seifenkistenrennen"
     ],
     "erklaerung": "Gezogen wird er dicht an den Hacken entlang – und manche rollen damit so stolz zum Wochenmarkt wie andere im Sportwagen."
   },
@@ -778,8 +778,8 @@
     "antwort": "Ein Scherbengericht zur Verbannung von Bürgern im alten Athen",
     "aliase": ["Scherbengericht", "Ostrazismus"],
     "koeder": [
-      "Ein Wettlauf zu Ehren der Stadtgöttin im alten Athen",
-      "Ein Losverfahren zur Wahl der Richter im alten Athen"
+      "Eine Austernzucht an der Mittelmeerküste",
+      "Eine Gymnastik mit schweren Holzkeulen"
     ],
     "erklaerung": "Die Bürger ritzten Namen in Tonscherben, die „ostraka“. Wer die meisten Stimmen bekam, musste die Stadt für zehn Jahre verlassen."
   },
@@ -797,8 +797,8 @@
     "antwort": "Kaffee-Ersatz aus Malz, Getreide oder Zichorie",
     "aliase": ["Malzkaffee", "Ersatzkaffee", "Getreidekaffee"],
     "koeder": [
-      "Ein Kuchen aus altbackenem Brot und Rosinen",
-      "Ein Brei aus Haferflocken und Buttermilch"
+      "Ein Kartenspiel, bei dem man schnell reagieren muss",
+      "Eine lästige kleine Stechmücke"
     ],
     "erklaerung": "Die Herkunft ist umstritten: rheinisch „Mucke“ (brauner Holzmulm) und „fuck“ (faul) oder französisch „mocca faux“, falscher Kaffee."
   },
@@ -816,8 +816,8 @@
     "antwort": "Eine Zierfigur auf der Spitze oder den Ecken eines Giebels",
     "aliase": ["Akroter", "Giebelschmuck", "Giebelfigur"],
     "koeder": [
-      "Eine Säule, die statt eines Kapitells eine Kugel trägt",
-      "Ein schmaler Laufgang, der rund um eine Kuppel führt"
+      "Ein Turngerät für akrobatische Übungen",
+      "Ein Gedicht, dessen letzte Zeile wie die erste lautet"
     ],
     "erklaerung": "Griechisch für „äußerster Punkt“. Auf antiken Tempeln standen dort Palmetten, Greifen oder Siegesgöttinnen."
   },
@@ -835,8 +835,8 @@
     "antwort": "Ein Erker an der Burgmauer zum Bewerfen von Angreifern",
     "aliase": ["Gusserker", "Maschikuli"],
     "koeder": [
-      "Eine Fackelhalterung aus Eisen neben dem Burgtor",
-      "Eine Rinne, durch die Regenwasser vom Burgdach floss"
+      "Ein Werkzeug, mit dem man Boote mit Teer abdichtet",
+      "Ein Holzpfropfen, mit dem man Weinfässer verschließt"
     ],
     "erklaerung": "Durch Öffnungen im Boden warf man Steine oder goss heißes Wasser. Heißes Pech war dafür wohl meist zu kostbar."
   },
@@ -854,8 +854,8 @@
     "antwort": "Das Beibehalten jugendlicher Merkmale bei erwachsenen Tieren",
     "aliase": ["Jugendmerkmale bei Erwachsenen"],
     "koeder": [
-      "Das gleichzeitige Schlüpfen aller Jungtiere einer Kolonie",
-      "Das völlige Ausbleiben des Alterns bei manchen Quallen"
+      "Ein Kunststil, der antike Tempel nachbaut",
+      "Eine Leuchtreklame aus bunten Glasröhren"
     ],
     "erklaerung": "Der Axolotl bleibt sein Leben lang eine Art Larve mit Kiemen und kann sich trotzdem fortpflanzen."
   },
@@ -873,8 +873,8 @@
     "antwort": "Ein Heft, das wie eine Ziehharmonika gefaltet ist",
     "aliase": ["Faltbuch", "Leporellobuch", "Zickzackheft"],
     "koeder": [
-      "Ein Buch, aus dem beim Aufklappen Figuren springen",
-      "Ein Daumenkino aus vielen kleinen Zeichnungen"
+      "Ein Hasenbraten nach italienischer Art",
+      "Ein Eis mit Zitronen- und Erdbeergeschmack"
     ],
     "erklaerung": "Benannt nach Leporello, dem Diener in Mozarts „Don Giovanni“: Er entrollt eine ellenlange Liste mit den Liebschaften seines Herrn."
   },
@@ -892,8 +892,8 @@
     "antwort": "Das Tanzen von Wassertropfen auf einer sehr heißen Platte",
     "aliase": ["Leidenfrost-Phänomen", "Tanzende Wassertropfen"],
     "koeder": [
-      "Das Platzen von Glas, wenn es zu schnell abkühlt",
-      "Das Knacken von Eis, wenn man es in Wasser legt"
+      "Die Erfahrung, dass Frost Äpfel süßer macht",
+      "Eine Novelle über eine traurige Liebe im Winter"
     ],
     "erklaerung": "Unter dem Tropfen bildet sich ein dünnes Dampfpolster, das ihn isoliert. Beschrieben hat das 1756 der Arzt Johann Gottlob Leidenfrost."
   },
@@ -911,8 +911,8 @@
     "antwort": "Das Zirpen von Insekten durch Aneinanderreiben von Körperteilen",
     "aliase": ["Zirpen", "Zirpgeräusch"],
     "koeder": [
-      "Das Leuchten von Glühwürmchen durch eine chemische Reaktion",
-      "Das Summen von Bienen durch sehr schnelle Flügelschläge"
+      "Das strenge Ermahnen eines Schülers vor der Klasse",
+      "Ein Wettlauf mit besonders großen Schritten"
     ],
     "erklaerung": "Grillen streichen etwa eine gezahnte Leiste des einen Flügels über eine Kante des anderen – ähnlich wie ein Fingernagel über einen Kamm."
   },
@@ -930,8 +930,8 @@
     "antwort": "Der tiefste Raum im Schiffsrumpf, in dem sich Wasser sammelt",
     "aliase": ["Kielraum", "Schiffsboden"],
     "koeder": [
-      "Die kühle Kammer neben der Kombüse für Pökelfleisch",
-      "Der Ausguck in luftiger Höhe am höchsten Mast"
+      "Eine flache Holzschale zum Teigkneten",
+      "Ein Schimpfwort für billige, schlechte Ware"
     ],
     "erklaerung": "Hier sammelt sich alles, was durch Rumpf und Deck sickert. Bilgenpumpen müssen das Wasser regelmäßig wieder hinausbefördern."
   },
@@ -949,8 +949,8 @@
     "antwort": "Eine Folge mehrerer Töne, gesungen auf nur einer Silbe",
     "aliase": ["Melismatik", "Viele Töne auf einer Silbe"],
     "koeder": [
-      "Ein kurzer Vorschlag aus einem einzigen schnellen Ton",
-      "Ein Lied, das von mehreren Stimmen versetzt gesungen wird"
+      "Ein Kräutertee aus Zitronenmelisse",
+      "Eine träumerische Schwermut nach Sonnenuntergang"
     ],
     "erklaerung": "Ein bekanntes Beispiel ist das lang gezogene „Glo-o-o-o-ria“ in einem Weihnachtslied. Auch Popsängerinnen verzieren Silben gern so."
   },
@@ -967,10 +967,7 @@
     "begriff": "Borborygmus",
     "antwort": "Das hörbare Grummeln und Gluckern im Bauch",
     "aliase": ["Magenknurren", "Bauchgrummeln", "Darmgeräusch"],
-    "koeder": [
-      "Das Knacken der Fingergelenke beim Strecken",
-      "Das Pfeifen der Nase beim tiefen Einatmen"
-    ],
+    "koeder": ["Ein knorriger Baum mit krummen Ästen", "Ein Fabelwesen aus nordischen Sagen"],
     "erklaerung": "Das Wort kommt aus dem Griechischen und ist lautmalerisch: Es klingt selbst schon ein bisschen nach Gluckern."
   },
   {
@@ -987,8 +984,8 @@
     "antwort": "Die Eigenschaft, durch Schütteln oder Rühren flüssiger zu werden",
     "aliase": ["Flüssiger werden beim Rühren", "Flüssiger werden beim Schütteln"],
     "koeder": [
-      "Die Eigenschaft, beim Abkühlen plötzlich zu kristallisieren",
-      "Die Eigenschaft, im Sonnenlicht langsam die Farbe zu wechseln"
+      "Eine Reise mit dem Schiff durch die Tropen",
+      "Die Lehre von giftigen Pflanzen und Pilzen"
     ],
     "erklaerung": "Ketchup ist das Alltagsbeispiel: Nach dem Schütteln fließt er besser. Auch Wandfarbe ist oft so gemacht, damit sie nicht von der Rolle tropft."
   },
@@ -1006,8 +1003,8 @@
     "antwort": "Ein Harz, mit dem man den Geigenbogen einreibt",
     "aliase": ["Geigenharz", "Bogenharz"],
     "koeder": [
-      "Ein Holz, aus dem man Geigenböden schnitzt",
-      "Ein Lack, der Klavierholz zum Glänzen bringt"
+      "Eine Säulenhalle für Feste und Versammlungen",
+      "Ein Sprachrohr für Kapitäne auf großen Schiffen"
     ],
     "erklaerung": "Benannt nach der antiken Stadt Kolophon. Ohne das Harz würden die Bogenhaare über die Saiten rutschen, ohne einen Ton zu erzeugen."
   },
@@ -1024,10 +1021,7 @@
     "begriff": "Kolophon",
     "antwort": "Ein Schlussvermerk in alten Büchern mit Drucker, Ort und Datum",
     "aliase": ["Schlussschrift", "Druckvermerk"],
-    "koeder": [
-      "Ein Siegel aus Wachs, das ein altes Buch verschlossen hielt",
-      "Ein Schmuckband aus Stoff, das als Lesezeichen dient"
-    ],
+    "koeder": ["Ein riesiges Standbild am Eingang eines Hafens", "Eine Klangschale aus Bronze"],
     "erklaerung": "Griechisch für „Gipfel, Abschluss“. Heute stehen diese Angaben meist im Impressum – vorne statt hinten."
   },
   {
@@ -1043,10 +1037,7 @@
     "begriff": "Ersitzung",
     "antwort": "Der Erwerb von Eigentum durch langen gutgläubigen Besitz",
     "aliase": ["Eigentum durch Besitz", "Eigentumserwerb durch Zeitablauf"],
-    "koeder": [
-      "Das Recht, vor Gericht sitzend statt stehend auszusagen",
-      "Die Pflicht eines Erben, das Haus selbst zu bewohnen"
-    ],
+    "koeder": ["Ein Sitzstreik vor einem Werkstor", "Das Ausbrüten der Eier durch eine Henne"],
     "erklaerung": "Nach deutschem Recht wird man Eigentümer einer beweglichen Sache, wenn man sie zehn Jahre gutgläubig als eigene besitzt."
   },
   {
@@ -1063,8 +1054,8 @@
     "antwort": "Die schlagfertige Antwort, die einem erst zu spät einfällt",
     "aliase": ["Zu später Einfall", "Esprit de l'escalier", "Verspätete Antwort"],
     "koeder": [
-      "Ein Witz, den man sich immer wieder weitererzählt",
-      "Ein Witz, über den nur der Erzähler selbst lacht"
+      "Ein Kinderspiel, bei dem man über Stufen hüpft",
+      "Ein Scherz, über den nur der Erzähler selbst lacht"
     ],
     "erklaerung": "Nach dem französischen „esprit de l’escalier“: Die perfekte Antwort fällt einem erst auf der Treppe ein, wenn man schon gegangen ist."
   },
@@ -1081,10 +1072,7 @@
     "begriff": "Zeste",
     "antwort": "Ein feiner Streifen der äußeren Schale von Zitrusfrüchten",
     "aliase": ["Zitronenschale", "Orangenschale", "Schalenstreifen"],
-    "koeder": [
-      "Ein feiner Streifen von gesalzenem, getrocknetem Fisch",
-      "Ein feiner Streifen kandierter Ingwer zum Verzieren"
-    ],
+    "koeder": ["Eine Geste der Zustimmung mit erhobener Hand", "Ein Würfelspiel mit drei Würfeln"],
     "erklaerung": "Das weiße Häutchen darunter schmeckt bitter, darum nimmt man nur die farbige Außenschicht ab – am besten mit einem Zestenreißer."
   },
   {
@@ -1101,8 +1089,8 @@
     "antwort": "Norddeutsch für eine kurze Arbeitspause",
     "aliase": ["Pause", "Verschnaufpause", "Arbeitspause"],
     "koeder": [
-      "Norddeutsch für eine steife Brise von See",
-      "Norddeutsch für ein belegtes Fischbrötchen"
+      "Ein flacher Stein zum Hüpfenlassen auf dem Wasser",
+      "Ein Kartenspiel mit fünfzehn Karten für jeden"
     ],
     "erklaerung": "Plattdeutsch für „fünfzehn“: gemeint war eine kurze Pause von etwa einer Viertelstunde."
   },
@@ -1120,8 +1108,8 @@
     "antwort": "Die Tilgung jeder Erinnerung an eine geächtete Person",
     "aliase": ["Verdammung des Andenkens", "Tilgung des Andenkens"],
     "koeder": [
-      "Die Pflicht, einen Toten ein Jahr lang zu betrauern",
-      "Das Recht eines Siegers, den Besiegten umzubenennen"
+      "Ein Gedächtnistraining mit lateinischen Versen",
+      "Ein Staudamm, der ein Tal in einen See verwandelt"
     ],
     "erklaerung": "Im alten Rom meißelte man Namen aus Inschriften und zerstörte Statuen. Gerade die Lücken verraten heute, wen man vergessen wollte."
   },
@@ -1139,8 +1127,8 @@
     "antwort": "Ein schwäbisches Eiergebäck, das beim Backen hoch aufgeht",
     "aliase": ["Pfitzaufe", "Pfitzauf-Gebäck"],
     "koeder": [
-      "Ein schwäbischer Kartoffelbrei mit gerösteten Zwiebeln",
-      "Ein schwäbischer Hefezopf mit Zuckerguss und Mandeln"
+      "Ein kurzer Pfiff, mit dem man den Hund ruft",
+      "Ein Kinderspiel mit springenden Holzkreiseln"
     ],
     "erklaerung": "Gebacken wird er in einer eigenen Form mit Mulden. Der Teig geht so stark auf, dass er über den Rand wächst – schwäbisch: er „pfitzt auf“."
   },
@@ -1158,8 +1146,8 @@
     "antwort": "Eine Frauenstatue, die anstelle einer Säule das Gebälk trägt",
     "aliase": ["Gebälkträgerin", "Säulenfigur"],
     "koeder": [
-      "Eine Frauenstatue, die einen Brunnen mit Wasser speist",
-      "Eine Frauenstatue, die als Galionsfigur am Bug steht"
+      "Eine Seekarte mit eingezeichneten Strömungen",
+      "Ein Gewürz aus getrockneten Blütenknospen"
     ],
     "erklaerung": "Berühmt sind die sechs Karyatiden am Erechtheion auf der Akropolis in Athen. Das männliche Gegenstück heißt Atlant."
   },
@@ -1177,8 +1165,8 @@
     "antwort": "Scherzhaft für einen festlichen Gehrock",
     "aliase": ["Gehrock", "Sonntagsrock", "Festtagsrock"],
     "koeder": [
-      "Scherzhaft für eine Kochschürze aus Leder",
-      "Scherzhaft für einen dicken Wintermantel"
+      "Eine Fettschicht, die sich auf kalter Soße absetzt",
+      "Ein Volkstanz beim Erntefest"
     ],
     "erklaerung": "Gebildet nach dem älteren „Bratenwams“, einem Kleidungsstück für Festmähler: der gute Rock für feierliche Anlässe."
   },
@@ -1195,10 +1183,7 @@
     "begriff": "Byssus",
     "antwort": "Die Haftfäden, mit denen sich Muscheln am Fels festhalten",
     "aliase": ["Byssusfäden", "Haftfäden", "Muschelbart"],
-    "koeder": [
-      "Die Kalkschicht, mit der Muscheln ihre Perlen bilden",
-      "Der Muskel, mit dem Muscheln ihre Schalen schließen"
-    ],
+    "koeder": ["Ein heißer Wüstenwind aus dem Süden", "Ein Begrüßungskuss auf beide Wangen"],
     "erklaerung": "Aus den Fäden der Edlen Steckmuschel webte man früher die kostbare Muschelseide, die golden schimmert."
   },
   {
@@ -1215,8 +1200,8 @@
     "antwort": "Ein Leuchten, das beim Zerbrechen oder Reiben von Kristallen entsteht",
     "aliase": ["Reibungsleuchten", "Leuchten beim Zerbrechen"],
     "koeder": [
-      "Ein Leuchten, das Tiefseefische mit eigenen Bakterien erzeugen",
-      "Ein Leuchten, das nach Sonnenlicht noch stundenlang anhält"
+      "Ein Treffen dreier Stämme zur Beratung",
+      "Ein Lichtspiel aus drei Scheinwerfern im Theater"
     ],
     "erklaerung": "Zerbeißt man im Dunkeln ein Wintergrün-Bonbon, blitzt es bläulich. Auch beim schnellen Abziehen von Klebeband kann es kurz leuchten."
   },
@@ -1234,8 +1219,8 @@
     "antwort": "Lange Tasthaare, etwa die Schnurrhaare einer Katze",
     "aliase": ["Schnurrhaare", "Tasthaare"],
     "koeder": [
-      "Die kleinen Hornschuppen an den Füßen von Vögeln",
-      "Die dichten Haarbüschel zwischen den Ballen von Hunden"
+      "Ein Brummkreisel, der beim Drehen summt",
+      "Die feinen Sprünge in einer Fensterscheibe"
     ],
     "erklaerung": "Sie sitzen in besonders nervenreichen Haarbälgen. Katzen spüren damit im Dunkeln sogar Luftzüge und merken, ob sie durch eine Lücke passen."
   },
@@ -1252,10 +1237,7 @@
     "begriff": "Tsundoku",
     "antwort": "Das Kaufen von Büchern, die dann ungelesen liegen bleiben",
     "aliase": ["Ungelesene Bücherstapel", "Bücher stapeln"],
-    "koeder": [
-      "Das Lesen eines dicken Buches in einem einzigen Zug",
-      "Das heimliche Lesen unter der Bettdecke mit Taschenlampe"
-    ],
+    "koeder": ["Ein japanisches Brettspiel mit schwarzen Steinen", "Eine Suppe aus Algen und Tofu"],
     "erklaerung": "Ein japanisches Wort aus „tsunde oku“ (aufstapeln und liegen lassen) und „doku“ (lesen)."
   },
   {
@@ -1271,10 +1253,7 @@
     "begriff": "Ostinato",
     "antwort": "Eine kurze Tonfolge, die ständig wiederholt wird",
     "aliase": ["Ostinatofigur", "Riff", "Wiederholte Tonfolge"],
-    "koeder": [
-      "Eine kurze Pause, in der das ganze Orchester schweigt",
-      "Ein Akkord, dessen Töne nacheinander erklingen"
-    ],
+    "koeder": ["Ein Kräuterlikör aus Norditalien", "Eine Brettspielfigur, die nur rückwärts zieht"],
     "erklaerung": "Italienisch für „hartnäckig“. Ravels „Boléro“ lebt von einem Rhythmus der kleinen Trommel, der etwa eine Viertelstunde lang durchläuft."
   },
   {
@@ -1290,10 +1269,7 @@
     "begriff": "Singultus",
     "antwort": "Der medizinische Fachbegriff für Schluckauf",
     "aliase": ["Schluckauf", "Hicksen", "Hicks"],
-    "koeder": [
-      "Der medizinische Fachbegriff für das Gähnen",
-      "Der medizinische Fachbegriff für das Niesen"
-    ],
+    "koeder": ["Ein Einzelgänger, der lieber allein lebt", "Ein feierlicher Gesang im Kloster"],
     "erklaerung": "Von lateinisch „singultus“ für Schluchzen. Das Zwerchfell zuckt, die Stimmritze schließt sich – und es macht „hick“."
   },
   {
@@ -1310,8 +1286,8 @@
     "antwort": "Ein Gegenstand, der die Handlung antreibt, aber selbst unwichtig ist",
     "aliase": ["Handlungsauslöser", "Aufhänger"],
     "koeder": [
-      "Ein Gegenstand, der in jedem Film eines Regisseurs versteckt ist",
-      "Eine Szene, die erst nach dem Abspann noch überraschend kommt"
+      "Ein schottischer Pudding aus Hafer und Rosinen",
+      "Ein Kniff beim Golfen, um den Ball anzuschneiden"
     ],
     "erklaerung": "Alfred Hitchcock machte den Begriff bekannt: Ob geheime Pläne oder ein Koffer – das Publikum muss nur glauben, dass alle ihn haben wollen."
   },
@@ -1328,10 +1304,7 @@
     "begriff": "Theremin",
     "antwort": "Ein elektronisches Instrument, das man ohne Berührung spielt",
     "aliase": ["Ätherwellengeige", "Termenvox"],
-    "koeder": [
-      "Eine Glasharfe, die man mit nassen Fingern spielt",
-      "Eine Orgel, die mit heißem Wasserdampf betrieben wird"
-    ],
+    "koeder": ["Ein Heilbad mit warmem Quellwasser", "Ein Kalender für die Mondphasen"],
     "erklaerung": "Erfunden um 1920 von Leon Theremin. Die Hände schweben vor zwei Antennen; der schaurige Klang prägte viele alte Science-Fiction-Filme."
   },
   {
@@ -1347,10 +1320,7 @@
     "begriff": "Fiale",
     "antwort": "Ein schlankes, spitzes Ziertürmchen an gotischen Bauten",
     "aliase": ["Ziertürmchen", "Pinakel"],
-    "koeder": [
-      "Ein kleiner Glockenturm auf dem Dach eines Rathauses",
-      "Eine Steinrinne, die Regenwasser von der Wand ableitet"
-    ],
+    "koeder": ["Eine kleine Zweigstelle eines Geschäfts", "Ein Faden aus feinem Silberdraht"],
     "erklaerung": "Fialen sitzen etwa auf Strebepfeilern und lassen gotische Kathedralen wie den Kölner Dom wie einen Wald aus Spitzen wirken."
   },
   {
@@ -1366,7 +1336,10 @@
     "begriff": "Pantoffelkino",
     "antwort": "Scherzhaft für das Fernsehen",
     "aliase": ["Fernsehen", "Fernseher", "Glotze"],
-    "koeder": ["Scherzhaft für ein Autokino", "Scherzhaft für das Kasperletheater"],
+    "koeder": [
+      "Ein Puppenspiel, bei dem man Socken über die Hände zieht",
+      "Ein Filmabend für Kinder im Schlafanzug"
+    ],
     "erklaerung": "Kino, für das man nicht aus dem Haus muss: Man schaut in Hausschuhen. Das Wort stammt aus den frühen Jahren des Fernsehens."
   },
   {
@@ -1382,10 +1355,7 @@
     "begriff": "Lapilli",
     "antwort": "Erbsen- bis nussgroße Lavabröckchen aus einem Vulkan",
     "aliase": ["Vulkanische Steinchen", "Lavasteinchen"],
-    "koeder": [
-      "Kleine Kalkkügelchen aus einer Tropfsteinhöhle",
-      "Winzige Hagelkörner aus einem Sommergewitter"
-    ],
+    "koeder": ["Ein Kinderlied aus Neapel", "Ein kleiner Schoßhund mit langem Fell"],
     "erklaerung": "Italienisch für „Steinchen“. Beim Ausbruch des Vesuvs im Jahr 79 fielen meterhoch Lapilli auf Pompeji."
   },
   {
@@ -1402,8 +1372,8 @@
     "antwort": "Ein Winkelmesser mit verstellbarem Schenkel zum Übertragen",
     "aliase": ["Stellwinkel", "Schrägmaß"],
     "koeder": [
-      "Ein Hobel mit gewölbter Sohle für runde Kanten und Mulden",
-      "Ein Hammer mit weichem Lederkopf zum Treiben von Blech"
+      "Ein Kuschelkissen für den Mittagsschlaf",
+      "Ein flacher Hang zwischen zwei Weinbergen"
     ],
     "erklaerung": "Tischler und Zimmerleute greifen damit einen schrägen Winkel ab und übertragen ihn aufs Werkstück – ganz ohne Gradzahlen."
   },
@@ -1421,8 +1391,8 @@
     "antwort": "Eine verkleinerte oder verkürzte Koseform eines Namens",
     "aliase": ["Kosename", "Koseform"],
     "koeder": [
-      "Ein Name, der rückwärts gelesen einen neuen ergibt",
-      "Ein Name, der aus den Anfängen anderer Wörter besteht"
+      "Ein Ritual mit Pferden in der Antike",
+      "Ein kurzer Chorgesang am Ende eines Dramas"
     ],
     "erklaerung": "Griechisch für „Verkleinerung, Schmeichelei“. Im Deutschen entsteht er oft mit -chen, -lein oder -i, etwa „Hansi“ oder „Lenchen“."
   },
@@ -1440,8 +1410,8 @@
     "antwort": "Das Recht, für Bauarbeiten das Nachbargrundstück zu betreten",
     "aliase": ["Leiterrecht", "Hammerschlags- und Leiterrecht"],
     "koeder": [
-      "Das Recht, einen Zaun ohne Zustimmung des Nachbarn zu setzen",
-      "Das Recht eines Schmieds, auch an Sonntagen zu arbeiten"
+      "Das Recht der Schmiede, auch nachts zu arbeiten",
+      "Eine alte Strafe für ungehorsame Schmiedegesellen"
     ],
     "erklaerung": "Geregelt in den Nachbarrechtsgesetzen vieler Bundesländer. Der Nachbar muss es dulden, darf aber vorher Bescheid und notfalls Ersatz für Schäden verlangen."
   },
@@ -1458,10 +1428,7 @@
     "begriff": "Duxelles",
     "antwort": "Eine Farce aus fein gehackten Pilzen und Schalotten",
     "aliase": ["Pilzfarce", "Pilzpaste"],
-    "koeder": [
-      "Eine Soße aus Eigelb, Butter und frischem Estragon",
-      "Ein Gebäck aus Brandteig mit einer Käsefüllung"
-    ],
+    "koeder": ["Ein Herzog aus einem belgischen Adelshaus", "Ein Tanz mit zwei Partnern im Kreis"],
     "erklaerung": "Benannt nach dem Marquis d’Uxelles, dessen Koch La Varenne sie im 17. Jahrhundert erfunden haben soll. Sie steckt im Filet Wellington."
   },
   {
@@ -1477,10 +1444,7 @@
     "begriff": "Plumeau",
     "antwort": "Ein dickes, bauschiges Federbett",
     "aliase": ["Federbett", "Daunendecke", "Oberbett"],
-    "koeder": [
-      "Ein kleiner gepolsterter Fußschemel",
-      "Ein breiter Federschmuck für den Hut einer Dame"
-    ],
+    "koeder": ["Ein Pflaumenkuchen mit Streuseln", "Ein Bleiklotz zum Ausloten von Wänden"],
     "erklaerung": "Vom französischen „plume“ für Feder. In vielen Großelternhäusern lag das Plumeau prall aufgeschüttelt auf dem Bett."
   },
   {
@@ -1496,7 +1460,7 @@
     "begriff": "Kemenate",
     "antwort": "Ein beheizbarer Wohnraum in einer Burg",
     "aliase": ["Frauengemach", "Heizbares Zimmer", "Beheizbares Gemach"],
-    "koeder": ["Ein Vorratskeller tief unter dem Burgturm", "Ein Wehrgang oben auf der Burgmauer"],
+    "koeder": ["Ein Gewürz aus gemahlenem Kreuzkümmel", "Ein Bergkamm mit schroffen Felsnadeln"],
     "erklaerung": "Von lateinisch „caminata“, Raum mit Kamin. Heute nennt man das eigene gemütliche Zimmer manchmal scherzhaft „meine Kemenate“."
   },
   {
@@ -1513,8 +1477,8 @@
     "antwort": "Ein rheinhessischer Dip aus Frischkäse, Zwiebeln und Paprika",
     "aliase": ["Spundekäse", "Frischkäsedip"],
     "koeder": [
-      "Ein rheinhessischer Käse, der in einem Weinfass reift",
-      "Ein rheinhessischer Hartkäse mit einer Kümmelrinde"
+      "Ein Wettspiel, bei dem man Korken wirft",
+      "Ein Vesperkorb für die Arbeit im Weinberg"
     ],
     "erklaerung": "Der Name kommt vom Spund, dem Stöpsel eines Fasses: Der Aufstrich wurde in länglicher Kegelform angerichtet, die daran erinnert."
   },
@@ -1532,8 +1496,8 @@
     "antwort": "Malerei, die so echt wirkt, dass sie das Auge täuscht",
     "aliase": ["Augentäuschung", "Illusionsmalerei"],
     "koeder": [
-      "Malerei, die nur mit den Fingern statt mit Pinseln entsteht",
-      "Malerei, die auf noch feuchten Putz aufgetragen wird"
+      "Ein Jagdhorn mit besonders hellem Klang",
+      "Ein Schaukasten mit verschiebbaren Kulissen"
     ],
     "erklaerung": "Französisch für „täusche das Auge“. Gemalte Fenster, Türen oder Himmel lassen Räume größer wirken, als sie sind."
   },
@@ -1550,10 +1514,7 @@
     "begriff": "Vatermörder",
     "antwort": "Ein hoher, steifer Hemdkragen mit spitzen Ecken",
     "aliase": ["Stehkragen", "Stehkragen mit Ecken"],
-    "koeder": [
-      "Ein Spazierstock mit einer versteckten Klinge",
-      "Ein schwerer Schaftstiefel aus Rindsleder"
-    ],
+    "koeder": ["Eine sehr scharfe Senfsorte", "Ein Lehnstuhl, der nur dem Hausherrn gehört"],
     "erklaerung": "Modisch im frühen 19. Jahrhundert. Woher der grimmige Name stammt, ist nicht sicher geklärt – die Spitzen reichten fast bis an die Wangen."
   },
   {
@@ -1569,10 +1530,7 @@
     "begriff": "Doline",
     "antwort": "Eine trichterförmige Senke in Kalkgebieten",
     "aliase": ["Erdfall", "Karsttrichter", "Senkloch"],
-    "koeder": [
-      "Ein steiler Graben zwischen zwei Gletschern",
-      "Ein runder See in einem erloschenen Vulkan"
-    ],
+    "koeder": ["Eine kleine Puppe aus Porzellan", "Ein süßer Mandelkuchen aus Italien"],
     "erklaerung": "Wasser löst den Kalk im Untergrund, bis der Boden nachsackt oder einbricht. Das Wort kommt aus dem Slowenischen und heißt „Tal“."
   },
   {
@@ -1588,7 +1546,7 @@
     "begriff": "Karfiol",
     "antwort": "Österreichisch für Blumenkohl",
     "aliase": ["Blumenkohl"],
-    "koeder": ["Österreichisch für Rosenkohl", "Österreichisch für Wirsing"],
+    "koeder": ["Ein Veilchen mit tiefvioletten Blüten", "Eine bunte Glasperle für Ketten"],
     "erklaerung": "Kommt vom italienischen „cavolfiore“, Kohlblume. Auf Deutsch ist es also fast dasselbe Wort, nur andersherum."
   },
   {
@@ -1605,8 +1563,8 @@
     "antwort": "Das Ausscheiden von Wassertropfen an Blatträndern",
     "aliase": ["Tropfenausscheidung"],
     "koeder": [
-      "Das Einrollen von Blättern bei großer Trockenheit",
-      "Das Absterben der Blattspitzen bei starkem Frost"
+      "Eine Belobigung für besonders gute Schüler",
+      "Das Abdichten von Dachrinnen mit Teer"
     ],
     "erklaerung": "Die Tropfen sieht man morgens etwa an Gras oder Erdbeerblättern. Sie sehen aus wie Tau, kommen aber aus der Pflanze selbst."
   },
@@ -1624,8 +1582,8 @@
     "antwort": "Pfälzisch und saarländisch für Kartoffel",
     "aliase": ["Kartoffel", "Grundbirne", "Erdapfel"],
     "koeder": [
-      "Pfälzisch und saarländisch für Stachelbeere",
-      "Pfälzisch und saarländisch für Kürbis"
+      "Eine dunkle Beere, die erst nach dem Frost reif wird",
+      "Ein mürrischer Mensch, der dauernd brummt"
     ],
     "erklaerung": "Eigentlich „Grundbirne“: eine Birne, die im Grund, also in der Erde wächst – ähnlich wie der „Erdapfel“ in Österreich."
   },
@@ -1643,8 +1601,8 @@
     "antwort": "Eine Sense schärfen, indem man die Schneide dünn hämmert",
     "aliase": ["Sense schärfen", "Sense klopfen"],
     "koeder": [
-      "Eine Glocke stimmen, indem man ihren Rand abfeilt",
-      "Ein Pferd beschlagen, ohne das Eisen zu erhitzen"
+      "Mit kleinen Glöckchen am Schlitten klingeln",
+      "Faul im Liegestuhl in der Sonne dösen"
     ],
     "erklaerung": "Auf einem kleinen Amboss, dem Dengelstock, klopft man die Schneide dünn und hart. Danach wird mit dem Wetzstein nachgeschärft."
   },
@@ -1661,10 +1619,7 @@
     "begriff": "Rhinarium",
     "antwort": "Die nackte, feuchte Nasenspitze etwa bei Hunden",
     "aliase": ["Nasenspiegel", "Hundenase", "Feuchte Nase"],
-    "koeder": [
-      "Der Hautlappen am Hals eines Truthahns",
-      "Die harte Hornspitze am Schnabel eines Kükens"
-    ],
+    "koeder": ["Ein Gehege für Nashörner im Zoo", "Ein Weinkeller am Ufer des Rheins"],
     "erklaerung": "Die Feuchtigkeit hilft, Duftstoffe einzufangen. Beim Rind ist das Muster darauf so einzigartig wie ein Fingerabdruck."
   },
   {
@@ -1680,10 +1635,7 @@
     "begriff": "Aposiopese",
     "antwort": "Das bewusste Abbrechen eines Satzes mitten in der Rede",
     "aliase": ["Satzabbruch", "Redeabbruch"],
-    "koeder": [
-      "Das bewusste Wiederholen eines Wortes am Satzanfang",
-      "Das bewusste Vertauschen der Wörter in einem Satz"
-    ],
+    "koeder": ["Eine Apotheke in einem alten Kloster", "Ein Spaziergang am Abend nach dem Essen"],
     "erklaerung": "Typisch bei Drohungen: „Wenn du das noch einmal machst, dann …“ – den Rest denkt sich jeder selbst."
   },
   {
@@ -1700,8 +1652,8 @@
     "antwort": "Ein Frankfurter Marzipangebäck mit drei Mandelhälften",
     "aliase": ["Frankfurter Marzipankugel", "Marzipankugel mit Mandeln"],
     "koeder": [
-      "Ein Frankfurter Butterkeks mit Zuckerglasur",
-      "Ein Frankfurter Lebkuchen in Form eines Männchens"
+      "Ein kleiner Gartenzwerg mit Gießkanne",
+      "Ein Kinderreim, den man vor dem Schlafen aufsagt"
     ],
     "erklaerung": "Der Legende nach standen vier Mandeln für Bethmanns Söhne, nach dem Tod eines Sohnes ließ man eine weg. Die Geschichte ist aber umstritten."
   },
@@ -1718,10 +1670,7 @@
     "begriff": "Kumpf",
     "antwort": "Ein Behälter für den Wetzstein, den der Mäher am Gürtel trägt",
     "aliase": ["Wetzsteinbehälter", "Wetzsteinköcher", "Schlotterfass"],
-    "koeder": [
-      "Ein kurzer Holzstiel, an dem eine Sichel befestigt ist",
-      "Ein flacher Korb, in dem man frisch gemähtes Gras trägt"
-    ],
+    "koeder": ["Ein kräftiger Bergmann unter Tage", "Ein dumpfer Schlag auf eine große Trommel"],
     "erklaerung": "Im Kumpf steht etwas Wasser, damit der Wetzstein beim Schärfen nass bleibt. Gefertigt wurde er aus Holz, Horn oder Blech."
   },
   {
@@ -1737,10 +1686,7 @@
     "begriff": "Rabona",
     "antwort": "Ein Schuss, bei dem das Spielbein hinter dem Standbein kreuzt",
     "aliase": ["Rabona-Schuss"],
-    "koeder": [
-      "Ein Schuss, bei dem der Ball mit der Hacke über den Kopf fliegt",
-      "Ein Schuss, der ohne Anlauf aus dem Stand in den Winkel geht"
-    ],
+    "koeder": ["Eine Rabenkrähe aus dem Süden Europas", "Ein feuriger Tanz aus Argentinien"],
     "erklaerung": "Der Name stammt aus Argentinien: „hacer la rabona“ heißt dort Schule schwänzen. Eine Sportzeitschrift zeigte einen Torschützen deshalb als Schulschwänzer."
   },
   {
@@ -1756,10 +1702,7 @@
     "begriff": "Kielschwein",
     "antwort": "Ein Längsbalken, der innen über dem Kiel eines Schiffes liegt",
     "aliase": ["Innenkiel", "Kielbalken"],
-    "koeder": [
-      "Das Fass mit Pökelfleisch tief unten im Schiffsbauch",
-      "Eine geschnitzte Eberfigur vorne am Bug des Schiffes"
-    ],
+    "koeder": ["Ein Igel, der seine Stacheln aufstellt", "Ein Schreibgerät aus einer Gänsefeder"],
     "erklaerung": "Mit Schweinen hat es vermutlich nichts zu tun: Der zweite Wortteil geht vielleicht auf ein nordisches Wort für Schwelle oder Balken zurück."
   },
   {
@@ -1776,8 +1719,8 @@
     "antwort": "Ein Zeichen, das einen Ton beliebig lange aushalten lässt",
     "aliase": ["Haltezeichen", "Halte"],
     "koeder": [
-      "Ein Zeichen, das einen Ton besonders kurz abstoßen lässt",
-      "Ein Zeichen, das eine Stelle noch einmal spielen lässt"
+      "Ein Gutshof mit Weinbergen in Südfrankreich",
+      "Eine Gärung, bei der Brotteig aufgeht"
     ],
     "erklaerung": "Das Zeichen ist ein Bogen mit Punkt darunter, fast wie ein Auge. Der Name kommt vom italienischen „fermare“, anhalten."
   },
@@ -1794,10 +1737,7 @@
     "begriff": "Hosenlupf",
     "antwort": "Schweizerisch für das Schwingen, eine Art Ringkampf",
     "aliase": ["Schwingen", "Schweizer Ringen", "Ringkampf"],
-    "koeder": [
-      "Schweizerisch für einen Sprung über einen Bach",
-      "Schweizerisch für das Tragen schwerer Steine"
-    ],
+    "koeder": ["Ein Hosenträger aus Leder für Wanderer", "Ein leichter Windstoß im Frühling"],
     "erklaerung": "Die Schwinger packen sich an kurzen Zwilchhosen, die sie über der Kleidung tragen, und wollen den Gegner auf den Rücken legen."
   },
   {
@@ -1813,10 +1753,7 @@
     "begriff": "Foley",
     "antwort": "Das nachträgliche Einspielen von Alltagsgeräuschen für einen Film",
     "aliase": ["Geräuschemacherei", "Nachvertonung von Geräuschen"],
-    "koeder": [
-      "Das Ausleuchten einer Szene mit nur einer einzigen Lampe",
-      "Das nachträgliche Einfügen von Untertiteln in andere Sprachen"
-    ],
+    "koeder": ["Eine dünne Folie aus Blattgold", "Ein irischer Volkstanz mit Stepp"],
     "erklaerung": "Benannt nach Jack Foley aus Hollywood. Schritte, Rascheln, Faustschläge entstehen im Studio – Pferdehufe etwa mit Kokosnussschalen."
   },
   {
@@ -1832,10 +1769,7 @@
     "begriff": "Kapodaster",
     "antwort": "Eine Klemme am Gitarrenhals, die alle Saiten verkürzt",
     "aliase": ["Kapo", "Capo", "Saitenklemme"],
-    "koeder": [
-      "Ein Stimmgerät, das man an den Gitarrenkopf steckt",
-      "Eine Stütze, die die Geige unter dem Kinn hält"
-    ],
+    "koeder": ["Ein Regenmantel mit großer Kapuze", "Der Kapitän eines kleinen Fischerboots"],
     "erklaerung": "Von italienisch „capo tasto“, Kopf des Griffbretts. Damit spielt man in einer höheren Tonart, ohne neue Griffe zu lernen."
   },
   {
@@ -1851,10 +1785,7 @@
     "begriff": "Sfumato",
     "antwort": "Eine Maltechnik mit weich verschwimmenden Umrissen",
     "aliase": ["Weichzeichnung", "Verwischte Konturen"],
-    "koeder": [
-      "Eine Maltechnik mit vielen kleinen Farbpunkten",
-      "Eine Maltechnik mit dick aufgespachtelter Farbe"
-    ],
+    "koeder": ["Ein Räucherwerk aus duftenden Kräutern", "Eine Tomatensoße aus Sizilien"],
     "erklaerung": "Italienisch für „verraucht“. Leonardo da Vinci verlieh so dem Lächeln der Mona Lisa seine Rätselhaftigkeit."
   },
   {
@@ -1870,10 +1801,7 @@
     "begriff": "Pareidolie",
     "antwort": "Das Erkennen von Gesichtern in Dingen wie Wolken oder Steckdosen",
     "aliase": ["Gesichter in Dingen sehen", "Gesichter in Gegenständen erkennen"],
-    "koeder": [
-      "Das Gefühl, eine neue Situation schon einmal erlebt zu haben",
-      "Das Vergessen eines Wortes, das einem auf der Zunge liegt"
-    ],
+    "koeder": ["Ein Pärchentanz bei Hochzeiten", "Ein Pfannengericht aus Reis und Muscheln"],
     "erklaerung": "Aus griechisch „para“ (neben) und „eidolon“ (Bild). Unser Gehirn ist so auf Gesichter getrimmt, dass es sie sogar in Autofronten findet."
   },
   {
@@ -1889,10 +1817,7 @@
     "begriff": "Pingo",
     "antwort": "Ein Hügel mit einem Kern aus Eis im Dauerfrostboden",
     "aliase": ["Eishügel", "Frosthügel"],
-    "koeder": [
-      "Ein Hügel aus Muschelschalen an einer alten Küste",
-      "Ein Hügel aus Vogelkot auf einer Felseninsel"
-    ],
+    "koeder": ["Ein Pinguinküken im ersten Federkleid", "Ein Würfelspiel mit Zahlenkarten"],
     "erklaerung": "Das Wort stammt aus der Sprache der Inuvialuit in Kanada und heißt „kleiner Hügel“. Die höchsten Pingos ragen um die 50 Meter auf."
   },
   {
@@ -1908,10 +1833,7 @@
     "begriff": "Brockengespenst",
     "antwort": "Der riesige eigene Schatten, der auf einer Nebelwand erscheint",
     "aliase": ["Schatten im Nebel", "Nebelschatten"],
-    "koeder": [
-      "Ein Irrlicht, das nachts über feuchten Mooren flackert",
-      "Ein Echo, das in engen Tälern mehrfach widerhallt"
-    ],
+    "koeder": ["Ein Gruselmärchen aus dem Harz", "Ein Brotkrümel, der unter dem Sofa verschwindet"],
     "erklaerung": "Benannt nach dem oft nebligen Brocken im Harz. Häufig umgibt den Schatten noch ein bunter Lichtkranz, die Glorie."
   },
   {
@@ -1928,8 +1850,8 @@
     "antwort": "Ein Knochen, der in eine Sehne eingebettet ist",
     "aliase": ["Sesamknochen"],
     "koeder": [
-      "Ein Knochen, der im Mittelohr den Schall überträgt",
-      "Ein Knochen, der ohne Gelenk im Hals hängt"
+      "Eine Brezel aus Hefeteig mit Sesamkruste",
+      "Ein Zauberwort, das verschlossene Türen öffnet"
     ],
     "erklaerung": "Benannt nach seiner Form, die an Sesamkörner erinnert. Das größte Sesambein des Menschen ist die Kniescheibe."
   },
@@ -1947,8 +1869,8 @@
     "antwort": "Ein Wort, das in einem Text nur ein einziges Mal vorkommt",
     "aliase": ["Hapax", "Einmalwort"],
     "koeder": [
-      "Ein Wort, das in fast jeder Sprache der Welt gleich klingt",
-      "Ein Wort, das man vorwärts und rückwärts gleich liest"
+      "Ein Spielzeug aus bunten Klemmbausteinen",
+      "Ein seltener Schmetterling aus Griechenland"
     ],
     "erklaerung": "Griechisch für „einmal gesagt“. In alten Texten sind solche Wörter ein Rätsel, weil man ihre Bedeutung nicht aus anderen Stellen ablesen kann."
   },
@@ -1965,10 +1887,7 @@
     "begriff": "Gelsenkirchener Barock",
     "antwort": "Ein wuchtiger Möbelstil der 1950er-Jahre mit viel Zierrat",
     "aliase": ["Möbelstil der Fünfziger", "Wuchtiger Möbelstil"],
-    "koeder": [
-      "Ein üppig verzierter Kirchenbaustil des Ruhrgebiets",
-      "Eine Bergarbeitersiedlung mit verschnörkelten Fassaden"
-    ],
+    "koeder": ["Ein Fußballlied aus dem Ruhrgebiet", "Ein deftiges Gericht aus Grünkohl und Wurst"],
     "erklaerung": "Gemeint sind protzige Wohnzimmerschränke aus dunklem Holz mit Schnitzereien und Glas. Mit der Stadt hat der Stil nur den spöttischen Namen gemein."
   },
   {
@@ -1985,8 +1904,8 @@
     "antwort": "Ein Pergament, dessen alte Schrift abgeschabt und überschrieben wurde",
     "aliase": ["Wiederbeschriebenes Pergament", "Überschriebene Handschrift"],
     "koeder": [
-      "Ein Pergament, das als Schutzhülle um eine Buchrolle lag",
-      "Ein Pergament mit einer Landkarte des Sternenhimmels"
+      "Ein Rätsel aus Wörtern, die rückwärts gleich lauten",
+      "Eine Säulenhalle in einem römischen Palast"
     ],
     "erklaerung": "Pergament war kostbar und wurde wiederverwendet. Mit moderner Technik lassen sich die alten Texte oft lesen – so fand man verschollene Werke des Archimedes."
   },
@@ -2003,10 +1922,7 @@
     "begriff": "Laubenpieper",
     "antwort": "Berlinerisch für einen Kleingärtner mit Gartenlaube",
     "aliase": ["Kleingärtner", "Schrebergärtner"],
-    "koeder": [
-      "Berlinerisch für einen Spatz, der in Hecken brütet",
-      "Berlinerisch für einen Nachbarn, der durch Zäune späht"
-    ],
+    "koeder": ["Ein Singvogel, der im Herbstlaub nistet", "Eine Trillerpfeife des Schiedsrichters"],
     "erklaerung": "Die Laube ist das kleine Gartenhäuschen. Kleingartenkolonien gibt es in Berlin seit weit über hundert Jahren, oft mitten in der Stadt."
   },
   {
@@ -2022,10 +1938,7 @@
     "begriff": "Best Boy",
     "antwort": "Der erste Assistent des Oberbeleuchters am Filmset",
     "aliase": ["Assistent des Oberbeleuchters", "Assistent des Gaffers"],
-    "koeder": [
-      "Der jüngste Darsteller, der in einem Film mitspielt",
-      "Der Statist, der am längsten am Set ausgeharrt hat"
-    ],
+    "koeder": ["Ein Schuljunge mit den besten Noten", "Ein Butler in einem englischen Landhaus"],
     "erklaerung": "Auch bei den Grips, der Crew für Kamerastative und Aufbauten, gibt es einen Best Boy."
   },
   {
@@ -2041,10 +1954,7 @@
     "begriff": "Klafter",
     "antwort": "Ein altes Längenmaß: so weit, wie man die Arme ausbreiten kann",
     "aliase": ["Armspanne", "Faden", "Spannweite der Arme"],
-    "koeder": [
-      "Ein altes Längenmaß: so weit, wie man an einem Tag geht",
-      "Ein altes Längenmaß: die Länge eines Ochsengespanns"
-    ],
+    "koeder": ["Ein Klappstuhl für Wanderungen", "Eine Kluft im Fels, durch die Wasser rauscht"],
     "erklaerung": "Je nach Region rund 1,7 bis 1,9 Meter. Als Raummaß für Brennholz lebt das Wort ebenfalls weiter."
   },
   {
@@ -2060,10 +1970,7 @@
     "begriff": "Pentimento",
     "antwort": "Eine übermalte frühere Fassung, die im Bild wieder sichtbar wird",
     "aliase": ["Reue des Malers", "Sichtbare Übermalung"],
-    "koeder": [
-      "Ein Schutzlack, der nach Jahren über ein Gemälde gelegt wird",
-      "Eine Vorzeichnung, die der Maler zuerst auf Papier anlegt"
-    ],
+    "koeder": ["Ein Pfefferminzbonbon aus Italien", "Ein Fünfeck auf alten Wappen"],
     "erklaerung": "Italienisch für „Reue“: Der Maler hat es sich anders überlegt. Mit den Jahren wird die obere Farbe durchscheinender und das Alte taucht auf."
   },
   {
@@ -2079,10 +1986,7 @@
     "begriff": "Klönschnack",
     "antwort": "Norddeutsch für ein gemütliches Plauderstündchen",
     "aliase": ["Plauderei", "Schwatz", "Plausch"],
-    "koeder": [
-      "Norddeutsch für einen deftigen Eintopf mit Speck",
-      "Norddeutsch für ein Kartenspiel in der Dorfkneipe"
-    ],
+    "koeder": ["Eine Kartoffelsuppe mit Speck", "Ein Fischkutter mit kleinem Segel"],
     "erklaerung": "„Klönen“ heißt im Norden gemütlich plaudern, „Schnack“ ist das Gerede. Doppelt gemütlich also."
   },
   {
@@ -2098,10 +2002,7 @@
     "begriff": "Seiche",
     "antwort": "Eine stehende Schaukelwelle in einem See oder Becken",
     "aliase": ["Schaukelwelle", "Stehende Welle"],
-    "koeder": [
-      "Ein Strudel, der sich an Engstellen eines Flusses bildet",
-      "Eine kalte Strömung am Grund tiefer Bergseen"
-    ],
+    "koeder": ["Ein Weidenkorb für die Weinlese", "Ein leichter Rotwein aus dem Elsass"],
     "erklaerung": "Erforscht am Genfersee: Wind und Luftdruck drücken das Wasser an ein Ufer, danach schwappt es stundenlang hin und her wie in einer Badewanne."
   },
   {
@@ -2118,8 +2019,8 @@
     "antwort": "Eines der vielen Einzelaugen in einem Facettenauge",
     "aliase": ["Einzelauge", "Facette"],
     "koeder": [
-      "Eine der kleinen Hornplatten auf einem Käferpanzer",
-      "Eines der feinen Sinneshaare am Bein einer Spinne"
+      "Ein römisches Amphitheater für Wagenrennen",
+      "Ein kleines Omen, das Glück verheißt"
     ],
     "erklaerung": "Libellen haben bis zu 30.000 davon pro Auge. Jedes liefert nur einen Bildpunkt, zusammen entsteht ein Mosaik."
   },
@@ -2136,10 +2037,7 @@
     "begriff": "Tragus",
     "antwort": "Der kleine Knorpelvorsprung vor dem Eingang des Ohrs",
     "aliase": ["Ohrknorpel vor dem Gehörgang"],
-    "koeder": [
-      "Die kleine Grube am Hinterkopf über dem Nacken",
-      "Die kleine Hautfalte im inneren Winkel des Auges"
-    ],
+    "koeder": ["Ein Lastträger in antiken Häfen", "Ein trauriges Theaterstück im alten Rom"],
     "erklaerung": "Von griechisch „tragos“ für Ziegenbock, wohl wegen der Härchen, die dort wachsen können. Drückt man ihn, verschließt er den Gehörgang."
   },
   {
@@ -2155,10 +2053,7 @@
     "begriff": "Fischbein",
     "antwort": "Hornplatten aus dem Maul von Bartenwalen",
     "aliase": ["Barten", "Walbarten"],
-    "koeder": [
-      "Die Gräten des Störs, getrocknet und geschliffen",
-      "Das Knorpelgerüst in der Flosse eines Hais"
-    ],
+    "koeder": ["Ein Holzgestell zum Trocknen von Netzen", "Ein Grätenmuster in gewebten Stoffen"],
     "erklaerung": "Trotz des Namens stammt es nicht von Fischen. Früher steckte Fischbein in Korsetts, Reifröcken und Regenschirmen."
   },
   {
@@ -2174,10 +2069,7 @@
     "begriff": "Schibboleth",
     "antwort": "Ein Merkmal, an dem man erkennt, ob jemand dazugehört",
     "aliase": ["Erkennungszeichen", "Erkennungswort", "Losungswort"],
-    "koeder": [
-      "Ein Gruß, den man nur beim allerersten Treffen sagt",
-      "Ein Wort, das man aus Aberglauben nicht ausspricht"
-    ],
+    "koeder": ["Ein Ruderboot für flache Flüsse", "Ein Gebäck aus Mohn zum Neujahrsfest"],
     "erklaerung": "Aus einer alten Erzählung: Wer das Wort nicht mit „sch“ aussprechen konnte, wurde als Fremder erkannt. Heute meint es jedes Erkennungsmerkmal einer Gruppe."
   },
   {
@@ -2193,10 +2085,7 @@
     "begriff": "Panenka",
     "antwort": "Ein Elfmeter, der als sanfter Heber in die Tormitte fliegt",
     "aliase": ["Panenka-Elfmeter", "Gelupfter Elfmeter", "Lupfer"],
-    "koeder": [
-      "Ein Freistoß, der unter der springenden Mauer durchrollt",
-      "Ein Eckball, der ohne jede Berührung direkt ins Tor geht"
-    ],
+    "koeder": ["Ein tschechischer Pfannkuchen mit Pflaumenmus", "Eine Holzflöte der Hirten"],
     "erklaerung": "Benannt nach dem Tschechoslowaken Antonín Panenka, der so 1976 im EM-Finale gegen Deutschland den entscheidenden Elfmeter verwandelte."
   },
   {
@@ -2213,8 +2102,8 @@
     "antwort": "Ein Tasteninstrument, dessen Hämmer auf Metallplatten schlagen",
     "aliase": ["Celeste", "Stahlplattenklavier"],
     "koeder": [
-      "Ein Tasteninstrument, dessen Saiten von Federkielen gezupft werden",
-      "Ein Tasteninstrument, dessen Töne aus gestimmten Glasglocken kommen"
+      "Eine himmelblaue Glasur für Porzellan",
+      "Ein Erfrischungsgetränk aus Holunderblüten"
     ],
     "erklaerung": "Der Name kommt vom französischen „céleste“, himmlisch."
   },
@@ -2232,8 +2121,8 @@
     "antwort": "Eine lange Filmszene, die ohne einen einzigen Schnitt gedreht ist",
     "aliase": ["One-Shot", "Long Take", "Szene ohne Schnitt"],
     "koeder": [
-      "Eine Filmszene, die rückwärts abgespielt wird, um zu verblüffen",
-      "Eine Filmszene, die mehrere Orte gleichzeitig nebeneinander zeigt"
+      "Ein Bauabschnitt in einem großen Bebauungsplan",
+      "Eine festgelegte Reihenfolge von Zügen im Schach"
     ],
     "erklaerung": "Der Kriegsfilm „1917“ wirkt wie eine einzige Plansequenz. Die versteckten Schnitte sind so geschickt gesetzt, dass man sie kaum bemerkt."
   },
@@ -2250,10 +2139,7 @@
     "begriff": "Mondegreen",
     "antwort": "Ein verhörter Liedtext, der neuen Sinn ergibt",
     "aliase": ["Verhörer", "Falsch verstandener Liedtext"],
-    "koeder": [
-      "Ein Lied, das man nicht mehr aus dem Kopf bekommt",
-      "Ein Lied, das nur aus Lauten ohne Worte besteht"
-    ],
+    "koeder": ["Ein grüner Schimmer am Mond bei Nebel", "Eine Teesorte aus frischen Minzblättern"],
     "erklaerung": "Eine US-Autorin verstand als Kind in einer Ballade „Lady Mondegreen“ statt „laid him on the green“. Daher der Name."
   },
   {
@@ -2269,10 +2155,7 @@
     "begriff": "Nehrung",
     "antwort": "Eine schmale Landzunge, die ein Haff vom Meer trennt",
     "aliase": ["Landzunge", "Sandnehrung"],
-    "koeder": [
-      "Eine Sandbank, die nur bei Ebbe aus dem Watt ragt",
-      "Ein Deich, der eine Bucht vom offenen Meer trennt"
-    ],
+    "koeder": ["Der Nährwert auf einer Lebensmittelpackung", "Eine Näharbeit mit doppelter Kante"],
     "erklaerung": "Die Kurische Nehrung an der Ostsee ist rund 98 Kilometer lang und hat einige der höchsten Wanderdünen Europas."
   },
   {
@@ -2288,10 +2171,7 @@
     "begriff": "Hypnagogie",
     "antwort": "Der Übergangszustand zwischen Wachsein und Einschlafen",
     "aliase": ["Einschlafphase", "Halbschlaf"],
-    "koeder": [
-      "Das Aufwachen kurz bevor der Wecker klingelt",
-      "Das Sprechen im Schlaf ohne spätere Erinnerung"
-    ],
+    "koeder": ["Der Reitunterricht für junge Pferde", "Die Kunst, vor Publikum frei zu erzählen"],
     "erklaerung": "In dieser Phase sieht man oft Bilder oder hört Geräusche. Viele kennen das Gefühl, kurz vor dem Einschlafen zu fallen und zusammenzuzucken."
   },
   {
@@ -2307,10 +2187,7 @@
     "begriff": "Lipogramm",
     "antwort": "Ein Text, in dem ein bestimmter Buchstabe nie vorkommt",
     "aliase": ["Leipogramm", "Text ohne einen Buchstaben"],
-    "koeder": [
-      "Ein Text, in dem jedes Wort mit demselben Buchstaben beginnt",
-      "Ein Text, der nur aus Wörtern mit einer Silbe besteht"
-    ],
+    "koeder": ["Eine Feinwaage für Gewürze und Kräuter", "Ein Telegramm mit einem Kussmund"],
     "erklaerung": "Georges Perec schrieb einen ganzen Roman ohne den Buchstaben e. Die deutsche Übersetzung kommt ebenfalls ohne e aus: „Anton Voyls Fortgang“."
   },
   {
@@ -2327,8 +2204,8 @@
     "antwort": "Ein Handwerker, der Wagenräder und Holzwagen baut",
     "aliase": ["Wagner", "Radmacher", "Wagenbauer"],
     "koeder": [
-      "Ein Handwerker, der Schaufenster und Marktstände aufbaut",
-      "Ein Handwerker, der Fallen für Füchse und Marder stellt"
+      "Ein Vermittler, der freie Arbeitsstellen besetzt",
+      "Ein Bühnenarbeiter, der Kulissen verschiebt"
     ],
     "erklaerung": "Das „Gestell“ des Wagens gab dem Beruf den Namen. In Süddeutschland heißt er Wagner – daher stammt der häufige Familienname."
   },
@@ -2345,10 +2222,7 @@
     "begriff": "Fianchetto",
     "antwort": "Die Entwicklung eines Läufers auf die lange Diagonale im Schach",
     "aliase": ["Läufer auf der langen Diagonale"],
-    "koeder": [
-      "Ein Schachmanöver, bei dem sich zwei Springer gegenseitig decken",
-      "Eine Stellung, in der ein Bauer die letzte Reihe fast erreicht"
-    ],
+    "koeder": ["Ein Brautpaar kurz vor der Hochzeit", "Ein dünner Brotfladen mit Rosmarin"],
     "erklaerung": "Ein Bauer rückt ein Feld vor (b3/g3 bei Weiß, b6/g6 bei Schwarz), damit der Läufer quer über das ganze Brett wirken kann."
   },
   {
@@ -2365,8 +2239,8 @@
     "antwort": "Ein Bild, das sich selbst im Kleinen noch einmal enthält",
     "aliase": ["Droste-Effekt", "Bild im Bild"],
     "koeder": [
-      "Ein Bild, das je nach Blickwinkel ein anderes Motiv zeigt",
-      "Ein Bild, das nur im Spiegel richtig zu erkennen ist"
+      "Eine Tiefseeexpedition in einen Meeresgraben",
+      "Eine Weinlage an steilen Felshängen"
     ],
     "erklaerung": "Französisch für „in den Abgrund gesetzt“. Auf alten Droste-Kakaodosen hält eine Krankenschwester eine Dose mit genau diesem Bild."
   },
@@ -2383,10 +2257,7 @@
     "begriff": "Tombolo",
     "antwort": "Ein Sandstreifen, der eine Insel mit dem Festland verbindet",
     "aliase": ["Landbrücke aus Sand", "Sandbrücke"],
-    "koeder": [
-      "Ein Felsbogen, den die Brandung in eine Klippe frisst",
-      "Ein Strudel, der bei Flut zwischen zwei Inseln entsteht"
-    ],
+    "koeder": ["Ein dicker Wollschal aus Süditalien", "Eine kleine Trommel für Straßenmusik"],
     "erklaerung": "Das Wort ist italienisch. Der Monte Argentario in der Toskana hängt sogar an zwei solchen Sandstreifen am Festland."
   }
 ]

@@ -31,7 +31,7 @@
     "begriff": "Ohrwurm",
     "antwort": "Eine Melodie, die einem nicht aus dem Kopf geht",
     "aliase": ["Lied, das man nicht mehr loswird", "eingängige Melodie"],
-    "koeder": ["Jemand, der gern an Türen lauscht", "Ein Klatschmensch, der alles weitererzählt"],
+    "koeder": ["Jemand, der gern an Türen lauscht", "Ein Ohrring in Form einer Spirale"],
     "erklaerung": "Ein Ohrwurm ist eine eingängige Melodie, die man immer wieder im Kopf hört. Ursprünglich heißt so ein Insekt."
   },
   {
@@ -47,10 +47,7 @@
     "begriff": "Hasenfuß",
     "antwort": "Ein ängstlicher Mensch, ein Feigling",
     "aliase": ["Feigling", "Angsthase"],
-    "koeder": [
-      "Ein Mensch, der sehr schnell rennen kann",
-      "Ein Glücksbringer, den man in der Tasche trägt"
-    ],
+    "koeder": ["Ein besonders schneller Sprinter", "Ein Knoten beim Segeln, der sich leicht löst"],
     "erklaerung": "Ein Hasenfuß ist ein ängstlicher Mensch. Der Hase gilt als scheues Tier, das beim kleinsten Geräusch davonläuft."
   },
   {
@@ -105,8 +102,8 @@
     "antwort": "Ein Arbeitstag zwischen Feiertag und Wochenende, an dem viele freinehmen",
     "aliase": ["Tag zwischen Feiertag und Wochenende", "Fenstertag"],
     "koeder": [
-      "Der Tag, an dem eine neue Brücke eröffnet wird",
-      "Ein Tag, an dem Autobahnen gesperrt werden"
+      "Die feierliche Eröffnung eines neuen Übergangs",
+      "Eine Sperrung der Autobahn für Bauarbeiten"
     ],
     "erklaerung": "Fällt ein Feiertag auf einen Donnerstag, ist der Freitag ein Brückentag: Wer ihn freinimmt, hat ein langes Wochenende. In Österreich sagt man Fenstertag."
   },
@@ -125,7 +122,7 @@
     "aliase": ["gut gemeint, aber schädlich", "schädliche Hilfe"],
     "koeder": [
       "Eine besonders schwere körperliche Arbeit",
-      "Ein Dienst, den man nur ungern übernimmt"
+      "Die Wache vor dem Zwinger im Tierpark"
     ],
     "erklaerung": "Wer jemandem einen Bärendienst erweist, will helfen und schadet ihm dabei. Das Bild geht auf eine Fabel zurück, in der ein Bär eine Fliege erschlagen will."
   },
@@ -142,10 +139,7 @@
     "begriff": "Katzenwäsche",
     "antwort": "Ein flüchtiges, oberflächliches Waschen",
     "aliase": ["schnelles Waschen", "flüchtiges Waschen"],
-    "koeder": [
-      "Ein besonders gründliches Bad am Wochenende",
-      "Das Waschen eines Haustiers mit Spezialshampoo"
-    ],
+    "koeder": ["Ein gründliches Bad am Samstagabend", "Ein Pflegeshampoo für langhaarige Tiere"],
     "erklaerung": "Eine Katzenwäsche ist ein kurzes, flüchtiges Waschen, etwa nur Gesicht und Hände, so wie sich Katzen mit der Pfote putzen."
   },
   {
@@ -161,10 +155,7 @@
     "begriff": "Milchmädchenrechnung",
     "antwort": "Eine Rechnung oder Erwartung, die auf einem Denkfehler beruht",
     "aliase": ["naive Rechnung", "Trugschluss", "falsche Rechnung"],
-    "koeder": [
-      "Eine Rechnung, die man in kleinen Raten abbezahlt",
-      "Ein Zettel, auf dem man den Einkauf notiert"
-    ],
+    "koeder": ["Ein Zettel mit dem Wocheneinkauf", "Die Strichliste des Bauern beim Melken"],
     "erklaerung": "Eine Milchmädchenrechnung geht nicht auf, weil sie etwas Wichtiges übersieht. Das Wort geht wohl auf eine Fabel über eine Milchfrau zurück, die schon im Voraus mit dem Erlös plant."
   },
   {
@@ -180,7 +171,10 @@
     "begriff": "Naseweis",
     "antwort": "Ein vorlautes Kind, das überall mitreden will",
     "aliase": ["vorlaut", "Besserwisser", "vorwitzig"],
-    "koeder": ["Ein Mensch mit besonders feinem Geruchssinn", "Ein Kind, das oft erkältet ist"],
+    "koeder": [
+      "Ein Mensch mit besonders feinem Geruchssinn",
+      "Ein kleiner Singvogel mit weißem Schnabel"
+    ],
     "erklaerung": "Als Naseweis bezeichnet man ein vorlautes, vorwitziges Kind. Ursprünglich meinte das Wort wohl einen Spürhund mit feiner Nase."
   },
   {
@@ -196,7 +190,7 @@
     "begriff": "Tausendsassa",
     "antwort": "Ein Mensch, der vieles kann und sich überall zu helfen weiß",
     "aliase": ["Alleskönner", "Multitalent", "Allrounder"],
-    "koeder": ["Ein Mensch, der nie stillsitzen kann", "Ein Händler, der alles Mögliche verkauft"],
+    "koeder": ["Ein Kraut mit winzigen gelben Blüten", "Ein Händler, der alles Mögliche verkauft"],
     "erklaerung": "Ein Tausendsassa ist ein vielseitig begabter Mensch. „Sa sa!“ war ein alter Anfeuerungsruf, etwa bei der Jagd."
   },
   {
@@ -212,7 +206,7 @@
     "begriff": "Zankapfel",
     "antwort": "Etwas, worüber man sich streitet",
     "aliase": ["Streitpunkt", "Streitobjekt", "Grund für Streit"],
-    "koeder": ["Ein saurer Apfel, der nicht schmeckt", "Ein Mensch, der gern Streit anfängt"],
+    "koeder": ["Eine besonders saure Wildfrucht", "Ein Wanderpreis bei einem Dorfturnier"],
     "erklaerung": "Ein Zankapfel ist der Anlass eines Streits. Das Wort geht auf den goldenen Apfel der griechischen Sage zurück, um den drei Göttinnen stritten."
   },
   {
@@ -228,7 +222,7 @@
     "begriff": "Grünschnabel",
     "antwort": "Ein junger, unerfahrener Mensch, der vorlaut ist",
     "aliase": ["Neuling", "unerfahrener junger Mensch"],
-    "koeder": ["Ein Mensch, der nur Gemüse isst", "Ein Hobbygärtner, der gerade anfängt"],
+    "koeder": ["Eine Gießkanne mit langem Ausguss", "Ein Singvogel aus dem Regenwald"],
     "erklaerung": "Ein Grünschnabel ist jung und unerfahren, tut aber oft so, als wüsste er Bescheid. Das Bild stammt wohl von Jungvögeln mit noch weichem, hellem Schnabel."
   },
   {
