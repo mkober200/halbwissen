@@ -223,6 +223,103 @@ describe('Lobby: Wer offline ist, setzt aus', () => {
     expect(wieder.sicht().privat).not.toBeNull();
   });
 
+  describe('während einer Auflösung (Lobby-Test 26.12., B18)', () => {
+    /** Alle fünf geben ab: Die Auflösung der ersten Frage steht da. */
+    async function inAufloesung() {
+      const welt = await imSpiel(5);
+      [welt.host, ...welt.gaeste].forEach((handy, i) => schaetze(handy, i + 1));
+      await welt.w.setze();
+      expect(schritt(welt.host)).toBe('aufloesung');
+      return welt;
+    }
+    const schritt = (handy: Handy) =>
+      (handy.verbindung.sicht().partie?.runde?.ansicht as { schritt?: string } | undefined)
+        ?.schritt;
+    /** Wessen Schätzung in der Auflösung steht. */
+    const inDerAufloesung = (host: Handy) =>
+      Object.keys(
+        (vollerZustand(host)?.runde?.zustand as { schaetzungen: object } | undefined)
+          ?.schaetzungen ?? {},
+      );
+
+    it('bleibt stehen, wer ausfällt; erst danach setzt er aus, und niemand wartet auf ihn', async () => {
+      const { w, host, gaeste, code } = await inAufloesung();
+      const weg = gaeste[3]!;
+      await offline(w, code, weg, true);
+      await w.vor(OFFLINE_RAUS_MS * 2);
+      // Die Auflösung ist noch dieselbe: fünf Namen, fünf Schätzungen.
+      expect(schritt(host)).toBe('aufloesung');
+      expect(namen(host)).toHaveLength(5);
+      expect(vollerZustand(host)?.abwesend ?? []).toEqual([]);
+      expect(inDerAufloesung(host)).toContain(weg.ich);
+
+      // Weiter zur nächsten Frage: Jetzt setzt er sofort aus.
+      host.verbindung.sende(runde({ typ: 'weiter' }));
+      await w.setze();
+      expect(schritt(host)).toBe('schaetzen');
+      expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3']);
+      expect(vollerZustand(host)?.abwesend?.map((s) => s.name)).toEqual(['Gast 4']);
+      // Die vier, die da sind, geben ab: Die Auflösung kommt, ohne auf ihn zu warten.
+      [host, gaeste[0]!, gaeste[1]!, gaeste[2]!].forEach((handy, i) => schaetze(handy, i + 1));
+      await w.setze();
+      expect(schritt(host)).toBe('aufloesung');
+    });
+
+    it('wer noch in der Auflösung zurückkommt, spielt einfach weiter', async () => {
+      const { w, host, gaeste, code } = await inAufloesung();
+      const weg = gaeste[3]!;
+      await offline(w, code, weg, true);
+      await w.vor(OFFLINE_RAUS_MS + 2_000);
+      await offline(w, code, weg, false);
+      await w.vor(1_000);
+      host.verbindung.sende(runde({ typ: 'weiter' }));
+      await w.setze();
+      expect(namen(host)).toHaveLength(5);
+      expect(vollerZustand(host)?.abwesend ?? []).toEqual([]);
+      expect(vollerZustand(host)?.wartend).toEqual([]);
+      // Fällt er später noch einmal aus, zählen die 10 Sekunden von vorn.
+      await offline(w, code, weg, true);
+      await w.vor(OFFLINE_RAUS_MS - 1);
+      expect(namen(host)).toHaveLength(5);
+      await w.vor(1);
+      expect(namen(host)).toHaveLength(4);
+    });
+
+    it('wer den Raum in der Auflösung verlässt, bleibt bis zu ihrem Ende in ihr stehen', async () => {
+      const { w, host, gaeste } = await inAufloesung();
+      const weg = gaeste[3]!;
+      await weg.verbindung.verlasse();
+      await w.vor(OFFLINE_RAUS_MS * 2);
+      expect(namen(host)).toHaveLength(5);
+      expect(inDerAufloesung(host)).toContain(weg.ich);
+      host.verbindung.sende(runde({ typ: 'weiter' }));
+      await w.setze();
+      expect(namen(host)).toEqual(['Host', 'Gast 1', 'Gast 2', 'Gast 3']);
+      expect(vollerZustand(host)?.abwesend?.map((s) => s.name)).toEqual(['Gast 4']);
+      expect(vollerZustand(host)?.entfernt).toEqual([]);
+    });
+
+    it('in der Pause wartet auch das; nach der letzten Auflösung setzt er im Zwischenstand aus', async () => {
+      const { w, host, gaeste, code } = await inAufloesung();
+      const weg = gaeste[3]!;
+      await offline(w, code, weg, true);
+      await w.vor(OFFLINE_RAUS_MS);
+      host.verbindung.sende({ typ: 'pause' });
+      await w.vor(30_000);
+      expect(namen(host)).toHaveLength(5);
+      host.verbindung.sende({ typ: 'fortsetzen' });
+      await w.setze();
+      expect(namen(host)).toHaveLength(5);
+      // Bis zur letzten Auflösung spielen die anderen; er fehlt ab der zweiten Frage.
+      for (let i = 0; i < 20 && vollerZustand(host)?.phase === 'spiel'; i += 1) {
+        if (schritt(host) === 'aufloesung') host.verbindung.sende(runde({ typ: 'weiter' }));
+        await w.vor(TIMER_MS.wetten + KULANZ_MS);
+      }
+      expect(vollerZustand(host)?.phase).not.toBe('spiel');
+      expect(vollerZustand(host)?.abwesend?.map((s) => s.name)).toEqual(['Gast 4']);
+    });
+  });
+
   it('wer auf der Spielkarte zurückkommt, ist gleich in diesem Spiel dabei', async () => {
     const w = testwelt(7, { erstesSpiel: 'schaetzWette', joker: false });
     const { host, gaeste, code } = await w.raumMit(5);

@@ -226,11 +226,22 @@ export function jokerAnsage(t: TFunction, z: PartieZustand, e: JokerEinsatz): st
   const ziel = e.ziel ? spielerMitId(z.spieler, e.ziel).name : '';
   const spielName = (id: string | undefined) =>
     id && id in KARTEN ? t(KARTEN[id as keyof typeof KARTEN].name) : '';
-  // Taschendieb im Zwischenstand: mit Beute, oder dass nichts zu holen war.
+  // Taschendieb im Zwischenstand: mit Beute, oder dass nichts zu holen war. Hat der Dieb oder
+  // sein Ziel ausgesetzt, steht das da: „Nichts zu holen“ stimmte dann nicht (Lobby-Test 26.12.,
+  // B22). Wer ganz entfernt wurde, hat keinen Namen mehr.
+  const unbekannt = (n: string) => n === '' || n === '?';
   const schluessel =
-    e.typ === 'taschendieb' && !e.beute
-      ? 'joker.typ.taschendieb.ansageLeer'
-      : (`joker.typ.${e.typ}.ansage` as const);
+    e.typ !== 'taschendieb' || e.beute
+      ? (`joker.typ.${e.typ}.ansage` as const)
+      : e.ausgefallen === 'dieb'
+        ? unbekannt(name)
+          ? 'joker.typ.taschendieb.ansageDiebFort'
+          : 'joker.typ.taschendieb.ansageDiebWeg'
+        : e.ausgefallen === 'ziel'
+          ? unbekannt(ziel)
+            ? 'joker.typ.taschendieb.ansageZielFort'
+            : 'joker.typ.taschendieb.ansageZielWeg'
+          : 'joker.typ.taschendieb.ansageLeer';
   return t(schluessel, {
     name,
     ziel,

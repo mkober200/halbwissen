@@ -105,7 +105,7 @@ describe('Lobby: Anzeige, wenn jemand offline ist', () => {
     jest.useFakeTimers();
     await render(<LobbyPartie sicht={zurueck} onVerlassen={() => {}} />);
     expect(screen.getByTestId('lobby-setzt-aus')).toHaveTextContent(
-      'Du warst offline und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.',
+      'Du warst kurz weg und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.',
     );
     expect(screen.getByTestId('lobby-meine-chips')).toHaveTextContent('1.000');
     expect(screen.queryByTestId('lobby-zuschauer-schild')).toBeNull();

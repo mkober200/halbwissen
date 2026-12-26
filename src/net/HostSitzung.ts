@@ -7,6 +7,7 @@
 import {
   aktionsSperreMs,
   aktuellerSchritt,
+  aufloesungZuSehen,
   chaosAnkuendigen,
   type PartieAktion,
   type PartieZustand,
@@ -105,6 +106,11 @@ export class HostSitzung implements Sitzung {
   private readonly fristen = new Map<SpielerId, LaufendeFrist>();
   /** Wessen Handy gerade offline ist, und die Uhr, nach der er aussetzt. */
   private readonly offline = new Map<SpielerId, () => void>();
+  /**
+   * Wer während einer Auflösung ausfällt oder geht, setzt erst aus, wenn sie vorbei ist: Sonst
+   * verschwänden seine Zeile und sein Name mitten aus der Auflösung (Lobby-Test 26.12., B18).
+   */
+  private readonly aufgeschoben = new Set<SpielerId>();
   /** Erst wenn die Liste der Anwesenden einmal da war, lässt sich sagen, wer fehlt. */
   private anwesenheitBekannt = false;
   private readonly gesendet = new Map<SpielerId, string>();
@@ -501,10 +507,13 @@ export class HostSitzung implements Sitzung {
       // bekommt mit dem Code seinen Platz samt Chips zurück (DECISIONS.md „Lobby: Hängenbleiben
       // und Wiedereinstieg“). Geht beides nicht (sonst wären es zu wenige), bleibt der Platz
       // leer: keine Eingabe.
-      this.wende({
-        typ: this.raum.gesperrt.includes(s.id) ? 'spielerEntfernen' : 'spielerAussetzen',
-        spieler: s.id,
-      });
+      const gesperrt = this.raum.gesperrt.includes(s.id);
+      // Wer selbst geht, während eine Auflösung dasteht, bleibt bis zu ihrem Ende in ihr stehen.
+      if (!gesperrt && this.bleibtInAufloesung(s.id)) {
+        this.aufgeschoben.add(s.id);
+        continue;
+      }
+      this.wende({ typ: gesperrt ? 'spielerEntfernen' : 'spielerAussetzen', spieler: s.id });
     }
     for (const s of z.abwesend ?? []) {
       if (!imRaum.has(s.id) && this.raum.gesperrt.includes(s.id))
@@ -521,6 +530,7 @@ export class HostSitzung implements Sitzung {
    * Chips wieder ein. In der Pause und solange der Host selbst offline ist, läuft keine Uhr.
    */
   private pruefeOffline(): void {
+    this.holeAufgeschobeneNach();
     const z = this.zustand;
     const laeuft =
       !this.geschlossen &&
@@ -542,7 +552,7 @@ export class HostSitzung implements Sitzung {
       this.offline.delete(id);
     }
     for (const id of fehlt) {
-      if (this.offline.has(id)) continue;
+      if (this.offline.has(id) || this.aufgeschoben.has(id)) continue;
       this.offline.set(
         id,
         this.wecke(OFFLINE_RAUS_MS, () => {
@@ -565,8 +575,52 @@ export class HostSitzung implements Sitzung {
     const z = this.zustand;
     if (this.geschlossen || !z || z.phase === 'endstand' || z.pausiert || !this.verbunden) return;
     if (this.anwesend.has(id) || this.pruefeStumm(ENTSCHEIDEN_MS)) return;
+    // Steht gerade eine Auflösung da, wartet niemand auf ihn: Er bleibt bis zu ihrem Ende in ihr
+    // stehen und setzt danach sofort aus.
+    if (this.bleibtInAufloesung(id)) {
+      this.aufgeschoben.add(id);
+      return;
+    }
     // Geht es nicht (sonst wären es zu wenige), bleibt er dabei: Dann laufen seine Timer ab.
     this.wende({ typ: 'spielerAussetzen', spieler: id });
+  }
+
+  /** Spielt er mit, steht gerade eine Auflösung da und hat er selbst nichts mehr zu tun? */
+  private bleibtInAufloesung(id: SpielerId): boolean {
+    const z = this.zustand;
+    return (
+      !!z && z.spieler.some((s) => s.id === id) && aufloesungZuSehen(z) && zugVon(z, id) === null
+    );
+  }
+
+  /**
+   * Nach der Auflösung: Wer in ihr ausgefallen oder gegangen ist und immer noch fehlt, setzt jetzt
+   * aus. Wer inzwischen wieder da ist, spielt einfach weiter. In der Pause und solange der Host
+   * selbst offline ist, wartet auch das.
+   */
+  private holeAufgeschobeneNach(): void {
+    if (this.aufgeschoben.size === 0) return;
+    const z = this.zustand;
+    if (this.geschlossen || !z || z.phase === 'endstand') {
+      this.aufgeschoben.clear();
+      return;
+    }
+    const imRaum = new Set(spielerIm(this.raum).map((m) => m.id));
+    for (const id of [...this.aufgeschoben]) {
+      const zurueck = imRaum.has(id) && this.anwesend.has(id);
+      if (zurueck || !z.spieler.some((s) => s.id === id)) this.aufgeschoben.delete(id);
+    }
+    if (z.pausiert || !this.verbunden || this.stumm || !this.anwesenheitBekannt) return;
+    if (aufloesungZuSehen(z)) return;
+    for (const id of [...this.aufgeschoben]) {
+      // Ein Schritt weiter innen kann ihn schon erledigt haben. Hat das Aussetzen eines anderen
+      // gerade die nächste Auflösung gebracht, bleibt er auch in ihr stehen.
+      if (!this.aufgeschoben.has(id) || this.bleibtInAufloesung(id)) continue;
+      this.aufgeschoben.delete(id);
+      if (imRaum.has(id)) this.setzeAus(id);
+      else if (this.zustand?.spieler.some((s) => s.id === id))
+        this.wende({ typ: 'spielerAussetzen', spieler: id });
+    }
   }
 
   private setzeRaum(neu: Raum): void {
@@ -1026,6 +1080,7 @@ export class HostSitzung implements Sitzung {
     this.fristen.clear();
     for (const abbrechen of this.offline.values()) abbrechen();
     this.offline.clear();
+    this.aufgeschoben.clear();
     this.weiter?.abbrechen?.();
     this.weiter = null;
     this.herzschlagAus?.();

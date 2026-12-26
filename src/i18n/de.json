@@ -759,9 +759,9 @@
     "offlineMehrere": "{{namen}} sind offline und setzen aus.",
     "gegangenEiner": "{{namen}} hat den Raum verlassen.",
     "gegangenMehrere": "{{namen}} haben den Raum verlassen.",
-    "wiederDa": "Du warst offline und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.",
-    "wiederDaGleich": "Du warst offline. Beim nächsten Spiel bist du wieder dabei.",
-    "wiederDaEnde": "Du warst offline und setzt aus. Deine Chips zählen am Ende mit.",
+    "wiederDa": "Du warst kurz weg und setzt dieses Spiel aus. Ab dem nächsten Spiel bist du wieder dabei.",
+    "wiederDaGleich": "Du warst kurz weg. Beim nächsten Spiel bist du wieder dabei.",
+    "wiederDaEnde": "Du warst kurz weg und setzt aus. Deine Chips zählen am Ende mit.",
     "nachruecker": "Die Partie läuft schon. Beim nächsten Spiel bist du dabei.",
     "nachrueckerEnde": "Bis zum Ende der Partie schaust du zu. Bei der Revanche bist du dabei.",
     "raumVollZuschauer": "Es sind schon 12 Spieler im Raum. Du schaust zu.",
@@ -1594,6 +1594,10 @@
         "wirkung": "Wähle einen Gegner und spiele ganz normal mit. Gewinnt er in dieser Runde Chips, nimmst du ihm die Hälfte davon weg, höchstens 300. Verliert er, passiert nichts.",
         "ansage": "{{name}} hat {{ziel}} {{beute}} Chips aus der Tasche gezogen!",
         "ansageLeer": "{{name}} wollte {{ziel}} bestehlen, aber da war nichts zu holen.",
+        "ansageDiebWeg": "{{name}} hat ausgesetzt. Der Taschendieb geht leer aus.",
+        "ansageDiebFort": "Der Taschendieb ist nicht mehr dabei und geht leer aus.",
+        "ansageZielWeg": "{{name}} wollte {{ziel}} bestehlen, aber {{ziel}} hat ausgesetzt.",
+        "ansageZielFort": "{{name}} wollte jemanden bestehlen, der nicht mehr dabei ist.",
         "ansageOhneZiel": "{{name}} ist als Taschendieb unterwegs!"
       },
       "doppelterEinsatz": {
@@ -2030,6 +2034,7 @@
     "eineGruppeNicht": "Die Gruppe hat nicht geteilt",
     "ausgang": {
       "geteilt": "Alle haben geteilt, wie abgesprochen",
+      "geteiltGleich": "Alle haben geteilt, jeder bekommt gleich viel",
       "genommen": "{{name}} nimmt den ganzen Topf: {{betrag}}",
       "leer": "Mehrere haben genommen: alle gehen leer aus",
       "teilsOhneKarte": "Keine Karte von {{namen}}: Wer keine Karte legt, bekommt nichts",
@@ -2038,6 +2043,7 @@
     },
     "ausgangKurz": {
       "geteilt": "Geteilt wie abgesprochen",
+      "geteiltGleich": "Gleich geteilt",
       "genommen": "{{name}} nimmt {{betrag}}",
       "leer": "Alle gehen leer aus",
       "teilsOhneKarte": "Nichts für {{namen}}",
@@ -2050,6 +2056,7 @@
     "zeileTeilen": "teilt",
     "zeileNehmen": "nimmt",
     "zeileOhneKarte": "keine Karte",
+    "zeileAllein": "ohne Wahl",
     "verhandelnHinweis": "Sprecht ab, wer wie viel bekommt, wenn alle teilen. Danach stellt jede Gruppe ihre Aufteilung ein.",
     "anteilVon": "Anteil von {{name}}",
     "bekommt": "{{name}} bekommt",

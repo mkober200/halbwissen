@@ -1728,6 +1728,29 @@ describe('Halbe-halbe auf dem eigenen Handy (DECISIONS.md „Halbe-halbe in der 
     expect(screen.queryByText(/wie abgesprochen/)).toBeNull();
     expect(screen.getByTestId('hh-ergebnis')).toHaveTextContent(/^0 von \d Gruppen/);
   });
+
+  it('Auflösung ohne Absprache: nicht „wie abgesprochen“; wer allein übrig ist, hat nicht „geteilt“ (Lobby-Test 26.12., B21)', async () => {
+    let z = gleich(tu(start(), { typ: 'weiter' }));
+    const [erste, zweite] = halbeAnsicht(z).gruppen.map((g) => g.spieler) as [string[], string[]];
+    // Aus Gruppe 2 fällt einer aus: Der andere ist allein übrig. Gruppe 1 teilt.
+    z = halbeHalbe.spielerEntfernt(z, zweite[1]!, KONTEXT).zustand;
+    for (const id of halbeHalbe.schritt(z).offen) {
+      z = tu(z, { typ: 'waehlen', spieler: id, wahl: 'teilen' });
+    }
+    expect(z.schritt).toBe('aufloesung');
+    await zeige(HalbeHalbeRunde, halbeHalbe.lokal!(z, erste[0]!), erste[0]!);
+    for (let i = 0; i < 10; i += 1) await vor(1_100);
+    // Die Zeit lief beim Aufteilen ab: Es war nichts abgesprochen.
+    expect(screen.getByTestId(`hh-ausgang-${erste[0]}`)).toHaveTextContent(
+      'Alle haben geteilt, jeder bekommt gleich viel',
+    );
+    expect(screen.queryByText(/wie abgesprochen/)).toBeNull();
+    expect(screen.getByTestId(`hh-ausgang-${zweite[0]}`)).toHaveTextContent(
+      'Allein übrig: bekommt seinen Teil ohne Wahl',
+    );
+    expect(screen.getByText('ohne Wahl')).toBeOnTheScreen();
+    expect(screen.getAllByText('teilt')).toHaveLength(erste.length);
+  });
 });
 
 describe('Der Topf auf dem eigenen Handy (DECISIONS.md „Der Topf in der Lobby“)', () => {

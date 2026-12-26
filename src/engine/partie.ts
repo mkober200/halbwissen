@@ -522,6 +522,18 @@ export function aktuellerSchritt(z: PartieZustand): Schritt | null {
 }
 
 /**
+ * Im laufenden Spiel steht gerade eine Auflösung da: Niemand muss etwas eingeben, und die Chips
+ * dieses Schritts sind verteilt (`posten`). Die Lobby nimmt so lange niemanden aus dem Spiel, damit
+ * die Auflösung bleibt, wie sie ist (Lobby-Test 26.12., B18).
+ */
+export function aufloesungZuSehen(z: PartieZustand): boolean {
+  if (z.phase !== 'spiel' || !z.runde) return false;
+  const logik = rundenlogik(z.runde.id);
+  if (logik.schritt(z.runde.zustand).offen.length > 0) return false;
+  return (logik.posten?.(z.runde.zustand) ?? null) !== null;
+}
+
+/**
  * Wer offline war und wieder da ist, ist zwischen zwei Spielen wieder ein Spieler mit seinen
  * Chips: im Zwischenstand und am Ende, auch wenn kein Spiel mehr kommt, zu dem er einsteigen
  * könnte (DECISIONS.md „Lobby: Wer offline ist, setzt aus“). Wer neu dazukam und noch nie
@@ -762,9 +774,20 @@ function mitTaschendieb(z: PartieZustand): PartieZustand {
     statistik: fuegeStatistikHinzu(z.statistik, extra),
     joker: {
       ...z.joker,
-      runde: z.joker.runde.map((e) =>
-        e.typ === 'taschendieb' ? { ...e, beute: beute[e.spieler] ?? 0 } : e,
-      ),
+      runde: z.joker.runde.map((e) => {
+        if (e.typ !== 'taschendieb') return e;
+        const { ausgefallen: _alt, ...rest } = e;
+        const fehlt = !da.has(e.spieler)
+          ? 'dieb'
+          : e.ziel !== undefined && !da.has(e.ziel)
+            ? 'ziel'
+            : null;
+        return {
+          ...rest,
+          beute: beute[e.spieler] ?? 0,
+          ...(fehlt ? { ausgefallen: fehlt } : {}),
+        };
+      }),
     },
   };
 }

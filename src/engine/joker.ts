@@ -25,6 +25,12 @@ export type JokerEinsatz = {
   ziel?: SpielerId;
   /** Taschendieb: so viele Chips hat der Dieb am Ende der Runde bekommen. */
   beute?: number;
+  /**
+   * Taschendieb: Am Ende der Runde war der Dieb oder sein Ziel nicht mehr im Spiel (ausgesetzt
+   * oder entfernt). Dann gibt es keine Beute, und der Zwischenstand sagt, warum (Lobby-Test
+   * 26.12., B22).
+   */
+  ausgefallen?: 'dieb' | 'ziel';
   /** Bei „Veto“: welches Spiel ersetzt wurde und durch welches. */
   vorher?: string;
   nachher?: string;

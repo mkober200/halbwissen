@@ -451,6 +451,41 @@ describe('Taschendieb (DECISIONS.md „Joker: Taschendieb statt Ergebnis klauen�
     expect(z.joker.runde[0]?.beute).toBe(255);
     expect(z.statistik['s1']?.['jokerGewinn']).toBe(255);
   });
+
+  it.each([
+    ['dieb', 's1'],
+    ['ziel', 's2'],
+  ] as const)(
+    'setzt der Taschendieb oder sein Ziel aus, gibt es keine Beute und der Grund steht dabei (%s)',
+    (wer, raus) => {
+      let z = mitSpiel(mitKarte(partie(5), 'taschendieb'), 'schaetzWette');
+      z = tu(z, { typ: 'joker', spieler: 's1', ziel: 's2' }, { typ: 'losGehts' });
+      const vorher = Object.fromEntries(z.spieler.map((s) => [s.id, s.chips]));
+      z = tu(z, { typ: 'spielerAussetzen', spieler: raus });
+      for (let i = 0; i < 300 && z.phase === 'spiel'; i += 1) {
+        const sw = z.runde!.zustand as SchaetzWetteZustand;
+        const dran = schaetzWette.schritt(sw).offen[0];
+        const antwort = sw.fragen[sw.index]?.antwort ?? 0;
+        let aktion: { typ: string; [k: string]: unknown } = { typ: 'weiter' };
+        if (sw.schritt === 'schaetzen' && dran) {
+          aktion = !sw.wetten[dran]
+            ? { typ: 'wette', spieler: dran, auf: null, einsatz: 0 }
+            : // s2 und s3 schätzen genau, die anderen weit daneben.
+              {
+                typ: 'schaetzung',
+                spieler: dran,
+                wert: dran === 's2' || dran === 's3' ? antwort : antwort * 3 + 7,
+              };
+        }
+        z = tu(z, { typ: 'runde', aktion });
+      }
+      expect(z.phase).toBe('zwischenstand');
+      expect(z.joker.runde[0]).toMatchObject({ typ: 'taschendieb', beute: 0, ausgefallen: wer });
+      // Niemand verliert etwas an den Dieb, niemand bekommt Beute.
+      for (const sp of z.spieler) expect(sp.chips).toBeGreaterThanOrEqual(vorher[sp.id]!);
+      expect(z.statistik['s1']?.['jokerGewinn'] ?? 0).toBe(0);
+    },
+  );
 });
 
 describe('Antwort klauen in der Spiellogik (alter Joker, nur noch in den Spielen)', () => {

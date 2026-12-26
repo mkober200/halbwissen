@@ -41,4 +41,22 @@ describe('Ansage der Joker (DECISIONS.md „Joker: Taschendieb statt Ergebnis kl
       'Emil wollte Mia bestehlen, aber da war nichts zu holen.',
     );
   });
+
+  it('sagt, wenn der Dieb oder sein Ziel ausgesetzt hat (Lobby-Test 26.12., B22)', () => {
+    const z = partie('zwischenstand');
+    const dieb = { typ: 'taschendieb' as const, spieler: 's0', ziel: 's1', beute: 0 };
+    expect(jokerAnsage(t, z, { ...dieb, ausgefallen: 'dieb' })).toBe(
+      'Emil hat ausgesetzt. Der Taschendieb geht leer aus.',
+    );
+    expect(jokerAnsage(t, z, { ...dieb, ausgefallen: 'ziel' })).toBe(
+      'Emil wollte Mia bestehlen, aber Mia hat ausgesetzt.',
+    );
+    // Ganz entfernt: Der Name ist weg, also steht keiner da.
+    expect(jokerAnsage(t, z, { ...dieb, spieler: 'fort', ausgefallen: 'dieb' })).toBe(
+      'Der Taschendieb ist nicht mehr dabei und geht leer aus.',
+    );
+    expect(jokerAnsage(t, z, { ...dieb, ziel: 'fort', ausgefallen: 'ziel' })).toBe(
+      'Emil wollte jemanden bestehlen, der nicht mehr dabei ist.',
+    );
+  });
 });

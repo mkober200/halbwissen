@@ -566,11 +566,16 @@ function Aufloesung(props: Props) {
     if (g.allein) return 'allein';
     if (g.ausgang !== 'geteilt') return g.ausgang;
     const ohne = ohneKarte(g).length;
-    return ohne === 0 ? 'geteilt' : ohne === g.spieler.length ? 'ohneKarte' : 'teilsOhneKarte';
+    // Lief die Zeit beim Aufteilen ab, war nichts abgesprochen: Dann steht da nicht „wie
+    // abgesprochen“ (Lobby-Test 26.12., B21).
+    if (ohne === 0) return g.zeitUm ? 'geteiltGleich' : 'geteilt';
+    return ohne === g.spieler.length ? 'ohneKarte' : 'teilsOhneKarte';
   };
   // Wer allein übrig war, hat nicht gewählt und zählt hier nicht mit.
   const gewertet = offen.gruppen.filter((g) => !g.allein);
-  const einig = gewertet.filter((g) => ausgangVon(g) === 'geteilt').length;
+  const einig = gewertet.filter((g) =>
+    ['geteilt', 'geteiltGleich'].includes(ausgangVon(g) ?? ''),
+  ).length;
   const gesamt = offen.gruppen.reduce((n, g) => n + g.spieler.length, 0);
   // Wie viele Karten schon offen liegen (alle, wenn Bewegung reduziert ist).
   const [offenZahl, setOffenZahl] = useState(reduziert ? gesamt : 0);
@@ -628,6 +633,9 @@ function Aufloesung(props: Props) {
                   const karte = offen.karten[id] ?? 'teilen';
                   // Keine Karte gelegt (Zeit um): bekommt nichts, es gibt nichts umzudrehen.
                   const ohne = offen.keineKarte.includes(id);
+                  // Allein übrig: Er hat keine Karte gelegt, also gibt es keine umzudrehen und
+                  // in der Zeile steht nicht „teilt“ (Lobby-Test 26.12., B21).
+                  const allein = g.allein;
                   const sichtbar = offenZahl > erste + i;
                   return (
                     <SpielerZeile
@@ -635,7 +643,7 @@ function Aufloesung(props: Props) {
                       name={p.name}
                       avatar={p.avatar}
                       vorne={
-                        zwei ? undefined : sichtbar && !ohne ? (
+                        zwei ? undefined : sichtbar && !ohne && !allein ? (
                           <WahlKarteUmdrehen wahl={karte} breite={30} verzoegerungMs={0} />
                         ) : (
                           <View style={styles.miniPlatz}>
@@ -646,11 +654,13 @@ function Aufloesung(props: Props) {
                       zusatz={
                         sichtbar
                           ? t(
-                              ohne
-                                ? 'halbeHalbe.zeileOhneKarte'
-                                : karte === 'nehmen'
-                                  ? 'halbeHalbe.zeileNehmen'
-                                  : 'halbeHalbe.zeileTeilen',
+                              allein
+                                ? 'halbeHalbe.zeileAllein'
+                                : ohne
+                                  ? 'halbeHalbe.zeileOhneKarte'
+                                  : karte === 'nehmen'
+                                    ? 'halbeHalbe.zeileNehmen'
+                                    : 'halbeHalbe.zeileTeilen',
                             )
                           : t(zwei ? 'halbeHalbe.verdecktKurz' : 'halbeHalbe.verdeckt')
                       }
