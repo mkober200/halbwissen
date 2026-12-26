@@ -42,6 +42,11 @@ type LobbyStore = {
    * kommt es ohne Nachfrage zum Start (DECISIONS.md „Zuschauer nach der Partie“).
    */
   zuschauer: boolean;
+  /**
+   * Nur Zuschauer, weil der Raum voll war: bleibt nach dem Endstand im Raum und rückt bei der
+   * nächsten Partie nach, sobald ein Platz frei ist (DECISIONS „Vorschläge aus dem Prüfbericht“, 24).
+   */
+  wartetAufPlatz: boolean;
 };
 
 export const useLobbyStore = create<LobbyStore>(() => ({
@@ -51,6 +56,7 @@ export const useLobbyStore = create<LobbyStore>(() => ({
   probe: false,
   gross: false,
   zuschauer: false,
+  wartetAufPlatz: false,
 }));
 
 let dienst: LobbyDienst | null = null;
@@ -297,7 +303,7 @@ export function erstelleLobby(
     if (!zugang.ok) return zugang;
     // Ein zu spät angelegter Raum ist immer neu und leer: wieder löschen.
     if (!gilt()) return zuSpaet(d, zugang.wert.raum.code, true);
-    useLobbyStore.setState({ gross: false });
+    useLobbyStore.setState({ gross: false, wartetAufPlatz: false });
     verbinde(d, zugang.wert);
     return erfolg(null);
   });
@@ -324,12 +330,15 @@ export function tritLobbyBei(
       return zuSpaet(d, zugang.wert.raum.code, zuruecknehmen);
     }
     // Den großen Bildschirm gibt es nur für Zuschauer: Er darf nie etwas Eigenes zeigen.
-    useLobbyStore.setState({ gross: zuschauen && gross });
-    verbinde(d, zugang.wert);
     // Ab 12 Spielern wird man von selbst Zuschauer; das sagt jetzt ein Hinweis (Lobby-Test 24.12.).
     const raumVoll = spielerIm(zugang.wert.raum).length >= SPIELER_MAX;
-    if (!zuschauen && zugang.wert.rolle === 'zuschauer' && raumVoll)
+    const wartetAufPlatz = !zuschauen && zugang.wert.rolle === 'zuschauer' && raumVoll;
+    useLobbyStore.setState({ gross: zuschauen && gross, wartetAufPlatz });
+    verbinde(d, zugang.wert);
+    if (wartetAufPlatz) {
       zeigeHinweis('lobby.raumVollZuschauer');
+      verbindung?.nachruecken();
+    }
     return erfolg(null);
   });
 }
@@ -366,7 +375,7 @@ export async function verlasseLobby(): Promise<void> {
   }
   if (verbindung === alt) trenne();
   vergissRaum();
-  useLobbyStore.setState({ sicht: null, ende: null, gross: false });
+  useLobbyStore.setState({ sicht: null, ende: null, gross: false, wartetAufPlatz: false });
 }
 
 /** Die Oberfläche hat gezeigt, warum der Raum zu Ende ging. */

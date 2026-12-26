@@ -90,6 +90,27 @@ describe('Warteraum (SPEC 3.3)', () => {
     expect(raum.mitglieder[12]).toMatchObject({ id: spaet.ich, rolle: 'zuschauer' });
   });
 
+  it('lässt den 13. nachrücken, sobald vor einer Partie ein Platz frei ist (Vorschlag 24)', async () => {
+    const w = testwelt();
+    const { host, gaeste, code } = await w.raumMit(12);
+    const spaet = await w.tritBei(code, 'Zu spät');
+    const zoe = await w.tritBei(code, 'Zoe', true);
+    spaet.verbindung.nachruecken();
+    await w.setze();
+    await gaeste[0]!.verbindung.verlasse();
+    await w.setze();
+    expect((await host.verbindung.starte()).ok).toBe(true);
+    await w.setze();
+    const raum = host.verbindung.sicht().raum;
+    expect(raum.mitglieder.find((m) => m.id === spaet.ich)?.rolle).toBe('spieler');
+    // Wer freiwillig zuschaut, bleibt Zuschauer.
+    expect(raum.mitglieder.find((m) => m.id === zoe.ich)?.rolle).toBe('zuschauer');
+    expect(vollerZustand(host)!.spieler.map((s) => s.id)).toContain(spaet.ich);
+    expect(spaet.verbindung.sicht().raum.mitglieder.find((m) => m.id === spaet.ich)?.rolle).toBe(
+      'spieler',
+    );
+  });
+
   it('zeigt, wer die Verbindung verloren hat, und nimmt ihn wieder auf', async () => {
     const w = testwelt();
     const { host, gaeste, code } = await w.raumMit(3);

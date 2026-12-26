@@ -402,6 +402,14 @@ describe('Erfundene Wahrheit in der Lobby', () => {
     expect(spiel.lokal!(z, e2).begriffe[1]!.antwort).toBe(vier[1]!.antwort);
   });
 
+  it('schickt die Quelle eines Worts an kein Handy (Vorschlag 40)', () => {
+    const mitQuelle = vier.map((b) => ({ ...b, quelle: `Duden „${b.begriff}“` }));
+    const z = neu(mitQuelle, leute, 'lobby');
+    for (const wer of [z.erfinder[0]!, null]) {
+      expect(text(spiel.lokal!(z, wer))).not.toContain('Duden');
+    }
+  });
+
   it('schickt beim Wählen die drei Texte ohne Herkunft und nur die eigene Wahl', () => {
     let z = alleSchreiben(start());
     const e = ansicht(z).erfinderId!;

@@ -29,9 +29,15 @@ export const EHRUNG_START_MS = 1000;
 export function Ehrungen({
   awards,
   spieler,
+  eng = false,
 }: {
   awards: readonly Award[];
   spieler: readonly Spieler[];
+  /**
+   * Großer Bildschirm: drei Karten je Reihe und ohne Erklärung, damit auch die fünfte Rolle zu
+   * sehen ist; dort kann niemand scrollen (DECISIONS „Vorschläge aus dem Prüfbericht“, 25).
+   */
+  eng?: boolean;
 }) {
   const { t } = useTranslation();
   const reduziert = useBewegungReduziert();
@@ -65,6 +71,7 @@ export function Ehrungen({
             index={i}
             anzahl={awards.length}
             reduziert={reduziert}
+            eng={eng}
           />
         ))}
       </View>
@@ -78,12 +85,14 @@ function AwardKarte({
   index,
   anzahl,
   reduziert,
+  eng,
 }: {
   award: Award;
   spieler: Spieler | undefined;
   index: number;
   anzahl: number;
   reduziert: boolean;
+  eng: boolean;
 }) {
   const da = useSharedValue(reduziert ? 1 : 0);
   useEffect(() => {
@@ -105,10 +114,10 @@ function AwardKarte({
   }));
   return (
     <Animated.View
-      style={[styles.platz, anzahl === 1 && styles.platzAllein, stil]}
+      style={[eng ? styles.platzEng : styles.platz, anzahl === 1 && styles.platzAllein, stil]}
       testID={`ehrung-${award.typ}`}
     >
-      <EhrungsKarte award={award} spieler={spieler} />
+      <EhrungsKarte award={award} spieler={spieler} ohneErklaerung={eng} />
     </Animated.View>
   );
 }
@@ -125,5 +134,6 @@ const styles = StyleSheet.create({
     gap: abstand.s,
   },
   platz: { width: '48%' },
+  platzEng: { width: '31%' },
   platzAllein: { width: '60%' },
 });

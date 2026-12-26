@@ -92,6 +92,8 @@ export class GastSitzung implements Sitzung {
   private entprellAus: (() => void) | null = null;
   private stillAus: (() => void) | null = null;
   private begruesst = false;
+  /** Will nachrücken, sobald ein Platz frei ist (Vorschlag 24): wird bei jedem Hallo wiederholt. */
+  private nachrueckenGewuenscht = false;
   private halloAus: (() => void) | null = null;
   private uebernahmeAus: (() => void) | null = null;
   private zwischenspeicher: LobbySicht | null = null;
@@ -256,6 +258,8 @@ export class GastSitzung implements Sitzung {
     this.halloAus = null;
     if (this.geschlossen) return;
     this.leitung.anHost({ t: 'hallo' });
+    // Nach einem Wechsel der Spielleitung kennt die neue den Wunsch noch nicht.
+    if (this.nachrueckenGewuenscht) this.leitung.anHost({ t: 'nachruecken' });
     this.halloAus = this.uhr.nach(HALLO_WIEDERHOLEN_MS, () => {
       this.halloAus = null;
       if (!this.begruesst) this.sageHallo();
@@ -453,6 +457,13 @@ export class GastSitzung implements Sitzung {
     if (this.geschlossen) return;
     this.nr += 1;
     this.leitung.anHost({ t: 'aktion', nr: this.nr, aktion });
+  }
+
+  /** Nur Zuschauer, weil der Raum voll war: bei der nächsten Partie mitspielen, wenn Platz ist. */
+  nachruecken(): void {
+    if (this.geschlossen || this.nachrueckenGewuenscht) return;
+    this.nachrueckenGewuenscht = true;
+    this.leitung.anHost({ t: 'nachruecken' });
   }
 
   private beende(ende: SitzungsEnde): void {

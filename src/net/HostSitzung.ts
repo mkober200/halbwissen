@@ -24,6 +24,7 @@ import {
   type RaumEinstellungen,
   type RaumStatus,
   setzeAnwesende,
+  rueckeNach,
   setzeEinstellungen,
   spielerIm,
   vollversionImRaum,
@@ -111,6 +112,8 @@ export class HostSitzung implements Sitzung {
    * verschwänden seine Zeile und sein Name mitten aus der Auflösung (Lobby-Test 26.12., B18).
    */
   private readonly aufgeschoben = new Set<SpielerId>();
+  /** Zuschauer, die nur wegen des vollen Raums zuschauen und bei der nächsten Partie nachrücken. */
+  private readonly nachrueckend = new Set<SpielerId>();
   /** Erst wenn die Liste der Anwesenden einmal da war, lässt sich sagen, wer fehlt. */
   private anwesenheitBekannt = false;
   private readonly gesendet = new Map<SpielerId, string>();
@@ -352,6 +355,9 @@ export class HostSitzung implements Sitzung {
         break;
       case 'aktion':
         this.verarbeite(von, nachricht.aktion, nachricht.nr);
+        break;
+      case 'nachruecken':
+        this.nachrueckend.add(von);
         break;
     }
   }
@@ -1023,6 +1029,8 @@ export class HostSitzung implements Sitzung {
     const sperre = startSperre(this.raum, this.ich);
     if (sperre) return fehler(sperre);
     if (this.zustand && this.zustand.phase !== 'endstand') return fehler('partie-laeuft');
+    await this.lasseNachruecken();
+    if (this.geschlossen) return fehler('geschlossen');
     const spieler = spielerIm(this.raum).map(({ id, name, avatar }) => ({ id, name, avatar }));
     const ergebnis = await this.anlegen({
       spieler,
@@ -1036,6 +1044,17 @@ export class HostSitzung implements Sitzung {
     this.setzeStatus('partie');
     this.uebernimm(ergebnis.wert);
     return erfolg(null);
+  }
+
+  /** Wer nur wegen des vollen Raums zuschaut, rückt jetzt auf freie Plätze nach (Vorschlag 24). */
+  private async lasseNachruecken(): Promise<void> {
+    const nach = rueckeNach(this.raum, this.nachrueckend);
+    const ids = Object.keys(nach.rollen);
+    if (ids.length === 0) return;
+    const gespeichert = await this.dienst.speichereRaum(this.raum.code, { rollen: nach.rollen });
+    if (this.geschlossen || !gespeichert.ok) return;
+    for (const id of ids) this.nachrueckend.delete(id);
+    this.setzeRaum(rueckeNach(this.raum, new Set(ids)).raum);
   }
 
   /** Spieler entfernen (SPEC 4.6): Er fliegt raus und kann diesem Raum nicht wieder beitreten. */

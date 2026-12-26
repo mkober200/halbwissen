@@ -1292,9 +1292,28 @@ function startWennAlleBereit(z: PartieZustand): PartieZustand {
     if (nochNichtBereitZumZiehen(z).length > 0) return z;
     return { ...z, joker: { ...z.joker, vorgestellt: true }, bereit: [] };
   }
+  if (jokerGezogenBereitOffen(z)) {
+    if (nochNichtBereitNachZiehen(z).length > 0) return z;
+    return zurWalze(z);
+  }
   if (z.vorspann !== undefined && z.vorspann !== 'karte') return z;
   if (nochNichtBereit(z).length > 0) return z;
   return losGehts(z);
+}
+
+/**
+ * Lobby: Nach dem Joker-Ziehen weiter zur Walze. Wer noch nicht gezogen hat (Handy weg), bekommt
+ * die erste Karte, wie bei „Los geht's“. „Bereit“ beim Ziehen zählt nicht für die Spielkarte.
+ */
+function zurWalze(z: PartieZustand): PartieZustand {
+  let joker = { ...z.joker, vorgestellt: true };
+  for (const id of nochZiehen(
+    joker,
+    z.spieler.map((s) => s.id),
+  ))
+    joker = ziehe(joker, id, 0);
+  const vorspann: Vorspann = z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
+  return { ...z, joker, vorspann, bereit: [] };
 }
 
 /** Lobby, an der Joker-Erklärung: Wer noch ziehen muss und noch nicht „Bereit“ getippt hat. */
@@ -1311,6 +1330,27 @@ export function nochNichtBereitZumZiehen(
 /** Lobby: Die Joker-Erklärung steht, und noch ist das Ziehen nicht freigegeben. */
 export function jokerBereitOffen(z: Pick<PartieZustand, 'modus' | 'vorspann' | 'joker'>): boolean {
   return z.modus === 'lobby' && z.vorspann === 'joker' && !z.joker.vorgestellt;
+}
+
+/**
+ * Lobby: Das Ziehen ist freigegeben. Wer gezogen hat, tippt „Ich bin bereit“; erst wenn alle
+ * bereit sind, geht es zur Walze (Wunsch des Nutzers 26.12.2026: Der Host soll nicht weitermachen
+ * können, während andere noch ziehen).
+ */
+export function jokerGezogenBereitOffen(
+  z: Pick<PartieZustand, 'modus' | 'vorspann' | 'joker'>,
+): boolean {
+  return z.modus === 'lobby' && z.vorspann === 'joker' && z.joker.vorgestellt;
+}
+
+/** Lobby, nach der Freigabe: Wer ziehen durfte und noch nicht „Ich bin bereit“ getippt hat. */
+export function nochNichtBereitNachZiehen(
+  z: Pick<PartieZustand, 'spieler' | 'bereit' | 'joker'>,
+): SpielerId[] {
+  const bereit = z.bereit ?? [];
+  return z.spieler
+    .map((s) => s.id)
+    .filter((id) => z.joker.haende[id] !== undefined && !bereit.includes(id));
 }
 
 /**
@@ -1361,10 +1401,17 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.modus !== 'lobby') return fehler('nur-lobby');
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (!z.spieler.some((s) => s.id === aktion.spieler)) return fehler('unbekannter-spieler');
-      // Bereit geht auf der Spielkarte und an der Joker-Erklärung, nicht beim Ziehen oder in der
-      // Walze.
-      if (z.vorspann !== undefined && z.vorspann !== 'karte' && !jokerBereitOffen(z))
+      // Bereit geht auf der Spielkarte, an der Joker-Erklärung und nach dem Ziehen (dann erst mit
+      // gezogener Karte), nicht in der Walze.
+      if (
+        z.vorspann !== undefined &&
+        z.vorspann !== 'karte' &&
+        !jokerBereitOffen(z) &&
+        !jokerGezogenBereitOffen(z)
+      )
         return fehler('noch-vorspann');
+      if (jokerGezogenBereitOffen(z) && !z.joker.karten[aktion.spieler])
+        return fehler('erst-ziehen');
       const bereit = z.bereit ?? [];
       if (bereit.includes(aktion.spieler)) return erfolg(z);
       return erfolg(startWennAlleBereit({ ...z, bereit: [...bereit, aktion.spieler] }));
@@ -1374,16 +1421,8 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (z.modus !== 'lobby') return fehler('nur-lobby');
       if (z.phase !== 'spielkarte') return fehler('falsche-phase');
       if (z.vorspann !== 'joker') return erfolg(z);
-      // Wer noch nicht gezogen hat (Handy weg), bekommt die erste Karte, wie bei „Los geht's“.
-      let joker = { ...z.joker, vorgestellt: true };
-      for (const id of nochZiehen(
-        joker,
-        z.spieler.map((s) => s.id),
-      ))
-        joker = ziehe(joker, id, 0);
-      const vorspann: Vorspann = z.plan[z.rundeIndex]?.id === 'finale' ? 'karte' : 'walze';
-      // „Bereit“ an der Joker-Erklärung zählt nicht für die Spielkarte.
-      return erfolg({ ...z, joker, vorspann, bereit: [] });
+      // Der Host: ohne die Letzten weiter (Handy weg oder nach 30 Sekunden „Trotzdem starten“).
+      return erfolg(zurWalze(z));
     }
 
     case 'gelost': {

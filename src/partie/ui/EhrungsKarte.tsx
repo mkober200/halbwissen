@@ -48,12 +48,15 @@ export function EhrungsKarte({
   award,
   spieler,
   klein,
+  ohneErklaerung,
   style,
   testID,
 }: {
   award: Award;
   spieler: Spieler | undefined;
   klein?: boolean;
+  /** Großer Bildschirm: ohne den erklärenden Satz, damit alle Rollen ins Bild passen. */
+  ohneErklaerung?: boolean;
   style?: ViewStyle;
   testID?: string;
 }) {
@@ -91,7 +94,7 @@ export function EhrungsKarte({
         >
           {rolle}
         </Schrift>
-        {klein ? null : (
+        {klein || ohneErklaerung ? null : (
           <Schrift art="klein" mittig farbe={farben.hell.textGedaempft} style={styles.text}>
             {t(`ehrungen.${award.typ}.text`, {
               count: award.wert,

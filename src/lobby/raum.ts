@@ -110,6 +110,35 @@ export function zuschauerIm(raum: Raum): Mitglied[] {
   return raum.mitglieder.filter((m) => m.rolle === 'zuschauer');
 }
 
+/**
+ * Vor einer Partie: Wer nur Zuschauer wurde, weil der Raum voll war, und mitspielen will, rückt auf
+ * freie Plätze nach, wer zuerst kam, zuerst (DECISIONS „Vorschläge aus dem Prüfbericht“, 24).
+ * Nur wer gerade verbunden ist.
+ */
+export function rueckeNach(
+  raum: Raum,
+  wartende: ReadonlySet<string>,
+): { raum: Raum; rollen: Record<string, Rolle> } {
+  const frei = SPIELER_MAX - spielerIm(raum).length;
+  const nach =
+    frei > 0
+      ? zuschauerIm(raum)
+          .filter((m) => wartende.has(m.id) && m.anwesend !== false)
+          .sort((a, b) => a.beigetreten - b.beigetreten)
+          .slice(0, frei)
+          .map((m) => m.id)
+      : [];
+  if (nach.length === 0) return { raum, rollen: {} };
+  const rollen = Object.fromEntries(nach.map((id) => [id, 'spieler' as const]));
+  return {
+    raum: {
+      ...raum,
+      mitglieder: raum.mitglieder.map((m) => (rollen[m.id] ? { ...m, rolle: 'spieler' } : m)),
+    },
+    rollen,
+  };
+}
+
 export function mitglied(raum: Raum, id: string): Mitglied | null {
   return raum.mitglieder.find((m) => m.id === id) ?? null;
 }

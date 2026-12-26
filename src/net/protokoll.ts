@@ -30,7 +30,12 @@ export type AnHost =
   /** Eine Absicht. `nr` zählt pro Handy hoch, damit eine Ablehnung zuzuordnen ist. */
   | { t: 'aktion'; nr: number; aktion: PartieAktion }
   /** Verlässt den Raum von sich aus. */
-  | { t: 'tschuess' };
+  | { t: 'tschuess' }
+  /**
+   * Wurde nur Zuschauer, weil der Raum voll war, und will mitspielen: rückt bei der nächsten
+   * Partie nach, sobald ein Platz frei ist (DECISIONS „Vorschläge aus dem Prüfbericht“, 24).
+   */
+  | { t: 'nachruecken' };
 
 /** Vom Host an alle im Raum: nur Öffentliches. */
 export type AnAlle =
@@ -64,6 +69,7 @@ const anHostSchema = z.discriminatedUnion('t', [
   z.object({ t: z.literal('hallo') }),
   z.object({ t: z.literal('aktion'), nr: z.number().int().nonnegative(), aktion: aktionSchema }),
   z.object({ t: z.literal('tschuess') }),
+  z.object({ t: z.literal('nachruecken') }),
 ]);
 
 /** Größer wird keine Absicht; alles darüber ist ein Fehler oder ein Angriff. */

@@ -29,8 +29,11 @@ export function Endstand({
   revancheLaedt = false,
   revancheGesperrt,
   onZumStart,
+  gross = false,
 }: {
   zustand: PartieZustand;
+  /** Auf dem großen Bildschirm: Ehrungen eng, damit alle zu sehen sind. */
+  gross?: boolean;
   /** Ohne Angabe gibt es den Knopf nicht: In der Lobby startet nur der Host die Revanche. */
   onRevanche?: () => void;
   /** Die Revanche wird gerade zusammengestellt: Drehkreis auf dem Knopf. */
@@ -87,7 +90,7 @@ export function Endstand({
         />
       ) : null}
       {/* Die Rollen erscheinen gleich mit dem Podium, darunter (DECISIONS.md „Rollen mit dem Podium, etwa fünf“). */}
-      {fertig ? <Ehrungen awards={awards} spieler={z.spieler} /> : null}
+      {fertig ? <Ehrungen awards={awards} spieler={z.spieler} eng={gross} /> : null}
       {/* Das Ergebnis als Bild, z. B. für die WhatsApp-Gruppe (DECISIONS.md „Ergebnis-Bild zum Teilen“). */}
       {fertig ? <ErgebnisTeilen plaetze={plaetze} awards={awards} spieler={z.spieler} /> : null}
       {/* Nach dem Podium stehen Revanche und Zum Start nebeneinander. */}

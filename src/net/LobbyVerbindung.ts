@@ -47,6 +47,8 @@ export class LobbyVerbindung implements Sitzung {
    */
   private wirdHost = false;
   private beimWechsel: PartieAktion[] = [];
+  /** Will nachrücken (Vorschlag 24); gilt auch für jede neue Gast-Sitzung nach einem Wechsel. */
+  private nachrueckenGewuenscht = false;
 
   constructor(o: VerbindungsOptionen) {
     this.o = o;
@@ -83,13 +85,15 @@ export class LobbyVerbindung implements Sitzung {
   }
 
   private alsGast(raum: Raum) {
-    return new GastSitzung({
+    const gast = new GastSitzung({
       dienst: this.o.dienst,
       ich: this.o.zugang.ich,
       raum,
       uhr: this.o.uhr,
       beiWerdeHost: (neu) => void this.werdeHost(neu),
     });
+    if (this.nachrueckenGewuenscht) gast.nachruecken();
+    return gast;
   }
 
   private haengeAn(): void {
@@ -152,6 +156,12 @@ export class LobbyVerbindung implements Sitzung {
     return () => {
       this.zuhoerer.delete(zuhoerer);
     };
+  }
+
+  /** Nur Zuschauer, weil der Raum voll war: rückt bei der nächsten Partie nach (Vorschlag 24). */
+  nachruecken(): void {
+    this.nachrueckenGewuenscht = true;
+    if (this.sitzung instanceof GastSitzung) this.sitzung.nachruecken();
   }
 
   sende(aktion: PartieAktion): void {

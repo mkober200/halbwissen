@@ -33,6 +33,16 @@ export type RaumZugang = { raum: Raum; ich: string; rolle: Rolle; schonDrin?: tr
 export type Snapshot = { version: number; zustand: PartieZustand };
 
 /**
+ * Was der Host am Raum ändern darf. `rollen`: Wer nur Zuschauer war, weil der Raum voll war,
+ * rückt als Spieler nach (DECISIONS „Vorschläge aus dem Prüfbericht“, 24).
+ */
+export type RaumAenderung = {
+  einstellungen?: RaumEinstellungen;
+  status?: RaumStatus;
+  rollen?: Record<string, Rolle>;
+};
+
+/**
  * Gründe, aus denen der Server etwas ablehnt: `kein-raum`, `gesperrt`, `name-doppelt`,
  * `name-leer`, `name-zu-lang`, `raum-voll`, `nur-host`, `host-da`, `offline`.
  */
@@ -48,11 +58,8 @@ export interface LobbyDienst {
   verlasse(code: string): Promise<Ergebnis<null>>;
   /** Host: entfernt und sperrt jemanden (SPEC 4.6). */
   entferne(code: string, id: string): Promise<Ergebnis<null>>;
-  /** Host: Einstellungen oder Status des Raums ändern. */
-  speichereRaum(
-    code: string,
-    aenderung: { einstellungen?: RaumEinstellungen; status?: RaumStatus },
-  ): Promise<Ergebnis<null>>;
+  /** Host: Einstellungen, Status oder Rollen im Raum ändern. */
+  speichereRaum(code: string, aenderung: RaumAenderung): Promise<Ergebnis<null>>;
   /** Host: alle 5 Sekunden (SPEC 18.4). Schlägt mit `nur-host` fehl, wenn ein anderer Host ist. */
   herzschlag(code: string): Promise<Ergebnis<null>>;
   /** `claim_host`: gelingt nur, wenn der Herzschlag des Hosts älter als 15 Sekunden ist. */
@@ -187,16 +194,21 @@ export class SpeicherDienst implements LobbyDienst {
     return Promise.resolve(erfolg(null));
   }
 
-  speichereRaum(
-    code: string,
-    aenderung: { einstellungen?: RaumEinstellungen; status?: RaumStatus },
-  ): Promise<Ergebnis<null>> {
+  speichereRaum(code: string, aenderung: RaumAenderung): Promise<Ergebnis<null>> {
     const e = this.alsHost(code);
     if (!e.ok) return Promise.resolve(e);
+    const rollen = aenderung.rollen;
     e.wert.raum = {
       ...e.wert.raum,
       ...(aenderung.einstellungen ? { einstellungen: aenderung.einstellungen } : {}),
       ...(aenderung.status ? { status: aenderung.status } : {}),
+      ...(rollen
+        ? {
+            mitglieder: e.wert.raum.mitglieder.map((m) =>
+              rollen[m.id] ? { ...m, rolle: rollen[m.id]! } : m,
+            ),
+          }
+        : {}),
     };
     return Promise.resolve(erfolg(null));
   }

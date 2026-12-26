@@ -200,6 +200,21 @@ const ohneLoesung = (b: Bild): Bild => ({ ...b, loesung: '', falsch: [] });
 const ohneZeichnung = ({ pfad: _pfad, svg: _svg, ...rest }: Bild): Bild => rest;
 
 /**
+ * Nur die Felder, die ein Handy zum Zeigen braucht. Der Eintrag bringt mehr mit (Kürzel wie
+ * „DE-SN“, andere Schreibweisen der Lösung, Quelle); das verriete die Lösung jedem, der den
+ * Datenverkehr mitliest (DECISIONS „Vorschläge aus dem Prüfbericht“, 40).
+ */
+const nurNoetiges = (b: Bild): Bild => ({
+  id: b.id,
+  motiv: b.motiv,
+  loesung: b.loesung,
+  schwierigkeit: b.schwierigkeit,
+  ...(b.pfad === undefined ? {} : { pfad: b.pfad }),
+  ...(b.svg === undefined ? {} : { svg: b.svg }),
+  ...(b.falsch === undefined ? {} : { falsch: b.falsch }),
+});
+
+/**
  * Am einen Handy kommen nur Flaggen: Umrisse ohne Antworten zum Antippen waren zu schwer (Wunsch
  * des Nutzers 23.12.2026). In der Lobby bleiben Umrisse dabei, dort gibt es Antworten zur Wahl.
  */
@@ -437,9 +452,11 @@ export const umrisseFlaggen: Minispiel<UmrisseFlaggenZustand, UmrisseFlaggenAkti
         z.index,
         aktuell && !geloest ? ohneLoesung(aktuell) : undefined,
       ).map((b, i) =>
-        i === z.index
-          ? { ...b, falsch: [] }
-          : ohneZeichnung({ ...(i > z.index ? ohneLoesung(b) : b), falsch: [] }),
+        nurNoetiges(
+          i === z.index
+            ? { ...b, falsch: [] }
+            : ohneZeichnung({ ...(i > z.index ? ohneLoesung(b) : b), falsch: [] }),
+        ),
       ),
       optionen: z.optionen.map((o, i) => (i <= z.index ? o : [])),
       tipps: geloest ? z.tipps : nurEigene(z.tipps, spieler),

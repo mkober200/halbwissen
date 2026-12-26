@@ -9,6 +9,7 @@ import type { LobbySicht } from '@/net/sitzung';
 
 import { sammleSichten } from '../probewelt';
 import { LOBBY_SPIELE } from '../spiele';
+import { useLobbyStore } from '../store';
 import { LobbyPartie } from './LobbyPartie';
 import { SchaetzWetteLobby } from './spiele/SchaetzWetteLobby';
 
@@ -191,6 +192,22 @@ describe('Partie auf dem eigenen Handy', () => {
     await render(<LobbyPartie sicht={gast} onVerlassen={jest.fn()} />);
     expect(screen.queryByTestId('weiter-zuschauen')).toBeNull();
     expect(screen.getByTestId('lobby-revanche-hinweis')).toBeOnTheScreen();
+  });
+
+  it('lässt den 13. ohne Rückzählung im Raum, damit er bei der Revanche nachrückt (Vorschlag 24)', async () => {
+    const endstand = (await sammleSichten('zuschauer', 5)).find(
+      (s) => s.partie?.phase === 'endstand',
+    )!;
+    useLobbyStore.setState({ wartetAufPlatz: true });
+    try {
+      await render(<LobbyPartie sicht={endstand} onVerlassen={jest.fn()} />);
+      expect(screen.queryByTestId('zuschauer-ende')).toBeNull();
+      expect(screen.getByTestId('lobby-nachruecken')).toHaveTextContent(
+        /Du bleibst im Raum\. Startet .+ eine Revanche und ist ein Platz frei, spielst du mit\./,
+      );
+    } finally {
+      useLobbyStore.setState({ wartetAufPlatz: false });
+    }
   });
 
   it('zeigt Mitspielern statt des Ausgangs das Menü', async () => {

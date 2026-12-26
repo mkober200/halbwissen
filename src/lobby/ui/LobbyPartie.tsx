@@ -82,7 +82,7 @@ import {
 import { faktorFuerZeile } from '@/ui/trennung';
 import { useSchriftFaktor } from '@/ui/zugang';
 
-import { entferneAusLobby, sendeLobby, starteLobbyPartie } from '../store';
+import { entferneAusLobby, sendeLobby, starteLobbyPartie, useLobbyStore } from '../store';
 import { LobbyJokerLeiste, lobbyJokerKnopfDa } from './LobbyJoker';
 import { LobbySpiel } from './LobbySpiel';
 import { LobbyStechen } from './LobbyStechen';
@@ -762,25 +762,53 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
         </>
       );
     }
-    // Nach dem Aufdecken bleibt jeder bei seiner Karte, bis der Host die Walze startet.
+    // Nach dem Ziehen tippt jeder „Ich bin bereit“; sind alle bereit, startet die Walze von selbst
+    // (Wunsch des Nutzers 26.12.2026). Handys ohne Verbindung überspringt der Host nach kurzer
+    // Pause, nach 30 Sekunden kann er ohne die Letzten weiter.
+    const fehlenNach = partie.jokerNochNichtBereit ?? [];
+    const mussBestaetigen = fehlenNach.includes(ich);
+    const hatGezogen = !!privat?.joker.karte;
+    const nichtDaNach = fehlenNach.filter(
+      (id) => !raum.mitglieder.find((m) => m.id === id)?.anwesend,
+    );
+    const namenNach = (ids: string[]) => ids.map((id) => spielerMitId(partie.spieler, id).name);
+    const zumLosen = () => sendeLobby({ typ: 'auslosen' });
+    const alleNach = partie.jokerZieher ?? 0;
     const fuss = (
       <View style={styles.leiste}>
-        <Schrift art="klein" gedaempft mittig testID="lobby-joker-offen">
-          {offen.length > 0
-            ? t('lobby.jokerOffen', { namen: offen.join(', ') })
-            : t('lobby.jokerAlleGezogen')}
-        </Schrift>
-        {istHost ? (
+        <BereitStart
+          aktiv={istHost}
+          pausiert={steht(sicht)}
+          runde={partie.rundeIndex}
+          alleDaBereit={fehlenNach.length > 0 && fehlenNach.length === nichtDaNach.length}
+          hostBereit={!fehlenNach.includes(ich)}
+          onLos={zumLosen}
+        />
+        {mussBestaetigen && hatGezogen ? (
           <Knopf
-            titel={t('lobby.auslosen')}
-            onPress={() => sendeLobby({ typ: 'auslosen' })}
-            testID="lobby-auslosen"
+            titel={t('lobby.bereit')}
+            onPress={() => sendeLobby({ typ: 'bereit', spieler: ich })}
+            testID="lobby-joker-bereit"
           />
         ) : (
           <Schrift gedaempft mittig accessibilityLiveRegion="polite" testID="lobby-joker-wartet">
-            {t('lobby.wartenAufHost')}
+            {offen.length > 0
+              ? t('lobby.jokerOffen', { namen: offen.join(', ') })
+              : wartenAufText(t, namenNach(fehlenNach))}
           </Schrift>
         )}
+        <BereitStand
+          bereit={alleNach - fehlenNach.length}
+          alle={alleNach}
+          nichtDa={namenNach(nichtDaNach)}
+          trotzdem={istHost && !mussBestaetigen && fehlenNach.length > 0}
+          runde={partie.rundeIndex}
+          onTrotzdem={zumLosen}
+          text={t('lobby.jokerGezogenStand', {
+            bereit: alleNach - fehlenNach.length,
+            alle: alleNach,
+          })}
+        />
       </View>
     );
     if (privat && (privat.joker.ziehen || privat.joker.karte)) {
@@ -1094,6 +1122,8 @@ function Inhalt({
   // Nur wer wirklich Zuschauer ist, geht nach dem Endstand von selbst zum Start. Wer als Spieler
   // im Finale dazukam, bleibt für die Revanche im Raum.
   const zuschauerRolle = raum.mitglieder.find((m) => m.id === ich)?.rolle === 'zuschauer';
+  // Wer nur zuschaut, weil der Raum voll war, bleibt und rückt bei der Revanche nach (Vorschlag 24).
+  const wartetAufPlatz = useLobbyStore((s) => s.wartetAufPlatz);
   // Nach der Siegerehrung kommt ohne Vollversion erst die Werbung, aber nur auf „Zum Start“:
   // Die Revanche des Hosts wartet nicht auf eine Werbung, sonst warten alle anderen mit
   // (DECISIONS.md „Werbung und Vollversion zum Start“). Der große Bildschirm zeigt keine.
@@ -1154,10 +1184,15 @@ function Inhalt({
                 : undefined
             }
             onZumStart={zumStartNachWerbung}
+            gross={gross}
           />
           {/* Zuschauer gehen nach einer Weile von selbst zum Start, außer sie schauen weiter zu;
               der große Bildschirm bleibt stehen, bis jemand „Beenden“ tippt. */}
-          {zuschauer && zuschauerRolle && !gross ? (
+          {zuschauer && zuschauerRolle && wartetAufPlatz && !gross ? (
+            <Schrift gedaempft mittig testID="lobby-nachruecken">
+              {t('lobby.nachrueckenEnde', { name: host?.name ?? '' })}
+            </Schrift>
+          ) : zuschauer && zuschauerRolle && !gross ? (
             <ZuschauerEnde host={host?.name ?? ''} onZumStart={onVerlassen} />
           ) : !istHost ? (
             <Schrift gedaempft mittig testID="lobby-revanche-hinweis">

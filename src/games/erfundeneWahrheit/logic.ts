@@ -504,8 +504,10 @@ export const erfundeneWahrheit: Minispiel<
     const schreiben = z.schritt === 'erfinden';
     const erfinder = erfinderVon(z);
     const offen = schreiben ? offeneWoerter(z) : [];
+    // Nur die bekannten Felder: Der Eintrag bringt auch die Quelle mit (z. B. „Duden „Bries““),
+    // die verriete das Wort jedem, der den Datenverkehr mitliest (Vorschlag 40).
     const leer = (b: Begriff, mitName: boolean): Begriff => ({
-      ...b,
+      id: b.id,
       begriff: mitName ? b.begriff : '',
       antwort: '',
       aliase: [],

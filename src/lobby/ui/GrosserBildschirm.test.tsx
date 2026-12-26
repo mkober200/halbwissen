@@ -6,6 +6,7 @@ import { lockAsync } from 'expo-screen-orientation';
 import { Platform, StyleSheet } from 'react-native';
 
 import type { LobbySicht } from '@/net/sitzung';
+import { formatiereZahl } from '@/ui/zahlen';
 
 import { sammleSichten } from '../probewelt';
 import type { Mitglied } from '../raum';
@@ -211,7 +212,7 @@ describe('Großer Bildschirm: Querformat und wach bleiben', () => {
 });
 
 describe('Großer Bildschirm: Partie', () => {
-  it('zeigt jede Lage einer ganzen Partie, ohne Eingaben und ohne Chips am Rand', async () => {
+  it('zeigt jede Lage einer ganzen Partie, ohne Eingaben, mit Chips am Rand', async () => {
     const sichten = await sammleSichten('zuschauer', 5);
     expect(sichten.length).toBeGreaterThan(20);
     let mitHaken = 0;
@@ -243,10 +244,17 @@ describe('Großer Bildschirm: Partie', () => {
           expect(screen.queryByTestId('lobby-zuschauer-schild')).toBeNull();
           expect(screen.queryByTestId('lobby-meine-chips')).toBeNull();
 
-          // Rechts stehen alle Spieler, ohne Chips. Das Gerät selbst steht dort nicht.
+          // Rechts stehen alle Spieler mit Chips (Vorschlag 26): während der Runde und im
+          // Zwischenstand die Chips vor der Runde, damit nichts vor dem Trommelwirbel verraten wird.
+          // Das Gerät selbst steht dort nicht.
+          const alterStand = partie.phase === 'spiel' || partie.phase === 'zwischenstand';
           for (const s of partie.spieler) {
             const zeile = screen.getByTestId(`gross-zeile-${s.id}`);
-            expect(zeile).toHaveTextContent(s.name);
+            expect(zeile).toHaveTextContent(new RegExp(`^${s.name}`));
+            const chips = alterStand ? (partie.chipsVorRunde[s.id] ?? s.chips) : s.chips;
+            expect(screen.getByTestId(`gross-chips-${s.id}`)).toHaveTextContent(
+              formatiereZahl(chips),
+            );
           }
           expect(screen.queryByTestId(`gross-zeile-${sicht.ich}`)).toBeNull();
 
@@ -301,6 +309,29 @@ describe('Großer Bildschirm: Partie', () => {
     expect(mitHaken).toBeGreaterThan(5);
     expect(mitSpiel).toBeGreaterThan(5);
   }, 120_000);
+
+  it('zeigt im Endstand alle Rollen ohne Erklärung, damit auch die fünfte ins Bild passt (Vorschlag 25)', async () => {
+    const endstand = (await sammleSichten('zuschauer', 5)).find(
+      (s) => s.partie?.phase === 'endstand',
+    )!;
+    jest.useFakeTimers();
+    try {
+      await render(<GrosserBildschirm sicht={endstand} onVerlassen={() => {}} />);
+      // Podium, dann eine Rolle nach der anderen: Schritt für Schritt, damit jede erscheint.
+      for (let i = 0; i < 30; i += 1) {
+        await act(async () => {
+          jest.advanceTimersByTime(1_000);
+        });
+      }
+      expect(screen.getByTestId('ehrungen')).toBeOnTheScreen();
+      expect(screen.getAllByTestId(/^ehrung-/).length).toBeGreaterThan(0);
+      expect(
+        screen.queryByText(/hereingelegt|beim Wissen|gesetzt|verloren|gewonnen|getippt|Bester in/),
+      ).toBeNull();
+    } finally {
+      jest.useRealTimers();
+    }
+  });
 
   it('nennt links die Runde', async () => {
     const sichten = await sammleSichten('zuschauer', 5);

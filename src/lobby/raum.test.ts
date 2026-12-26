@@ -6,6 +6,7 @@ import {
   naechsterHost,
   neuerRaum,
   type Raum,
+  rueckeNach,
   setzeAnwesend,
   setzeAnwesende,
   setzeEinstellungen,
@@ -51,6 +52,25 @@ describe('Raum der Lobby (SPEC 3.3)', () => {
     const { raum, rolle } = ok(tritBei(raumMit(1), wunsch('a', '  Mia '), 5));
     expect(rolle).toBe('spieler');
     expect(raum.mitglieder[1]).toMatchObject({ id: 'a', name: 'Mia', beigetreten: 5 });
+  });
+
+  it('lässt wartende Zuschauer nur auf freie Plätze nachrücken, wer zuerst kam (Vorschlag 24)', () => {
+    let raum = raumMit(12);
+    raum = ok(tritBei(raum, wunsch('y', 'Yara'), 101)).raum;
+    raum = ok(tritBei(raum, wunsch('x', 'Xaver'), 100)).raum;
+    raum = ok(tritBei(raum, wunsch('z', 'Zoe', true), 102)).raum;
+    const wartende = new Set(['x', 'y']);
+    // Voll: Niemand rückt nach.
+    expect(rueckeNach(raum, wartende)).toEqual({ raum, rollen: {} });
+    // Ein Platz frei: der Frühere kommt, Zoe schaut freiwillig zu und bleibt Zuschauerin.
+    const einerWeg = ok(verlasse(raum, 's1'))!;
+    const nach = rueckeNach(einerWeg, wartende);
+    expect(nach.rollen).toEqual({ x: 'spieler' });
+    expect(spielerIm(nach.raum)).toHaveLength(12);
+    expect(zuschauerIm(nach.raum).map((m) => m.id)).toEqual(['y', 'z']);
+    // Wer gerade nicht verbunden ist, rückt nicht nach.
+    const xWeg = setzeAnwesend(einerWeg, 'x', false);
+    expect(rueckeNach(xWeg, wartende).rollen).toEqual({ y: 'spieler' });
   });
 
   it('macht den 13. automatisch zum Zuschauer (SPEC 3.3)', () => {

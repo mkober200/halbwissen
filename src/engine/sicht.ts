@@ -15,8 +15,10 @@ import {
 } from './joker';
 import type { Ablauf, Zug } from './minispiel';
 import {
+  jokerGezogenBereitOffen,
   jokerSperre,
   jokerZiele,
+  nochNichtBereitNachZiehen,
   oeffentlicherZustand,
   type PartieAktion,
   type PartieZustand,
@@ -83,6 +85,15 @@ export function oeffentlicheSicht(z: PartieZustand) {
       z.joker,
       z.spieler.map((s) => s.id),
     ),
+    /**
+     * Nach dem Ziehen: Wer noch „Ich bin bereit“ tippen muss, bevor das Spiel ausgelost wird
+     * (Wunsch des Nutzers 26.12.2026).
+     */
+    jokerNochNichtBereit: jokerGezogenBereitOffen(z) ? nochNichtBereitNachZiehen(z) : [],
+    /** So viele müssen nach dem Ziehen bereit sein. */
+    jokerZieher: jokerGezogenBereitOffen(z)
+      ? z.spieler.filter((s) => z.joker.haende[s.id] !== undefined).length
+      : 0,
     /** Spiele, die ein Veto bringen kann (DECISIONS.md „Veto zeigt die übrigen Spiele“). */
     vetoUebrig: z.phase === 'spielkarte' ? vetoUebrig(z) : ([] as SpielId[]),
   };

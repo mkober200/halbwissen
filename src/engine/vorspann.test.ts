@@ -72,10 +72,9 @@ describe('Lobby: Vorspann vor der Spielkarte', () => {
 
   it('lässt „Ich bin bereit“ erst auf der Spielkarte zu', () => {
     const z = tu(partie(), { typ: 'jokerVorgestellt' }, ...spieler.map((s) => ziehen(s.id)));
-    expect(reducePartie(z, { typ: 'bereit', spieler: 's1' })).toEqual({
-      ok: false,
-      grund: 'noch-vorspann',
-    });
+    // Nach dem Ziehen zählt „bereit“ fürs Auslosen, nicht für die Spielkarte.
+    const einer = tu(z, { typ: 'bereit', spieler: 's1' });
+    expect(einer.vorspann).toBe('joker');
     const walze = tu(z, { typ: 'auslosen' });
     expect(reducePartie(walze, { typ: 'bereit', spieler: 's1' }).ok).toBe(false);
     const karte = tu(walze, { typ: 'gelost' });

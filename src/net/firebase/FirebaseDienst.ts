@@ -17,12 +17,11 @@ import {
   pruefeName,
   type Raum,
   type RaumEinstellungen,
-  type RaumStatus,
   tritBei,
   verlasse,
   wechsleHost,
 } from '../../lobby/raum';
-import type { LobbyDienst, RaumZugang, Snapshot } from '../dienst';
+import type { LobbyDienst, RaumAenderung, RaumZugang, Snapshot } from '../dienst';
 import type { Leitung } from '../leitung';
 import { echteUhr, type Uhr } from '../uhr';
 import { type Baum, BaumFehler, pfade, type Schreibwert, SERVER_ZEIT } from './baum';
@@ -281,14 +280,13 @@ export class FirebaseDienst implements LobbyDienst {
     }
   }
 
-  async speichereRaum(
-    code: string,
-    aenderung: { einstellungen?: RaumEinstellungen; status?: RaumStatus },
-  ): Promise<Ergebnis<null>> {
+  async speichereRaum(code: string, aenderung: RaumAenderung): Promise<Ergebnis<null>> {
     const p = pfade(code);
     const schreiben: Record<string, Schreibwert> = {};
     if (aenderung.einstellungen) schreiben[p.einstellungen] = { ...aenderung.einstellungen };
     if (aenderung.status) schreiben[p.status] = aenderung.status;
+    for (const [id, rolle] of Object.entries(aenderung.rollen ?? {}))
+      schreiben[`${p.mitglied(id)}/rolle`] = rolle;
     if (Object.keys(schreiben).length === 0) return erfolg(null);
     return this.alsHost(code, () => this.baum.schreibe(schreiben));
   }

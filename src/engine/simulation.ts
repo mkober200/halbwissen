@@ -12,7 +12,9 @@ import {
   chipsVon,
   type InhaltsQuelle,
   neuePartie,
+  jokerGezogenBereitOffen,
   nochNichtBereit,
+  nochNichtBereitNachZiehen,
   oeffentlicherZustand,
   type PartieAktion,
   type PartieZustand,
@@ -260,7 +262,11 @@ export function waehleAktion(
 ): PartieAktion {
   if (z.pausiert) return { typ: 'fortsetzen' };
   // Lobby: Hat einer „Ich bin bereit“ getippt, folgen die anderen nacheinander.
-  const nochOffen = nochNichtBereit(z);
+  // Nach dem Joker-Ziehen tippt nur „bereit“, wer schon gezogen hat.
+  const nachZiehen = jokerGezogenBereitOffen(z);
+  const nochOffen = nachZiehen
+    ? nochNichtBereitNachZiehen(z).filter((id) => z.joker.karten[id])
+    : nochNichtBereit(z);
   if (z.phase === 'spielkarte' && (z.bereit ?? []).length > 0 && nochOffen.length > 0)
     return { typ: 'bereit', spieler: nochOffen[0]! };
   const wurf = zufall.zahl();
@@ -294,7 +300,9 @@ export function waehleAktion(
         return { typ: 'joker', spieler, ...(ziel ? { ziel } : {}) };
       }
       // Lobby: Meist melden sich alle bereit (siehe oben), manchmal startet der Host gleich.
-      if (z.modus === 'lobby' && wurf < 0.9) return { typ: 'bereit', spieler: nochOffen[0]! };
+      if (z.modus === 'lobby' && wurf < 0.9 && nochOffen.length > 0)
+        return { typ: 'bereit', spieler: nochOffen[0]! };
+      if (nachZiehen && wurf < 0.95) return { typ: 'auslosen' };
       return { typ: 'losGehts' };
     }
     case 'zwischenstand':

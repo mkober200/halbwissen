@@ -18,6 +18,7 @@ import { PlatzMelderProvider } from '@/ui/Scrollflaeche';
 import { spielSymbol, SYMBOL_GEWICHT, symbol } from '@/ui/symbole';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
+import { formatiereZahl } from '@/ui/zahlen';
 import {
   abstand,
   akzentFlaeche,
@@ -532,9 +533,10 @@ function offenVon(sicht: LobbySicht): SpielerId[] | null {
 }
 
 /**
- * Rechte Spalte in der Partie: alle Spieler in fester Reihenfolge. Solange jemand etwas eingeben
- * muss, steht bei den Fertigen ein Haken und bei den anderen ein leerer Kreis. Chips stehen hier
- * absichtlich nicht: Den Stand zeigt erst der Zwischenstand mit Trommelwirbel.
+ * Rechte Spalte in der Partie: alle Spieler in fester Reihenfolge, mit ihren Chips. Solange jemand
+ * etwas eingeben muss, steht bei den Fertigen ein Haken und bei den anderen ein leerer Kreis.
+ * Während einer Runde und im Zwischenstand stehen die Chips vor der Runde da: Den neuen Stand
+ * zeigt erst der Zwischenstand mit Trommelwirbel (DECISIONS „Vorschläge aus dem Prüfbericht“, 26).
  */
 function SpielerSpalte({ sicht }: { sicht: LobbySicht }) {
   const { t } = useTranslation();
@@ -545,6 +547,7 @@ function SpielerSpalte({ sicht }: { sicht: LobbySicht }) {
   const viele = partie.spieler.length > 7;
   const Haken = symbol.erfolg;
   const groesse = viele ? 28 : 36;
+  const alterStand = partie.phase === 'spiel' || partie.phase === 'zwischenstand';
   return (
     <View style={styles.spalte} testID="gross-spieler">
       <View style={styles.spaltenKopf}>
@@ -563,12 +566,16 @@ function SpielerSpalte({ sicht }: { sicht: LobbySicht }) {
           // Blass: wer gerade nicht verbunden ist oder den Raum verlassen hat (Lobby-Test 25.12., B9).
           const mitglied = mitglieder.get(s.id);
           const weg = !mitglied || mitglied.anwesend === false;
+          const chips = formatiereZahl(
+            alterStand ? (partie.chipsVorRunde[s.id] ?? s.chips) : s.chips,
+          );
+          const name = t('gross.mitChips', { name: s.name, chips });
           return (
             <View
               key={s.id}
               accessible
               accessibilityLabel={
-                !offen ? s.name : t(wartet ? 'gross.ueberlegt' : 'gross.fertig', { name: s.name })
+                !offen ? name : t(wartet ? 'gross.ueberlegt' : 'gross.fertig', { name })
               }
               style={[
                 styles.zeile,
@@ -585,6 +592,9 @@ function SpielerSpalte({ sicht }: { sicht: LobbySicht }) {
                 style={styles.flex}
               >
                 {s.name}
+              </Schrift>
+              <Schrift art={viele ? 'textFett' : 'ueberschrift'} testID={`gross-chips-${s.id}`}>
+                {chips}
               </Schrift>
               {!offen ? null : wartet ? (
                 <View

@@ -333,6 +333,22 @@ describe('Umrisse & Flaggen in der Lobby (SPEC 6.7, DECISIONS.md „Umrisse & Fl
     expect(danach.optionen.slice(1)).toEqual([[], [], [], [], []]);
   });
 
+  it('schickt keine Felder mit, die die Lösung verraten (Kürzel, Schreibweisen, Quelle; Vorschlag 40)', () => {
+    const voll = mitFalschen.map((b) => ({
+      ...b,
+      code: 'DE-SN',
+      aliase: ['Freistaat X'],
+      quelle: 'Natural Earth',
+    }));
+    const z = lobby(voll);
+    for (const wer of ['s1', null]) {
+      const text = JSON.stringify(umrisseFlaggen.lokal!(z, wer));
+      expect(text).not.toContain('DE-SN');
+      expect(text).not.toContain('Freistaat X');
+      expect(text).not.toContain('Natural Earth');
+    }
+  });
+
   it('kommt mit wenig oder keinem Inhalt aus', () => {
     expect(lobby(mitFalschen.slice(0, 2)).bilder).toHaveLength(2);
     expect(umrisseFlaggen.fertig(lobby([]))).toBe(true);
