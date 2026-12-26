@@ -148,6 +148,11 @@ describe('Chaos-Regeln (Wirkung auf den Rundengewinn)', () => {
 
   it('Sicherheitsnetz: nur Minus wird erstattet', () => {
     expect(chaosWirkung('sicherheitsnetz', gewinn, vorher)).toEqual({ b: 60 });
+    // Mit den einzelnen Verlusten der Runde: alle zurück, auch bei Plus unterm Strich.
+    expect(chaosWirkung('sicherheitsnetz', gewinn, vorher, {}, {}, { a: 40, b: 60 })).toEqual({
+      a: 40,
+      b: 60,
+    });
   });
 
   it('Aufholjagd: die hintere Hälfte bekommt ihren reinen Gewinn doppelt', () => {
@@ -201,6 +206,27 @@ describe('Chaos-Runde in der Partie', () => {
       tu(mitChaosJetzt(partie(), 'sicherheitsnetz'), { typ: 'losGehts' }),
     );
     expect(deltas(z)).toEqual({ s1: 0, s2: 510, s3: 150, s4: 0 });
+  });
+
+  it('Sicherheitsnetz: jeder einzelne Verlust kommt zurück, Gewinne bleiben (Vorschlag 1)', () => {
+    // s1 wettet zweimal richtig (+30, +30) und einmal falsch (−30): unterm Strich +30. Das Netz
+    // gibt die −30 trotzdem zurück, also +60.
+    const z = spieleSchaetzWette(
+      tu(mitChaosJetzt(partie(), 'sicherheitsnetz'), { typ: 'losGehts' }),
+      (wer, frage) => (wer === 's1' ? [frage < 2 ? 's2' : 's4', 30] : undefined),
+    );
+    expect(deltas(z).s1).toBe(60);
+    expect(erstes(z).wirkung?.['s1']).toBe(30);
+    expect(deltas(z).s2).toBe(510);
+  });
+
+  it('Sicherheitsnetz mit Doppeltem Einsatz: Gewinne doppelt, Verluste zurück', () => {
+    let z = mitKarte(mitChaosJetzt(partie(), 'sicherheitsnetz'), 'doppelterEinsatz', 's1');
+    z = spieleSchaetzWette(
+      tu(z, { typ: 'joker', spieler: 's1' }, { typ: 'losGehts' }),
+      (wer, frage) => (wer === 's1' ? [frage < 2 ? 's2' : 's4', 30] : undefined),
+    );
+    expect(deltas(z).s1).toBe(120);
   });
 
   it('Aufholjagd: wer hinten liegt, gewinnt doppelt, wer nichts gewinnt, bekommt nichts', () => {

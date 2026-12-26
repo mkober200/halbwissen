@@ -389,7 +389,7 @@ export function ChipDelta({
 }) {
   const { t } = useTranslation();
   const { farben } = useTheme();
-  const { doppelt, netz } = useJokerWirkung();
+  const { doppelt, netz, chaos } = useJokerWirkung();
   const wissen = usePosten();
   // Jeder Gewinn zählt doppelt, Verluste einfach (DECISIONS.md „Doppelter Einsatz: jeder Gewinn
   // doppelt“), genau wie `verdopple` in der Engine; was ein Gewinn ist, sagen die Posten.
@@ -417,11 +417,24 @@ export function ChipDelta({
   // Sicherheitsnetz: Der Verlust kommt am Ende der Runde zurück; die Pille sagt das und steht grau
   // statt rot da (Lars 25.12.2026: „man sieht −300, aber die Verteilung war richtig“).
   const aufgefangen = !!netz && betrag < 0;
-  const text = verdoppelt
-    ? t('joker.doppelt', { betrag: zahl })
-    : aufgefangen
-      ? t('chaos.netzDelta', { betrag: zahl })
-      : zahl;
+  // Chaos-Runde „Alles doppelt“ oder „Aufholjagd“: Der Wert zählt am Ende der Runde noch einmal
+  // (Vorschlag 10 des Prüfberichts). Mit „Doppelter Einsatz“ zählt ein Gewinn dreifach, nie
+  // vierfach (DECISIONS.md „Doppelter Einsatz in der Chaos-Runde: dreifach statt vierfach“).
+  const chaosZaehlt =
+    !!chaos &&
+    spieler !== undefined &&
+    (chaos.wer === 'alle' || chaos.wer.has(spieler)) &&
+    (betrag > 0 || chaos.auchVerluste);
+  const mal = chaosZaehlt ? (verdoppelt ? 3 : 2) : 1;
+  const rohZahl = roh > 0 ? `+${formatiereZahl(roh)}` : formatiereZahl(roh);
+  const text =
+    mal > 1
+      ? t('chaos.malDelta', { betrag: verdoppelt ? rohZahl : zahl, mal })
+      : verdoppelt
+        ? t('joker.doppelt', { betrag: zahl })
+        : aufgefangen
+          ? t('chaos.netzDelta', { betrag: zahl })
+          : zahl;
   return (
     <View
       style={[
@@ -439,7 +452,9 @@ export function ChipDelta({
         accessibilityLabel={
           aufgefangen
             ? t('chaos.netzBeschriftung', { betrag: zahl })
-            : t('partie.deltaBeschriftung', { betrag: text })
+            : mal > 1
+              ? t('chaos.malBeschriftung', { betrag: verdoppelt ? rohZahl : zahl, mal })
+              : t('partie.deltaBeschriftung', { betrag: text })
         }
         testID={testID}
       >

@@ -15,7 +15,20 @@ export type PostenWissen = {
   namen: Readonly<Record<SpielerId, string>>;
   /** Erste Auflösung der Partie: Ein Satz erklärt das „!“ (DECISIONS.md „Info-Knopf neben dem Ergebnis“). */
   erklaeren?: boolean;
+  /**
+   * Die Siegerwette steht mit in der Zeile („Serie: 1 · Wette +300“, Vorschlag 11 des
+   * Prüfberichts). Nicht in Spielen, deren Zeile die Wette schon selbst nennt.
+   */
+  wetteInZeile?: boolean;
 };
+
+/** Spiele, deren Auflösungszeile die Wette schon selbst nennt (z. B. „50 gesetzt“). */
+const WETTE_SCHON_IN_ZEILE: ReadonlySet<RundenId> = new Set<RundenId>([
+  'werVonUns',
+  'glaubstDuMir',
+  'kennstDuMich',
+  'ichTrauMirDasZu',
+]);
 
 export const PostenKontext = createContext<PostenWissen | null>(null);
 
@@ -55,6 +68,7 @@ export function MitPosten({
       // Ohne Posten steht in der Auflösung kein „!“ (z. B. Wundertüte ohne Gebot): Dann erklärt
       // der Satz nichts (Lobby-Test 26.12., B26).
       erklaeren: erklaeren && Object.values(posten).some((liste) => liste.length > 0),
+      wetteInZeile: !WETTE_SCHON_IN_ZEILE.has(spiel),
     };
   }, [spiel, zustand, spieler, erklaeren]);
   return <PostenKontext.Provider value={wissen}>{children}</PostenKontext.Provider>;

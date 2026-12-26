@@ -1,3 +1,4 @@
+import { chaosVerdoppelt } from '@/engine/chaos';
 import { gibZeitZumZeichnen } from '@/ui/zeichnen';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -85,6 +86,7 @@ import { WundertueteRunde } from '@/games/wundertuete/ui/WundertueteRunde';
 import { WerVonUnsRunde } from '@/games/werVonUns/ui/WerVonUnsRunde';
 import { revanche, sende, usePartieStore, verlassePartie } from '@/partie/store';
 import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
+import { useKopfDurchgang } from '@/partie/ui/kopfDurchgang';
 import { Endstand } from '@/partie/ui/Endstand';
 import { Spannung } from '@/partie/ui/gemeinsam';
 import { HostMenue } from '@/partie/ui/HostMenue';
@@ -168,6 +170,13 @@ export default function Partie() {
   const jokerRunde = z?.joker.runde;
   // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· vorerst“ (Lars 25.12.2026, Lobby-Test A15).
   const netz = z?.phase === 'spiel' && chaosDerRunde(z)?.regel === 'sicherheitsnetz';
+  // Chaos-Runde „Alles doppelt“ oder „Aufholjagd“ im Spiel: Die Werte tragen ein „×2“.
+  const chaosRegel = z?.phase === 'spiel' ? chaosDerRunde(z)?.regel : undefined;
+  const chipsVorRunde = z?.chipsVorRunde;
+  const chaos = useMemo(
+    () => chaosVerdoppelt(chaosRegel, chipsVorRunde ?? {}),
+    [chaosRegel, chipsVorRunde],
+  );
   const jokerSpieler = z?.spieler;
   const jokerWirkung = useMemo(
     () => ({
@@ -180,8 +189,9 @@ export default function Partie() {
       ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
       netz,
+      chaos,
     }),
-    [jokerRunde, jokerSpieler, netz],
+    [jokerRunde, jokerSpieler, netz, chaos],
   );
 
   if (!z) return null;
@@ -449,7 +459,8 @@ function Rahmen({
     schriftgroesse.text * schriftFaktor,
     TITEL_MIN,
   );
-  const durchgang = durchgangDerRunde(z);
+  const kopfDurchgang = useKopfDurchgang();
+  const durchgang = (z.phase === 'spiel' ? kopfDurchgang : null) ?? durchgangDerRunde(z);
   const durchgangText = durchgang
     ? t(`partie.durchgang.${durchgang.art}`, { nummer: durchgang.nummer, anzahl: durchgang.anzahl })
     : '';

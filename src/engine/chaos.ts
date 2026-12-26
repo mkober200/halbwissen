@@ -154,6 +154,36 @@ function platzAbseits(liste: readonly number[], belegt: readonly number[]): numb
 }
 
 /**
+ * Aufholjagd: die hintere Hälfte. Mindestens die Hälfte der Spieler (aufgerundet) hatte vor der
+ * Runde mehr Chips. Spieler ohne Stand vor der Runde zählen nicht mit.
+ */
+export function hintereHaelfte(
+  ids: readonly SpielerId[],
+  vorher: Readonly<Record<SpielerId, number>>,
+): SpielerId[] {
+  const mitStand = ids.filter((id) => vorher[id] !== undefined);
+  const haelfte = Math.ceil(mitStand.length / 2);
+  return mitStand.filter(
+    (id) => mitStand.filter((x) => vorher[x]! > vorher[id]!).length >= haelfte,
+  );
+}
+
+/**
+ * Wessen Werte die Chaos-Runde verdoppelt, für die Anzeige im Spiel (Vorschlag 10 des
+ * Prüfberichts, DECISIONS.md „Vorschläge aus dem Prüfbericht“): Bei „Alles doppelt“ jeder Gewinn
+ * und Verlust, bei „Aufholjagd“ nur die Gewinne der hinteren Hälfte. Sonst null.
+ */
+export function chaosVerdoppelt(
+  regel: ChaosRegel | undefined,
+  vorher: Readonly<Record<SpielerId, number>>,
+): { auchVerluste: boolean; wer: ReadonlySet<SpielerId> | 'alle' } | null {
+  if (regel === 'allesDoppelt') return { auchVerluste: true, wer: 'alle' };
+  if (regel === 'aufholjagd')
+    return { auchVerluste: false, wer: new Set(hintereHaelfte(Object.keys(vorher), vorher)) };
+  return null;
+}
+
+/**
  * Was die Regel jedem zusätzlich gibt (negativ = nimmt), aus dem Rundengewinn `gewinn` (Chips am
  * Ende minus Chips zu Beginn, ohne Rettungsring) und dem Chipstand vor der Runde `vorher`.
  *
@@ -164,6 +194,8 @@ function platzAbseits(liste: readonly number[], belegt: readonly number[]): numb
  *
  * `reinerGewinn`: für „Aufholjagd“ alles mit Plus aus der Runde, ohne verlorene Wetten und ohne
  * den Zusatz des Jokers.
+ *
+ * `netzVerlust`: für „Sicherheitsnetz“ alle einzelnen Verluste der Runde, positiv gezählt.
  */
 export function chaosWirkung(
   regel: ChaosRegel,
@@ -171,6 +203,7 @@ export function chaosWirkung(
   vorher: Readonly<Record<SpielerId, number>>,
   jokerZusatz: Readonly<Record<SpielerId, number>> = {},
   reinerGewinn: Readonly<Record<SpielerId, number>> = {},
+  netzVerlust?: Readonly<Record<SpielerId, number>>,
 ): Record<SpielerId, number> {
   const ids = Object.keys(gewinn);
   const wirkung: Record<SpielerId, number> = {};
@@ -180,19 +213,22 @@ export function chaosWirkung(
       for (const id of ids) if (ohneJoker(id)) wirkung[id] = ohneJoker(id);
       break;
     case 'sicherheitsnetz':
-      for (const id of ids) if ((gewinn[id] ?? 0) < 0) wirkung[id] = -gewinn[id]!;
+      // Jeder einzelne Verlust der Runde kommt zurück, auch wenn derselbe Spieler anderswo
+      // gewonnen hat (Vorschlag 1 des Prüfberichts). Ältere Stände ohne `netzVerlust`: nur ein
+      // Minus der ganzen Runde.
+      for (const id of ids) {
+        const zurueck = netzVerlust ? (netzVerlust[id] ?? 0) : -(gewinn[id] ?? 0);
+        if (zurueck > 0) wirkung[id] = zurueck;
+      }
       break;
     case 'aufholjagd': {
-      // Hintere Hälfte: Mindestens die Hälfte der Spieler hatte vor der Runde mehr Chips. Wer
-      // dort liegt, bekommt seinen reinen Gewinn der Runde noch einmal: alles mit Plus, ohne
-      // verlorene Wetten abzuziehen; die zählen einfach (DECISIONS.md „Aufholjagd: nur der reine
-      // Gewinn zählt doppelt“).
-      const mitStand = ids.filter((id) => vorher[id] !== undefined);
-      const haelfte = Math.ceil(mitStand.length / 2);
-      for (const id of mitStand) {
-        const davor = mitStand.filter((x) => vorher[x]! > vorher[id]!).length;
+      // Wer in der hinteren Hälfte liegt, bekommt seinen reinen Gewinn der Runde noch einmal:
+      // alles mit Plus, ohne verlorene Wetten abzuziehen; die zählen einfach (DECISIONS.md
+      // „Aufholjagd: nur der reine Gewinn zählt doppelt“).
+      const hinten = hintereHaelfte(ids, vorher);
+      for (const id of hinten) {
         const rein = reinerGewinn[id] ?? 0;
-        if (davor >= haelfte && rein > 0) wirkung[id] = rein;
+        if (rein > 0) wirkung[id] = rein;
       }
       break;
     }

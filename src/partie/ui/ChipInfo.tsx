@@ -19,7 +19,15 @@ import { Schrift } from '@/ui/Schrift';
 import { symbol } from '@/ui/symbole';
 import { Taste } from '@/ui/Taste';
 import { useTheme } from '@/ui/theme';
-import { abstand, goldFlaeche, kante, kraeftigerRand, radius, textAufGold } from '@/ui/tokens';
+import {
+  abstand,
+  goldFlaeche,
+  kante,
+  kraeftigerRand,
+  radius,
+  textAufFlaeche,
+  textAufGold,
+} from '@/ui/tokens';
 import { ChipDelta } from './gemeinsam';
 
 /** Die einzelnen Angaben einer Zeile: „1.405 Tassen · 160 auf Mia“ wird zu zwei Zeilen. */
@@ -73,13 +81,14 @@ export function sichtbarePosten(
 /**
  * Das kleine Ausrufezeichen neben dem Ergebnis: zeigt, dass ein Tipp auf die Zeile mehr verrät.
  * Kräftig gefüllt (Tinte im hellen, Papier im dunklen Design), damit man es auch klein sieht.
+ * Immer schwarz-weiß, auch auf der goldenen Siegerzeile (Lars 26.12.2026).
  */
 export function ChipInfoMarke({
   gross = false,
   aufGold = false,
 }: {
   gross?: boolean;
-  /** Auf der goldenen Siegerzeile: Tinte mit goldenem Zeichen, in beiden Designs. */
+  /** Auf der goldenen Siegerzeile: Tinte mit weißem Zeichen, in beiden Designs. */
   aufGold?: boolean;
 }) {
   const { farben } = useTheme();
@@ -87,6 +96,7 @@ export function ChipInfoMarke({
   const mass = gross ? 22 : 18;
   const flaeche = aufGold ? textAufGold : farben.text;
   const rand = aufGold ? goldFlaeche.basis : farben.flaeche;
+  const zeichen = aufGold ? textAufFlaeche : farben.flaeche;
   return (
     <View
       pointerEvents="none"
@@ -102,7 +112,7 @@ export function ChipInfoMarke({
         },
       ]}
     >
-      <Zeichen size={mass - 7} color={rand} weight="bold" />
+      <Zeichen size={mass - 7} color={zeichen} weight="bold" />
     </View>
   );
 }

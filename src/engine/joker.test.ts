@@ -23,6 +23,7 @@ import type { Posten } from './posten';
 import { privateSicht } from './sicht';
 import {
   aktuellerPlan,
+  erlaubteJoker,
   jokerFensterOffen,
   jokerSperre,
   jokerZiele,
@@ -832,5 +833,45 @@ describe('Taschendieb: Szene im Zwischenstand (DECISIONS)', () => {
   it('der Host der Lobby wartet die Szene ab: 2,9 Sekunden je Diebstahl', () => {
     expect(diebSzeneMs(0)).toBe(0);
     expect(diebSzeneMs(2)).toBe(5_800);
+  });
+});
+
+describe('Nur Joker, die in einem geplanten Spiel gehen (Vorschlag 3 des Prüfberichts)', () => {
+  const plan = (...ids: string[]) => [...ids, 'finale'].map((id) => ({ id }));
+
+  it('lässt „Zeit halbieren“ und „Doppelter Einsatz“ weg, wenn kein Spiel passt', () => {
+    expect(erlaubteJoker(plan('schaetzWette'))).toEqual([...JOKER_TYPEN]);
+    // Wundertüte und Summen: keine Wette, kein Zeit halbieren.
+    expect(erlaubteJoker(plan('wundertuete', 'summen'))).toEqual(['taschendieb', 'veto']);
+    // Innere Uhr: Wette ja, Zeit halbieren nein.
+    expect(erlaubteJoker(plan('innereUhr'))).toEqual(['taschendieb', 'doppelterEinsatz', 'veto']);
+  });
+
+  it('teilt trotzdem vier Karten aus, nur aus den erlaubten', () => {
+    const haende = teileHaendeAus(['a', 'b', 'c'], 7, ['taschendieb', 'veto']);
+    for (const hand of Object.values(haende)) {
+      expect(hand).toHaveLength(4);
+      expect(hand.every((typ) => typ === 'taschendieb' || typ === 'veto')).toBe(true);
+      expect(new Set(hand).size).toBe(2);
+    }
+  });
+
+  it('mit allen vier erlaubt bleibt das Austeilen wie bisher', () => {
+    expect(teileHaendeAus(['a', 'b'], 7, JOKER_TYPEN)).toEqual(teileHaendeAus(['a', 'b'], 7));
+  });
+
+  it('in einer echten Partie zieht niemand eine Niete', () => {
+    const z = ok(
+      neuePartie({
+        modus: 'einHandy',
+        laenge: 'kurz',
+        spieler: ['Ana', 'Ben', 'Cem'].map((name, i) => ({ id: `s${i}`, name, avatar: null })),
+        seed: 3,
+        inhalte: testInhalte(),
+        nurSpiele: ['wundertuete'],
+      }),
+    );
+    const typen = new Set(Object.values(z.joker.haende).flat());
+    expect([...typen].sort()).toEqual(['taschendieb', 'veto']);
   });
 });

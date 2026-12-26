@@ -724,10 +724,10 @@
     "spiel": "kennstDuMich",
     "kategorie": "Alltag & Deutschland",
     "schwierigkeit": 1,
-    "altersstufe": "familie",
+    "altersstufe": "erwachsen",
     "sprache": "de",
-    "tags": ["ruhend"],
-    "version": 1,
+    "tags": [],
+    "version": 2,
     "frage": "Bei der Rechnung im Restaurant: lieber getrennt oder einer zahlt alles?",
     "optionen": ["Getrennt", "Einer zahlt alles"]
   },

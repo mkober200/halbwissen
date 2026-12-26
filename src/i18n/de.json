@@ -817,7 +817,7 @@
       "titel": "So läuft eine Partie",
       "p1": "Zuerst wählt ihr die Stufe: Leicht, Mittel oder Schwer. Sie gilt für alle Wissensspiele, für „Was fehlt?“ und für Buchstabensalat.",
       "p2": "Dann wählt ihr die Länge: Kurz (6 Runden), Normal (8 Runden) oder Lang (10 Runden), jeweils mit Finale. Darunter steht, wie lange es ungefähr dauert.",
-      "p3": "Der Schalter 18+ bringt frechere Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und ein paar Fragen über Party und Alkohol. Das bestätigt ihr in jeder Partie neu.",
+      "p3": "Der Schalter 18+ bringt frechere Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und ein paar Fragen über Party, Alkohol und Geld. Das bestätigt ihr in jeder Partie neu.",
       "p4": "Jede Runde ist ein Minispiel. Eine Walze lost es aus. Danach erklärt eine Spielkarte, wie es geht.",
       "p5": "Vor einem neuen Spiel wählt ihr: „Video ansehen“ oder „Anleitung lesen“. Beides endet auf der Spielkarte. Mit „Direkt zum Spiel“ geht es ohne beides los. Kennen es alle, reicht meist ein kurzes Banner. Der dünne Balken oben zeigt, wie weit die Partie ist.",
       "p6": "Nach jeder Runde seht ihr, wer Chips gewonnen oder verloren hat, und den Zwischenstand. Das „?“ oben zeigt jederzeit diese Anleitung.",
@@ -854,7 +854,7 @@
       "p1": "In manchen Runden gilt überraschend eine Sonderregel. Ihr erfahrt sie gleich nach der Walze, noch vor den Jokern. Das passiert frühestens in Runde 3 und nie im Finale. Es kommt immer eine Regel, die zum Spiel passt.",
       "p2": "Wie viele Chaos-Runden es gibt, stellt ihr in den Hausregeln ein: Aus, Auto oder 1 bis 5. Auto heißt: bei 6 Runden eine, bei 8 oder 10 Runden zwei, bei mehr Runden mehr.",
       "p3": "Alles doppelt (nur in Spielen mit Wette): Jedes Plus und jedes Minus der Runde zählt doppelt. Mit „Doppelter Einsatz“ zählen deine Gewinne dreifach.",
-      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): Wer die Runde mit weniger Chips beendet als vorher, bekommt den Verlust am Ende zurück. Gewinne und Verluste der Runde werden dafür zusammengezählt. Verluste stehen während der Runde grau mit „vorerst“ da.",
+      "p4": "Sicherheitsnetz (in Spielen mit Wette, in der Wundertüte und im Topf): In dieser Runde verliert niemand etwas. Jeder Verlust kommt am Ende der Runde zurück, Gewinne bleiben. Verluste stehen während der Runde grau mit „vorerst“ da.",
       "p5": "Aufholjagd: Wer vor der Runde in der hinteren Hälfte liegt, bekommt seine Gewinne doppelt. Verlorene Wetten zählen nur einfach.",
       "p6": "Jackpot: Wer in der Runde am meisten gewinnt, bekommt 200 dazu. Bei Gleichstand wird geteilt.",
       "p7": "Der Taschendieb rechnet zum Schluss, also mit allem, was die Chaos-Runde gebracht hat."
@@ -1028,6 +1028,8 @@
     "trommelwirbel": "Und …",
     "deltaBeschriftung": "{{betrag}} Chips",
     "zusatzMehr": "{{erstes}} (und {{anzahl}} mehr)",
+    "zeileWette": "Wette {{betrag}}",
+    "zeileWetteZurueck": "Wette zurück",
     "chipInfo": {
       "oeffnen": "{{name}}: ansehen, wie die Chips dieser Runde zustande kommen",
       "erklaerung": "Tippe auf das „!“ neben den Chips. Dann siehst du, wie sie zustande kommen.",
@@ -1195,8 +1197,8 @@
     "antwortHinweis": "Tippe eine Antwort an. Ob sie stimmt, seht ihr erst beim Aufdecken.",
     "antwortHinweisLetzte": "Tippe eine Antwort an und gib dann das Handy weiter.",
     "aufdeckenTitel": "Aufdecken",
-    "aufgedeckt": "{{stufe}} · {{betrag}} Chips gesetzt · {{richtig}} von {{von}} richtig",
-    "aufgedecktNichts": "{{stufe}} · nichts gesetzt · {{richtig}} von {{von}} richtig",
+    "aufgedeckt": "{{stufe}} · {{richtig}} von {{von}} richtig · {{betrag}} Chips gesetzt",
+    "aufgedecktNichts": "{{stufe}} · {{richtig}} von {{von}} richtig · nichts gesetzt",
     "naechster": "Aufdecken: {{name}}",
     "spielerDeckenAuf": "Die Spieler decken auf.",
     "deineFragen": "Deine Fragen",
@@ -1282,6 +1284,7 @@
     "jaAnzahl_other": "{{count}} von {{gesamt}} haben Ja gesagt.",
     "schaetzte": "schätzt {{zahl}}",
     "genauester": "Am genauesten: {{namen}}",
+    "keinerGenau": "Niemand hat genau getroffen.",
     "zuWenige": "Weniger als {{anzahl}} Antworten: diesmal keine Chips.",
     "abgeben": "Abgeben"
   },
@@ -1335,10 +1338,10 @@
     },
     "ab18": {
       "titel": "18+",
-      "text": "Spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“."
+      "text": "Spicy Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, dazu Fragen über Geld."
     },
     "dialogTitel": "Erwachsene (18+)",
-    "dialogText": "Bei „Wer von uns …?“ und „Ganz ehrlich“ wird es spicy, aber nie explizit. Dazu kommen ein paar Fragen rund um Party und Alkohol.",
+    "dialogText": "Bei „Wer von uns …?“ und „Ganz ehrlich“ wird es spicy, aber nie explizit. Dazu kommen ein paar Fragen rund um Party, Alkohol und Geld.",
     "dialogBestaetigen": "Alle hier sind mindestens 18"
   },
   "hoeherOderTiefer": {
@@ -1639,7 +1642,7 @@
       },
       "sicherheitsnetz": {
         "name": "Sicherheitsnetz",
-        "text": "Wer diese Runde mit weniger Chips beendet als vorher, bekommt den Verlust am Ende der Runde zurück. Gewinne und Verluste werden dafür zusammengezählt."
+        "text": "In dieser Runde verliert niemand etwas: Jeder Verlust kommt am Ende der Runde zurück. Gewinne bleiben."
       },
       "aufholjagd": {
         "name": "Aufholjagd",
@@ -1655,7 +1658,9 @@
     "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
     "nichts": "Diesmal hat sie nichts verändert.",
     "netzDelta": "{{betrag}} · vorerst",
-    "netzBeschriftung": "{{betrag}} Chips, vorerst. Liegst du am Ende der Runde im Minus, gibt das Sicherheitsnetz den Verlust zurück.",
+    "netzBeschriftung": "{{betrag}} Chips, vorerst. Das Sicherheitsnetz gibt den Verlust am Ende der Runde zurück.",
+    "malDelta": "{{betrag}} ×{{mal}}",
+    "malBeschriftung": "{{betrag}} Chips, zählt in der Chaos-Runde {{mal}}-fach.",
     "imKopf": "Chaos",
     "welche": "Welche Regel gilt diesmal?"
   },

@@ -1183,8 +1183,8 @@
     "schwierigkeit": 1,
     "altersstufe": "erwachsen",
     "sprache": "de",
-    "tags": ["ruhend"],
-    "version": 1,
+    "tags": [],
+    "version": 2,
     "frage": "Hast du schon mal eine Rechnung so lange liegen lassen, bis eine Mahnung kam?"
   },
   {
@@ -1447,8 +1447,8 @@
     "schwierigkeit": 1,
     "altersstufe": "erwachsen",
     "sprache": "de",
-    "tags": ["ruhend"],
-    "version": 1,
+    "tags": [],
+    "version": 2,
     "frage": "Hast du schon mal einen Kredit oder Ratenkauf bereut?"
   },
   {

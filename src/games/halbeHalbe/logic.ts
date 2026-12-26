@@ -186,6 +186,19 @@ export function werteGruppe(
   return { ausgang, nehmer, chips };
 }
 
+/**
+ * Ist seit dem Auslosen jemand gegangen, wird die Runde `runde` aus den Übrigen neu eingeteilt:
+ * wieder Paare, bei ungerader Zahl eine Dreiergruppe, in der ausgelosten Reihenfolge. Sonst
+ * blieben z. B. zu viert eine Dreiergruppe und einer allein (Vorschlag 5 des Prüfberichts).
+ */
+export function neuEingeteilt(z: HalbeHalbeZustand, runde: number): SpielerId[][][] {
+  const geplant = z.gruppen[runde];
+  if (!geplant) return z.gruppen;
+  const reihenfolge = geplant.flat().filter((id) => z.teilnehmer.includes(id));
+  if (reihenfolge.length === geplant.flat().length) return z.gruppen;
+  return z.gruppen.map((g, i) => (i === runde ? bildeGruppen(reihenfolge) : g));
+}
+
 function aktuelle(z: HalbeHalbeZustand): SpielerId[][] {
   return (z.gruppen[z.runde] ?? [])
     .map((g) => g.filter((id) => z.teilnehmer.includes(id)))
@@ -534,6 +547,7 @@ export const halbeHalbe: Minispiel<HalbeHalbeZustand, HalbeHalbeAktion> = {
             z.runde + 1 < z.gruppen.length
               ? {
                   ...z,
+                  gruppen: neuEingeteilt(z, z.runde + 1),
                   runde: z.runde + 1,
                   schritt: 'verhandeln',
                   wahlen: {},

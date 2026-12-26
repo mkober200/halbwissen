@@ -18,6 +18,11 @@ export type JokerWirkung = {
    * Auflösungen zeigen sie darum grau als „−300 · vorerst“ (Lars 25.12.2026, Lobby-Test A15).
    */
   netz?: boolean;
+  /**
+   * Chaos-Runde „Alles doppelt“ oder „Aufholjagd“ läuft: Diese Werte zählen am Ende der Runde
+   * doppelt. Die Auflösungen zeigen darum „+150 ×2“ (Vorschlag 10 des Prüfberichts).
+   */
+  chaos?: { auchVerluste: boolean; wer: ReadonlySet<SpielerId> | 'alle' } | null;
 };
 
 const LEER: JokerWirkung = { halbiert: new Set(), halbiertVon: new Map(), doppelt: new Set() };

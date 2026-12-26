@@ -155,7 +155,10 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
   const { t } = useTranslation();
   const ergebnis = z.ergebnisse[z.ergebnisse.length - 1];
   if (!ergebnis) return null;
-  const beste = ergebnis.beste.map((id) => spielerMitId(spieler, id).name);
+  // Gold und „Am genauesten“ nur, wenn es dafür auch Chips gibt: Unter 6 Spielern zählt nur ein
+  // genauer Treffer, sonst sähe ±0 wie ein Gewinn aus (Vorschlag 15 des Prüfberichts).
+  const besteMitChips = ergebnis.beste.filter((id) => (ergebnis.chips[id] ?? 0) > 0);
+  const beste = besteMitChips.map((id) => spielerMitId(spieler, id).name);
   return (
     <Block testID="aufloesung">
       <ErgebnisKopf
@@ -169,7 +172,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
             ? t('handAufsHerz.zuWenige', { anzahl: BONUS.handAufsHerzAbAntworten })
             : beste.length > 0
               ? t('handAufsHerz.genauester', { namen: beste.join(', ') })
-              : undefined
+              : t('handAufsHerz.keinerGenau')
         }
         klein
         testID="ja-anzahl"
@@ -187,7 +190,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
                 zahl === null ? t('partie.keineEingabe') : t('handAufsHerz.schaetzte', { zahl })
               }
               hinten={<ChipDelta betrag={ergebnis.chips[id] ?? 0} spieler={id} />}
-              hervorgehoben={ergebnis.beste.includes(id)}
+              hervorgehoben={besteMitChips.includes(id)}
             />
           );
         })}

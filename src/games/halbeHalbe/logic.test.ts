@@ -205,6 +205,28 @@ describe('Halbe-halbe: Ablauf', () => {
     expect(spiel.fertig(z)).toBe(true);
   });
 
+  it('fällt in Runde 1 jemand aus, wird Runde 2 neu eingeteilt (Vorschlag 5)', () => {
+    // Zu fünft: ein Paar und eine Dreiergruppe. Geht einer, bleiben vier: zwei Paare.
+    let z = neu(5);
+    const zweite = z.gruppen[1]!;
+    const geht = zweite.find((g) => g.length === 2)![0]!;
+    z = allesWaehlen(gleich(tu(z, { typ: 'verhandelt' }).zustand)).zustand;
+    z = spiel.spielerEntfernt!(z, geht, kontext(spielerListe(5))).zustand;
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(z.runde).toBe(1);
+    expect(z.gruppen[1]!.map((g) => g.length)).toEqual([2, 2]);
+    expect(z.gruppen[1]!.flat().sort()).toEqual(z.teilnehmer.slice().sort());
+    expect(ansicht(z).gruppen.every((g) => g.spieler.length === 2)).toBe(true);
+  });
+
+  it('ohne Ausfall bleibt die ausgeloste Einteilung', () => {
+    let z = neu(5);
+    const zweite = z.gruppen[1];
+    z = allesWaehlen(gleich(tu(z, { typ: 'verhandelt' }).zustand)).zustand;
+    z = tu(z, { typ: 'weiter' }).zustand;
+    expect(z.gruppen[1]).toBe(zweite);
+  });
+
   it('wer zweimal teilt, bekommt 200', () => {
     let z = neu();
     let summe = 0;

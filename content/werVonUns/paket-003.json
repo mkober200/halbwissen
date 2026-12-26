@@ -482,5 +482,71 @@
     "tags": ["frech"],
     "version": 1,
     "frage": "Wer von uns würde am ehesten in einer Hochzeitsrede eine Geschichte erzählen, die das Brautpaar lieber verschwiegen hätte?"
+  },
+  {
+    "id": "wvu-000346",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten das ganze Urlaubsgeld schon in der ersten Woche ausgeben?"
+  },
+  {
+    "id": "wvu-000347",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten jeden Kassenbon aufheben und am Monatsende abheften?"
+  },
+  {
+    "id": "wvu-000348",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten bei einem Lottogewinn niemandem etwas davon erzählen?"
+  },
+  {
+    "id": "wvu-000349",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten auf dem Flohmarkt um 50 Cent feilschen?"
+  },
+  {
+    "id": "wvu-000350",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten eine Geschäftsidee haben und dafür das Ersparte riskieren?"
+  },
+  {
+    "id": "wvu-000351",
+    "spiel": "werVonUns",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Wer von uns würde am ehesten beim Geldautomaten den Kontostand lieber gar nicht anschauen?"
   }
 ]

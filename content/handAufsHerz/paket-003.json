@@ -504,5 +504,93 @@
     "tags": ["frech", "pikant"],
     "version": 1,
     "frage": "Hast du schon mal bei einer Liebesszene im Film gehofft, dass niemand im Raum etwas sagt?"
+  },
+  {
+    "id": "hah-000247",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal am Monatsende das Konto angeschaut und dich gefragt, wo das ganze Geld geblieben ist?"
+  },
+  {
+    "id": "hah-000248",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal etwas nur gekauft, weil es im Angebot war, und es nie benutzt?"
+  },
+  {
+    "id": "hah-000249",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal ein Abo bezahlt, das du längst vergessen hattest?"
+  },
+  {
+    "id": "hah-000250",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal einem Freund Geld geliehen und es nie zurückbekommen?"
+  },
+  {
+    "id": "hah-000251",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal so getan, als hättest du dein Portemonnaie vergessen?"
+  },
+  {
+    "id": "hah-000252",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal ein Geschenk weiterverschenkt, weil es dir zu schade zum Wegwerfen war?"
+  },
+  {
+    "id": "hah-000253",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal einen Kassenbon behalten, nur um ein Kleidungsstück nach dem Tragen zurückzugeben?"
+  },
+  {
+    "id": "hah-000254",
+    "spiel": "handAufsHerz",
+    "kategorie": "Alltag & Deutschland",
+    "schwierigkeit": 1,
+    "altersstufe": "erwachsen",
+    "sprache": "de",
+    "tags": [],
+    "version": 1,
+    "frage": "Hast du schon mal beim Bezahlen im Restaurant heimlich nachgerechnet, ob die anderen genug geben?"
   }
 ]

@@ -58,9 +58,19 @@ const JOKER_SALZ = 0x4a4f4b;
 export function teileHaendeAus(
   spieler: readonly SpielerId[],
   seed: number,
+  erlaubt: readonly JokerTyp[] = JOKER_TYPEN,
 ): Record<SpielerId, JokerTyp[]> {
   const zufall = new Zufall((seed ^ JOKER_SALZ) >>> 0);
-  return Object.fromEntries(spieler.map((id) => [id, zufall.mischen(JOKER_TYPEN)]));
+  // Nur Joker, die in mindestens einem geplanten Spiel gehen (Vorschlag 3 des Prüfberichts).
+  // Sind es weniger als vier, liegen manche doppelt in der Hand; es bleiben vier Karten.
+  const typen = erlaubt.length > 0 ? erlaubt : JOKER_TYPEN;
+  return Object.fromEntries(
+    spieler.map((id) => {
+      const hand = zufall.mischen(typen);
+      while (hand.length < JOKER_TYPEN.length) hand.push(zufall.waehle(typen));
+      return [id, hand];
+    }),
+  );
 }
 
 /** Für Tests und „Los geht’s“ ohne Ziehen: die erste verdeckte Karte. */
@@ -78,22 +88,30 @@ export function nochZiehen(joker: JokerZustand, spieler: readonly SpielerId[]): 
 }
 
 /** Ein Spieler, der während der Partie dazukommt, zieht eine zufällige Karte. */
-export function neueKarte(seed: number, id: SpielerId): JokerKarte {
+export function neueKarte(
+  seed: number,
+  id: SpielerId,
+  erlaubt: readonly JokerTyp[] = JOKER_TYPEN,
+): JokerKarte {
   let h = seed ^ JOKER_SALZ;
   for (const zeichen of id) h = (Math.imul(h, 31) + zeichen.charCodeAt(0)) >>> 0;
-  return { typ: new Zufall(h).waehle(JOKER_TYPEN), benutzt: false };
+  return {
+    typ: new Zufall(h).waehle(erlaubt.length > 0 ? erlaubt : JOKER_TYPEN),
+    benutzt: false,
+  };
 }
 
 export function neuerJokerZustand(
   spieler: readonly SpielerId[],
   seed: number,
   an: boolean,
+  erlaubt: readonly JokerTyp[] = JOKER_TYPEN,
 ): JokerZustand {
   return {
     an,
     vorgestellt: !an,
     karten: {},
-    haende: an ? teileHaendeAus(spieler, seed) : {},
+    haende: an ? teileHaendeAus(spieler, seed, erlaubt) : {},
     runde: [],
   };
 }

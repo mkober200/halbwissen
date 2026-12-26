@@ -25,6 +25,8 @@ import {
 } from '@/ui/tokens';
 import { useFenster } from '@/ui/fenster';
 import { PassenderName } from '@/ui/PassenderName';
+import { formatiereZahl } from '@/ui/zahlen';
+import type { Posten } from '@/engine/posten';
 import { NORMALE_SCHRIFT_BREITE, zeilenBreite } from '@/ui/trennung';
 
 /** So weit wird der Zusatz in der dichten Zeile höchstens verkleinert, bevor er abgeschnitten wird. */
@@ -78,6 +80,8 @@ type Props = {
   zusatzKnapp?: string;
   /** Mehrere Teile im Zusatz: „(und 1 mehr)“ anhängen statt den Rest still wegzulassen. */
   mehrZeigen?: boolean;
+  /** So viele Teile des Zusatzes stehen in der Zeile (Standard 1), der Rest im Fenster. */
+  zeilenTeile?: number;
   /** Links vor dem Avatar, z. B. der Platz. */
   vorne?: ReactNode;
   /** Rechts, z. B. Chips oder ein Knopf. */
@@ -102,6 +106,17 @@ export function stimmungFuer(delta: number | undefined): Stimmung {
 }
 
 /**
+ * Was die Siegerwette dem Spieler in dieser Runde gebracht hat, aus seinen Posten: Summe der
+ * Wett-Posten, 0 bei „Gleichstand, Einsatz zurück“, null ohne Wette.
+ */
+export function wetteDerZeile(posten: readonly Posten[] | undefined): number | null {
+  const wetten = (posten ?? []).filter(
+    (p) => p.art === 'wetteGewonnen' || p.art === 'wetteVerloren' || p.art === 'wetteZurueck',
+  );
+  return wetten.length === 0 ? null : wetten.reduce((summe, p) => summe + p.betrag, 0);
+}
+
+/**
  * Eine Zeile mit Avatar und Name, für Spielerlisten, Auflösungen und Ranglisten: Fläche mit
  * harter Unterkante, die Sieger-Zeile in Chip-Gold (DECISIONS.md „Spielbildschirme im neuen Design“).
  */
@@ -112,6 +127,7 @@ export function SpielerZeile({
   zusatzSchmal,
   zusatzKnapp,
   mehrZeigen = false,
+  zeilenTeile = 1,
   vorne,
   hinten,
   hervorgehoben,
@@ -165,12 +181,31 @@ export function SpielerZeile({
   // Zeile, dass es mehr gibt, sonst wirkt die Summe der Chips wie zu einer einzigen Sache (10b,
   // Geräuschemacher und Summen).
   const teile = mitChips && zusatz ? chipInfoTeile(zusatz) : [];
+  // Ging eine Siegerwette auf oder verloren, steht sie mit in der Zeile („Serie: 1 · Wette +300“),
+  // damit man ohne das „!“ sieht, woher die Chips kommen (Vorschlag 11 des Prüfberichts).
+  const wette =
+    mitChips && wissen?.wetteInZeile && hinten.props.spieler !== undefined
+      ? wetteDerZeile(wissen.posten[hinten.props.spieler])
+      : null;
+  const erstes = teile.length > 0 ? teile.slice(0, zeilenTeile).join(' · ') : zusatz;
+  const wetteText =
+    wette === null
+      ? null
+      : wette === 0
+        ? t('partie.zeileWetteZurueck')
+        : t('partie.zeileWette', {
+            betrag: wette > 0 ? `+${formatiereZahl(wette)}` : formatiereZahl(wette),
+          });
+  const mitWette = (text: string | undefined) =>
+    [text, wetteText].filter((x): x is string => !!x).join(' · ') || undefined;
   const kurz =
     mehrZeigen && teile.length > 1
       ? t('partie.zusatzMehr', { erstes: teile[0], anzahl: teile.length - 1 })
       : mitChips && zusatz
-        ? (teile[0] ?? zusatz)
-        : zusatz;
+        ? mitWette(erstes)
+        : mitChips && wette !== null
+          ? mitWette(undefined)
+          : zusatz;
   const dichtMass = dichtFaktoren(name, zusatzKnapp ?? kurz ?? '', dichtPlatz, faktor);
   const zeile = (
     <View

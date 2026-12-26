@@ -1,5 +1,5 @@
 import { ENGE_KNAPP, ENGE_MAX, useEnge } from '@/ui/enge';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
 
@@ -21,6 +21,7 @@ import {
   useWinzig,
 } from '@/partie/ui/gemeinsam';
 import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
+import { useAbgabeBeiZeitende, useAbgabeVorFristende } from '@/partie/ui/Zeitende';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useBandFarbe } from '@/ui/Kopfband';
 import { Knopf } from '@/ui/Knopf';
@@ -220,6 +221,8 @@ function Raten(props: Props) {
             onRaten={(text) => senden({ typ: 'raten', spieler: ich, text })}
             pausiert={pausiert}
             autoFocus
+            // Nach dem fünften Hinweis zählt, was im Feld steht (Vorschlag 4 des Prüfberichts).
+            fristende={letzter ? (lobby.frist ?? null) : null}
           />
         ) : (
           <Schrift art="textFett" mittig testID="fh-gewartet">
@@ -260,12 +263,15 @@ function Feld({
   pausiert,
   autoFocus = false,
   daneben,
+  fristende,
 }: {
   onRaten: (text: string) => void;
   pausiert: boolean;
   autoFocus?: boolean;
   /** Sehr knapp: Dieser Knopf („Doch nicht“) steht links neben „Raten“ statt darunter. */
   daneben?: React.ReactNode;
+  /** Lobby, letzter Hinweis: Kurz vor dem Ende gibt das Handy ab, was im Feld steht. */
+  fristende?: { endet: number | null; name: string } | null;
 }) {
   const { t } = useTranslation();
   const { farben, modus } = useTheme();
@@ -275,6 +281,16 @@ function Feld({
     if (text.trim() === '' || pausiert) return;
     onRaten(text);
   };
+  // Was eingetippt ist, zählt beim Zeitende wie in Exot und Einer Meinung (Vorschlag 4 des
+  // Prüfberichts): am einen Handy, wenn die Eingabe-Uhr abläuft, in der Lobby nach dem fünften
+  // Hinweis.
+  const abgeben = useCallback(() => {
+    if (text.trim() === '' || pausiert) return false;
+    onRaten(text);
+    return true;
+  }, [text, pausiert, onRaten]);
+  useAbgabeBeiZeitende(abgeben);
+  useAbgabeVorFristende(abgeben, fristende?.endet ?? null, fristende?.name ?? null);
   return (
     <>
       <TextInput

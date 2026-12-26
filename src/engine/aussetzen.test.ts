@@ -13,6 +13,7 @@ import {
   reducePartie,
   veraenderung,
 } from './partie';
+import { finaleAenderung } from '../games/finale/logic';
 import { darfSenden } from './sicht';
 import { NACHRUECKEN_MINDESTENS } from './scoring';
 import { testInhalte } from './simulation';
@@ -239,5 +240,36 @@ describe('Lobby: Wer offline ist, setzt aus', () => {
     expect(darfSenden(aus('s2'), 's2', 's1')).toBe(false);
     expect(darfSenden(zurueck('s2'), 's2', 's1')).toBe(false);
     expect(darfSenden(aus('s2'), 's1', 's1')).toBe(true);
+  });
+});
+
+describe('Finale: Aussetzen nach dem Setzen rettet den Einsatz nicht (Vorschlag 2)', () => {
+  function imFinale(): PartieZustand {
+    const z = mitChips(partie(4), [1000, 1000, 1000, 1000]);
+    return tu({ ...z, rundeIndex: z.plan.length - 1 }, { typ: 'losGehts' });
+  }
+  const runde = (aktion: unknown): PartieAktion => ({ typ: 'runde', aktion }) as PartieAktion;
+
+  it('zählt die offenen Fragen als „keine Antwort“: 300 gesetzt, nichts beantwortet', () => {
+    let z = imFinale();
+    expect(z.runde?.id).toBe('finale');
+    z = tu(z, runde({ typ: 'einsatz', spieler: 's4', betrag: 300, stufe: 2 }));
+    z = tu(z, aus('s4'));
+    // Drei falsche Antworten: höchstens der Einsatz ist weg.
+    expect(z.abwesend?.find((s) => s.id === 's4')?.chips).toBe(700);
+  });
+
+  it('ohne Einsatz bleibt alles, wie es war', () => {
+    const z = tu(imFinale(), aus('s4'));
+    expect(z.abwesend?.find((s) => s.id === 's4')?.chips).toBe(1000);
+  });
+
+  it('kommt mit diesem Stand zur Siegerehrung zurück', () => {
+    let z = imFinale();
+    z = tu(z, runde({ typ: 'einsatz', spieler: 's4', betrag: 1000, stufe: 1 }), aus('s4'));
+    z = tu(z, zurueck('s4'));
+    const ende = endeNachFinale(z);
+    expect(ende.spieler.find((s) => s.id === 's4')?.chips).toBe(1000 + finaleAenderung(1000, 1, 0));
+    expect(finaleAenderung(1000, 1, 0)).toBeLessThan(0);
   });
 });

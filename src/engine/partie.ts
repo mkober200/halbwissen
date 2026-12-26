@@ -6,7 +6,7 @@
  * Das Joker-Fenster (SPEC 4.4, 8) ist die Spielkarte: Dort setzen Spieler ihre Joker ein.
  */
 import { type BeliebigesMinispiel, MINISPIELE, SPIEL_IDS } from '../games';
-import { finale } from '../games/finale/logic';
+import { finale, finaleAenderung, type FinaleZustand } from '../games/finale/logic';
 import type { SchaetzFrage } from '../games/schaetzWette/inhalt';
 import { type Verlauf, waehleSpiele } from './auswahl';
 import { dauerSekunden } from './dauer';
@@ -14,6 +14,8 @@ import {
   doppelterEinsatz,
   jokerZusatz,
   JOKER_MIT_ZIEL,
+  JOKER_TYPEN,
+  type JokerTyp,
   type JokerEinsatz,
   type JokerZustand,
   diebPaare,
@@ -139,6 +141,12 @@ export type PartieZustand = {
    * nur der reine Gewinn zählt doppelt“). Nur in einer Aufholjagd-Runde geführt.
    */
   aufholGewinn?: Record<SpielerId, number>;
+  /**
+   * Chaos-Runde „Sicherheitsnetz“: alle einzelnen Verluste jedes Spielers seit Beginn der Runde
+   * (positiv gezählt). Am Ende der Runde kommen sie zurück, auch wenn derselbe Spieler anderswo
+   * gewonnen hat (Vorschlag 1 des Prüfberichts, DECISIONS.md „Vorschläge aus dem Prüfbericht“).
+   */
+  netzVerlust?: Record<SpielerId, number>;
   /** Für den Entscheid bei Gleichstand auf den Plätzen 2–5. */
   chipsVorFinale: Record<SpielerId, number> | null;
   /** Wer zu Beginn der laufenden Runde den Rettungsring bekam (SPEC 5). */
@@ -426,6 +434,7 @@ export function neuePartie(e: PartieEinrichtung): Ergebnis<PartieZustand> {
       spieler.map((s) => s.id),
       e.seed,
       e.joker ?? true,
+      erlaubteJoker(plan),
     ),
     reserve,
     tempo: e.tempo ?? 1,
@@ -679,6 +688,23 @@ function merkeVerlust(
   return neu;
 }
 
+/**
+ * Finale: Was ein Spieler, der jetzt aussetzt, mit seinem Einsatz gewinnt oder verliert, wenn
+ * alle Fragen, die er noch nicht beantwortet hat, als „keine Antwort“ zählen. Null, solange er
+ * nichts gesetzt hat oder das Finale nicht mehr bei der Eingabe ist.
+ */
+export function finaleStandBeimAussetzen(z: PartieZustand, id: SpielerId): number | null {
+  if (z.phase !== 'spiel' || z.runde?.id !== 'finale') return null;
+  const f = z.runde.zustand as FinaleZustand;
+  const einsatz = f.einsaetze[id];
+  const stufe = f.stufen[id];
+  if (f.schritt !== 'eingabe' || einsatz === undefined || stufe === undefined) return null;
+  const fragen = f.zugeteilt[id] ?? [];
+  const antworten = f.antworten[id] ?? [];
+  const richtig = fragen.filter((frage, i) => antworten[i] === frage.richtig).length;
+  return einsatz > 0 ? finaleAenderung(einsatz, stufe, richtig) : 0;
+}
+
 /** Wendet das Ergebnis einer Rundenaktion an und prüft, ob die Runde fertig ist. */
 function nachRundenschritt(
   z: PartieZustand,
@@ -689,8 +715,9 @@ function nachRundenschritt(
   // „Doppelter Einsatz: jeder Gewinn doppelt“). Was ein Gewinn ist, sagen die Posten der Auflösung.
   const doppelt = doppelterEinsatz(z.joker);
   const aufholjagd = chaosDerRunde(z)?.regel === 'aufholjagd';
+  const netz = chaosDerRunde(z)?.regel === 'sicherheitsnetz';
   const posten =
-    roh && (doppelt.size > 0 || aufholjagd)
+    roh && (doppelt.size > 0 || aufholjagd || netz)
       ? (rundenlogik(runde.id).posten?.(runde.zustand) ?? null)
       : null;
   const chips = verdopple(roh, doppelt, posten);
@@ -716,13 +743,29 @@ function nachRundenschritt(
     }
     statistik = fuegeStatistikHinzu(statistik, extra);
   }
+  const spieler = wendeChipsAn(z.spieler, chips);
+  // Sicherheitsnetz: Was jemand in diesem Schritt verloren hat, kommt am Ende der Runde zurück.
+  // Verlust = was er ohne die Minus-Posten bekommen hätte minus was wirklich ankam (der Chipstand
+  // fällt nie unter 0, darum zählt das Angekommene).
+  let netzVerlust = z.netzVerlust;
+  if (roh && netz) {
+    netzVerlust = { ...(netzVerlust ?? {}) };
+    for (const [i, s] of spieler.entries()) {
+      const delta = roh[s.id];
+      if (delta === undefined) continue;
+      const plus = jokerZusatz(delta, posten?.[s.id]) * (doppelt.has(s.id) ? 2 : 1);
+      const verlust = plus - (s.chips - z.spieler[i]!.chips);
+      if (verlust > 0) netzVerlust[s.id] = (netzVerlust[s.id] ?? 0) + verlust;
+    }
+  }
   const neu = {
     ...z,
     runde,
     statistik,
     ...(doppeltZusatz ? { doppeltZusatz } : {}),
     ...(aufholGewinn ? { aufholGewinn } : {}),
-    spieler: wendeChipsAn(z.spieler, chips),
+    ...(netzVerlust ? { netzVerlust } : {}),
+    spieler,
   };
   if (rundenlogik(runde.id).fertig(runde.zustand)) return rundeBeendet(neu);
   return blockZuEnde(z, neu) ? zumBlockZwischenstand(neu) : neu;
@@ -855,7 +898,14 @@ function mitChaos(z: PartieZustand): PartieZustand {
   );
   const spieler = wendeChipsAn(
     z.spieler,
-    chaosWirkung(chaos.regel, rundengewinn(z), vorher, z.doppeltZusatz ?? {}, z.aufholGewinn ?? {}),
+    chaosWirkung(
+      chaos.regel,
+      rundengewinn(z),
+      vorher,
+      z.doppeltZusatz ?? {},
+      z.aufholGewinn ?? {},
+      z.netzVerlust,
+    ),
   );
   // Was wirklich ankam (der Chipstand fällt nie unter 0).
   const wirkung: Record<SpielerId, number> = {};
@@ -912,6 +962,7 @@ function setzeFort(z: PartieZustand): PartieZustand {
     chipsVorRunde: chipsVon(z.spieler),
     doppeltZusatz: {},
     aufholGewinn: {},
+    netzVerlust: {},
     phase: 'spiel',
     bereit: [],
   };
@@ -961,7 +1012,10 @@ function starteRunde(z: PartieZustand): PartieZustand {
   // Wer dazukommt, bekommt auch eine Joker-Karte (DECISIONS.md „Joker“).
   const karten = { ...z.joker.karten };
   // Wer zurückkommt, behält seine Karte, auch eine schon benutzte.
-  if (z.joker.an) for (const s of nachruecker) karten[s.id] ??= neueKarte(z.zufall, s.id);
+  if (z.joker.an) {
+    const erlaubt = erlaubteJoker(z.plan.slice(z.rundeIndex));
+    for (const s of nachruecker) karten[s.id] ??= neueKarte(z.zufall, s.id, erlaubt);
+  }
   // Am Stück: so viele Durchgänge je Runde, danach ein Zwischenstand.
   const alle = serie > 1 ? (logik.durchgang?.(zustand)?.anzahl ?? 0) : 0;
   const block = alle > 0 ? Math.ceil(alle / serie) : 0;
@@ -975,6 +1029,7 @@ function starteRunde(z: PartieZustand): PartieZustand {
     chipsVorRunde: chipsVon(vorher),
     doppeltZusatz: {},
     aufholGewinn: {},
+    netzVerlust: {},
     chipsVorFinale: plan.id === 'finale' ? chipsVon(spieler) : z.chipsVorFinale,
     rettungsring,
     phase: 'spiel',
@@ -983,6 +1038,23 @@ function starteRunde(z: PartieZustand): PartieZustand {
     bereit: [],
   };
   return logik.fertig(zustand) ? rundeBeendet(neu) : neu;
+}
+
+/**
+ * Joker, die in mindestens einem der Spiele gehen (Vorschlag 3 des Prüfberichts): „Zeit halbieren“
+ * nur mit einem passenden Spiel, „Doppelter Einsatz“ nur mit einem Spiel mit Wette. Taschendieb
+ * und Veto gehen vor jedem Spiel außer dem Finale.
+ */
+export function erlaubteJoker(plan: readonly { id: string }[]): JokerTyp[] {
+  const spiele = plan.map((p) => p.id).filter((id): id is SpielId => id !== 'finale');
+  if (spiele.length === 0) return [...JOKER_TYPEN];
+  return JOKER_TYPEN.filter((typ) =>
+    typ === 'zeitHalbieren'
+      ? spiele.some((id) => MINISPIELE[id].zeitHalbieren === true)
+      : typ === 'doppelterEinsatz'
+        ? spiele.some((id) => mitWette(id))
+        : true,
+  );
 }
 
 /** Wird in diesem Spiel gewettet? (Doppelter Einsatz, Chaos-Regeln) */
@@ -1433,7 +1505,15 @@ export function reducePartie(z: PartieZustand, aktion: PartieAktion): Ergebnis<P
       if (!merken) return fehler('unbekannter-spieler');
       const ergebnis = nimmHeraus(z, aktion.spieler);
       if (!ergebnis.ok) return ergebnis;
-      return erfolg({ ...ergebnis.wert, abwesend: [...(ergebnis.wert.abwesend ?? []), merken] });
+      // Finale: Wer nach dem Setzen aussetzt, wird gewertet, als hätte er die übrigen Fragen
+      // nicht beantwortet. Sonst rettete das Schließen der App den Einsatz (Vorschlag 2 des
+      // Prüfberichts). Er kommt mit diesem Stand zur Siegerehrung zurück.
+      const imFinale = finaleStandBeimAussetzen(z, aktion.spieler);
+      const gemerkt =
+        imFinale === null || merken.chips === undefined
+          ? merken
+          : { ...merken, chips: Math.max(0, merken.chips + imFinale) };
+      return erfolg({ ...ergebnis.wert, abwesend: [...(ergebnis.wert.abwesend ?? []), gemerkt] });
     }
 
     case 'spielerZurueck': {

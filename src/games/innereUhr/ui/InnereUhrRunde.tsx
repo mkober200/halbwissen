@@ -188,31 +188,37 @@ export function Messung({
               />
             </View>
           ))}
-          {laeuft ? (
-            <Schrift
-              art={kurz ? 'ueberschrift' : 'titel'}
-              mittig
-              farbe={textAufFlaeche}
-              accessibilityLiveRegion="polite"
-              testID="uhr-laeuft"
-            >
-              {t('innereUhr.laeuft')}
+          {/* Die Zielzeit bleibt stehen, auch während die Uhr läuft (Vorschlag 21 des
+            Prüfberichts): Wer sie vergisst, kann nachsehen. Die Uhr selbst verrät nichts. */}
+          <View
+            accessible
+            accessibilityLabel={[zahl, ...einheit].join(' ')}
+            style={styles.zielText}
+            testID="zielzeit"
+          >
+            <Schrift art="logo" mittig farbe={laeuft ? textAufFlaeche : undefined}>
+              {zahl}
             </Schrift>
-          ) : (
-            <View
-              accessible
-              accessibilityLabel={[zahl, ...einheit].join(' ')}
-              style={styles.zielText}
-              testID="zielzeit"
+            <Schrift
+              art="textFett"
+              mittig
+              gedaempft={!laeuft}
+              farbe={laeuft ? textAufFlaeche : undefined}
             >
-              <Schrift art="logo" mittig>
-                {zahl}
+              {einheit.join(' ')}
+            </Schrift>
+            {laeuft ? (
+              <Schrift
+                art="klein"
+                mittig
+                farbe={textAufFlaeche}
+                accessibilityLiveRegion="polite"
+                testID="uhr-laeuft"
+              >
+                {t('innereUhr.laeuft')}
               </Schrift>
-              <Schrift art="textFett" mittig gedaempft>
-                {einheit.join(' ')}
-              </Schrift>
-            </View>
-          )}
+            ) : null}
+          </View>
         </View>
       </View>
       {laeuft ? (

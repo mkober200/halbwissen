@@ -12,7 +12,9 @@ import {
   spielerMitId,
   WeiterKnopf,
   Zeilen,
+  useKurzerBildschirm,
 } from '@/partie/ui/gemeinsam';
+import { useSetzeKopfDurchgang } from '@/partie/ui/kopfDurchgang';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Auswahl } from '@/ui/Auswahl';
@@ -125,6 +127,9 @@ export function FinaleFrageAnsicht({
   onTipp: (option: number) => void;
 }) {
   const { t } = useTranslation();
+  // Auf kleinen Handys fällt die Zeile über der Frage weg: „Frage 1 von 3“ steht dann im Schild.
+  const kurz = useKurzerBildschirm();
+  useSetzeKopfDurchgang(kurz ? { art: 'fragen', nummer: nummer + 1, anzahl: FINALE.fragen } : null);
   return (
     <Block testID={`finale-frage-${nummer}`}>
       <FrageKopf
@@ -232,6 +237,8 @@ export function FinaleAufdecken({
                 richtig: a.richtig,
                 von: FINALE.fragen,
               })}
+              // „Leicht · 1 von 3 richtig“ steht in der Zeile (Vorschlag 12 des Prüfberichts).
+              zeilenTeile={2}
               hervorgehoben={a.aenderung > 0}
               hinten={<ChipDelta betrag={a.aenderung} spieler={a.spieler} />}
             />

@@ -1,3 +1,4 @@
+import { chaosVerdoppelt } from '@/engine/chaos';
 import { useEffect, useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
@@ -25,6 +26,7 @@ import { MINISPIELE } from '@/games';
 import { spielerIm } from '@/lobby/raum';
 import { LOBBY_SPIELE } from '@/lobby/spiele';
 import { DurchgangZeile } from '@/partie/ui/DurchgangZeile';
+import { useKopfDurchgang } from '@/partie/ui/kopfDurchgang';
 import { Auslosung } from '@/partie/ui/Auslosung';
 import { Endstand } from '@/partie/ui/Endstand';
 import { merkeAussetzende, Spannung, spielerMitId } from '@/partie/ui/gemeinsam';
@@ -133,6 +135,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const { t } = useTranslation();
   const { farben } = useTheme();
   const [menue, setMenue] = useState(false);
+  const kopfDurchgang = useKopfDurchgang();
   const [anleitung, setAnleitung] = useState(false);
   const [neue, setNeue] = useState(false);
   // Die Auslosung dieser Runde ist durch: Ab jetzt darf das Band die Farbe der Säule zeigen.
@@ -170,6 +173,13 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
   const jokerRunde = partie?.joker.runde;
   // Chaos-Runde „Sicherheitsnetz“ im Spiel: Verluste zeigen „· vorerst“ (Lars 25.12.2026, Lobby-Test A15).
   const netz = partie?.phase === 'spiel' && chaosDerRunde(partie)?.regel === 'sicherheitsnetz';
+  // Chaos-Runde „Alles doppelt“ oder „Aufholjagd“ im Spiel: Die Werte tragen ein „×2“.
+  const chaosRegel = partie?.phase === 'spiel' ? chaosDerRunde(partie)?.regel : undefined;
+  const chipsVorRunde = partie?.chipsVorRunde;
+  const chaos = useMemo(
+    () => chaosVerdoppelt(chaosRegel, chipsVorRunde ?? {}),
+    [chaosRegel, chipsVorRunde],
+  );
   const jokerSpieler = partie?.spieler;
   // Wer mir die Zeit halbiert hat, steht bis zur Auflösung nur in meiner eigenen Sicht: Das Ziel
   // ist für alle anderen verdeckt (Durchspieltest 9z).
@@ -188,8 +198,9 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
       ),
       doppelt: doppelterEinsatz(jokerRunde ? { runde: jokerRunde } : undefined),
       netz,
+      chaos,
     };
-  }, [jokerRunde, jokerSpieler, meineId, meinHalbierer, netz]);
+  }, [jokerRunde, jokerSpieler, meineId, meinHalbierer, netz, chaos]);
 
   // Neuer Bildschirm (Phase, Runde, Schritt oder eigener Zug): Die Scrollfläche beginnt wieder oben
   // (DECISIONS.md „Nichts bleibt oben abgeschnitten“). Im eigenen Zug bleibt sie stehen.
@@ -291,7 +302,8 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
           ? t('partie.finale')
           : // Kurz, damit neben Chips, Musik, „?“ und Menü alles in eine Zeile passt.
             t('lobby.rundeKurz', { nummer: partie.rundeIndex + 1, anzahl: partie.plan.length });
-  const durchgangRoh = partie.runde?.durchgang ?? null;
+  const durchgangRoh =
+    (partie.phase === 'spiel' ? kopfDurchgang : null) ?? partie.runde?.durchgang ?? null;
   const durchgang = durchgangRoh?.still ? null : durchgangRoh;
   const durchgangText = durchgang
     ? t(`partie.durchgang.${durchgang.art}`, { nummer: durchgang.nummer, anzahl: durchgang.anzahl })
