@@ -199,4 +199,36 @@ describe('Halbe-halbe: Spielkarte nach Spielerzahl (Gegenprüfung 6)', () => {
     expect(await schritt1(3)).toHaveTextContent(/^Ihr spielt alle drei zusammen\. .*300 Chips\.$/);
     expect(await schritt1(undefined)).toHaveTextContent(/bei ungerader Zahl einmal zu dritt/);
   });
+
+  it('gibt zu dritt ein Beispiel für drei (Vorschlag 36)', async () => {
+    for (const lobby of [false, true]) {
+      await render(
+        <SpielkartenAnsicht id="halbeHalbe" onLos={() => {}} spielerzahl={3} lobby={lobby} />,
+      );
+      expect(screen.getByText(/^Macht laut aus/)).toHaveTextContent(/80, 100 und 120\./);
+      await render(
+        <SpielkartenAnsicht id="halbeHalbe" onLos={() => {}} spielerzahl={4} lobby={lobby} />,
+      );
+      expect(screen.getByText(/^Macht laut aus/)).toHaveTextContent(/80 für Mia und 120 für Ben/);
+    }
+  });
+});
+
+describe('Knapp daneben: Spielkarte nennt ab 7 Spielern zwei Listen (Vorschlag 23)', () => {
+  it.each([
+    [6, false, /^Zu einer Top-10-Liste/],
+    [7, false, /^Es gibt zwei Listen, ihr spielt abwechselnd\./],
+    [12, true, /^Es gibt zwei Listen/],
+    [undefined, false, /^Zu einer Top-10-Liste/],
+  ])('%s Spieler (Lobby: %s)', async (spielerzahl, lobby, text) => {
+    await render(
+      <SpielkartenAnsicht
+        id="knappDaneben"
+        onLos={() => {}}
+        spielerzahl={spielerzahl}
+        lobby={lobby}
+      />,
+    );
+    expect(screen.getByText(/13 Kacheln/)).toHaveTextContent(text);
+  });
 });

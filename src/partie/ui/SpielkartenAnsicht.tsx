@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { RundenId } from '@/engine/partie';
 import { durchgaengeFuer } from '@/games/durchgaenge';
 import { KARTEN, prinzipText } from '@/games/karten';
+import { tischAnzahl } from '@/games/knappDaneben/logic';
 import { ErklaerKnopf } from '@/erklaerung/ErklaerKnopf';
 import { MINISPIELE } from '@/games';
 import { kartenChips, lobbyKartenChips } from '@/partie/staffelText';
@@ -44,11 +45,17 @@ export function SpielkartenAnsicht({
 }) {
   const { t, i18n } = useTranslation();
   const k = KARTEN[id];
+  // Reihenfolge: Lobby-Fassung für diese Spielerzahl, Lobby-Fassung, Fassung für diese
+  // Spielerzahl, allgemeiner Text.
   const text = (teil: 'schritt1' | 'schritt2' | 'schritt3') => {
-    const eigener = `spiele.${id}.lobby.${teil}`;
-    if (lobby && i18n.exists(eigener)) return t(eigener as typeof k.schritt1);
-    const nachZahl = teil === 'schritt1' ? schritt1NachZahl(id, spielerzahl) : null;
-    return nachZahl && i18n.exists(nachZahl) ? t(nachZahl as typeof k.schritt1) : t(k[teil]);
+    const zusatz = kartenFassung(id, spielerzahl);
+    const kandidaten = [
+      lobby && zusatz ? `spiele.${id}.lobby.${teil}${zusatz}` : null,
+      lobby ? `spiele.${id}.lobby.${teil}` : null,
+      zusatz ? `spiele.${id}.${teil}${zusatz}` : null,
+    ];
+    const treffer = kandidaten.find((s): s is string => s !== null && i18n.exists(s));
+    return treffer ? t(treffer as typeof k.schritt1) : t(k[teil]);
   };
   // In der Partie steht vorn, wie viele Durchgänge es werden („3 Fragen.“), wo der Kartentext
   // das nicht schon sagt (DECISIONS.md „Zweite Testrunde“).
@@ -83,11 +90,16 @@ export function SpielkartenAnsicht({
 }
 
 /**
- * Halbe-halbe: Schritt 1 passend zur Spielerzahl (Gegenprüfung 6): Paare, eine Dreiergruppe bei
- * ungerader Zahl, zu dritt spielen alle zusammen. Ohne Spielerzahl gilt der allgemeine Text.
+ * Kartentexte passend zur Spielerzahl, als Zusatz am Schlüssel (`schritt1Drei`, `schritt2Drei` …);
+ * fehlt ein Schlüssel, gilt der allgemeine Text. Ohne Spielerzahl immer der allgemeine.
+ * - Halbe-halbe (Gegenprüfung 6): Paare, eine Dreiergruppe bei ungerader Zahl, zu dritt spielen
+ *   alle zusammen, mit eigenem Beispiel (Vorschlag 36).
+ * - Knapp daneben: ab 7 Spielern zwei Listen (Vorschlag 23).
  */
-export function schritt1NachZahl(id: RundenId, spielerzahl: number | undefined): string | null {
-  if (id !== 'halbeHalbe' || spielerzahl === undefined) return null;
-  const art = spielerzahl === 3 ? 'Drei' : spielerzahl % 2 === 0 ? 'Gerade' : 'Ungerade';
-  return `spiele.${id}.schritt1${art}`;
+export function kartenFassung(id: RundenId, spielerzahl: number | undefined): string | null {
+  if (spielerzahl === undefined) return null;
+  if (id === 'halbeHalbe')
+    return spielerzahl === 3 ? 'Drei' : spielerzahl % 2 === 0 ? 'Gerade' : 'Ungerade';
+  if (id === 'knappDaneben') return tischAnzahl(spielerzahl) === 2 ? 'ZweiListen' : null;
+  return null;
 }

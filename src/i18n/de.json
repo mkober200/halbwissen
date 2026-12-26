@@ -522,6 +522,7 @@
       "name": "Knapp daneben",
       "prinzip": "Sammle Treffer, aber erwische keine Niete.",
       "schritt1": "Zu einer Top-10-Liste liegen 13 Kacheln. 10 sind Treffer, 3 sind Nieten.",
+      "schritt1ZweiListen": "Es gibt zwei Listen, ihr spielt abwechselnd. Zu jeder Liste liegen 13 Kacheln: 10 sind Treffer, 3 sind Nieten.",
       "schritt2": "Reihum tippt jeder eine Kachel an. Oder er hört auf und behält, was er hat.",
       "schritt3": "Treffer bringen Chips. Bei einer Niete sind deine Chips aus diesem Spiel weg und du bist raus.",
       "chips": "Jeder Treffer bringt mehr als der davor: 25, 30, 35 … Wer am Ende am meisten hat: +100.",
@@ -568,7 +569,7 @@
     "fuenfHinweise": {
       "name": "Fünf Hinweise",
       "prinzip": "Wer es zuerst errät, bekommt am meisten.",
-      "schritt1": "Gesucht ist eine Person, ein Ort oder ein Ding. Nach und nach kommen 5 Hinweise, erst schwer, dann leicht.",
+      "schritt1": "Gesucht ist eine Person, ein Ort, ein Tier oder ein Ding. Nach und nach kommen 5 Hinweise, erst schwer, dann leicht.",
       "schritt2": "Weißt du es, tippe auf deinen Namen und gib die Lösung geheim ein. Du hast nur einen Versuch.",
       "schritt3": "Am Ende kommt die Lösung.",
       "chips": "Richtig nach Hinweis 1: +150, nach 2: +125, nach 3: +100, nach 4: +75, nach 5: +50. Falsch kostet nichts.",
@@ -595,10 +596,12 @@
       "schritt1Ungerade": "Ihr spielt zu zweit, eine Gruppe zu dritt. Ein Paar hat 200 Chips im Topf, die Dreiergruppe 300.",
       "schritt1Drei": "Ihr spielt alle drei zusammen. Im Topf liegen 300 Chips.",
       "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen.",
+      "schritt2Drei": "Macht laut aus, wie ihr teilt, zum Beispiel 80, 100 und 120. Einer stellt es ein, die anderen tippen auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen.",
       "schritt3": "Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.",
       "chips": "Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
+        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen.",
+        "schritt2Drei": "Macht laut aus, wie ihr teilt, zum Beispiel 80, 100 und 120. Einer stellt es ein, die anderen tippen auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -1958,11 +1961,13 @@
     "art": {
       "person": "eine Person",
       "ort": "ein Ort",
+      "tier": "ein Tier",
       "ding": "ein Ding"
     },
     "gesucht": {
       "person": "Gesucht war die Person",
       "ort": "Gesucht war der Ort",
+      "tier": "Gesucht war das Tier",
       "ding": "Gesucht war das Ding"
     },
     "jetzt": "Jetzt richtig: +{{chips}} · falsch kostet nichts",

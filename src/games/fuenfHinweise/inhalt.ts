@@ -9,7 +9,7 @@ import { basisEintragSchema } from '../../content/schema';
  */
 export const fuenfHinweiseEintragSchema = basisEintragSchema.extend({
   spiel: z.literal('fuenfHinweise'),
-  art: z.enum(['person', 'ort', 'ding']),
+  art: z.enum(['person', 'ort', 'tier', 'ding']),
   loesung: z.string().min(2).max(40),
   aliase: z.array(z.string().min(2).max(40)).max(6),
   hinweise: z.array(z.string().min(10).max(120)).length(5),
