@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Knopf } from '@/ui/Knopf';
 import { ohneTausenderpunkte } from '@/ui/zahlen';
-import { useKurzerBildschirm } from '@/partie/ui/gemeinsam';
+import { useKurzerBildschirm, useSehrEng } from '@/partie/ui/gemeinsam';
 import { useAbgabeBeiZeitende } from '@/partie/ui/Zeitende';
 import { Zahleneingabe } from '@/ui/Zahleneingabe';
 import { abstand } from '@/ui/tokens';
@@ -19,6 +19,8 @@ export function SchaetzEingabe({
   onFertig: (wert: number) => void;
 }) {
   const kurz = useKurzerBildschirm();
+  // Sehr knapp rückt „Fertig“ näher an die Tasten, damit der Knopf im Bild bleibt.
+  const sehrEng = useSehrEng();
   const { t } = useTranslation();
   const [ziffern, setZiffern] = useState('');
   // Eine eingetippte Zahl zählt auch, wenn die Zeit abläuft (DECISIONS.md „Timer: genug Zeit und Eingetipptes zählt“).
@@ -28,13 +30,14 @@ export function SchaetzEingabe({
     return true;
   });
   return (
-    <View style={styles.ganz}>
+    <View style={sehrEng ? styles.ganzEng : styles.ganz}>
       <Zahleneingabe
         wert={ziffern}
         onAendern={setZiffern}
         einheit={ohneTausenderpunkte(einheit) ? undefined : einheit}
         tausenderpunkte={!ohneTausenderpunkte(einheit)}
         kompakt={kurz}
+        eng={sehrEng}
         testID="schaetzung-eingabe"
       />
       <Knopf
@@ -47,7 +50,7 @@ export function SchaetzEingabe({
   );
 }
 
-const styles = StyleSheet.create({ ganz: { gap: abstand.m } });
+const styles = StyleSheet.create({ ganz: { gap: abstand.m }, ganzEng: { gap: abstand.xs + 2 } });
 
 /** Hinweis unter der Frage: „Einheit: Meter“, bei Jahreszahlen „Antwort als Jahreszahl“. */
 export function einheitHinweis(t: TFunction, einheit: string): string {

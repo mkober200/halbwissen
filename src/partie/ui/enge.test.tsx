@@ -10,7 +10,15 @@ import { useBandMasse } from '@/ui/Kopfband';
 import { Schrift } from '@/ui/Schrift';
 import { abstand } from '@/ui/tokens';
 import { GleichstandHinweis } from './Gleichstand';
-import { Block, ChipDelta, ErgebnisKopf, FrageKopf, Zeilen } from './gemeinsam';
+import {
+  Block,
+  ChipDelta,
+  ErgebnisKopf,
+  FrageKopf,
+  frageSchriftEng,
+  SpielerWahl,
+  Zeilen,
+} from './gemeinsam';
 import { SpielerZeile } from './SpielerZeile';
 
 const AVATAR = { figur: 0, farbe: 0 } as unknown as Avatar;
@@ -134,6 +142,65 @@ describe('knapp gesetzte Bildschirme', () => {
     expect(screen.queryByTestId('frage-karte')).toBeNull();
     expect(screen.getByText('Wie viele Tasten hat ein Klavier?')).toBeOnTheScreen();
     expect(screen.getByTestId('bogen')).toHaveTextContent('14');
+  });
+
+  // DECISIONS.md „Schätz & Wette: Knöpfe auf dem kleinsten Handy im Bild“
+  describe('lange Frage auf der knappsten Stufe', () => {
+    const LANG =
+      'Wie viele Kilometer legt die Küstenseeschwalbe im Laufe eines Jahres zwischen Arktis und Antarktis zurück?';
+    const groesse = (text: string) =>
+      StyleSheet.flatten(screen.getByText(text).props.style)?.fontSize;
+
+    it('wird je nach Länge kleiner, aber nie kleiner als 15 pt', () => {
+      expect(frageSchriftEng(70)).toBeNull();
+      expect(frageSchriftEng(71)).toEqual({ groesse: 19, zeile: 24 });
+      expect(frageSchriftEng(116)).toEqual({ groesse: 17, zeile: 21 });
+      expect(frageSchriftEng(146)).toEqual({ groesse: 16, zeile: 20 });
+      for (let zeichen = 0; zeichen <= 400; zeichen += 1)
+        expect(frageSchriftEng(zeichen)?.groesse ?? 22).toBeGreaterThanOrEqual(15);
+    });
+
+    it('steht auf Stufe 3 kleiner da, auf Stufe 2 wie bisher', async () => {
+      const ansicht = await render(
+        <Schirm enge={2}>
+          <FrageKopf frage={LANG} />
+        </Schirm>,
+      );
+      expect(groesse(LANG)).toBe(22);
+      await ansicht.rerender(
+        <Schirm enge={3}>
+          <FrageKopf frage={LANG} />
+        </Schirm>,
+      );
+      expect(groesse(LANG)).toBe(19);
+    });
+
+    it('lässt eine kurze Frage auch auf Stufe 3 groß', async () => {
+      await render(
+        <Schirm enge={3}>
+          <FrageKopf frage="Wie viele Tasten hat ein Klavier?" />
+        </Schirm>,
+      );
+      expect(groesse('Wie viele Tasten hat ein Klavier?')).toBe(22);
+    });
+  });
+
+  it('auf Stufe 3 stehen drei Spieler zum Wetten nebeneinander, vorher untereinander', async () => {
+    const wahl = (
+      <SpielerWahl
+        spieler={SPIELER}
+        gewaehlt={null}
+        onWahl={() => {}}
+        beschriftung="Wer liegt am nächsten?"
+        raster
+        testID="wette-ziel"
+      />
+    );
+    const ansicht = await render(<Schirm enge={2}>{wahl}</Schirm>);
+    expect(JSON.stringify(ansicht.toJSON())).toContain('"width":"100%"');
+    await ansicht.rerender(<Schirm enge={3}>{wahl}</Schirm>);
+    expect(JSON.stringify(ansicht.toJSON())).toContain('"width":"33.333%"');
+    expect(JSON.stringify(ansicht.toJSON())).not.toContain('"width":"100%"');
   });
 
   it('unter 720 pt nutzbarer Höhe gilt die knappe Fassung von Anfang an', async () => {

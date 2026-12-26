@@ -11,7 +11,16 @@ describe('Spieler-Kacheln passen sich der Spielerzahl an', () => {
 
   // DECISIONS.md „Kein Scrollen: Bildschirme passen sich an“
   it('sehr knapp gesetzt stehen schon 5 bis 8 Spieler zu dritt nebeneinander', () => {
-    expect([3, 4, 5, 7, 8, 9].map((n) => spaltenFuer(n, true, true))).toEqual([1, 2, 3, 3, 3, 3]);
+    expect([4, 5, 7, 8, 9].map((n) => spaltenFuer(n, true, true))).toEqual([2, 3, 3, 3, 3]);
     expect([4, 5, 8, 12].map((n) => spaltenFuer(n, false, true))).toEqual([2, 3, 3, 3]);
+  });
+
+  // DECISIONS.md „Schätz & Wette: Knöpfe auf dem kleinsten Handy im Bild“
+  it('sehr knapp gesetzt stehen zwei oder drei Spieler in einer Zeile nebeneinander', () => {
+    expect([2, 3].map((n) => spaltenFuer(n, true, true))).toEqual([2, 3]);
+    expect([2, 3].map((n) => spaltenFuer(n, false, true))).toEqual([2, 3]);
+    // Solange der Bildschirm passt, bleibt es bei den großen Kacheln untereinander.
+    expect([2, 3].map((n) => spaltenFuer(n, true, false))).toEqual([1, 1]);
+    expect(spaltenFuer(1, true, true)).toBe(1);
   });
 });

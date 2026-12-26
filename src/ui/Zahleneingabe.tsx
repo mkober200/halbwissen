@@ -19,6 +19,11 @@ type Props = {
   tausenderpunkte?: boolean;
   /** Flachere Tasten (noch 48 pt) für kleine Handys, damit nichts scrollt. */
   kompakt?: boolean;
+  /**
+   * Noch knapper, wenn der Bildschirm sonst nicht passt: kleinere Anzeige und engere Reihen. Die
+   * Tasten bleiben 48 pt hoch.
+   */
+  eng?: boolean;
   testID?: string;
 };
 
@@ -40,6 +45,7 @@ export function Zahleneingabe({
   maxStellen = 12,
   tausenderpunkte = true,
   kompakt = false,
+  eng = false,
   testID,
 }: Props) {
   const { t } = useTranslation();
@@ -54,7 +60,7 @@ export function Zahleneingabe({
   };
 
   return (
-    <View testID={testID} style={styles.ganz}>
+    <View testID={testID} style={[styles.ganz, eng && styles.ganzEng]}>
       <View
         accessible
         accessibilityLabel={t('zahleneingabe.anzeige', {
@@ -63,12 +69,13 @@ export function Zahleneingabe({
         })}
         style={[
           styles.anzeige,
-          kompakt && styles.anzeigeKompakt,
+          (kompakt || eng) && styles.anzeigeKompakt,
           { borderColor: kraeftigerRand[modus], backgroundColor: farben.flaeche },
         ]}
       >
         <Schrift
           art="zahl"
+          verkleinern={eng ? 0.75 : 1}
           gedaempft={wert === ''}
           numberOfLines={1}
           adjustsFontSizeToFit
@@ -80,7 +87,7 @@ export function Zahleneingabe({
       </View>
 
       {TASTEN.map((reihe, zeile) => (
-        <View key={zeile} style={styles.reihe}>
+        <View key={zeile} style={[styles.reihe, eng && styles.reiheEng]}>
           {reihe.map((taste, spalte) =>
             taste === '' ? (
               <View key={spalte} style={styles.taste} />
@@ -92,7 +99,7 @@ export function Zahleneingabe({
                 onPress={() => tippen(taste)}
                 style={({ pressed }) => [
                   styles.taste,
-                  kompakt && styles.tasteKompakt,
+                  (kompakt || eng) && styles.tasteKompakt,
                   styles.flaeche,
                   {
                     backgroundColor: pressed ? farben.linien : farben.flaeche,
@@ -143,6 +150,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   anzeigeKompakt: { paddingVertical: abstand.xs, marginBottom: 0 },
+  ganzEng: { gap: abstand.xs + 2 },
+  reiheEng: { gap: abstand.xs + 2 },
   tasteKompakt: { minHeight: TIPPFLAECHE_MIN },
   // Tasten wie echte Tasten: klare Fläche mit harter Unterkante.
   flaeche: {

@@ -806,6 +806,17 @@ export function WeiterKnopf({
 /** Ab so vielen Zeichen steht die Frage in der kleineren Überschrift-Schrift. */
 const FRAGE_LANG = 70;
 
+/**
+ * Schrift einer langen Frage auf der knappsten Stufe: über 70 Zeichen 19 pt, über 115 Zeichen
+ * 17 pt (so groß wie der Fließtext), über 145 Zeichen 16 pt. Kurze Fragen bleiben, wie sie sind.
+ */
+export function frageSchriftEng(zeichen: number): { groesse: number; zeile: number } | null {
+  if (zeichen > 145) return { groesse: 16, zeile: 20 };
+  if (zeichen > 115) return { groesse: schriftgroesse.text, zeile: 21 };
+  if (zeichen > FRAGE_LANG) return { groesse: 19, zeile: 24 };
+  return null;
+}
+
 /** Die Frage groß auf einer Karte mit kräftigem Rand, ganz unter der Farbfläche des Kopfbands. */
 export function FrageKopf({
   oben,
@@ -827,9 +838,20 @@ export function FrageKopf({
   const { farben, modus } = useTheme();
   const band = useBandFarbe();
   const faktor = useSchriftFaktor();
+  const sehrEng = useSehrEng();
   if (kurz) {
+    // Passt der Bildschirm selbst knapp gesetzt nicht, steht eine lange Frage kleiner da, damit
+    // der Knopf darunter im Bild bleibt (nie unter 15 pt).
+    const stufe = sehrEng ? frageSchriftEng(frage.length) : null;
     return (
-      <Schrift art="ueberschrift" accessibilityRole="header" testID={testID}>
+      <Schrift
+        art="ueberschrift"
+        style={
+          stufe ? { fontSize: stufe.groesse * faktor, lineHeight: stufe.zeile * faktor } : null
+        }
+        accessibilityRole="header"
+        testID={testID}
+      >
         {frage}
       </Schrift>
     );
@@ -898,7 +920,9 @@ type WahlProps = {
  * kleiner nebeneinander, damit nie gescrollt werden muss (DECISIONS.md).
  */
 export function spaltenFuer(anzahl: number, kurz: boolean, sehrEng = false): 1 | 2 | 3 | 4 {
-  if (anzahl <= 3) return 1;
+  // Passt der Bildschirm sonst nicht, stehen zwei oder drei Spieler nebeneinander in einer Zeile
+  // statt untereinander (DECISIONS.md „Schätz & Wette: Knöpfe auf dem kleinsten Handy im Bild“).
+  if (anzahl <= 3) return sehrEng && anzahl >= 2 ? (anzahl as 2 | 3) : 1;
   // Passt der Bildschirm sonst nicht, stehen schon fünf bis acht Spieler zu dritt nebeneinander.
   if (anzahl <= 8) return sehrEng && anzahl >= 5 ? 3 : 2;
   if (anzahl <= 9 || !kurz) return 3;
