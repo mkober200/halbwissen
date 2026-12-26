@@ -601,7 +601,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Der Denker“",
     "art": "ding",
     "loesung": "Der Denker",
@@ -609,7 +609,7 @@
     "hinweise": [
       "Von ihr gibt es mehr als zwanzig Bronzegüsse auf der ganzen Welt.",
       "Ursprünglich sollte die Figur über einem großen Höllentor sitzen.",
-      "Ein nackter Mann sitzt darauf und stützt sein Kinn auf die Hand.",
+      "Sie zeigt einen nackten Mann, der sitzt und sein Kinn auf die Hand stützt.",
       "Die berühmte Bronzefigur von Auguste Rodin sitzt grübelnd auf einem Felsen.",
       "Rodins sitzender Bronzemann ist weltweit das Sinnbild für einen grübelnden Menschen."
     ],
@@ -3373,7 +3373,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Archaeopteryx“",
     "art": "ding",
     "loesung": "Archaeopteryx",
@@ -3383,7 +3383,7 @@
       "Er hatte Zähne im Kiefer, Krallen an den Flügeln und einen langen Schwanz.",
       "Alle Fossilien von ihm wurden in Bayern gefunden, etwa bei Solnhofen.",
       "Das berühmte Fossil gilt als Bindeglied zwischen Dinosauriern und heutigen Federtieren.",
-      "Das gefiederte Urzeittier galt lange als das älteste bekannte Tier, das fliegen konnte."
+      "Das gefiederte Urzeittier galt lange als der älteste bekannte Vogel der Erdgeschichte."
     ],
     "zusatz": "Sein Name ist griechisch und bedeutet „alte Schwinge“."
   },
@@ -3703,7 +3703,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „Heinrich Hertz“",
     "art": "person",
     "loesung": "Heinrich Hertz",
@@ -3715,7 +3715,7 @@
       "Die Taktfrequenz von Prozessoren und Bildschirmen wird in einer Einheit mit seinem Namen angegeben.",
       "Wer am Radio einen Sender einstellt, liest seinen Nachnamen in der Einheit auf der Skala."
     ],
-    "zusatz": "Sein Neffe Gustav Hertz erhielt 1925 ebenfalls den Nobelpreis für Physik."
+    "zusatz": "Sein Neffe Gustav Hertz erhielt 1925 den Nobelpreis für Physik."
   },
   {
     "id": "fh-000770",
@@ -4231,13 +4231,13 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Nosferatu“",
     "art": "ding",
     "loesung": "Nosferatu",
     "aliase": ["Nosferatu – Eine Symphonie des Grauens"],
     "hinweise": [
-      "Max Schreck spielt darin den unheimlichen Graf Orlok.",
+      "Max Schreck spielt darin den unheimlichen Grafen Orlok.",
       "Der Vampir stirbt am Ende im ersten Sonnenlicht.",
       "Der berühmte Stummfilm von 1922 ist eine frühe Dracula-Verfilmung von F. W. Murnau.",
       "Sein kahlköpfiger Vampir mit langen Krallenfingern ist eine Ikone des Horrorfilms.",

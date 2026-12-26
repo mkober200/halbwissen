@@ -4309,3 +4309,29 @@ Format pro Eintrag:
   - **Spielkarte, wenn jemand dazukommt:** Fügt die Spielleitung über das Menü einen Spieler hinzu, während die Spielkarte offen ist, rechnet die Karte ihn schon mit (er spielt die Runde ja mit). Vorher stand z. B. bei Halbe-halbe „eine Gruppe zu dritt“, gespielt wurde dann in drei Paaren, und „Wer von uns …?“ nannte 3 Fragen statt 2. Gilt auch in der Lobby. Ins Finale steigt weiter niemand neu ein.
   - **Kleinigkeiten in Texten:** „z. B.“ überall mit festem Leerzeichen; drei nicht mehr benutzte Sätze des alten Jokers „Antwort klauen“ sprachlich angeglichen.
 - **Begründung:** Lars am 25.12.2026: alles noch einmal durchspielen und prüfen, klare Fehler beheben. Nichts davon ändert Regeln oder Chips.
+
+## 2026-12-26 · Prüfung am 25.12.: klare Fehler aus der Textprüfung
+
+- **Betrifft:** `src/i18n/de.json`, `src/i18n/recht.de.json`, Spielkarten „Höher oder tiefer“ und „Halbe-halbe“ (ersetzt die Wortlaute in „Spielkarten in einfacher Sprache“ und „Rückmeldungen vom 25.12. …“), Zeitstrahl in der Lobby (`ZeitstrahlRunde`), Exot (`passtBuchstabe`, `artikelZaehlt`), Inhalte von Finale, Glaubst du mir?, Ich trau mir das zu, Zeitstrahl, Fünf Hinweise und Fachgebiet. Liste aller Funde: `/mnt/project-files/pruefung-25-12/texte.md` (Teil A).
+- **Entscheidung:**
+  - **Neue Wortlaute zweier Spielkarten** (ersetzen die Fassungen in „Spielkarten in einfacher Sprache“ und „Rückmeldungen vom 25.12. …“; geändert ist jeweils nur Schritt 2):
+  - Spielkarte „Höher oder tiefer“:
+    - Prinzip: Was ist mehr? Wer falsch tippt, ist raus.
+    - 1. Setze Chips auf den, der am längsten durchhält. 2. Einer nach dem anderen: Du siehst zwei Dinge und eine Frage dazu, zum Beispiel: Welcher Berg ist höher? Tippe das Richtige an. 3. Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei.
+    - Chips: Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.
+  - In der Lobby („Höher oder tiefer“): Schritt 2: Jeder spielt auf seinem Handy, so schnell er will. Du siehst zwei Dinge und eine Frage dazu. Tippe das Richtige an. Der alte Satz („welches den höheren Wert hat“) stimmte bei 5 von 17 Reihen nicht (zum Beispiel „Welche Firma ist älter?“). Das Kartenbild im Erklärvideo zeigt noch den alten Satz.
+  - Spielkarte „Halbe-halbe“:
+    - Prinzip: Teilen oder alles nehmen?
+    - 1. Ihr spielt zu zweit, bei ungerader Zahl einmal zu dritt. Im Topf liegen 200 Chips, zu dritt 300 Chips. 2. Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen. 3. Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.
+    - Chips: Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.
+  - In der Lobby („Halbe-halbe“): Schritt 2 genauso, nur „Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen.“ Vorher stand „der andere tippt auf ‚Passt‘“; in der Dreiergruppe sind es zwei.
+  - **Zeitstrahl in der Lobby:** Über dem Zeitstrahl steht „2 von 6 liegen“ statt „2 von 8 liegen“. Schluss ist bei 6 liegenden Ereignissen; die 8 konnte nie erreicht werden.
+  - **Exot, „Film mit D“ und „Fernsehserie mit D“:** Stehen in einer Liste Antworten, die nur samt Artikel mit dem Buchstaben beginnen („Der Pate“), gilt das auch für neue Antworten („Der Medicus“): Sie kommen wie jede neue Antwort zur Abstimmung, statt als falscher Buchstabe gestrichen zu werden. Bei allen anderen Listen zählt der Artikel weiter nicht („Der Hund“ passt nicht zu „Tier mit D“).
+  - **Chip-Erklärung Geräuschemacher:** „Eigenes Geräusch wurde erraten“ statt „Dein Geräusch …“, weil die Erklärung auch bei anderen Spielern steht. Der Vorlesetext zum Sicherheitsnetz spricht niemanden mehr mit „du“ an.
+  - **Anleitung und Kontaktformular:** „siehe nächsten Abschnitt“, „In den Spielen Innere Uhr, …“, „Prüfe deine Internetverbindung und versuche es noch einmal.“
+  - **Finale:** Bei 6 Fragen verriet das Thema über der Frage die Antwort (zum Beispiel „Golf“ über der Frage nach dem Albatros); sie haben ein allgemeineres Thema. fin-001275 (Degas) steht unter „Malerei“ statt „Pop-Art“. Zwei Sprachkorrekturen.
+  - **Fachgebiet:** „Gut zu wissen“ verrät bei fg-000852 nicht mehr den Sänger und steht bei fg-000103 bei der richtigen Frage. Drei Fragen, die wortgleich in zwei Themen standen, sind in den neueren Themen ersetzt (fg-000870 Stromzähler, fg-000887 Bali, fg-000808 Luthers Geburtsstadt). Zwei Sprachkorrekturen.
+  - **Sachfehler:** Zeitstrahl zs-000707 (Ottomotor), zs-000805 (Oscar als bester Auslandsfilm), zs-000810 (nicht der erste Karl-May-Film); Fünf Hinweise fh-000439 (Falco: erstes deutschsprachiges Lied an der Spitze der US-Billboard-Charts), fh-000754 (ältester bekannter Vogel), fh-000769 (Heinrich Hertz bekam keinen Nobelpreis); Ich trau mir das zu itm-000457 („Scott & Huutsch“), itm-000461 (Petzi statt Mafalda), itm-000448 („Haßberge“). Dazu 9 Sprachkorrekturen in Zeitstrahl, Fünf Hinweise und Glaubst du mir?. Geänderte Einträge haben `version` +1, die Kennungen bleiben.
+  - Die geänderten Fakten hat der Helfer `faktencheck` getrennt geprüft; seine zwei Einwände (Falco, Stromzähler) sind eingearbeitet.
+  - **Nicht geändert:** Die Funde zu Erfundene Wahrheit (dort werden gerade alle Köder überarbeitet) und der fehlende Punkt im Sprechtext des Exot-Videos (kein Eingriff in vertonte Texte ohne Lars' Ja).
+- **Begründung:** Lars am 25.12.2026: Logik, Verständlichkeit, Grammatik und Rechtschreibung prüfen und Fehler beheben. Keine Regel und kein Chipwert ändert sich.

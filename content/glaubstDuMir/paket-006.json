@@ -2591,10 +2591,10 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "IFAB, Fußballregeln",
     "behauptung": "Wer im Fußball in einem Spiel zwei Gelbe Karten bekommt, muss vom Platz.",
-    "dass": "wer im Fußball in einem Spiel zwei Gelbe Karten bekommt, vom Platz muss",
+    "dass": "man im Fußball vom Platz muss, wenn man in einem Spiel zwei Gelbe Karten bekommt",
     "wahr": true,
     "erklaerung": "Die zweite Gelbe ergibt Gelb-Rot, der Spieler muss das Feld verlassen."
   },

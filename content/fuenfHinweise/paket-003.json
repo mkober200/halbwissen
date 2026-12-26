@@ -1899,7 +1899,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 4,
+    "version": 5,
     "quelle": "Wikipedia „Johannes Kepler“",
     "art": "person",
     "loesung": "Johannes Kepler",
@@ -1911,7 +1911,7 @@
       "Nach dem deutschen Astronomen sind die drei Gesetze der Planetenbewegung benannt.",
       "Die nach ihm benannten Gesetze lernt man in Physik; gesucht ist dieser deutsche Astronom."
     ],
-    "zusatz": "Er schrieb auch eine frühe Science-Fiction-Geschichte über eine Reise zum Mond, den „Somnium“."
+    "zusatz": "Er schrieb auch eine frühe Science-Fiction-Geschichte über eine Reise zum Mond mit dem Titel „Somnium“."
   },
   {
     "id": "fh-000388",
@@ -2955,14 +2955,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Wikipedia „Steve Jobs“",
     "art": "person",
     "loesung": "Steve Jobs",
     "aliase": ["Jobs"],
     "hinweise": [
       "Er wurde aus seiner eigenen Firma gedrängt und kehrte zwölf Jahre später zurück.",
-      "Er führte auch das Animationsstudio Pixar groß.",
+      "Er machte auch das Animationsstudio Pixar groß.",
       "Er trat fast immer im schwarzen Rollkragenpullover auf.",
       "2007 stellte er auf einer Bühne das erste iPhone vor.",
       "Gesucht ist der Mitgründer von Apple, der 2011 starb."
@@ -3043,14 +3043,14 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 3,
+    "version": 4,
     "quelle": "Wikipedia „Falco“",
     "art": "person",
     "loesung": "Falco",
     "aliase": [],
     "hinweise": [
       "Seinen Künstlernamen soll er von einem Skispringer aus der DDR haben.",
-      "Er war der erste deutschsprachige Künstler auf Platz 1 der US-Charts.",
+      "Er stand als Erster mit einem deutschsprachigen Lied an der Spitze der US-Billboard-Charts.",
       "Er landete einen Hit mit „Der Kommissar“.",
       "Der Wiener sang „Rock Me Amadeus“.",
       "Der österreichische Popstar sang auch „Jeanny“ und „Vienna Calling“."

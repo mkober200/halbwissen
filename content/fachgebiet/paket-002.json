@@ -1532,7 +1532,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Encyclopaedia Britannica",
     "thema": "Detektive",
     "fragen": [
@@ -1551,7 +1551,7 @@
           "Julian, Dick und Anne"
         ],
         "richtig": 0,
-        "zusatz": "Die Hausnummer 221b gab es zu Holmes’ Zeit gar nicht, heute trägt sie dort ein Sherlock-Holmes-Museum."
+        "zusatz": "Im amerikanischen Original heißt der Erste Detektiv Justus Jonas „Jupiter Jones“."
       },
       {
         "frage": "In welcher Straße wohnt Sherlock Holmes?",

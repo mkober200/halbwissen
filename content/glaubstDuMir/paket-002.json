@@ -517,10 +517,10 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internationales Olympisches Komitee",
-    "behauptung": "Die Farben der Olympischen Ringe wurden so gewählt, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ.",
-    "dass": "die Farben der Olympischen Ringe so gewählt wurden, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ",
+    "behauptung": "Die Farben der olympischen Ringe wurden so gewählt, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ.",
+    "dass": "die Farben der olympischen Ringe so gewählt wurden, dass sich daraus jede Nationalflagge von damals zusammensetzen ließ",
     "wahr": true,
     "erklaerung": "Pierre de Coubertin wählte 1913 fünf Ringfarben auf weißem Grund. Zusammen sollten diese sechs Farben die Flaggen aller Länder wiedergeben."
   },

@@ -10548,7 +10548,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Bundesamt für Naturschutz, Naturräumliche Gliederung Deutschlands; Diercke Weltatlas",
     "thema": "Deutsche Mittelgebirge",
     "antworten": [
@@ -10721,7 +10721,7 @@
         "aliase": []
       },
       {
-        "antwort": "Hassberge",
+        "antwort": "Haßberge",
         "aliase": []
       },
       {
@@ -12722,7 +12722,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Internet Movie Database (IMDb), Tom Hanks Filmografie (Stand 2026)",
     "thema": "Filme mit Tom Hanks",
     "antworten": [
@@ -12743,8 +12743,8 @@
         "aliase": []
       },
       {
-        "antwort": "Scott & Huntsville",
-        "aliase": ["Turner & Hooch"]
+        "antwort": "Scott & Huutsch",
+        "aliase": ["Turner & Hooch", "Scott und Huutsch", "Turner und Hooch"]
       },
       {
         "antwort": "Fegefeuer der Eitelkeiten",
@@ -13522,7 +13522,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Lambiek Comiclopedia; Egmont Ehapa, Asterix-Figuren",
     "thema": "Figuren aus europäischen Comics",
     "antworten": [
@@ -13751,7 +13751,7 @@
         "aliase": ["Schnieff und Schnuff"]
       },
       {
-        "antwort": "Mafalda",
+        "antwort": "Petzi",
         "aliase": []
       }
     ]

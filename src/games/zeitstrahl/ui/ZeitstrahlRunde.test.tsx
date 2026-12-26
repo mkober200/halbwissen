@@ -70,6 +70,18 @@ describe('Zeitstrahl: Zug (DECISIONS.md)', () => {
     expect(gesendet).toEqual([{ typ: 'legen', spieler: wer, luecke: richtigeLuecke }]);
   });
 
+  it('nennt als Ziel nie mehr Ereignisse, als bis zum Spielende liegen können (Lobby: 7 Züge)', async () => {
+    // In der Lobby hat jeder 7 Züge, Schluss ist aber bei 6 liegenden Ereignissen.
+    const z = { ...nachWetten(), maxZuege: 7 };
+    await render(
+      <ZeitstrahlRunde zustand={z} spieler={spieler} pausiert={false} senden={() => {}} />,
+    );
+    await fireEvent(screen.getByTestId('halten-knopf'), 'pressIn');
+    await warte(700);
+    expect(screen.getByText(/Zug 1 von 7 · 1 von 6 liegen/)).toBeOnTheScreen();
+    expect(screen.queryByText(/von 8 liegen/)).toBeNull();
+  });
+
   it('sagt bei falschem Tipp das richtige Jahr', async () => {
     const z = nachWetten();
     const wer = zeitstrahl.schritt(z).offen[0]!;

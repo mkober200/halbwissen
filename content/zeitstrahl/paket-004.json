@@ -91,11 +91,11 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Nicolaus August Otto (Wikipedia)",
     "ereignis": "Nicolaus Otto baut den ersten Viertaktmotor",
     "jahr": 1876,
-    "zusatz": "Viertaktmotoren nennt man darum auch Ottomotoren."
+    "zusatz": "Benzinmotoren heißen nach ihm bis heute Ottomotoren."
   },
   {
     "id": "zs-000708",
@@ -1463,9 +1463,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "Die Blechtrommel (Film) (Wikipedia)",
-    "ereignis": "„Die Blechtrommel“ gewinnt als erster deutscher Film den Oscar",
+    "ereignis": "„Die Blechtrommel“ gewinnt als erster deutscher Film den Oscar als bester Auslandsfilm",
     "jahr": 1980,
     "zusatz": "Der Film lief im Jahr davor in den Kinos."
   },
@@ -1533,9 +1533,9 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Der Schatz im Silbersee (Film) (Wikipedia)",
-    "ereignis": "Der erste Karl-May-Film „Der Schatz im Silbersee“ kommt ins Kino",
+    "ereignis": "Der Karl-May-Film „Der Schatz im Silbersee“ kommt ins Kino",
     "jahr": 1962,
     "zusatz": "Pierre Brice spielte Winnetou, Lex Barker Old Shatterhand."
   },

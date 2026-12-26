@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { ZEITSTRAHL } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
 import {
   ChipDelta,
@@ -186,7 +187,11 @@ function Zug({
   const jahr = jahrText(t, e.jahr);
   const oben = [
     t('zeitstrahl.zugVon', { nummer, anzahl: z.maxZuege }),
-    t('zeitstrahl.liegen', { anzahl: leiste.length, ziel: z.maxZuege + 1 }),
+    // Schluss ist, sobald das Ziel liegt: In der Lobby (7 Züge) wäre „von 8“ nie zu erreichen.
+    t('zeitstrahl.liegen', {
+      anzahl: leiste.length,
+      ziel: Math.min(z.maxZuege + 1, ZEITSTRAHL.ziel),
+    }),
   ].join(' · ');
 
   return (

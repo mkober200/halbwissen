@@ -3662,15 +3662,15 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Martin Luther, Reichstag zu Worms 1521, Katharina von Bora",
     "thema": "Martin Luther",
     "fragen": [
       {
-        "frage": "Auf welcher Burg übersetzte Luther das Neue Testament ins Deutsche?",
-        "optionen": ["Burg Eltz", "Veste Coburg", "Wartburg", "Burg Hohenzollern"],
+        "frage": "In welcher Stadt wurde Martin Luther geboren?",
+        "optionen": ["Wittenberg", "Erfurt", "Eisleben", "Worms"],
         "richtig": 2,
-        "zusatz": "Dort lebte er versteckt als „Junker Jörg“; in nur rund elf Wochen übersetzte er das Neue Testament."
+        "zusatz": "In Eisleben starb er 1546 auch; die Stadt heißt heute Lutherstadt Eisleben."
       },
       {
         "frage": "Vor welchem Kaiser musste sich Luther 1521 auf dem Reichstag zu Worms verantworten?",
@@ -5200,7 +5200,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Wikipedia: Die Toten Hosen; Die Ärzte",
     "thema": "Die Toten Hosen und Die Ärzte",
     "fragen": [
@@ -5208,7 +5208,7 @@
         "frage": "Aus welcher Stadt kommen Die Toten Hosen?",
         "optionen": ["Köln", "Essen", "Dortmund", "Düsseldorf"],
         "richtig": 3,
-        "zusatz": "Sänger Campino ist nicht nur Fortuna-Fan, sondern auch bekennender Anhänger des FC Liverpool."
+        "zusatz": "Die Band ist eng mit dem Fußballverein Fortuna Düsseldorf verbunden und war sogar dessen Trikotsponsor."
       },
       {
         "frage": "Wie heißt der Sänger der Toten Hosen?",
@@ -5792,15 +5792,15 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Netzspannung; Watt (Einheit); Fehlerstromschutzschalter",
+    "version": 2,
+    "quelle": "Wikipedia: Stromzähler; Watt (Einheit); Fehlerstromschutzschalter",
     "thema": "Strom zu Hause",
     "fragen": [
       {
-        "frage": "Welche Spannung liefert eine normale Steckdose in Deutschland?",
-        "optionen": ["230 Volt", "110 Volt", "400 Volt", "12 Volt"],
+        "frage": "Was zählt der Stromzähler im Haus?",
+        "optionen": ["Kilowattstunden", "Volt", "Ampere", "Watt"],
         "richtig": 0,
-        "zusatz": "In den USA sind es nur etwa 120 Volt, deshalb brauchen manche Geräte dort einen Spannungswandler."
+        "zusatz": "Je mehr Strom die eingeschalteten Geräte brauchen, desto schneller steigt der Zählerstand."
       },
       {
         "frage": "In welcher Einheit gibt man die Leistung eines Föhns oder Staubsaugers an?",
@@ -6359,8 +6359,8 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 1,
-    "quelle": "Wikipedia: Kreta; Madeira; Korsika",
+    "version": 2,
+    "quelle": "Wikipedia: Kreta; Madeira; Bali",
     "thema": "Urlaubsinseln",
     "fragen": [
       {
@@ -6376,10 +6376,10 @@
         "zusatz": "Fußballstar Cristiano Ronaldo wurde auf Madeira geboren, der Flughafen trägt seinen Namen."
       },
       {
-        "frage": "Zu welchem Land gehört Korsika?",
-        "optionen": ["Italien", "Frankreich", "Spanien", "Malta"],
+        "frage": "Zu welchem Land gehört die Insel Bali?",
+        "optionen": ["Thailand", "Indonesien", "Malaysia", "Philippinen"],
         "richtig": 1,
-        "zusatz": "Napoleon Bonaparte wurde auf Korsika geboren, in der Stadt Ajaccio."
+        "zusatz": "Bali nennt man auch die „Insel der Götter“; sie liegt direkt östlich von Java."
       }
     ]
   }

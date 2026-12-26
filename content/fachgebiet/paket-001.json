@@ -1522,7 +1522,7 @@
     "altersstufe": "familie",
     "sprache": "de",
     "tags": [],
-    "version": 1,
+    "version": 2,
     "quelle": "Deutscher Wetterdienst",
     "thema": "Wetter",
     "fragen": [
@@ -1536,7 +1536,7 @@
         "frage": "Welche Wolke ist die typische Gewitterwolke?",
         "optionen": ["Cumulonimbus", "Cirrus", "Stratus", "Altocumulus"],
         "richtig": 0,
-        "zusatz": "Eine Cumulonimbus kann über zehn Kilometer hoch in den Himmel wachsen."
+        "zusatz": "Ein Cumulonimbus kann über zehn Kilometer hoch in den Himmel wachsen."
       },
       {
         "frage": "Wie heißt ein tropischer Wirbelsturm im Nordwestpazifik?",

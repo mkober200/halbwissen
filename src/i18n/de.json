@@ -385,11 +385,11 @@
       "name": "Höher oder tiefer",
       "prinzip": "Was ist mehr? Wer falsch tippt, ist raus.",
       "schritt1": "Setze Chips auf den, der am längsten durchhält.",
-      "schritt2": "Einer nach dem anderen: Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat.",
+      "schritt2": "Einer nach dem anderen: Du siehst zwei Dinge und eine Frage dazu, zum Beispiel: Welcher Berg ist höher? Tippe das Richtige an.",
       "schritt3": "Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei.",
       "chips": "Platz 1 +300, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt2": "Jeder spielt auf seinem Handy, so schnell er will. Du siehst zwei Dinge. Tippe an, welches den höheren Wert hat.",
+        "schritt2": "Jeder spielt auf seinem Handy, so schnell er will. Du siehst zwei Dinge und eine Frage dazu. Tippe das Richtige an.",
         "schritt3": "Es wird immer schwerer. Beim ersten falschen Tipp ist deine Runde vorbei. Wer am weitesten kam, seht ihr am Ende."
       }
     },
@@ -590,11 +590,11 @@
       "schritt1Gerade": "Ihr spielt zu zweit. Jedes Paar hat 200 Chips im Topf.",
       "schritt1Ungerade": "Ihr spielt zu zweit, eine Gruppe zu dritt. Ein Paar hat 200 Chips im Topf, die Dreiergruppe 300.",
       "schritt1Drei": "Ihr spielt alle drei zusammen. Im Topf liegen 300 Chips.",
-      "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen.",
+      "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder geheim: Teilen oder Nehmen.",
       "schritt3": "Die Karten werden aufgedeckt. Danach kommt noch eine zweite Runde.",
       "chips": "Alle teilen: Jeder bekommt seinen Teil. Einer nimmt: Er bekommt alles. Mehrere nehmen: Keiner bekommt etwas.",
       "lobby": {
-        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
+        "schritt2": "Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, die anderen aus der Gruppe tippen auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen."
       }
     },
     "derTopf": {
@@ -823,13 +823,13 @@
       "titel": "Chips und Wetten",
       "p1": "Bei einer Wette setzt du 0 bis 300 Chips, nie mehr, als du hast. Liegst du richtig, bekommst du den Einsatz dazu: 100 gesetzt, 100 mehr. Liegst du falsch, ist er weg.",
       "p2": "Du fällst nie unter 0. Wer zu Beginn einer Runde 0 Chips hat, bekommt 50 geschenkt. Nur im Finale darfst du alles setzen.",
-      "p3": "Meist bekommt nur der Beste einer Runde Bonus-Chips. In sieben Spielen bekommen mehrere Plätze Chips (siehe nächster Abschnitt).",
+      "p3": "Meist bekommt nur der Beste einer Runde Bonus-Chips. In sieben Spielen bekommen mehrere Plätze Chips (siehe nächsten Abschnitt).",
       "p4": "Gleichstand an der Spitze: Wer auf einen der Gleichen gewettet hat, bekommt seinen Einsatz zurück. Die anderen Einsätze sind weg. Bei „Wer von uns …?“ gibt es dann keinen Bonus für Tipps.",
       "p5": "Tippe in der Auflösung auf das kleine Ausrufezeichen neben einem Spieler. Dann siehst du, was er gesetzt hat und wofür er Chips bekommen hat."
     },
     "plaetze": {
       "titel": "Chips nach Platz",
-      "p1": "In Innere Uhr, Höher oder tiefer, Zeitstrahl, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Je mehr ihr seid, desto mehr Plätze.",
+      "p1": "In den Spielen Innere Uhr, Höher oder tiefer, Zeitstrahl, Chipturm, Ruhige Hand, „Was fehlt?“ und Buchstabensalat bekommen mehrere Plätze Chips. Je mehr ihr seid, desto mehr Plätze.",
       "wahl": "So viele Spieler seid ihr",
       "p2": "Wer falsch liegt oder nichts schafft, bekommt nichts. Liegen mehrere gleichauf, teilen sie sich die Chips ihrer Plätze. Beispiel mit 8 Spielern: Zwei Erste bekommen je (150 + 110) : 2 = 130. Geteilte Chips werden auf volle 5 abgerundet. Die Spielkarte zeigt immer die Chips für eure Spielerzahl."
     },
@@ -1055,8 +1055,8 @@
         "tempo": "Schnell geantwortet",
         "erraten_one": "Gesummter Song wurde erraten",
         "erraten_other": "{{count}} gesummte Songs wurden erraten",
-        "geraeuschErraten_one": "Dein Geräusch wurde erraten",
-        "geraeuschErraten_other": "{{count}} Geräusche von dir wurden erraten",
+        "geraeuschErraten_one": "Eigenes Geräusch wurde erraten",
+        "geraeuschErraten_other": "{{count}} eigene Geräusche wurden erraten",
         "gefunden_one": "1 Antwort gefunden",
         "gefunden_other": "{{count}} Antworten gefunden",
         "einzigartig": "Antwort, die sonst niemand hatte",
@@ -1647,7 +1647,7 @@
     "wirkungMinus": "{{name}} verliert noch einmal {{betrag}} Chips.",
     "nichts": "Diesmal hat sie nichts verändert.",
     "netzDelta": "{{betrag}} · Netz",
-    "netzBeschriftung": "{{betrag}} Chips. Das Sicherheitsnetz gibt am Ende der Runde zurück, was du in dieser Runde verlierst.",
+    "netzBeschriftung": "{{betrag}} Chips. Das Sicherheitsnetz gibt diesen Verlust am Ende der Runde zurück.",
     "imKopf": "Chaos",
     "welche": "Welche Regel gilt diesmal?"
   },

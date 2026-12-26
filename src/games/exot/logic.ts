@@ -107,9 +107,20 @@ export function findeInListe(eingabe: string, aufgabe: Aufgabe): number | null {
   return (bester as { index: number } | null)?.index ?? null;
 }
 
-/** Beginnt die Eingabe mit dem Buchstaben der Aufgabe? */
-export function passtBuchstabe(eingabe: string, buchstabe: string): boolean {
-  return anfangsbuchstabe(form(eingabe)) === buchstabe;
+/**
+ * Beginnt die Eingabe mit dem Buchstaben der Aufgabe? Der Artikel am Anfang zählt dabei nicht
+ * („Der Hund“ passt nicht zu „Tier mit D“). Ausnahme `mitArtikel`: Stehen in der Liste selbst
+ * Antworten, die nur samt Artikel passen („Film mit D“: „Der Pate“), gilt das auch für neue
+ * Antworten („Der Medicus“); dann stimmt die Runde wie bei jeder neuen Antwort ab.
+ */
+export function passtBuchstabe(eingabe: string, buchstabe: string, mitArtikel = false): boolean {
+  if (anfangsbuchstabe(form(eingabe)) === buchstabe) return true;
+  return mitArtikel && anfangsbuchstabe(eingabe) === buchstabe;
+}
+
+/** Hat die Liste Antworten, die nur mit ihrem Artikel zum Buchstaben passen („Der Pate“ bei D)? */
+export function artikelZaehlt(aufgabe: Aufgabe): boolean {
+  return aufgabe.antworten.some((a) => anfangsbuchstabe(form(a.antwort)) !== aufgabe.buchstabe);
 }
 
 /** Fasst die Eingaben zusammen (SPEC 6.5 Schritt 3–5). */
@@ -121,6 +132,7 @@ export function gruppiere(
   const ausListe = new Map<number, Gruppe>();
   const neu: { form: string; gruppe: Gruppe }[] = [];
   const falsch: Gruppe[] = [];
+  const mitArtikel = artikelZaehlt(aufgabe);
   for (const id of reihenfolge) {
     const text = eingaben[id];
     if (text === null || text === undefined || form(text) === '') continue;
@@ -138,7 +150,7 @@ export function gruppiere(
       }
       continue;
     }
-    if (!passtBuchstabe(text, aufgabe.buchstabe)) {
+    if (!passtBuchstabe(text, aufgabe.buchstabe, mitArtikel)) {
       falsch.push({ anzeige: text, spieler: [id], quelle: 'buchstabe', zaehlt: false });
       continue;
     }

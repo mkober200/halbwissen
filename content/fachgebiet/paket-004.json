@@ -982,7 +982,7 @@
     "altersstufe": "standard",
     "sprache": "de",
     "tags": [],
-    "version": 2,
+    "version": 3,
     "quelle": "IUCN Red List; Natural History Museum London",
     "thema": "Ausgestorbene Tiere",
     "fragen": [
@@ -990,7 +990,7 @@
         "frage": "Welches Raubtier starb 1936 in einem Zoo in Hobart als letzter bekannter Vertreter seiner Art?",
         "optionen": ["Beutelteufel", "Beutelwolf", "Beutelmarder", "Ameisenbeutler"],
         "richtig": 1,
-        "zusatz": "Wegen der Streifen auf seinem Rücken nannte man den Beutelwolf auch Tasmanischer Tiger."
+        "zusatz": "Wegen der Streifen auf seinem Rücken nannte man den Beutelwolf auch „Tasmanischer Tiger“."
       },
       {
         "frage": "Wie hießen die riesigen flugunfähigen Vögel Neuseelands, die nach der Ankunft der Menschen ausstarben?",

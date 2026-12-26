@@ -15,6 +15,7 @@ import {
   type Gruppe,
   gruppiere,
   istEinzigartig,
+  artikelZaehlt,
   passtBuchstabe,
 } from './logic';
 
@@ -142,6 +143,36 @@ describe('Exot (SPEC 6.5)', () => {
     const zwei = gruppiere({ s1: 'Kiwivogel', s2: 'Kiwi-Vogel' }, ['s1', 's2'], tier);
     expect(zwei).toHaveLength(1);
     expect(zwei[0]!.spieler).toEqual(['s1', 's2']);
+  });
+
+  it('lässt bei Titel-Listen mit Artikel („Film mit D“) auch neue Titel mit Artikel zur Abstimmung zu', () => {
+    const film: Aufgabe = {
+      id: 'ex-000003',
+      thema: 'Film',
+      buchstabe: 'D',
+      antworten: [
+        { antwort: 'Der Pate', aliase: [] },
+        { antwort: 'Das Boot', aliase: [] },
+        ...tiere.map((a) => ({ antwort: `D${a}`, aliase: [] })),
+      ],
+    };
+    expect(artikelZaehlt(film)).toBe(true);
+    expect(artikelZaehlt(tier)).toBe(false);
+    const gruppen = gruppiere(
+      { s1: 'Der Pate', s2: 'Der Medicus', s3: 'Die Nanny', s4: 'Matrix' },
+      ['s1', 's2', 's3', 's4'],
+      film,
+    );
+    expect(gruppen).toEqual([
+      { anzeige: 'Der Pate', spieler: ['s1'], quelle: 'liste', zaehlt: true },
+      { anzeige: 'Der Medicus', spieler: ['s2'], quelle: 'neu', zaehlt: null },
+      { anzeige: 'Die Nanny', spieler: ['s3'], quelle: 'neu', zaehlt: null },
+      { anzeige: 'Matrix', spieler: ['s4'], quelle: 'buchstabe', zaehlt: false },
+    ]);
+    // Bei gewöhnlichen Listen zählt der Artikel weiter nicht: „Der Kakadu“ passt zu K, nicht zu D.
+    expect(passtBuchstabe('Der Hund', 'D')).toBe(false);
+    expect(passtBuchstabe('Der Kakadu', 'K')).toBe(true);
+    expect(passtBuchstabe('Der Medicus', 'D', true)).toBe(true);
   });
 
   it('gibt einzigartigen richtigen Antworten +70, doppelten richtigen +20, falschen nichts', () => {
