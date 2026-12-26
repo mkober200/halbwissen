@@ -23,7 +23,7 @@ const ZAEHLER: Partial<Record<RundenId, Zaehler>> = {
   // Ganz ehrlich zählt wie „Wer von uns …?“.
   handAufsHerz: { art: 'fragen', anzahl: werVonUnsFragen },
   einerMeinung: { art: 'fragen', anzahl: einerMeinungFragen },
-  glaubstDuMir: { art: 'sprecher', anzahl: (_n, modus) => sprecherAnzahl(modus) },
+  glaubstDuMir: { art: 'sprecher', anzahl: sprecherAnzahl },
   kennstDuMich: { art: 'durchgaenge', anzahl: personenAnzahl },
   wundertuete: { art: 'tueten', anzahl: () => WUNDERTUETE.tueten },
   reaktion: { art: 'duelle', anzahl: () => REAKTION.duelleMax },

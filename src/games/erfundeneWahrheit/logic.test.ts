@@ -4,6 +4,7 @@ import { kontext, ok, spielerListe } from '../../engine/testhilfen';
 import { Zufall } from '../../engine/zufall';
 import type { Begriff } from './inhalt';
 import {
+  glaetteErfindung,
   ansicht,
   baueOptionen,
   begriffeAnzahl,
@@ -420,5 +421,16 @@ describe('Erfundene Wahrheit in der Lobby', () => {
       expect(l.optionen).toEqual(z.optionen);
       expect(text(l)).not.toContain('Wort2');
     }
+  });
+});
+
+describe('Erfundene Wahrheit: Erfindung glätten (Lars 25.12.2026)', () => {
+  it('ordnet Leerzeichen und Satzzeichen, schreibt groß und lässt den Punkt am Ende weg', () => {
+    expect(glaetteErfindung('  ein   alter Hut ,den man trägt.  ')).toBe(
+      'Ein alter Hut, den man trägt',
+    );
+    expect(glaetteErfindung('über die Straße!!')).toBe('Über die Straße!');
+    expect(glaetteErfindung('Zahl 1,5 mal')).toBe('Zahl 1,5 mal');
+    expect(glaetteErfindung('   ')).toBe('');
   });
 });

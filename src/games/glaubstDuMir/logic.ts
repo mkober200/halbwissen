@@ -4,7 +4,7 @@
  * „Glaubst du mir?: immer ‚Es stimmt, dass …‘“). Ist sie Unsinn, lügt er also. Alle anderen
  * wetten „Glaub ich“ oder „Glaub ich nicht“ mit 0–300 Chips. Richtige Wetten zahlen doppelt,
  * falsche kosten den Einsatz. Der Sprecher bekommt +100 pro reingelegtem Spieler, höchstens 500.
- * 3 Sprecher pro Auftritt. Wahre und falsche Behauptungen kommen gleich oft (`waehleBehauptungen`).
+ * Jeder ist einmal Sprecher, am einen Handy höchstens 4 pro Auftritt (Lars 25.12.2026). Wahre und falsche Behauptungen kommen gleich oft (`waehleBehauptungen`).
  */
 import {
   bisHier,
@@ -15,7 +15,6 @@ import {
   type Schrittergebnis,
   durchgangAus,
   serieVon,
-  spielerInBloecken,
 } from '../../engine/minispiel';
 import {
   BONUS,
@@ -78,10 +77,11 @@ export type GlaubstDuMirAktion =
 /** Lobby: So viel Zeit hat der Sprecher zusätzlich, um seinen Satz vorzulesen. */
 export const VORLESEN_MS = 20_000;
 
-/** Höchstens so viele Sprecher pro Auftritt (DECISIONS.md). */
-export const SPRECHER_PRO_AUFTRITT = 3;
-/** Lobby: ein Sprecher weniger (DECISIONS.md „Lobby: kürzere Spiele“). */
-export const SPRECHER_LOBBY = 2;
+/**
+ * Am einen Handy höchstens so viele Sprecher pro Auftritt; in der Lobby ist jeder einmal Sprecher
+ * (Lars 25.12.2026, wie bei Erfundene Wahrheit; vorher 3 und in der Lobby 2).
+ */
+export const SPRECHER_EIN_HANDY = 4;
 /**
  * Je Sprecher werden so viele Behauptungen gezogen, damit sich eine wahre oder eine falsche
  * finden lässt (bei „Schwer“ sind etwa drei von vier wahr). Gespielt wird je Sprecher nur eine;
@@ -113,9 +113,22 @@ export function waehleBehauptungen(
   return auswahl;
 }
 
-/** So viele Sprecher hat ein Auftritt in diesem Modus. */
-export const sprecherAnzahl = (modus: Modus): number =>
-  modus === 'lobby' ? SPRECHER_LOBBY : SPRECHER_PRO_AUFTRITT;
+/** So viele Sprecher hat ein Auftritt: in der Lobby jeder, am einen Handy höchstens 4. */
+export const sprecherAnzahl = (spielerzahl: number, modus: Modus): number =>
+  modus === 'lobby' ? spielerzahl : Math.min(SPRECHER_EIN_HANDY, spielerzahl);
+
+/**
+ * Sprecher reihum aus einer gemischten Reihe: So ist jeder einmal dran, bevor jemand ein zweites
+ * Mal spricht (auch am Stück über mehrere Runden). Nie zweimal direkt hintereinander.
+ */
+function verteileSprecher(
+  teilnehmer: readonly SpielerId[],
+  anzahl: number,
+  zufall: Zufall,
+): SpielerId[] {
+  const reihe = zufall.mischen([...teilnehmer]);
+  return Array.from({ length: anzahl }, (_, i) => reihe[i % Math.max(1, reihe.length)] ?? '');
+}
 
 function runde(z: GlaubstDuMirZustand) {
   return z.runden[z.index];
@@ -240,16 +253,16 @@ export const glaubstDuMir: Minispiel<GlaubstDuMirZustand, GlaubstDuMirAktion, Be
     return z.ergebnisse[z.ergebnisse.length - 1]?.posten ?? null;
   },
 
-  inhaltsbedarf: (_spielerzahl, modus) => sprecherAnzahl(modus) * KANDIDATEN_JE_SPRECHER,
+  inhaltsbedarf: (spielerzahl, modus) =>
+    sprecherAnzahl(spielerzahl, modus) * KANDIDATEN_JE_SPRECHER,
 
   gezeigt: (z) => z.runden.map((r) => r.behauptung.id),
 
   start(kontext, inhalte, zufall) {
     const teilnehmer = kontext.spieler.map((s) => s.id);
-    const sprecher = spielerInBloecken(
+    const sprecher = verteileSprecher(
       teilnehmer,
-      sprecherAnzahl(kontext.modus),
-      serieVon(kontext),
+      sprecherAnzahl(teilnehmer.length, kontext.modus) * serieVon(kontext),
       zufall,
     );
     const behauptungen = waehleBehauptungen(inhalte, sprecher.length, zufall);

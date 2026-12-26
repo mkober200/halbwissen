@@ -105,6 +105,9 @@ export function neuerTurm(): Turm {
  */
 export function chipFaellt(turm: Turm, versatz: number): Turm {
   const abstand = Math.abs(versatz);
+  // Zuerst: Trifft er den Turm gar nicht, ist der Zug zu Ende, auch wenn der Turm schmaler als
+  // die „Perfekt“-Grenze ist (sonst hielte die App den Chip für perfekt, die Anzeige für vorbei).
+  if (abstand >= turm.breite) return { ...turm, fertig: true };
   const genau = abstand <= CHIPTURM.genau;
   let breite = genau ? turm.breite : Math.round((turm.breite - abstand) * 10) / 10;
   if (breite <= 0) return { ...turm, fertig: true };

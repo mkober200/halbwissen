@@ -148,7 +148,8 @@ describe('Durchgänge auf der Spielkarte (DECISIONS.md „Zweite Testrunde“)',
     expect(durchgaengeFuer('werVonUns', 6, 'einHandy')).toEqual({ art: 'fragen', anzahl: 2 });
     expect(durchgaengeFuer('werVonUns', 10, 'einHandy')).toEqual({ art: 'fragen', anzahl: 1 });
     expect(durchgaengeFuer('werVonUns', 4, 'lobby')).toEqual({ art: 'fragen', anzahl: 2 });
-    expect(durchgaengeFuer('glaubstDuMir', 4, 'einHandy')).toEqual({ art: 'sprecher', anzahl: 3 });
+    expect(durchgaengeFuer('glaubstDuMir', 4, 'einHandy')).toEqual({ art: 'sprecher', anzahl: 4 });
+    expect(durchgaengeFuer('glaubstDuMir', 3, 'einHandy')).toEqual({ art: 'sprecher', anzahl: 3 });
     expect(durchgaengeFuer('wundertuete', 4, 'einHandy')).toEqual({ art: 'tueten', anzahl: 3 });
   });
 

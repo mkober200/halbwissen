@@ -66,6 +66,17 @@ describe('Chipturm (DECISIONS.md)', () => {
     expect(breit.breite).toBe(CHIPTURM.startBreite);
   });
 
+  it('beendet den Zug, wenn ein schmaler Chip (2,1) um 2,5 danebenliegt, statt „Perfekt“ zu zählen', () => {
+    const schmal = { ...neuerTurm(), hoehe: 5, breite: 2.1, mitte: 0 };
+    const nachher = chipFaellt(schmal, 2.5);
+    expect(nachher.fertig).toBe(true);
+    expect(nachher.hoehe).toBe(5);
+    // Knapp auf dem Turm zählt er weiter als genau getroffen.
+    expect(chipFaellt(schmal, 2)).toMatchObject({ fertig: false, hoehe: 6, breite: 2.1 });
+    // Genau auf der Kante ist daneben.
+    expect(chipFaellt(schmal, -2.1).fertig).toBe(true);
+  });
+
   it('lässt bei genauem Treffen nichts abfallen', () => {
     const turm = chipFaellt(neuerTurm(), CHIPTURM.genau);
     expect(turm).toMatchObject({ hoehe: 1, breite: CHIPTURM.startBreite, mitte: 0, fertig: false });

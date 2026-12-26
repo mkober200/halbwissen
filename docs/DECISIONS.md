@@ -4335,3 +4335,18 @@ Format pro Eintrag:
   - Die geänderten Fakten hat der Helfer `faktencheck` getrennt geprüft; seine zwei Einwände (Falco, Stromzähler) sind eingearbeitet.
   - **Nicht geändert:** Die Funde zu Erfundene Wahrheit (dort werden gerade alle Köder überarbeitet) und der fehlende Punkt im Sprechtext des Exot-Videos (kein Eingriff in vertonte Texte ohne Lars' Ja).
 - **Begründung:** Lars am 25.12.2026: Logik, Verständlichkeit, Grammatik und Rechtschreibung prüfen und Fehler beheben. Keine Regel und kein Chipwert ändert sich.
+
+## 2026-12-26 · Rückmeldungen vom 25.12. abends: Chipturm, Glaubst du mir?, Erfundene Wahrheit, Finale
+
+- **Betrifft:** Chipturm, Glaubst du mir?, Erfundene Wahrheit, Finale (Lars 25.12. 21:41 MEZ und danach).
+- **Entscheidung:**
+  - **Chipturm hing nach einem sehr schmalen Chip:** War der Chip schmaler als die „Perfekt“-Grenze (3) und lag er zwischen seiner Breite und 3 daneben, zeigte das Handy „vorbei“, die Wertung zählte ihn aber als perfekt. Der Zug endete nie, das Feld blieb gesperrt. Jetzt gilt zuerst: Trifft der Chip den Turm nicht, ist der Zug vorbei, danach erst „Perfekt“. Wächst der Turm doch weiter, nimmt das Feld wieder Tipps an. Dazu: Winzige Chips werden ohne Rand gezeichnet, der gleitende Chip springt bei einem Ruckler nicht mehr aus dem Feld, und ein Lobby-Handy, das 4 Sekunden lang einen anderen Turm zeigt als der Host, übernimmt den Stand des Hosts. Bleibt so: Ein Chip, der schmaler als 3 ist, wird nicht mehr schmaler, jeder Treffer zählt dann als perfekt.
+  - **Chipturm-Text in der Lobby:** Der Bereit-Bildschirm nannte auch in der Lobby 45 Sekunden ohne Tipp. In der Lobby endet der Zug nach zwei Minuten; der Text sagt das jetzt. Die Regel bleibt.
+  - **Glaubst du mir?:** Wie bei „Kennst du mich?“ ist reihum jeder einmal Sprecher, in der Lobby alle, am einen Handy höchstens vier (`SPRECHER_EIN_HANDY`). Chips bleiben (+100 je Reingelegtem, höchstens 500; Wetten doppelt oder nichts). Dauer zu acht am einen Handy etwa 6,5 Minuten, zu zwölft in der Lobby etwa 10 Minuten.
+  - Spielkarte „Glaubst du mir?“:
+    - Prinzip: Einer liest einen Satz vor. Sagt er die Wahrheit?
+    - 1. Reihum ist jeder einmal Sprecher, am einen Handy höchstens vier. Der Sprecher sieht geheim einen Satz und ob er stimmt. 2. Er liest ihn immer so vor: „Es stimmt, dass …“. Ist der Satz falsch, lügt er also. 3. Alle anderen wetten: Glaubst du ihm oder nicht?
+    - Chips: Wetten: richtig doppelt, falsch weg. Der Sprecher bekommt +100 für jeden, den er hereinlegt, höchstens 500.
+  - In der Lobby („Glaubst du mir?“): Schritt 1: Reihum ist jeder einmal Sprecher. Der Sprecher sieht geheim einen Satz und ob er stimmt.
+  - **Erfundene Wahrheit, Schreiben:** Das Eingabefeld hat die Rechtschreibprüfung der Tastatur an (Autokorrektur, Großschreibung am Satzanfang). Beim Abgeben wird die Erfindung ohne fremden Dienst geglättet: doppelte Leerzeichen weg, kein Leerzeichen vor Satzzeichen, eines nach Komma, doppelte Satzzeichen weg, Punkt am Ende weg, erster Buchstabe groß.
+- **Begründung:** Lars' Rückmeldungen vom 25.12. abends („bei Chipturm abgestürzt … nachdem ich den letzten Chip gesetzt hatte, der sehr klein war“, „Glaubst du mir sollte jeder in der Lobby Runde spielen und am Handy wie bei einer bestimmten Zahl wie bei Erfundener Wahrheit“, „Grammatik-Korrektur, wenn man schreibt“).

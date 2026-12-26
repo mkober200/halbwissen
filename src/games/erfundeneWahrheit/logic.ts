@@ -56,6 +56,26 @@ export function begriffeAnzahl(spielerzahl: number, modus: Modus): number {
   return modus === 'lobby' ? spielerzahl : Math.min(EW.schreiberEinHandy, spielerzahl);
 }
 
+/**
+ * Bringt eine Erfindung in die Form der echten Bedeutungen und Köder (Lars 25.12.2026: „Grammatik-
+ * Korrektur, wenn man schreibt“): Leerzeichen geordnet, kein Leerzeichen vor Satzzeichen, eins nach
+ * dem Komma, großer Anfangsbuchstabe, kein Punkt am Ende, keine doppelten Satzzeichen. So verrät
+ * die Schreibweise nicht, welche Erklärung ein Mitspieler getippt hat. Rechtschreibung prüft die
+ * Tastatur des Handys (Autokorrektur), die App schickt den Text an keinen Dienst.
+ */
+export function glaetteErfindung(roh: string): string {
+  let text = roh
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/([,;:])(?=[^\s\d])/g, '$1 ')
+    .replace(/([!?.,;:])\1+/g, '$1')
+    .replace(/[.]+$/, '')
+    .trim();
+  if (text.length > 0) text = text.charAt(0).toLocaleUpperCase('de-DE') + text.slice(1);
+  return text;
+}
+
 /** Füllwörter, die beim Vergleich mit der Wahrheit nicht zählen. */
 const FUELLWOERTER = new Set(
   'eine einer einem einen eines der die das den dem des von vom mit fuer und oder auf aus bei '
@@ -363,7 +383,7 @@ export const erfundeneWahrheit: Minispiel<
         const j = offeneWoerter(z).find((i) => z.erfinder[i] === aktion.spieler);
         const begriff = j === undefined ? undefined : z.begriffe[j];
         if (!begriff) return fehler('nicht-offen');
-        const text = aktion.text.trim().replace(/\s+/g, ' ').slice(0, EW.maxZeichen);
+        const text = glaetteErfindung(aktion.text).slice(0, EW.maxZeichen);
         if (normalisiere(text) === '') return fehler('leer');
         if (zuNah(text, begriff)) return fehler('zu-nah');
         return erfolg(trageEin(z, aktion.spieler, text));

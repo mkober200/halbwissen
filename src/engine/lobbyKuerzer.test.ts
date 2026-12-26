@@ -31,7 +31,9 @@ describe('Lobby: kürzere Spiele', () => {
       expect(schaetzFragen(n, 'lobby')).toBe(3);
       expect(FRAGEN_PRO_SPIELER).toBe(3);
     }
-    expect([sprecherAnzahl('lobby'), sprecherAnzahl('einHandy')]).toEqual([2, 3]);
+    // Glaubst du mir?: in der Lobby jeder einmal Sprecher, am einen Handy höchstens 4 (Lars 25.12.2026).
+    expect([3, 8, 12].map((n) => sprecherAnzahl(n, 'lobby'))).toEqual([3, 8, 12]);
+    expect([3, 4, 8].map((n) => sprecherAnzahl(n, 'einHandy'))).toEqual([3, 4, 4]);
     // Summen: etwa die Hälfte summt (DECISIONS.md „Summen: mehr Summer bei mehr Spielern“).
     expect([3, 5, 8, 12].map((n) => summerAnzahl(n, 'lobby'))).toEqual([2, 3, 4, 5]);
     expect([summerAnzahl(8, 'einHandy'), summerAnzahl(2, 'einHandy')]).toEqual([4, 2]);
@@ -39,7 +41,7 @@ describe('Lobby: kürzere Spiele', () => {
     expect(UMRISSE_FLAGGEN.lobbyBilder).toBe(6);
   });
 
-  it('hat in der Lobby 2 Sprecher und zu sechst 3 Summer', () => {
+  it('hat in der Lobby zu sechst 6 verschiedene Sprecher und 3 Summer', () => {
     const spieler = spielerListe(6);
     const inhalte = testInhalte();
     const zufall = new Zufall(3);
@@ -48,7 +50,7 @@ describe('Lobby: kürzere Spiele', () => {
       inhalte('glaubstDuMir', glaubstDuMir.inhaltsbedarf(6, 'lobby'), new Set(), zufall) as never,
       zufall,
     );
-    expect(g.runden).toHaveLength(2);
+    expect(new Set(g.runden.map((r) => r.sprecher)).size).toBe(6);
     const s = summen.start(
       { spieler, modus: 'lobby' },
       inhalte('summen', summen.inhaltsbedarf(6, 'lobby'), new Set(), zufall) as never,
@@ -75,7 +77,9 @@ describe('Lobby: kürzere Spiele', () => {
                 ? 45 + n * 40 + 30
                 : id === 'kennstDuMich'
                   ? n * 40 + 30
-                  : 240;
+                  : id === 'glaubstDuMir'
+                    ? n * 50 + 30
+                    : 240;
         expect([id, dauerSekunden(id, 'lobby', n) <= hoechstens]).toEqual([id, true]);
       }
       // Nur wo einer nach dem anderen dran ist, zählt die Spielerzahl.
@@ -87,6 +91,7 @@ describe('Lobby: kürzere Spiele', () => {
         'summen',
         'erfundeneWahrheit',
         'kennstDuMich',
+        'glaubstDuMir',
       ];
       // Einer Meinung hat ab 6 Spielern nur 2 Fragen (DECISIONS.md „Einer Meinung: Lobby ab 6
       // Spielern 2 Fragen“), wird mit mehr Spielern also kürzer.
@@ -105,10 +110,11 @@ describe('Lobby: kürzere Spiele', () => {
       );
       // Geschätzt, nicht gemessen: Mit jedem neuen Spiel verschiebt sich der Schnitt etwas.
       // Seit 22.12.2026 Kurz 6, Normal 8, Lang 10 Runden (Lars). Seit dem neuen Finale mit drei
-      // Fragen und der Zeitliste 10e etwa 5 Minuten mehr.
-      expect([15, 20]).toContain(lobby[0]);
-      expect([20, 25]).toContain(lobby[1]);
-      expect([25, 30]).toContain(lobby[2]);
+      // Fragen und der Zeitliste 10e etwa 5 Minuten mehr. Seit Kennst du mich?, Glaubst du mir? und
+      // Erfundene Wahrheit jeden einmal drannehmen (25.12.2026), dauert es zu zwölft etwas länger.
+      expect([15, 20, 25]).toContain(lobby[0]);
+      expect([20, 25, 30]).toContain(lobby[1]);
+      expect([25, 30, 35]).toContain(lobby[2]);
       expect(prognoseMinuten('normal', 'einHandy', n)).toBeGreaterThan(lobby[1]!);
     }
   });

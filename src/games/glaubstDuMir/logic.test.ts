@@ -185,13 +185,15 @@ describe('Glaubst du mir? (DECISIONS.md)', () => {
   });
 
   it('zieht je Sprecher vier Kandidaten und spielt davon einen; nur gespielte gelten als gesehen', () => {
-    expect(glaubstDuMir.inhaltsbedarf(5, 'einHandy')).toBe(12);
-    expect(glaubstDuMir.inhaltsbedarf(5, 'lobby')).toBe(8);
+    // Am einen Handy höchstens 4 Sprecher, in der Lobby jeder (Lars 25.12.2026).
+    expect(glaubstDuMir.inhaltsbedarf(5, 'einHandy')).toBe(16);
+    expect(glaubstDuMir.inhaltsbedarf(3, 'einHandy')).toBe(12);
+    expect(glaubstDuMir.inhaltsbedarf(5, 'lobby')).toBe(20);
     const sechs = liste([true, true, true, false, false, false]);
     const z = glaubstDuMir.start({ spieler, modus: 'einHandy' }, sechs, new Zufall(3));
-    expect(z.runden).toHaveLength(3);
+    expect(z.runden).toHaveLength(4);
     const ids = z.runden.map((r) => r.behauptung.id);
-    expect(new Set(ids).size).toBe(3);
+    expect(new Set(ids).size).toBe(4);
     expect(glaubstDuMir.gezeigt!(z)).toEqual(ids);
   });
 

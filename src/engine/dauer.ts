@@ -59,7 +59,7 @@ const SCHAETZUNG: Record<SpielId, Schaetzung> = {
   innereUhr: (n, m) =>
     durchgaenge(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 22) + AUFLOESUNG : 65),
   glaubstDuMir: (n, m) =>
-    sprecherAnzahl(m) * (m === 'einHandy' ? 30 + n * 6 + AUFLOESUNG : 30 + AUFLOESUNG),
+    sprecherAnzahl(n, m) * (m === 'einHandy' ? 30 + n * 6 + AUFLOESUNG : 30 + AUFLOESUNG),
   handAufsHerz: (n, m) =>
     werVonUnsFragen(n, m) * (m === 'einHandy' ? n * (WEITERGEBEN + 14) + AUFLOESUNG : 45),
   fachgebiet: (n, m) =>

@@ -185,7 +185,7 @@ function Zug(props: Props & { wer: SpielerId }) {
         <Bereit
           spieler={s}
           titel={t('chipturm.bereit', { name: s.name })}
-          text={t('chipturm.bereitText')}
+          text={t(lobby ? 'chipturm.bereitTextLobby' : 'chipturm.bereitText')}
           knopf={t('chipturm.los', { name: s.name })}
           onLos={() => setGestartet(true)}
           testID="ct-bereit"
@@ -342,6 +342,14 @@ function Spielfeld({
   const ebeneZuUnten = (ebene: number) => BODEN + ebene * CHIP_HOEHE;
   const gleiterOben = OBEN;
   const gleiterUnten = feld.hoehe - OBEN - CHIP_HOEHE;
+
+  // Zur Sicherheit: Wächst der Turm doch weiter, ist der vorbeigefallene Chip erledigt, und das Feld
+  // nimmt wieder Tipps an.
+  const [vorbeiBei, setVorbeiBei] = useState(turm.hoehe);
+  if (vorbeiBei !== turm.hoehe) {
+    setVorbeiBei(turm.hoehe);
+    if (!turm.fertig && vorbei) setVorbei(null);
+  }
 
   const fallenLassen = () => {
     if (vorbei) return;

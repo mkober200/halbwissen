@@ -349,10 +349,13 @@
     "glaubstDuMir": {
       "name": "Glaubst du mir?",
       "prinzip": "Einer liest einen Satz vor. Sagt er die Wahrheit?",
-      "schritt1": "Der Sprecher sieht geheim einen Satz und ob er stimmt.",
+      "schritt1": "Reihum ist jeder einmal Sprecher, am einen Handy höchstens vier. Der Sprecher sieht geheim einen Satz und ob er stimmt.",
       "schritt2": "Er liest ihn immer so vor: „Es stimmt, dass …“. Ist der Satz falsch, lügt er also.",
       "schritt3": "Alle anderen wetten: Glaubst du ihm oder nicht?",
-      "chips": "Wetten: richtig doppelt, falsch weg. Der Sprecher bekommt +100 für jeden, den er hereinlegt, höchstens 500."
+      "chips": "Wetten: richtig doppelt, falsch weg. Der Sprecher bekommt +100 für jeden, den er hereinlegt, höchstens 500.",
+      "lobby": {
+        "schritt1": "Reihum ist jeder einmal Sprecher. Der Sprecher sieht geheim einen Satz und ob er stimmt."
+      }
     },
     "handAufsHerz": {
       "name": "Ganz ehrlich",
@@ -894,7 +897,7 @@
     },
     "lobby": {
       "titel": "In der Lobby",
-      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“ und „Ganz ehrlich“, 2 Sprecher bei „Glaubst du mir?“ und 2 Geräuschemacher. Bei „Kennst du mich?“ kommt dagegen jeder einmal dran, und bei Erfundene Wahrheit schreiben alle gleichzeitig, jeder zu seinem eigenen Wort.",
+      "p1": "Alle spielen gleichzeitig am eigenen Handy. Darum sind einige Spiele kürzer: 2 Fragen bei „Wer von uns …?“ und „Ganz ehrlich“ und 2 Geräuschemacher. Bei „Kennst du mich?“ und „Glaubst du mir?“ kommt dagegen jeder einmal dran, und bei Erfundene Wahrheit schreiben alle gleichzeitig, jeder zu seinem eigenen Wort.",
       "p2": "Beim Zeitstrahl bekommen alle dieselben Ereignisse, höchstens 7. Bei Höher oder tiefer spielt jeder seine Serie im eigenen Tempo.",
       "p3": "Der Host führt durch die Partie. Tippt er auf „Weiter“, gehen alle Handys mit.",
       "p4": "Vor jedem Spiel wählt jeder an seinem Handy „Video ansehen“ oder „Anleitung lesen“, liest die Spielkarte und tippt auf „Ich bin bereit“. Wer das Spiel kennt, tippt gleich auf „Direkt zum Spiel“ und ist damit bereit. Sind alle bereit, geht es los. Nach 30 Sekunden kann der Host trotzdem starten. Die Joker zieht jeder am eigenen Handy.",
@@ -1546,6 +1549,7 @@
     "setzenOhne": "Ohne Wette weiter",
     "bereit": "Gib das Handy {{name}}.",
     "bereitText": "Tippe irgendwohin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Dreimal hintereinander perfekt, und er wird wieder breiter. Fällt einer daneben oder tippst du 45 Sekunden lang nicht, ist dein Zug vorbei.",
+    "bereitTextLobby": "Tippe irgendwohin, um den Chip fallen zu lassen. Je höher dein Turm, desto schneller wird der Chip. Dreimal hintereinander perfekt, und er wird wieder breiter. Fällt einer daneben oder sind zwei Minuten um, ist dein Zug vorbei.",
     "los": "Los, {{name}}!",
     "restzeit": "Noch {{sekunden}} s: Tippe, sonst ist dein Zug vorbei.",
     "tippen": "Tippen zum Fallenlassen",

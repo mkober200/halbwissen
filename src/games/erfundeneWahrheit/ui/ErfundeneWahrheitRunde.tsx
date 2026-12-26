@@ -158,7 +158,11 @@ function Erfinden(props: Props & { wer: SpielerId }) {
           placeholder={t('erfundeneWahrheit.eingabe')}
           placeholderTextColor={farben.textGedaempft}
           accessibilityLabel={t('erfundeneWahrheit.eingabe')}
+          // Rechtschreibhilfe der Tastatur an, damit Tippfehler die Erfindung nicht verraten
+          // (Lars 25.12.2026). Den Rest glättet `glaetteErfindung` beim Abgeben.
           autoCorrect
+          spellCheck
+          autoComplete="off"
           autoCapitalize="sentences"
           autoFocus={lobby !== null}
           testID="ew-eingabe"
