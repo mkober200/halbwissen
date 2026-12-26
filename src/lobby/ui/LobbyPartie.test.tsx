@@ -200,6 +200,20 @@ describe('Partie auf dem eigenen Handy', () => {
     expect(screen.queryByTestId('lobby-zuschauer-verlassen')).toBeNull();
   });
 
+  it('schließt die Spielkarte hinter dem „?“ mit „Schließen“ statt „Los geht’s“ (Lobby-Test 25.12., C2)', async () => {
+    const sicht = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'spiel')!;
+    await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} />);
+    expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('partie-hilfe'));
+    });
+    expect(screen.getByTestId('spielkarte-los')).toHaveTextContent('Schließen');
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('spielkarte-los'));
+    });
+    expect(screen.queryByTestId('spielkarte-los')).toBeNull();
+  });
+
   it.each(LOBBY_SPIELE)(
     '%s: zeigt jede Lage als Mitspieler, Host und Zuschauer',
     async (id) => {

@@ -636,6 +636,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               <SpielkartenAnsicht
                 id={plan.id}
                 onLos={() => setAnleitung(false)}
+                losTitel={t('partie.schliessen')}
                 spielerzahl={spielerzahlZumStart(alsZustand(partie))}
                 lobby
               />

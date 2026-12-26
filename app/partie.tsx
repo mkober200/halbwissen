@@ -136,6 +136,7 @@ import { useMitOnlineGrenze, useNachWerbung } from '@/werbung';
  * Zwischenstand, Stechen oder Endstand. Oben stehen Runde, „?“ und das Host-Menü.
  */
 export default function Partie() {
+  const { t } = useTranslation();
   const z = usePartieStore((s) => s.zustand);
   const [menue, setMenue] = useState(false);
   const [anleitung, setAnleitung] = useState(false);
@@ -230,6 +231,7 @@ export default function Partie() {
             <SpielkartenAnsicht
               id={plan.id}
               onLos={hilfeSchliessen}
+              losTitel={t('partie.schliessen')}
               spielerzahl={spielerzahlZumStart(z)}
             />
           </Vollbild>
