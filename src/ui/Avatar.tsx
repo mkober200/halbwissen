@@ -1,10 +1,10 @@
 import { useId, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
 
 import { type AvatarWahl, leseAvatar, type Stimmung } from '../engine/avatar';
 import { avatarSvg } from './avatare/mensch';
+import { SvgZeichnung } from './Formen';
 import { useTheme } from './theme';
 import { type Farben, harteKante } from './tokens';
 
@@ -83,7 +83,7 @@ export function Avatar({
       testID={testID}
       style={{ width: groesse, height: groesse }}
     >
-      <SvgXml xml={xml} width={groesse} height={groesse} />
+      <SvgZeichnung xml={xml} width={groesse} height={groesse} />
     </View>
   );
 }

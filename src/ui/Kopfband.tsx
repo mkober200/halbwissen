@@ -1,8 +1,10 @@
 import { createContext, type ReactNode, useContext, useLayoutEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
+import { Kreis } from './Formen';
+import { bogenPfad } from './formPfade';
 import { SchriftFarbeProvider } from './Schrift';
 import { abstand, akzentFlaeche, type Flaechenfarbe, textAufFlaeche } from './tokens';
 import { type Enge, useEnge } from './enge';
@@ -91,7 +93,7 @@ export function Bandbogen({
 }) {
   return (
     <Svg width={breite} height={tiefe} style={styles.bogen}>
-      <Path d={`M0 0H${breite}Q${breite / 2} ${tiefe * 2} 0 0Z`} fill={farbe} />
+      <Path d={bogenPfad(breite, tiefe)} fill={farbe} />
     </Svg>
   );
 }
@@ -106,7 +108,7 @@ export function Muster({ farbe, breite, hoehe }: { farbe: string; breite: number
   return (
     <Svg width={breite} height={hoehe} style={StyleSheet.absoluteFill} pointerEvents="none">
       {ringe.map(([x, y, r], i) => (
-        <Circle
+        <Kreis
           key={i}
           cx={x}
           cy={y * hoehe}

@@ -1,6 +1,7 @@
 import { View } from 'react-native';
-import Svg, { Rect } from 'react-native-svg';
+import Svg from 'react-native-svg';
 
+import { Rechteck } from './Formen';
 import { markenChip } from './tokens';
 
 /** Farben der Spielchips von der Seite: rot, schwarz, gold wie der Logo-Chip und die Beträge. */
@@ -48,42 +49,41 @@ export function ChipSeite({ breite, hoehe, farbe, versatz = 0 }: Props) {
 
   return (
     <Svg width={breite} height={hoehe} accessible={false}>
-      <Rect x={0} y={0} width={breite} height={hoehe} rx={r} fill={farbe} />
+      <Rechteck breite={breite} hoehe={hoehe} ecke={r} fill={farbe} />
       {einlagen.map((x) => (
-        <Rect
+        <Rechteck
           key={x}
           x={x}
           y={hoehe * 0.18}
-          width={einlageBreite}
-          height={hoehe * 0.64}
+          breite={einlageBreite}
+          hoehe={hoehe * 0.64}
           fill={markenChip.weiss}
         />
       ))}
       {/* Licht von oben, Schatten unten: gibt dem Chip Dicke. */}
       {/* Bei sehr schmalen Resten bliebe für den Lichtstreifen keine Breite. */}
-      <Rect
+      <Rechteck
         x={r}
         y={1}
-        width={Math.max(0, breite - 2 * r)}
-        height={hoehe * 0.2}
+        breite={Math.max(0, breite - 2 * r)}
+        hoehe={hoehe * 0.2}
         fill="#FFFFFF"
         opacity={0.28}
       />
-      <Rect
-        x={0}
+      <Rechteck
         y={hoehe * 0.72}
-        width={breite}
-        height={hoehe * 0.28}
-        rx={r}
+        breite={breite}
+        hoehe={hoehe * 0.28}
+        ecke={r}
         fill="#000000"
         opacity={0.22}
       />
-      <Rect
+      <Rechteck
         x={0.5}
         y={0.5}
-        width={Math.max(0, breite - 1)}
-        height={Math.max(0, hoehe - 1)}
-        rx={Math.min(r, Math.max(0, breite - 1) / 2)}
+        breite={Math.max(0, breite - 1)}
+        hoehe={Math.max(0, hoehe - 1)}
+        ecke={Math.min(r, Math.max(0, breite - 1) / 2)}
         fill="none"
         stroke="#000000"
         strokeOpacity={0.55}

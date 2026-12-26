@@ -1,4 +1,6 @@
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
+
+import { Kreis } from './Formen';
 
 import {
   CHIP_ANSICHT,
@@ -26,12 +28,12 @@ export function SpielChip({ groesse }: Props) {
       viewBox={`0 0 ${CHIP_ANSICHT} ${CHIP_ANSICHT}`}
       accessible={false}
     >
-      <Circle cx={MITTE} cy={MITTE} r={RADIUS} fill={farben.chips} />
+      <Kreis cx={MITTE} cy={MITTE} r={RADIUS} fill={farben.chips} />
       {EINLAGEN_PFADE.map((d) => (
         <Path key={d} d={d} fill={farben.flaeche} />
       ))}
-      <Circle cx={MITTE} cy={MITTE} r={RAND_INNEN} fill={farben.chips} />
-      <Circle
+      <Kreis cx={MITTE} cy={MITTE} r={RAND_INNEN} fill={farben.chips} />
+      <Kreis
         cx={MITTE}
         cy={MITTE}
         r={STRICHRING}
@@ -40,7 +42,7 @@ export function SpielChip({ groesse }: Props) {
         strokeWidth={6}
         strokeDasharray={STRICHRING_MUSTER}
       />
-      <Circle
+      <Kreis
         cx={MITTE}
         cy={MITTE}
         r={RADIUS - 3}

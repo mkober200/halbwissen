@@ -8,7 +8,7 @@ import {
   StyleSheet,
   View,
 } from 'react-native';
-import Svg, { Circle } from 'react-native-svg';
+import Svg from 'react-native-svg';
 
 import { RUHIGE_HAND } from '@/engine/scoring';
 import type { SpielerId } from '@/engine/typen';
@@ -29,6 +29,7 @@ import { GleichstandHinweis, wettText } from '@/partie/ui/Gleichstand';
 import { SiegerwetteEingabe } from '@/partie/ui/SiegerwetteEingabe';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { Avatar } from '@/ui/Avatar';
+import { Kreis } from '@/ui/Formen';
 import { HalbChip } from '@/ui/HalbChip';
 import { Schrift } from '@/ui/Schrift';
 import { useScrollSperre } from '@/ui/Scrollflaeche';
@@ -447,7 +448,7 @@ function Spielfeld({
               <>
                 <Svg width={breite} height={mass.hoehe} pointerEvents="none">
                   {/* Das Ziel: ein Ring mit leichter Fläche. */}
-                  <Circle
+                  <Kreis
                     cx={px(bild.ziel.x)}
                     cy={px(bild.ziel.y)}
                     r={px(ZIEL_R)}
@@ -457,7 +458,7 @@ function Spielfeld({
                     strokeWidth={4}
                   />
                   {/* Schatten des Chips */}
-                  <Circle
+                  <Kreis
                     cx={px(bild.chip.x)}
                     cy={px(bild.chip.y) + 3}
                     r={px(CHIP_R)}

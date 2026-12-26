@@ -2,7 +2,6 @@ import { ENGE_MAX, useEnge } from '@/ui/enge';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { type LayoutChangeEvent, StyleSheet, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
 
 import type { SpielerId } from '@/engine/typen';
 import {
@@ -22,6 +21,7 @@ import { useLobbyZug } from '@/partie/ui/LobbyZugKontext';
 import { AntwortOption } from '@/partie/ui/Rueckmeldung';
 import { SpielerZeile } from '@/partie/ui/SpielerZeile';
 import { useStoppuhr } from '@/partie/ui/stoppuhr';
+import { SvgZeichnung } from '@/ui/Formen';
 import { Knopf } from '@/ui/Knopf';
 import { Schrift } from '@/ui/Schrift';
 import { useTheme } from '@/ui/theme';
@@ -113,7 +113,7 @@ export function BildKarte({
               bild.motiv === 'flagge' ? [styles.flagge, { borderColor: farben.linien }] : undefined
             }
           >
-            <SvgXml
+            <SvgZeichnung
               xml={xml}
               width={bild.motiv === 'flagge' ? hoehe / 0.75 : hoehe}
               height={hoehe}

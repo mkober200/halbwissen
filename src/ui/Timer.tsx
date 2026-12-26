@@ -8,9 +8,12 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import { mitTempo } from '@/engine/timer';
+
+import { Kreis } from './Formen';
+import { kreisPfad } from './formPfade';
 
 import { useKlang } from './klang';
 import { Schrift } from './Schrift';
@@ -59,10 +62,14 @@ const TAKT_MS = 100;
  */
 export const NACHSTELLEN_AB_MS = 1000;
 const STRICH = 8;
+const RADIUS = 50 - STRICH / 2;
+const RING = kreisPfad(50, 50, RADIUS);
 
 const KEINE_HAPTIK = () => {};
 
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+// Der Ring ist ein Pfad, kein Kreis der Bibliothek (DECISIONS.md „Zeichnungen: Formen nur noch als
+// Pfad“): Deren Kreis ließ die App auf Android abstürzen.
+const AnimierterPfad = Animated.createAnimatedComponent(Path);
 
 /**
  * Ring-Timer mit Restsekunden. Er rechnet gegen eine feste Endzeit, damit er auch bei
@@ -177,7 +184,7 @@ function TimerRing({
   const sekunden = Math.ceil(restMs / 1000);
   const warnung = restMs <= WARNZEIT_MS;
   const farbe = warnung ? farben.akzent : farben.text;
-  const radius = 50 - STRICH / 2;
+  const radius = RADIUS;
   const umfang = 2 * Math.PI * radius;
 
   const ringProps = useAnimatedProps(() => ({
@@ -193,7 +200,7 @@ function TimerRing({
       style={{ width: groesse, height: groesse }}
     >
       <Svg width={groesse} height={groesse} viewBox="0 0 100 100" style={StyleSheet.absoluteFill}>
-        <Circle
+        <Kreis
           cx={50}
           cy={50}
           r={radius}
@@ -201,10 +208,8 @@ function TimerRing({
           stroke={farben.linien}
           strokeWidth={STRICH}
         />
-        <AnimatedCircle
-          cx={50}
-          cy={50}
-          r={radius}
+        <AnimierterPfad
+          d={RING}
           fill="none"
           stroke={farbe}
           strokeWidth={STRICH}

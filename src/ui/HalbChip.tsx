@@ -4,7 +4,7 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
 } from 'react-native-reanimated';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import {
   CHIP_ANSICHT,
@@ -19,6 +19,7 @@ import {
   STRICHRING_MUSTER,
   UMRISS_BREITE,
 } from './marke/chip';
+import { Kreis } from './Formen';
 import { SCHRIFTZUG } from './marke/schriftzug';
 import { useTheme } from './theme';
 import { markenChip } from './tokens';
@@ -56,19 +57,19 @@ export function HalbChip({ groesse, fuellstand }: Props) {
   return (
     <View style={{ width: groesse, height: groesse }}>
       <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={StyleSheet.absoluteFill}>
-        <Circle cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.schwarz} />
+        <Kreis cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.schwarz} />
         <Einlagen farbe={markenChip.weiss} />
       </Svg>
 
       <Animated.View style={[styles.fuellung, fuellungStil]}>
         <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={styles.unten}>
-          <Circle cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.rot} />
+          <Kreis cx={MITTE} cy={MITTE} r={RADIUS} fill={markenChip.rot} />
           <Einlagen farbe={markenChip.schwarz} />
         </Svg>
       </Animated.View>
 
       <Svg width={groesse} height={groesse} viewBox={ANSICHT} style={StyleSheet.absoluteFill}>
-        <Circle
+        <Kreis
           cx={MITTE}
           cy={MITTE}
           r={RAND_INNEN}
@@ -77,7 +78,7 @@ export function HalbChip({ groesse, fuellstand }: Props) {
           strokeWidth={INNENLINIE_BREITE}
           opacity={INNENLINIE_DECKKRAFT}
         />
-        <Circle
+        <Kreis
           cx={MITTE}
           cy={MITTE}
           r={STRICHRING}
@@ -90,7 +91,7 @@ export function HalbChip({ groesse, fuellstand }: Props) {
         <Path d={SCHRIFTZUG.wissen} fill={markenChip.weiss} />
         {/* Im dunklen Modus hebt ein heller Umriss den schwarzen Teil vom Hintergrund ab. */}
         {modus === 'dunkel' && (
-          <Circle
+          <Kreis
             cx={MITTE}
             cy={MITTE}
             r={RADIUS - UMRISS_BREITE / 2}
