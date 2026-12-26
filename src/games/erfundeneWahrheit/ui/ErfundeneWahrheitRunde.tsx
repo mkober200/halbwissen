@@ -1,4 +1,6 @@
-import { ENGE_KNAPP, useEnge } from '@/ui/enge';
+import { ENGE_KNAPP, KURZ_UNTER, useEnge } from '@/ui/enge';
+import { Dialog } from '@/ui/Dialog';
+import { useNutzhoehe } from '@/ui/fenster';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, TextInput, View } from 'react-native';
@@ -27,6 +29,7 @@ import { Timer } from '@/ui/Timer';
 import { useSchriftFaktor } from '@/ui/zugang';
 import { useTheme } from '@/ui/theme';
 import { useBandFarbe } from '@/ui/Kopfband';
+import { fassungFuerZeile, NORMALE_SCHRIFT_BREITE } from '@/ui/trennung';
 import {
   abstand,
   kraeftigerRand,
@@ -247,14 +250,69 @@ function Waehlen(props: Props & { wer: SpielerId }) {
   );
 }
 
+/** So weit wird die Zeile unter einer Erklärung höchstens verkleinert, bevor sie kürzer wird. */
+const DAZU_KLEINSTES = 0.85;
+
+/**
+ * Die Zeile unter einer Erklärung in der schlanken Auflösung: „Erfunden von Ben · gewählt von Mia“.
+ * Auf sehr kleinen Handys hat sie nur eine Zeile. Passt sie dort nicht, wird sie erst etwas kleiner
+ * und nennt dann nur noch, woher die Erklärung kommt; wer was gewählt hat, steht bei den Spielern
+ * darunter (Prüfung 26.12.2026 auf 360 × 640: „… gewählt von Maximili…“ war abgeschnitten).
+ */
+function Dazu({
+  voll,
+  knapp,
+  einzeilig,
+  wahr,
+  testID,
+}: {
+  voll: string;
+  knapp: string;
+  einzeilig: boolean;
+  wahr: boolean;
+  testID: string;
+}) {
+  const { farben } = useTheme();
+  const faktor = useSchriftFaktor();
+  const [platz, setPlatz] = useState<number | null>(null);
+  const wahl = einzeilig
+    ? fassungFuerZeile(
+        [voll, knapp],
+        platz === null ? null : platz / NORMALE_SCHRIFT_BREITE,
+        schriftgroesse.minimum * faktor,
+        DAZU_KLEINSTES,
+      )
+    : { text: voll, verkleinern: 1 };
+  return (
+    <View onLayout={(e) => setPlatz(e.nativeEvent.layout.width)} testID={`${testID}-platz`}>
+      <Schrift
+        art="klein"
+        numberOfLines={einzeilig ? 1 : 2}
+        gedaempft={!wahr}
+        farbe={wahr ? farben.richtig : undefined}
+        verkleinern={wahl.verkleinern}
+        testID={testID}
+      >
+        {wahl.text}
+      </Schrift>
+    </View>
+  );
+}
+
 function Aufloesung(props: Props) {
   const { zustand: z, spieler, senden } = props;
   const { t } = useTranslation();
-  const { farben } = useTheme();
   const band = useBandFarbe();
   const sehrEng = useSehrEng();
   // Passt die Auflösung nicht, stehen die Bedeutungen als schlanke Liste statt als große Kacheln.
   const schlank = useEnge() >= ENGE_KNAPP;
+  // Auf kleinen Handys reicht selbst die knappste Fassung mit der Erklärung nicht (Prüfung
+  // 26.12.2026: 360 × 640 mit 6 Spielern scrollte bis 46 pt, seit die Köder länger sind). Dort steht
+  // die Erklärung hinter einem Knopf, wie bei Fachgebiet (DECISIONS.md „Fachgebiet: ‚Gut zu wissen‘
+  // auf kleinen Handys“).
+  const nutzhoehe = useNutzhoehe();
+  const hinterKnopf = sehrEng && nutzhoehe < KURZ_UNTER;
+  const [erklaerungOffen, setErklaerungOffen] = useState(false);
   const offen = ansicht(z);
   const auf = offen.aufgedeckt;
   if (!auf) return null;
@@ -330,14 +388,13 @@ function Aufloesung(props: Props) {
                 >
                   {text}
                 </Schrift>
-                <Schrift
-                  art="klein"
-                  numberOfLines={sehrEng ? 1 : 2}
-                  gedaempft={art !== 'wahr'}
-                  farbe={art === 'wahr' ? farben.richtig : undefined}
-                >
-                  {dazu}
-                </Schrift>
+                <Dazu
+                  voll={dazu}
+                  knapp={herkunft(art)}
+                  einzeilig={sehrEng}
+                  wahr={art === 'wahr'}
+                  testID={`ew-aufgedeckt-dazu-${i}`}
+                />
               </View>
             </View>
           );
@@ -358,11 +415,29 @@ function Aufloesung(props: Props) {
           </View>
         );
       })}
-      {auf.erklaerung ? (
+      {!auf.erklaerung ? null : hinterKnopf ? (
+        <>
+          <Knopf
+            art="text"
+            titel={t('partie.gutZuWissenKnopf')}
+            onPress={() => setErklaerungOffen(true)}
+            style={styles.erklaerungKnopf}
+            testID="ew-erklaerung-knopf"
+          />
+          <Dialog
+            sichtbar={erklaerungOffen}
+            titel={t('partie.gutZuWissenTitel')}
+            text={auf.erklaerung}
+            haupt={{ titel: t('partie.schliessen'), onPress: () => setErklaerungOffen(false) }}
+            onSchliessen={() => setErklaerungOffen(false)}
+            testID="ew-erklaerung-fenster"
+          />
+        </>
+      ) : (
         <Schrift art="klein" mittig testID="ew-erklaerung">
           {auf.erklaerung}
         </Schrift>
-      ) : null}
+      )}
       <Zeilen>
         {alle.map((id) => {
           const p = spielerMitId(spieler, id);
@@ -386,6 +461,9 @@ function Aufloesung(props: Props) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  // Die Tippfläche bleibt 48 pt hoch, ragt aber oben und unten in den Abstand: Sonst rollte die
+  // Auflösung auf 360 × 640 mit 6 Spielern noch um 7 pt.
+  erklaerungKnopf: { marginVertical: -abstand.xs },
   option: { gap: 2 },
   schlank: { flexDirection: 'row', alignItems: 'flex-start', gap: abstand.s },
   schlankMarke: {

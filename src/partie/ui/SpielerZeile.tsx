@@ -24,6 +24,40 @@ import {
   textAufGold,
 } from '@/ui/tokens';
 import { useFenster } from '@/ui/fenster';
+import { NORMALE_SCHRIFT_BREITE, zeilenBreite } from '@/ui/trennung';
+
+/** So weit wird der Zusatz in der dichten Zeile höchstens verkleinert, bevor er abgeschnitten wird. */
+export const DICHT_KLEINSTES = 0.78;
+/** Reicht das nicht, wird auch der Name ein wenig kleiner. */
+export const DICHT_NAME_KLEINSTES = 0.88;
+
+/**
+ * Dichte Zeile (sehr kleine Handys): Passt der Zusatz neben einem langen Namen nicht ganz, wird
+ * erst er etwas kleiner, dann auch der Name, statt dass der Zusatz abgeschnitten wird („Maximilian ·
+ * Wahrheit gef…“, Prüfung 26.12.2026 auf 360 × 640). Ohne gemessene Breite bleibt die Schrift,
+ * wie sie ist.
+ */
+export function dichtFaktoren(
+  name: string,
+  zusatz: string,
+  platz: number | null,
+  schriftFaktor: number,
+): { name: number; zusatz: number } {
+  if (platz === null) return { name: 1, zusatz: 1 };
+  const noetig =
+    zeilenBreite(zusatz, schriftgroesse.minimum * schriftFaktor) * NORMALE_SCHRIFT_BREITE;
+  const fuer = (nameFaktor: number) => {
+    const frei =
+      platz - zeilenBreite(name, schriftgroesse.text * schriftFaktor * nameFaktor) - abstand.s;
+    return noetig <= 0 || frei >= noetig ? 1 : Math.max(0, frei) / noetig;
+  };
+  const voll = fuer(1);
+  if (voll >= DICHT_KLEINSTES) return { name: 1, zusatz: voll };
+  return {
+    name: DICHT_NAME_KLEINSTES,
+    zusatz: Math.max(DICHT_KLEINSTES, fuer(DICHT_NAME_KLEINSTES)),
+  };
+}
 
 type Props = {
   name: string;
@@ -95,6 +129,8 @@ export function SpielerZeile({
   // Spalten nur der Name. Der ganze Zusatz steht weiter im Fenster hinter dem „!“.
   const dicht = useSehrEng();
   const faktor = useSchriftFaktor();
+  // Breite für Name und Zusatz in der dichten Zeile, sobald sie gemessen ist.
+  const [dichtPlatz, setDichtPlatz] = useState<number | null>(null);
   // Steht rechts ein Gewinn oder Verlust, zeigt die Figur ihn auch im Gesicht.
   const mitChips =
     isValidElement<{ betrag: number; spieler?: string }>(hinten) && hinten.type === ChipDelta;
@@ -134,6 +170,7 @@ export function SpielerZeile({
       : mitChips && zusatz
         ? (teile[0] ?? zusatz)
         : zusatz;
+  const dichtMass = dichtFaktoren(name, zusatzKnapp ?? kurz ?? '', dichtPlatz, faktor);
   const zeile = (
     <View
       testID={testID}
@@ -181,12 +218,31 @@ export function SpielerZeile({
         </View>
       ) : dicht ? (
         <>
-          <View style={styles.dichtText}>
-            <Schrift art="textFett" numberOfLines={1} style={styles.dichtName}>
+          {/* Eigener Schlüssel: Wechselt die Zeile erst später in die dichte Fassung, entsteht die
+            Fläche neu. Sonst meldet die Web-Vorschau ihre Breite nicht (sie beobachtet nur, was beim
+            Entstehen schon gemessen werden sollte). */}
+          <View
+            key="dicht"
+            style={styles.dichtText}
+            onLayout={(e) => setDichtPlatz(e.nativeEvent.layout.width)}
+          >
+            <Schrift
+              art="textFett"
+              numberOfLines={1}
+              style={styles.dichtName}
+              verkleinern={dichtMass.name}
+            >
               {name}
             </Schrift>
             {kurz ? (
-              <Schrift art="klein" gedaempft numberOfLines={1} style={styles.name}>
+              <Schrift
+                art="klein"
+                gedaempft
+                numberOfLines={1}
+                style={styles.name}
+                verkleinern={dichtMass.zusatz}
+                testID="zeile-zusatz-dicht"
+              >
                 {zusatzKnapp ?? kurz}
               </Schrift>
             ) : null}

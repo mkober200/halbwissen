@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import type { Spieler } from '@/engine/typen';
 import { Zufall } from '@/engine/zufall';
 import { LobbyZugKontext } from '@/partie/ui/LobbyZugKontext';
+import { ENGE_MAX, EngeProvider } from '@/ui/enge';
 
 import type { Begriff } from '../inhalt';
 import { erfundeneWahrheit, type ErfundeneWahrheitZustand } from '../logic';
@@ -217,4 +218,83 @@ describe('Erfundene Wahrheit: jeder erfindet zu seinem eigenen Wort', () => {
     await spiele('Ein Hut für Kutscher');
     expect(screen.queryByText(/hat nichts erfunden/)).toBeNull();
   });
+
+  it('kürzt auf sehr kleinen Handys die Zeile unter einer Erklärung, statt sie abzuschneiden (Prüfung 26.12.)', async () => {
+    const kontext = { spieler: SPIELER, chips: {} };
+    let z = neu();
+    const tu = (aktion: Parameters<typeof erfundeneWahrheit.reduce>[1]) => {
+      const r = erfundeneWahrheit.reduce(z, aktion, kontext);
+      if (!r.ok) throw new Error(r.grund);
+      z = r.wert.zustand;
+    };
+    tu({
+      typ: 'erfinden',
+      spieler: erfundeneWahrheit.schritt(z).offen[0]!,
+      text: 'Ein Hut für Kutscher',
+    });
+    for (let n = 0; n < 6 && erfundeneWahrheit.schritt(z).offen.length > 0; n += 1)
+      tu({ typ: 'waehlen', spieler: erfundeneWahrheit.schritt(z).offen[0]!, option: 0 });
+    await render(
+      <EngeProvider value={ENGE_MAX}>
+        <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={jest.fn()} />
+      </EngeProvider>,
+    );
+    await vor(3_000);
+    const zeilen = () =>
+      [0, 1, 2].map((i) => textVon(screen.getByTestId(`ew-aufgedeckt-dazu-${i}`)));
+    // Ohne gemessene Breite steht der ganze Text da.
+    expect(zeilen().every((text) => / · /.test(text))).toBe(true);
+    // Breit genug: bleibt ganz. Viel zu schmal: nur noch, woher die Erklärung kommt.
+    const messe = async (breite: number) => {
+      for (const i of [0, 1, 2])
+        await fireEvent(screen.getByTestId(`ew-aufgedeckt-dazu-${i}-platz`), 'layout', {
+          nativeEvent: { layout: { width: breite } },
+        });
+    };
+    await messe(600);
+    expect(zeilen().every((text) => / · /.test(text))).toBe(true);
+    await messe(120);
+    expect(zeilen().sort()).toEqual(
+      ['Die wahre Erklärung', 'Erfunden von Spieler C', 'Köder der App'].sort(),
+    );
+  });
+
+  it('zeigt die Erklärung auf kleinen, sehr knappen Handys hinter einem Knopf (Prüfung 26.12.)', async () => {
+    const kontext = { spieler: SPIELER, chips: {} };
+    let z = neu();
+    const tu = (aktion: Parameters<typeof erfundeneWahrheit.reduce>[1]) => {
+      const r = erfundeneWahrheit.reduce(z, aktion, kontext);
+      if (!r.ok) throw new Error(r.grund);
+      z = r.wert.zustand;
+    };
+    tu({ typ: 'zeitAbgelaufen', spieler: erfundeneWahrheit.schritt(z).offen[0]! });
+    for (let n = 0; n < 6 && erfundeneWahrheit.schritt(z).offen.length > 0; n += 1)
+      tu({ typ: 'waehlen', spieler: erfundeneWahrheit.schritt(z).offen[0]!, option: 0 });
+    const runde = (
+      <ErfundeneWahrheitRunde zustand={z} spieler={SPIELER} pausiert={false} senden={jest.fn()} />
+    );
+    // Normal hohes Handy: Die Erklärung steht da, auch wenn es knapp ist.
+    const gross = await render(<EngeProvider value={ENGE_MAX}>{runde}</EngeProvider>);
+    await vor(3_000);
+    expect(screen.getByTestId('ew-erklaerung')).toHaveTextContent(BEGRIFF.erklaerung);
+    expect(screen.queryByTestId('ew-erklaerung-knopf')).toBeNull();
+    await gross.unmount();
+
+    // Kleines Handy (640 hoch) und sehr knapp: Knopf statt Text, der Text steht im Fenster.
+    const dims = jest
+      .spyOn(jest.requireActual('react-native'), 'useWindowDimensions')
+      .mockReturnValue({ width: 360, height: 640, scale: 2, fontScale: 1 });
+    await render(<EngeProvider value={ENGE_MAX}>{runde}</EngeProvider>);
+    await vor(3_000);
+    expect(screen.queryByTestId('ew-erklaerung')).toBeNull();
+    await fireEvent.press(screen.getByTestId('ew-erklaerung-knopf'));
+    expect(screen.getByTestId('ew-erklaerung-fenster')).toHaveTextContent(
+      new RegExp(BEGRIFF.erklaerung.slice(0, 30)),
+    );
+    dims.mockRestore();
+  });
 });
+
+function textVon(e: { props: { children?: unknown } }): string {
+  return String(e.props.children ?? '');
+}

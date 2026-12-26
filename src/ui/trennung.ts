@@ -122,6 +122,12 @@ function zeichenBreite(zeichen: string): number {
   return 0.585;
 }
 
+/**
+ * Die normale Text-Schrift ist schmaler als die fette: Ihre Breite ist höchstens so viel von der
+ * Schätzung für die fette (in der Web-Vorschau an elf Zeilen gemessen, 26.12.2026: 0,86 bis 0,90).
+ */
+export const NORMALE_SCHRIFT_BREITE = 0.9;
+
 /** Geschätzte Breite einer Zeile in der fetten Text-Schrift, Zeichen für Zeichen (siehe oben). */
 export function zeilenBreite(text: string, schriftPt: number): number {
   let summe = 0;
