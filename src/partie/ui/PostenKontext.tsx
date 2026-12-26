@@ -52,7 +52,9 @@ export function MitPosten({
     return {
       posten,
       namen: Object.fromEntries(spieler.map((s) => [s.id, s.name])),
-      erklaeren,
+      // Ohne Posten steht in der Auflösung kein „!“ (z. B. Wundertüte ohne Gebot): Dann erklärt
+      // der Satz nichts (Lobby-Test 26.12., B26).
+      erklaeren: erklaeren && Object.values(posten).some((liste) => liste.length > 0),
     };
   }, [spiel, zustand, spieler, erklaeren]);
   return <PostenKontext.Provider value={wissen}>{children}</PostenKontext.Provider>;

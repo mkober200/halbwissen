@@ -35,6 +35,8 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
           onAufdecken={(bis) => senden({ typ: 'aufdecken', bis })}
           spieler={spieler}
           pausiert={pausiert}
+          // Zuschauer und der große Bildschirm decken nicht auf.
+          nurZusehen={!spieler.some((s) => s.id === ich)}
           onWeiter={() => senden({ typ: 'weiter' })}
           // Unter „Weiter“: Die drei Erklärungen sind lang, der Knopf bliebe sonst unter dem Rand.
           nachWeiter={<FinaleLoesungen loesungen={eigenes?.loesungen ?? []} />}

@@ -95,6 +95,8 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
   const runde = z.runden[z.runden.length - 1];
   if (z.schritt === 'aufloesung' && runde) {
     const naechste = new Set<SpielerId>(runde.naechste);
+    // Hat niemand geschätzt, liegt auch niemand „gleich nah“ (Lobby-Test 26.12., B28).
+    const niemand = runde.beteiligte.every((id) => typeof runde.schaetzungen[id] !== 'number');
     const zeilen = runde.beteiligte.map((id) => {
       const s = spielerMitId(spieler, id);
       const wert = runde.schaetzungen[id];
@@ -123,8 +125,8 @@ export function StechenAnsicht({ stechen: z, spieler, pausiert, senden }: Props)
             {z.sieger
               ? t('stechen.sieger', { name: spielerMitId(spieler, z.sieger).name })
               : z.index + 1 < z.fragen.length
-                ? t('stechen.nochmal')
-                : t('stechen.geteilt')}
+                ? t(niemand ? 'stechen.nochmalNiemand' : 'stechen.nochmal')
+                : t(niemand ? 'stechen.geteiltNiemand' : 'stechen.geteilt')}
           </Schrift>
           <WeiterKnopf onPress={() => senden({ typ: 'weiter' })} />
         </Block>

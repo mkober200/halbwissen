@@ -415,7 +415,8 @@
       "schritt3": "Was übersteht, fällt ab. Triffst du dreimal genau, wird der Chip wieder breiter. 45 Sekunden ohne Tipp beenden deinen Zug.",
       "chips": "Platz 1 +150, dahinter je nach Spielerzahl weitere Plätze. Wetten: richtig doppelt, falsch weg.",
       "lobby": {
-        "schritt2": "Alle bauen gleichzeitig, jeder auf seinem Handy. Ein Chip fährt hin und her. Tippe, dann fällt er."
+        "schritt2": "Alle bauen gleichzeitig, jeder auf seinem Handy. Ein Chip fährt hin und her. Tippe, dann fällt er.",
+        "schritt3": "Was übersteht, fällt ab. Triffst du dreimal genau, wird der Chip wieder breiter. Nach zwei Minuten ist dein Zug vorbei."
       }
     },
     "reaktion": {
@@ -1197,6 +1198,7 @@
     "aufgedeckt": "{{stufe}} · {{betrag}} Chips gesetzt · {{richtig}} von {{von}} richtig",
     "aufgedecktNichts": "{{stufe}} · nichts gesetzt · {{richtig}} von {{von}} richtig",
     "naechster": "Aufdecken: {{name}}",
+    "spielerDeckenAuf": "Die Spieler decken auf.",
     "deineFragen": "Deine Fragen",
     "loesungenAnsehen": "Lösungen ansehen",
     "loesungenTitel": "Lösungen",
@@ -1216,6 +1218,8 @@
     "los": "Los",
     "sieger": "{{name}} gewinnt das Stechen!",
     "nochmal": "Gleich nah an der Lösung. Noch eine Frage!",
+    "nochmalNiemand": "Niemand hat geschätzt. Noch eine Frage!",
+    "geteiltNiemand": "Wieder hat niemand geschätzt. Jetzt entscheiden die Chips vor dem Finale, sonst das Los.",
     "geteilt": "Wieder gleich nah an der Lösung. Jetzt entscheiden die Chips vor dem Finale, sonst das Los."
   },
   "podium": {

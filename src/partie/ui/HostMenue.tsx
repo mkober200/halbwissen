@@ -4,6 +4,7 @@ import { Modal, ScrollView, StyleSheet, View } from 'react-native';
 
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import { SPIELER_MAX, SPIELER_MIN } from '@/engine/scoring';
+import type { SpielerId } from '@/engine/typen';
 import { DialogKarte } from '@/ui/Dialog';
 import { Karte } from '@/ui/Karte';
 import { Knopf } from '@/ui/Knopf';
@@ -35,6 +36,11 @@ type Props = {
    * Spielleitung (SPEC 18.4, DECISIONS.md „Lobby: Host kann den Raum im Menü verlassen“).
    */
   onRaumVerlassen?: () => void;
+  /**
+   * Lobby: die Spielleitung selbst. Sie steht nicht in der Liste „Spieler entfernen“; für sie gibt
+   * es „Raum verlassen“ (Lobby-Test 26.12., B27: „Entfernen“ bei sich selbst tat nichts).
+   */
+  ich?: SpielerId;
 };
 
 type Rueckfrage =
@@ -68,6 +74,7 @@ export function HostMenue({
   onVerlassen,
   meldenKarte,
   onRaumVerlassen,
+  ich,
 }: Props) {
   const { t } = useTranslation();
   const { modus } = useTheme();
@@ -145,25 +152,29 @@ export function HostMenue({
                       )}
                     </Schrift>
                     {/* Auch wer in der Lobby offline ist und aussetzt, lässt sich ganz entfernen. */}
-                    {[...z.spieler, ...z.wartend, ...(z.abwesend ?? [])].map((s) => (
-                      <SpielerZeile
-                        key={s.id}
-                        name={s.name}
-                        avatar={s.avatar}
-                        hinten={
-                          <Knopf
-                            art="text"
-                            titel={t('partie.entfernen')}
-                            beschriftung={t('einHandy.entfernen', { name: s.name })}
-                            deaktiviert={!entfernenMoeglich && z.spieler.some((x) => x.id === s.id)}
-                            onPress={() =>
-                              setRueckfrage({ art: 'entfernen', id: s.id, name: s.name })
-                            }
-                            testID={`entfernen-${s.id}`}
-                          />
-                        }
-                      />
-                    ))}
+                    {[...z.spieler, ...z.wartend, ...(z.abwesend ?? [])]
+                      .filter((s) => s.id !== ich)
+                      .map((s) => (
+                        <SpielerZeile
+                          key={s.id}
+                          name={s.name}
+                          avatar={s.avatar}
+                          hinten={
+                            <Knopf
+                              art="text"
+                              titel={t('partie.entfernen')}
+                              beschriftung={t('einHandy.entfernen', { name: s.name })}
+                              deaktiviert={
+                                !entfernenMoeglich && z.spieler.some((x) => x.id === s.id)
+                              }
+                              onPress={() =>
+                                setRueckfrage({ art: 'entfernen', id: s.id, name: s.name })
+                              }
+                              testID={`entfernen-${s.id}`}
+                            />
+                          }
+                        />
+                      ))}
                     {!entfernenMoeglich ? (
                       <Schrift art="klein" gedaempft>
                         {t('partie.mindestens', { anzahl: SPIELER_MIN })}

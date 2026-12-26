@@ -200,6 +200,69 @@ describe('Partie auf dem eigenen Handy', () => {
     expect(screen.queryByTestId('lobby-zuschauer-verlassen')).toBeNull();
   });
 
+  it('sagt auch den Gästen, warum es zu zweit keine Revanche gibt (Lobby-Test 26.12., B25)', async () => {
+    const gast = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'endstand')!;
+    const zuZweit: LobbySicht = {
+      ...gast,
+      raum: {
+        ...gast.raum,
+        // Nur zwei Spieler bleiben im Raum: die Spielleitung und der Gast selbst.
+        mitglieder: gast.raum.mitglieder.filter(
+          (m) => m.rolle !== 'spieler' || m.id === gast.raum.hostId || m.id === gast.ich,
+        ),
+      },
+    };
+    await render(<LobbyPartie sicht={zuZweit} onVerlassen={jest.fn()} />);
+    expect(screen.getByTestId('lobby-revanche-hinweis')).toHaveTextContent(
+      'Für eine Revanche braucht ihr mindestens 3 Spieler.',
+    );
+  });
+
+  it('bietet der Spielleitung im Menü nicht an, sich selbst zu entfernen (Lobby-Test 26.12., B27)', async () => {
+    const host = (await sammleSichten('host', 4)).find((s) => s.partie?.phase === 'spiel')!;
+    await render(<LobbyPartie sicht={host} onVerlassen={jest.fn()} />);
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('partie-menue'));
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByTestId('menue-entfernen'));
+    });
+    expect(screen.queryByTestId(`entfernen-${host.ich}`)).toBeNull();
+    const andere = host.partie!.spieler.filter((s) => s.id !== host.ich);
+    expect(andere.length).toBe(3);
+    for (const s of andere) expect(screen.getByTestId(`entfernen-${s.id}`)).toBeOnTheScreen();
+  });
+
+  it('zeigt den Satz zum „!“ auf dem großen Bildschirm nicht (Lobby-Test 26.12., B26)', async () => {
+    jest.useFakeTimers();
+    try {
+      // Erste Runde, eine Auflösung mit Chips: Am Handy steht der Satz, am Fernseher nicht.
+      const sichten = (await sammleSichten('zuschauer', 3)).filter(
+        (s) => s.partie?.phase === 'spiel' && s.partie.rundeIndex === 0,
+      );
+      let amHandy = 0;
+      for (const sicht of sichten) {
+        const handy = await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} />);
+        await act(async () => {
+          jest.advanceTimersByTime(4_000);
+        });
+        const da = screen.queryByTestId('chip-info-erklaerung') !== null;
+        await handy.unmount();
+        if (!da) continue;
+        amHandy += 1;
+        const gross = await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} gross />);
+        await act(async () => {
+          jest.advanceTimersByTime(4_000);
+        });
+        expect(screen.queryByTestId('chip-info-erklaerung')).toBeNull();
+        await gross.unmount();
+      }
+      expect(amHandy).toBeGreaterThan(0);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('schließt die Spielkarte hinter dem „?“ mit „Schließen“ statt „Los geht’s“ (Lobby-Test 25.12., C2)', async () => {
     const sicht = (await sammleSichten('gast', 3)).find((s) => s.partie?.phase === 'spiel')!;
     await render(<LobbyPartie sicht={sicht} onVerlassen={jest.fn()} />);

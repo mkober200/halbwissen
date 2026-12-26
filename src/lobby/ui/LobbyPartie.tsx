@@ -598,6 +598,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
             onSpielerHinzufuegen={() => setNeue(true)}
             onSchliessen={() => setMenue(false)}
             onRaumVerlassen={onVerlassen}
+            ich={sicht.ich}
             meldenKarte={(zurueck, schliessen) => (
               <MeldenKarte {...melden} onZurueck={zurueck} onFertig={schliessen} />
             )}
@@ -1148,7 +1149,10 @@ function Inhalt({
             <ZuschauerEnde host={host?.name ?? ''} onZumStart={onVerlassen} />
           ) : !istHost ? (
             <Schrift gedaempft mittig testID="lobby-revanche-hinweis">
-              {t('lobby.revancheHinweis', { name: host?.name ?? '' })}
+              {/* Zu wenige im Raum: Auch die Gäste lesen, warum es keine Revanche gibt (B25). */}
+              {spielerIm(sicht.raum).length < SPIELER_MIN
+                ? t('lobby.revancheZuWenige', { anzahl: SPIELER_MIN })
+                : t('lobby.revancheHinweis', { name: host?.name ?? '' })}
             </Schrift>
           ) : null}
         </>
@@ -1203,7 +1207,8 @@ function Inhalt({
               spiel={runde.id}
               zustand={runde.anzeige}
               spieler={partie.spieler}
-              erklaeren={partie.rundeIndex === 0}
+              // Auf dem großen Bildschirm kann niemand das „!“ antippen (Lobby-Test 26.12., B26).
+              erklaeren={partie.rundeIndex === 0 && !gross}
             >
               <LobbySpiel
                 // Ein neuer Auftritt beginnt frisch, auch wenn dasselbe Spiel noch einmal kommt.

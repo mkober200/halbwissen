@@ -177,6 +177,7 @@ export function FinaleAufdecken({
   unten,
   nachWeiter,
   statt,
+  nurZusehen = false,
 }: {
   aufdeckung: readonly Aufdeckung[];
   /** So viele sind schon aufgedeckt. */
@@ -194,6 +195,11 @@ export function FinaleAufdecken({
   nachWeiter?: ReactNode;
   /** Steht an Stelle der Ergebnisse, z. B. die Lösungen eines Spielers; das Aufdecken bleibt, wo es war. */
   statt?: ReactNode;
+  /**
+   * Zuschauer und großer Bildschirm in der Lobby: Sie decken nicht auf. Statt des Knopfs, der bei
+   * ihnen nichts täte, steht ein Satz (Lobby-Test 26.12., B24).
+   */
+  nurZusehen?: boolean;
 }) {
   const { t } = useTranslation();
   const name = useStufenName();
@@ -238,7 +244,11 @@ export function FinaleAufdecken({
           <WeiterKnopf onPress={onWeiter} />
           {nachWeiter}
         </>
-      ) : vonSelbst ? null : (
+      ) : vonSelbst ? null : nurZusehen ? (
+        <Schrift gedaempft mittig testID="finale-zusehen">
+          {t('finale.spielerDeckenAuf')}
+        </Schrift>
+      ) : (
         <Knopf
           titel={t('finale.naechster', {
             name: spielerMitId(spieler, aufdeckung[offen]?.spieler ?? ('' as SpielerId)).name,

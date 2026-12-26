@@ -60,4 +60,42 @@ describe('Finale in der Lobby: Aufdecken (Lobby-Test 26.12., 12 Spieler)', () =>
     // Die Erklärungen stehen weiter da, nur eben darunter.
     expect(screen.getByText(/Eine lange Erklärung zu Frage 3\./)).toBeOnTheScreen();
   });
+
+  it('zeigt Zuschauern und dem großen Bildschirm statt „Aufdecken“ einen Satz (B24)', async () => {
+    const offen = { ...ansicht, aufgedeckt: 1 } as FinaleAnsicht;
+    const zuschauer = await render(
+      <FinaleLobby
+        ansicht={offen}
+        eigenes={null}
+        ich="zuschauer-1"
+        spieler={leute}
+        pausiert={false}
+        frist={null}
+        senden={() => {}}
+      />,
+    );
+    await act(async () => {
+      jest.advanceTimersByTime(3000);
+    });
+    expect(screen.getByTestId('finale-zusehen')).toHaveTextContent('Die Spieler decken auf.');
+    expect(screen.queryByTestId('finale-naechster')).toBeNull();
+    await zuschauer.unmount();
+    // Mitspieler behalten den Knopf.
+    await render(
+      <FinaleLobby
+        ansicht={offen}
+        eigenes={eigenes}
+        ich={leute[1]!.id}
+        spieler={leute}
+        pausiert={false}
+        frist={null}
+        senden={() => {}}
+      />,
+    );
+    await act(async () => {
+      jest.advanceTimersByTime(3000);
+    });
+    expect(screen.getByTestId('finale-naechster')).toBeOnTheScreen();
+    expect(screen.queryByTestId('finale-zusehen')).toBeNull();
+  });
 });
