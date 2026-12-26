@@ -470,7 +470,7 @@
       "prinzip": "Wähle Einsatz und Schwierigkeit. Dann kommen 3 Fragen.",
       "schritt1": "Setze geheim, mit wie vielen Chips du spielst. Der Rest ist sicher.",
       "schritt2": "Wähle Leicht, Mittel oder Schwer. Je schwerer, desto mehr bringt jede Frage.",
-      "schritt3": "Beantworte 3 Fragen. Danach wird aufgedeckt, vom Letzten zum Ersten.",
+      "schritt3": "Beantworte 3 Fragen. Danach wird aufgedeckt, in zufälliger Reihenfolge.",
       "chips": "Jede richtige Antwort bringt einen Teil deines Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Mehr als deinen Einsatz verlierst du nie. Beispiel: 500 gesetzt, Schwer, 3 richtig: +900."
     },
     "summen": {
@@ -858,7 +858,7 @@
     "finale": {
       "titel": "Finale: Alles auf eine Karte",
       "p1": "Die letzte Runde. Jeder setzt geheim so viele Chips, wie er will, und wählt Leicht, Mittel oder Schwer. Der Rest seiner Chips ist sicher. Dann beantwortet jeder 3 eigene Fragen in seiner Stufe.",
-      "p2": "Jede richtige Antwort bringt einen Teil des Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Keine Antwort zählt wie falsch. Mehr als den Einsatz verliert niemand. Beispiel: 500 gesetzt, Schwer, 2 richtig und 1 falsch: +300. Aufgedeckt wird vom Letzten zum Ersten, ab 7 Spielern von selbst."
+      "p2": "Jede richtige Antwort bringt einen Teil des Einsatzes dazu, jede falsche kostet genauso viel: Leicht 20 %, Mittel 40 %, Schwer 60 %. Keine Antwort zählt wie falsch. Mehr als den Einsatz verliert niemand. Beispiel: 500 gesetzt, Schwer, 2 richtig und 1 falsch: +300. Aufgedeckt wird in zufälliger Reihenfolge, ab 7 Spielern von selbst."
     },
     "ende": {
       "titel": "Sieg und Siegerehrung",
@@ -1192,7 +1192,7 @@
     "frageNummer": "Frage {{nummer}} von {{von}} · {{thema}}",
     "antwortHinweis": "Tippe eine Antwort an. Ob sie stimmt, seht ihr erst beim Aufdecken.",
     "antwortHinweisLetzte": "Tippe eine Antwort an und gib dann das Handy weiter.",
-    "aufdeckenTitel": "Aufdecken, vom Letzten zum Ersten",
+    "aufdeckenTitel": "Aufdecken",
     "aufgedeckt": "{{stufe}} · {{betrag}} Chips gesetzt · {{richtig}} von {{von}} richtig",
     "aufgedecktNichts": "{{stufe}} · nichts gesetzt · {{richtig}} von {{von}} richtig",
     "naechster": "Aufdecken: {{name}}",

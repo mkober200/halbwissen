@@ -74,6 +74,8 @@ export function FinaleRunde(props: Props) {
       <Spannung>
         <FinaleAufdecken
           aufdeckung={z.aufdeckung}
+          offen={z.aufgedeckt ?? z.aufdeckung.length}
+          onAufdecken={(bis) => senden({ typ: 'aufdecken', bis })}
           spieler={spieler}
           pausiert={pausiert}
           onWeiter={() => senden({ typ: 'weiter' })}
@@ -81,16 +83,14 @@ export function FinaleRunde(props: Props) {
             <Knopf
               art="zweit"
               titel={t('finale.loesungenAnsehen')}
-              onPress={() =>
-                setLoesungenVon(z.aufdeckung[z.aufdeckung.length - 1]?.spieler ?? null)
-              }
+              onPress={() => setLoesungenVon(z.aufdeckung[0]?.spieler ?? null)}
               testID="finale-loesungen-ansehen"
             />
           }
           statt={
             loesungenVon ? (
               <FinaleLoesungenJeSpieler
-                teilnehmer={[...z.aufdeckung].reverse().map((a) => a.spieler)}
+                teilnehmer={z.aufdeckung.map((a) => a.spieler)}
                 spieler={spieler}
                 wer={loesungenVon}
                 loesungen={loesungenFuer(z, loesungenVon)}

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -160,12 +160,16 @@ export const FINALE_SELBST_AB = 7;
 export const FINALE_AUFDECKEN_MS = 1_500;
 
 /**
- * Ergebnisse nacheinander aufdecken, vom Letzten zum Ersten (SPEC 7 Schritt 4): Stufe, Einsatz,
- * wie viele richtig, Gewinn oder Verlust. Bis 6 Spieler per Tipp, ab 7 von selbst etwa einer pro
- * Sekunde (DECISIONS.md „Entscheidungen nach dem Lobby-Test“). `unten` steht nach dem letzten.
+ * Ergebnisse nacheinander aufdecken, in zufälliger Reihenfolge (Lars 25.12.2026; SPEC 7 Schritt 4
+ * sagte „vom Letzten zum Ersten“): Stufe, Einsatz, wie viele richtig, Gewinn oder Verlust. Bis 6
+ * Spieler per Tipp, ab 7 von selbst etwa alle 1,5 Sekunden (DECISIONS.md „Entscheidungen nach dem
+ * Lobby-Test“). Wie viele offen sind, steht im Zustand: In der Lobby sehen alle Handys dasselbe,
+ * und tippen zwei gleichzeitig, zählt es nur einmal. `unten` steht nach dem letzten.
  */
 export function FinaleAufdecken({
   aufdeckung,
+  offen,
+  onAufdecken,
   spieler,
   pausiert,
   onWeiter,
@@ -173,6 +177,10 @@ export function FinaleAufdecken({
   statt,
 }: {
   aufdeckung: readonly Aufdeckung[];
+  /** So viele sind schon aufgedeckt. */
+  offen: number;
+  /** Das nächste aufdecken; `bis` = Zahl der danach offenen. */
+  onAufdecken: (bis: number) => void;
   spieler: readonly Spieler[];
   pausiert: boolean;
   onWeiter: () => void;
@@ -182,11 +190,14 @@ export function FinaleAufdecken({
 }) {
   const { t } = useTranslation();
   const name = useStufenName();
-  const [offen, setOffen] = useState(0);
   const vonSelbst = aufdeckung.length >= FINALE_SELBST_AB;
+  const aufdeckenRef = useRef(onAufdecken);
+  useEffect(() => {
+    aufdeckenRef.current = onAufdecken;
+  });
   useEffect(() => {
     if (!vonSelbst || pausiert || offen >= aufdeckung.length) return;
-    const zeit = setTimeout(() => setOffen((n) => n + 1), FINALE_AUFDECKEN_MS);
+    const zeit = setTimeout(() => aufdeckenRef.current(offen + 1), FINALE_AUFDECKEN_MS);
     return () => clearTimeout(zeit);
   }, [vonSelbst, pausiert, offen, aufdeckung.length]);
   const alle = offen >= aufdeckung.length;
@@ -224,7 +235,7 @@ export function FinaleAufdecken({
           titel={t('finale.naechster', {
             name: spielerMitId(spieler, aufdeckung[offen]?.spieler ?? ('' as SpielerId)).name,
           })}
-          onPress={() => setOffen((n) => n + 1)}
+          onPress={() => onAufdecken(offen + 1)}
           testID="finale-naechster"
         />
       )}

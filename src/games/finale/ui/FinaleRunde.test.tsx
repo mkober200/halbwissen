@@ -41,18 +41,30 @@ describe('Finale am einen Handy: Lösungen ansehen (DECISIONS.md „Finale: Lös
       for (let i = 0; i < 3; i += 1)
         aktionen.push({ typ: 'antwort', spieler: s, option: i < richtig ? 2 : 0 });
     }
-    const { zustand } = spieleRunde(finale, start, leute, aktionen);
-    expect(zustand.schritt).toBe('aufdecken');
-    await render(
-      <FinaleRunde zustand={zustand} spieler={leute} pausiert={false} senden={() => {}} />,
+    const { zustand: gewertet } = spieleRunde(finale, start, leute, aktionen);
+    expect(gewertet.schritt).toBe('aufdecken');
+    // Aufdecken läuft über den Zustand: Ein Tipp schickt „aufdecken“ mit der neuen Zahl.
+    const gesendet: unknown[] = [];
+    const ansicht = await render(
+      <FinaleRunde
+        zustand={gewertet}
+        spieler={leute}
+        pausiert={false}
+        senden={(a) => gesendet.push(a)}
+      />,
     );
     await act(async () => {
       jest.advanceTimersByTime(3000);
     });
-    for (let i = 0; i < 3; i += 1) await fireEvent.press(screen.getByTestId('finale-naechster'));
+    await fireEvent.press(screen.getByTestId('finale-naechster'));
+    expect(gesendet).toEqual([{ typ: 'aufdecken', bis: 1 }]);
+    const zustand = { ...gewertet, aufgedeckt: 3 };
+    await ansicht.rerender(
+      <FinaleRunde zustand={zustand} spieler={leute} pausiert={false} senden={() => {}} />,
+    );
     await fireEvent.press(screen.getByTestId('finale-loesungen-ansehen'));
-    // Zuerst der Spieler, der zuletzt aufgedeckt wurde; die anderen per Auswahl.
-    const erster = zustand.aufdeckung[zustand.aufdeckung.length - 1]!.spieler;
+    // Zuerst der Spieler, der zuerst aufgedeckt wurde; die anderen per Auswahl.
+    const erster = zustand.aufdeckung[0]!.spieler;
     const fragen = zustand.zugeteilt[erster]!;
     expect(screen.getByTestId('finale-loesung-0')).toHaveTextContent(`1. ${fragen[0]!.frage}`, {
       exact: false,

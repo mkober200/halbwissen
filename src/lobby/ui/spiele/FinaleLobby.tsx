@@ -31,6 +31,8 @@ export function FinaleLobby({ ansicht, eigenes, ich, spieler, pausiert, frist, s
       <Spannung>
         <FinaleAufdecken
           aufdeckung={ansicht.aufdeckung}
+          offen={ansicht.aufgedeckt}
+          onAufdecken={(bis) => senden({ typ: 'aufdecken', bis })}
           spieler={spieler}
           pausiert={pausiert}
           onWeiter={() => senden({ typ: 'weiter' })}

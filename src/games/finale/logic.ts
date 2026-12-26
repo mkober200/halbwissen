@@ -56,13 +56,25 @@ export type FinaleZustand = {
   zugeteilt: Record<SpielerId, FinaleFrage[]>;
   /** Geheim bis zum Aufdecken. null = keine Antwort. */
   antworten: Record<SpielerId, (number | null)[]>;
-  /** Vom Letzten zum Ersten der Rangliste (SPEC 7). */
+  /**
+   * In zufälliger Reihenfolge, beim Start einmal gemischt, damit sie in der Lobby auf allen Handys
+   * gleich ist (Lars 25.12.2026, ersetzt „vom Letzten zum Ersten“, SPEC 7).
+   */
   aufdeckung: Aufdeckung[];
+  /** Beim Start gemischt: in dieser Reihenfolge wird aufgedeckt. Fehlt bei alten Ständen. */
+  reihenfolge?: SpielerId[];
+  /** So viele Ergebnisse sind schon aufgedeckt, für alle gleich (Lobby: vom Host geführt). */
+  aufgedeckt?: number;
 };
 
 export type FinaleAktion =
   | { typ: 'einsatz'; spieler: SpielerId; betrag: number; stufe: FinaleStufe }
-  | { typ: 'antwort'; spieler: SpielerId; option: number };
+  | { typ: 'antwort'; spieler: SpielerId; option: number }
+  /**
+   * Das nächste Ergebnis aufdecken. `bis` ist die Zahl der danach offenen Ergebnisse: Tippen zwei
+   * Handys gleichzeitig, zählt es nur einmal.
+   */
+  | { typ: 'aufdecken'; bis: number };
 
 /** Was ein Spieler im Schritt „eingabe“ gerade tun muss. */
 export function teilschritt(z: FinaleZustand, spieler: SpielerId): 'einsatz' | 'antwort' | null {
@@ -106,10 +118,11 @@ function anzahlRichtig(z: FinaleZustand, id: SpielerId): number {
 
 function aufdecken(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<FinaleZustand> {
   const chips: Record<SpielerId, number> = {};
-  // Vom Letzten zum Ersten: aufsteigend nach Chipstand vor dem Aufdecken.
-  const reihenfolge = [...z.teilnehmer].sort(
-    (a, b) => (kontext.chips[a] ?? 0) - (kontext.chips[b] ?? 0),
-  );
+  // In der beim Start gemischten Reihenfolge (Lars 25.12.2026). Alte Stände ohne Reihenfolge:
+  // wie früher vom Letzten zum Ersten.
+  const reihenfolge = z.reihenfolge
+    ? z.reihenfolge.filter((id) => z.teilnehmer.includes(id))
+    : [...z.teilnehmer].sort((a, b) => (kontext.chips[a] ?? 0) - (kontext.chips[b] ?? 0));
   const aufdeckung = reihenfolge.map((id): Aufdeckung => {
     // Ohne Antwort zählt eine Frage wie falsch, sonst könnte man den Einsatz durch Abwarten
     // retten (DECISIONS.md „Finale: keine Antwort zählt wie falsch“).
@@ -120,7 +133,10 @@ function aufdecken(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<F
     if (aenderung !== 0) chips[id] = aenderung;
     return { spieler: id, einsatz, stufe, richtig, aenderung };
   });
-  return { zustand: { ...z, schritt: 'aufdecken', aufdeckung }, chips: chips as ChipAenderung };
+  return {
+    zustand: { ...z, schritt: 'aufdecken', aufdeckung, aufgedeckt: 0 },
+    chips: chips as ChipAenderung,
+  };
 }
 
 function nachEingabe(z: FinaleZustand, kontext: AktionsKontext): Schrittergebnis<FinaleZustand> {
@@ -162,6 +178,13 @@ function waehle(
   };
 }
 
+/** Geht ein Spieler beim Aufdecken, zählt sein Ergebnis nicht mehr mit, wenn es schon offen war. */
+function geltendAufgedeckt(z: FinaleZustand, spieler: SpielerId): number {
+  const bisher = z.aufgedeckt ?? 0;
+  const stelle = z.aufdeckung.findIndex((a) => a.spieler === spieler);
+  return stelle >= 0 && stelle < bisher ? bisher - 1 : bisher;
+}
+
 function antworte(z: FinaleZustand, spieler: SpielerId, option: number | null): FinaleZustand {
   return {
     ...z,
@@ -177,6 +200,7 @@ function ansicht(z: FinaleZustand) {
     /** Wer schon Einsatz und Stufe gewählt hat und gerade antwortet (für die Wartetexte). */
     antwortend: z.schritt === 'eingabe' ? offene(z).filter((id) => id in z.einsaetze) : [],
     aufdeckung: z.aufdeckung,
+    aufgedeckt: z.aufgedeckt ?? 0,
   };
 }
 
@@ -237,11 +261,14 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleInhalt> = {
     );
   },
 
-  start(kontext, inhalte) {
+  start(kontext, inhalte, zufall) {
     const fragen = nachStufen(inhalte);
     const leer = FINALE_STUFEN.every((s) => fragen[s].length === 0);
+    const teilnehmer = kontext.spieler.map((s) => s.id);
     return {
-      teilnehmer: kontext.spieler.map((s) => s.id),
+      teilnehmer,
+      reihenfolge: zufall.mischen(teilnehmer),
+      aufgedeckt: 0,
       fragen,
       vergeben: { 1: 0, 2: 0, 3: 0 },
       schritt: leer ? 'fertig' : 'eingabe',
@@ -285,6 +312,13 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleInhalt> = {
           return erfolg(nachEingabe(antworte(z, aktion.spieler, null), kontext));
         return fehler('nicht-offen');
       }
+      case 'aufdecken': {
+        if (z.schritt !== 'aufdecken') return fehler('falscher-schritt');
+        const bisher = z.aufgedeckt ?? 0;
+        if (aktion.bis !== bisher + 1 || aktion.bis > z.aufdeckung.length)
+          return fehler('schon-aufgedeckt');
+        return erfolg({ zustand: { ...z, aufgedeckt: aktion.bis } });
+      }
       case 'weiter': {
         if (z.schritt === 'aufdecken') return erfolg({ zustand: { ...z, schritt: 'fertig' } });
         return fehler('falscher-schritt');
@@ -305,6 +339,8 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleInhalt> = {
       zugeteilt: ohne(z.zugeteilt),
       antworten: ohne(z.antworten),
       aufdeckung: z.aufdeckung.filter((a) => a.spieler !== spieler),
+      ...(z.reihenfolge ? { reihenfolge: z.reihenfolge.filter((id) => id !== spieler) } : {}),
+      ...(z.schritt === 'aufdecken' ? { aufgedeckt: geltendAufgedeckt(z, spieler) } : {}),
     };
     return z.schritt === 'eingabe' ? nachEingabe(neu, kontext) : { zustand: neu };
   },
@@ -334,6 +370,12 @@ export const finale: Rundenlogik<FinaleZustand, FinaleAktion, FinaleInhalt> = {
 
   zufallsAktion(z, kontext, zufall) {
     const spieler = finale.schritt(z).offen[0];
+    if (
+      z.schritt === 'aufdecken' &&
+      (z.aufgedeckt ?? 0) < z.aufdeckung.length &&
+      zufall.zahl() < 0.7
+    )
+      return { typ: 'aufdecken', bis: (z.aufgedeckt ?? 0) + 1 };
     if (!spieler) return { typ: 'weiter' };
     if (zufall.zahl() < 0.05) return { typ: 'zeitAbgelaufen', spieler };
     if (teilschritt(z, spieler) === 'einsatz') {

@@ -92,8 +92,10 @@ describe('Finale: Einsatz, Schwierigkeit, drei Fragen', () => {
     expect(z.zugeteilt.s2!.map((f) => f.id)).toEqual(['f1-3', 'f1-0', 'f1-1']);
   });
 
-  it('wertet nach dem letzten Spieler und deckt vom Letzten zum Ersten auf', () => {
-    const { zustand, chips } = spieleRunde(finale, start(), spieler, [
+  it('wertet nach dem letzten Spieler und deckt in der beim Start gemischten Reihenfolge auf', () => {
+    const anfang = start();
+    expect([...anfang.reihenfolge!].sort()).toEqual(['s1', 's2', 's3']);
+    const { zustand, chips } = spieleRunde(finale, anfang, spieler, [
       setze('s1', 300, 3),
       ...drei('s1', 3),
       setze('s2', 500, 2),
@@ -102,13 +104,57 @@ describe('Finale: Einsatz, Schwierigkeit, drei Fragen', () => {
       ...drei('s3', 3),
     ]);
     expect(chips).toEqual({ s1: 540, s2: -200 });
-    expect(zustand.aufdeckung.map((a) => a.spieler)).toEqual(['s1', 's3', 's2']);
-    expect(zustand.aufdeckung[0]).toMatchObject({ stufe: 3, einsatz: 300, richtig: 3 });
+    expect(zustand.aufdeckung.map((a) => a.spieler)).toEqual(anfang.reihenfolge);
+    expect(zustand.aufdeckung.find((a) => a.spieler === 's1')).toMatchObject({
+      stufe: 3,
+      einsatz: 300,
+      richtig: 3,
+    });
+    expect(zustand.aufgedeckt).toBe(0);
     expect((finale.privat(zustand, 's2') as FinaleEigenes).loesungen).toHaveLength(3);
     expect((finale.privat(zustand, 's2') as FinaleEigenes).loesungen[1]).toMatchObject({
       gewaehlt: 0,
       richtig: 2,
     });
+  });
+
+  it('mischt die Reihenfolge je nach Seed anders, aber gleich bei gleichem Seed', () => {
+    const reihen = new Set(
+      [1, 2, 3, 4, 5, 6, 7, 8].map((seed) =>
+        finale.start({ spieler, modus: 'lobby' }, inhalte, new Zufall(seed)).reihenfolge!.join(','),
+      ),
+    );
+    expect(reihen.size).toBeGreaterThan(1);
+    const a = finale.start({ spieler, modus: 'lobby' }, inhalte, new Zufall(42));
+    const b = finale.start({ spieler, modus: 'lobby' }, inhalte, new Zufall(42));
+    expect(a.reihenfolge).toEqual(b.reihenfolge);
+  });
+
+  it('deckt für alle gleich auf; zwei gleichzeitige Tipps zählen nur einmal', () => {
+    const { zustand } = spieleRunde(finale, start(), spieler, [
+      setze('s1', 100, 1),
+      ...drei('s1', 3),
+      setze('s2', 100, 1),
+      ...drei('s2', 3),
+      setze('s3', 100, 1),
+      ...drei('s3', 3),
+    ]);
+    const kontext = { spieler, chips: { s1: 1000, s2: 1000, s3: 1000 } };
+    const eins = finale.reduce(zustand, { typ: 'aufdecken', bis: 1 }, kontext);
+    expect(eins.ok).toBe(true);
+    if (!eins.ok) return;
+    expect(eins.wert.zustand.aufgedeckt).toBe(1);
+    expect((finale.oeffentlich(eins.wert.zustand) as { aufgedeckt: number }).aufgedeckt).toBe(1);
+    // Das zweite Handy tippt auch „1“: zählt nicht noch einmal.
+    expect(finale.reduce(eins.wert.zustand, { typ: 'aufdecken', bis: 1 }, kontext).ok).toBe(false);
+    // Mehr als alle geht nicht.
+    const alle = { ...eins.wert.zustand, aufgedeckt: 3 };
+    expect(finale.reduce(alle, { typ: 'aufdecken', bis: 4 }, kontext).ok).toBe(false);
+    // Geht ein schon aufgedeckter Spieler, rückt die Zahl mit.
+    const erster = eins.wert.zustand.aufdeckung[0]!.spieler;
+    const ohne = finale.spielerEntfernt!(eins.wert.zustand, erster, kontext);
+    expect(ohne.zustand.aufgedeckt).toBe(0);
+    expect(ohne.zustand.aufdeckung).toHaveLength(2);
   });
 
   it('ohne Wahl gilt Einsatz 0 mit Mittel; keine Antwort zählt wie falsch', () => {
