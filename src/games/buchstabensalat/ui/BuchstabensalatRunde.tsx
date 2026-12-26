@@ -533,19 +533,23 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
         {reihe.map((id) => {
           const p = spielerMitId(spieler, id);
           const gesamt = e.zeiten[id];
-          const teile: string[] = [];
-          // „Platz N“ nur, wenn der Platz Chips bringt; sonst zählt „x von y Wörtern“.
-          if (zeigePlatz(e.platz[id], geschafft(id), z.teilnehmer.length))
-            teile.push(t('zeitrennen.platz', { platz: e.platz[id] }));
-          teile.push(
+          const ergebnis =
             gesamt === null || gesamt === undefined
               ? t('buchstabensalat.nichtsGeschafft')
               : t('buchstabensalat.gesamtZeit', {
                   sekunden: sekunden(gesamt),
                   geschafft: geschafft(id),
                   anzahl: anzahlAufgaben(z),
-                }),
-          );
+                });
+          // „Platz N“ nur, wenn der Platz Chips bringt. Platz, Anzahl und Zeit stehen im selben
+          // Teil: Die Zeile zeigt nur den ersten Teil vor „ · “, sonst stünde dort nur „Platz 1“.
+          // In zwei Spalten (ab 8 Spielern) ist dafür kein Platz: Dort bleibt es bei „Platz 1“.
+          const platz = zeigePlatz(e.platz[id], geschafft(id), z.teilnehmer.length)
+            ? e.platz[id]
+            : undefined;
+          const teile: string[] = [
+            platz === undefined ? ergebnis : t('zeitrennen.platzMit', { platz, ergebnis }),
+          ];
           const zuWette = wettText(t, spieler, z.wetten[id], e.erste);
           if (zuWette) teile.push(zuWette);
           return (
@@ -554,6 +558,7 @@ function Aufloesung({ zustand: z, spieler, senden }: Props) {
               name={p.name}
               avatar={p.avatar}
               zusatz={teile.join(' · ')}
+              zusatzSchmal={platz === undefined ? undefined : t('zeitrennen.platz', { platz })}
               hinten={<ChipDelta betrag={e.chips[id] ?? 0} spieler={id} />}
               hervorgehoben={e.erste.includes(id)}
             />

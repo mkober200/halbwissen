@@ -9,6 +9,7 @@ import {
   type PartieAktion,
   type PartieZustand,
   reducePartie,
+  spielerzahlZumStart,
   veraenderung,
   rundenzahl,
 } from './partie';
@@ -299,6 +300,34 @@ describe('Host-Menü (SPEC 4.6)', () => {
       { typ: 'losGehts' },
     );
     expect(runde2.spieler.find((s) => s.id === 'n')?.chips).toBe(800);
+  });
+
+  it('zählt auf der Spielkarte schon mit, wer beim Start einsteigt', () => {
+    const z = partie(4);
+    expect(z.phase).toBe('spielkarte');
+    expect(spielerzahlZumStart(z)).toBe(4);
+    const mitNeuem = tu(z, {
+      typ: 'spielerHinzufuegen',
+      spieler: { id: 'n', name: 'Neu', avatar: null },
+    });
+    // Am Tisch sitzen noch vier, die Runde spielen aber fünf: Danach richtet sich die Spielkarte.
+    expect(mitNeuem.spieler).toHaveLength(4);
+    expect(spielerzahlZumStart(mitNeuem)).toBe(5);
+    const runde = tu(mitNeuem, { typ: 'losGehts' });
+    expect(runde.spieler).toHaveLength(5);
+    expect(spielerzahlZumStart(runde)).toBe(5);
+    // Wer während der Runde dazukommt, spielt sie nicht mit.
+    const spaeter = tu(runde, {
+      typ: 'spielerHinzufuegen',
+      spieler: { id: 'm', name: 'Später', avatar: null },
+    });
+    expect(spielerzahlZumStart(spaeter)).toBe(5);
+    // Ins Finale steigt niemand neu ein.
+    const vorFinale = tu(
+      { ...z, rundeIndex: z.plan.length - 1 },
+      { typ: 'spielerHinzufuegen', spieler: { id: 'n', name: 'Neu', avatar: null } },
+    );
+    expect(spielerzahlZumStart(vorFinale)).toBe(4);
   });
 
   it('lässt Neue nicht ins Finale einsteigen: Sie schauen zu und bleiben für die Revanche', () => {

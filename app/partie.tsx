@@ -23,6 +23,7 @@ import {
   istChaosRunde,
   type PartieAktion,
   type PartieZustand,
+  spielerzahlZumStart,
 } from '@/engine/partie';
 import type { StechenAktion } from '@/engine/stechen';
 import { MINISPIELE } from '@/games';
@@ -121,9 +122,12 @@ import {
   type Flaechenfarbe,
   neutralFlaeche,
   saeulenFlaeche,
+  schriftgroesse,
   textAufFlaeche,
   TIPPFLAECHE_MIN,
 } from '@/ui/tokens';
+import { faktorFuerZeileGenau, fassungFuerZeile } from '@/ui/trennung';
+import { useSchriftFaktor } from '@/ui/zugang';
 import { Taste } from '@/ui/Taste';
 import { useMitOnlineGrenze, useNachWerbung } from '@/werbung';
 
@@ -226,7 +230,7 @@ export default function Partie() {
             <SpielkartenAnsicht
               id={plan.id}
               onLos={hilfeSchliessen}
-              spielerzahl={z.spieler.length}
+              spielerzahl={spielerzahlZumStart(z)}
             />
           </Vollbild>
         </Modal>
@@ -411,6 +415,10 @@ function Rahmen({
   const plan = aktuellerPlan(z);
   const Hilfe = symbol.hilfe;
   const Menue = symbol.menue;
+  const istRunde = z.phase !== 'stechen' && z.phase !== 'endstand' && plan?.id !== 'finale';
+  const zahlen = { nummer: z.rundeIndex + 1, anzahl: z.plan.length };
+  // Während der Chaos-Runde steht sie oben dabei (DECISIONS.md „Chaos-Runde“).
+  const chaos = z.phase === 'spiel' && istChaosRunde(z) ? ` · ${t('chaos.imKopf')}` : '';
   const titel =
     z.phase === 'stechen'
       ? t('stechen.titel')
@@ -418,12 +426,51 @@ function Rahmen({
         ? t('partie.endstand')
         : plan?.id === 'finale'
           ? t('partie.finale')
-          : t('partie.rundeVon', { nummer: z.rundeIndex + 1, anzahl: z.plan.length }) +
-            // Während der Chaos-Runde steht sie oben dabei (DECISIONS.md „Chaos-Runde“).
-            (z.phase === 'spiel' && istChaosRunde(z) ? ` · ${t('chaos.imKopf')}` : '');
+          : t('partie.rundeVon', zahlen) + chaos;
   const spielkarte = z.phase === 'spielkarte' && plan;
   // Erst im Spiel: Auf der Spielkarte würde das Symbol oben das Ergebnis der Auslosung verraten.
   const SpielSymbol = plan && z.phase === 'spiel' ? spielSymbol[plan.id] : null;
+  // Das Schild bleibt einzeilig (DECISIONS.md „Kopfschild am einen Handy: immer eine Zeile“):
+  // Passt „Runde 5 von 6 · Chaos“ nicht, wird die Schrift etwas kleiner, danach steht
+  // „Runde 5/6 · Chaos“ und zuletzt „5/6 · Chaos“ da, wie im Schild der Lobby.
+  const [schildPlatz, setSchildPlatz] = useState<number | null>(null);
+  const schriftFaktor = useSchriftFaktor();
+  const innen =
+    schildPlatz === null
+      ? null
+      : schildPlatz - 2 * PILLE_RAND - (SpielSymbol ? SYMBOL_IM_SCHILD + PILLE_LUECKE : 0);
+  const schild = fassungFuerZeile(
+    istRunde
+      ? [titel, t('lobby.rundeKurz', zahlen) + chaos, t('lobby.rundeZahl', zahlen) + chaos]
+      : [titel],
+    innen,
+    schriftgroesse.text * schriftFaktor,
+    TITEL_MIN,
+  );
+  const durchgang = durchgangDerRunde(z);
+  const durchgangText = durchgang
+    ? t(`partie.durchgang.${durchgang.art}`, { nummer: durchgang.nummer, anzahl: durchgang.anzahl })
+    : '';
+  const durchgangPasst =
+    innen === null
+      ? 1
+      : faktorFuerZeileGenau(durchgangText, innen, schriftgroesse.minimum * schriftFaktor);
+  // Passt „Durchgang 1 von 3“ auch verkleinert nicht, steht „Durchgang 1/3“ da.
+  const durchgangKurz = !!durchgang && durchgangPasst < DURCHGANG_MIN;
+  const durchgangKleiner =
+    durchgang && durchgangKurz && innen !== null
+      ? Math.max(
+          DURCHGANG_MIN,
+          faktorFuerZeileGenau(
+            t(`partie.durchgangKurz.${durchgang.art}`, {
+              nummer: durchgang.nummer,
+              anzahl: durchgang.anzahl,
+            }),
+            innen,
+            schriftgroesse.minimum * schriftFaktor,
+          ),
+        )
+      : Math.max(DURCHGANG_MIN, durchgangPasst);
   // Die Auslosung dieser Runde ist durch: Ab jetzt darf das Band die Farbe der Säule zeigen.
   const rundenSchluessel = `${z.rundeIndex}-${plan?.id ?? ''}`;
   const [gelost, setGelost] = useState<string | null>(null);
@@ -455,16 +502,46 @@ function Rahmen({
         >
           <View style={{ backgroundColor: band.basis, paddingTop: rand.top }}>
             <View style={styles.kopf}>
-              <View style={styles.titel} accessible accessibilityRole="header">
+              <View
+                style={styles.titel}
+                accessible
+                accessibilityRole="header"
+                // Vorgelesen wird immer die ganze Fassung, auch wenn das Schild gekürzt ist.
+                accessibilityLabel={durchgangText ? `${titel}, ${durchgangText}` : titel}
+                onLayout={(e) => {
+                  // Liegt ein anderer Bildschirm darüber, meldet der Browser die Breite 0: Die
+                  // letzte echte Breite gilt weiter, sonst spränge das Schild kurz auf „2/6“.
+                  const breite = Math.round(e.nativeEvent.layout.width);
+                  if (breite > 0) setSchildPlatz(breite);
+                }}
+              >
                 <View style={[styles.pille, { backgroundColor: band.kante }]}>
                   {SpielSymbol ? (
-                    <SpielSymbol size={18} color={textAufFlaeche} weight={SYMBOL_GEWICHT} />
+                    <SpielSymbol
+                      size={SYMBOL_IM_SCHILD}
+                      color={textAufFlaeche}
+                      weight={SYMBOL_GEWICHT}
+                    />
                   ) : null}
                   <View style={styles.pilleText}>
-                    <Schrift art="textFett" farbe={textAufFlaeche} testID="partie-runde">
-                      {titel}
+                    <Schrift
+                      art="textFett"
+                      farbe={textAufFlaeche}
+                      numberOfLines={1}
+                      verkleinern={schild.verkleinern}
+                      // Sicherheitsnetz auf dem Handy: Ist die Schrift dort breiter als geschätzt,
+                      // schrumpft sie von selbst, statt mit „…“ zu enden.
+                      adjustsFontSizeToFit
+                      minimumFontScale={TITEL_MIN}
+                      testID="partie-runde"
+                    >
+                      {schild.text}
                     </Schrift>
-                    <DurchgangZeile durchgang={durchgangDerRunde(z)} />
+                    <DurchgangZeile
+                      durchgang={durchgang}
+                      verkleinern={durchgangKleiner}
+                      kurz={durchgangKurz}
+                    />
                   </View>
                 </View>
                 {z.pausiert ? (
@@ -605,6 +682,16 @@ function Vollbild({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Rand links und rechts im Kopfschild. */
+const PILLE_RAND = abstand.m - 2;
+/** Abstand zwischen Spielsymbol und Schrift im Kopfschild. */
+const PILLE_LUECKE = abstand.xs + 2;
+const SYMBOL_IM_SCHILD = 18;
+/** Kleiner als die kleinste Schrift der App wird der Titel im Schild nicht. */
+const TITEL_MIN = schriftgroesse.minimum / schriftgroesse.text;
+/** So weit darf die zweite Zeile („Durchgang 1 von 3“) schrumpfen, bevor die kurze Form kommt. */
+const DURCHGANG_MIN = 0.7;
+
 const styles = StyleSheet.create({
   wurzel: { flex: 1 },
   kopf: {
@@ -620,9 +707,9 @@ const styles = StyleSheet.create({
   pille: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: abstand.xs + 2,
+    gap: PILLE_LUECKE,
     minHeight: 36,
-    paddingHorizontal: abstand.m - 2,
+    paddingHorizontal: PILLE_RAND,
     // Mit der Durchgang-Zeile ist das Schild zweizeilig und braucht oben und unten etwas Luft.
     paddingVertical: 3,
     borderRadius: 18,

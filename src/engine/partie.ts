@@ -502,6 +502,19 @@ export function aktuellerPlan(z: PartieZustand): RundenPlan | null {
   return z.plan[z.rundeIndex] ?? null;
 }
 
+/**
+ * So viele spielen die angesagte Runde: auf der Spielkarte alle am Tisch und alle, die beim Start
+ * einsteigen (neu Hinzugefügte und Zurückgekehrte, wie in `starteRunde`); ins Finale steigt niemand
+ * neu ein. Läuft die Runde schon, zählen nur die, die mitspielen. Danach richten sich die Angaben
+ * der Spielkarte („3 Fragen“, „eine Gruppe zu dritt“, Chips nach Platz).
+ */
+export function spielerzahlZumStart(z: PartieZustand): number {
+  if (z.phase !== 'spielkarte') return z.spieler.length;
+  const finale = aktuellerPlan(z)?.id === 'finale';
+  const einsteiger = z.wartend.filter((s) => !(finale && s.chips === undefined));
+  return z.spieler.length + einsteiger.length;
+}
+
 /** Schritt der laufenden Runde oder des Stechens, für Oberfläche und Timer. */
 export function aktuellerSchritt(z: PartieZustand): Schritt | null {
   if (z.phase === 'spiel' && z.runde) return rundenlogik(z.runde.id).schritt(z.runde.zustand);

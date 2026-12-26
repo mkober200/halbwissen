@@ -3,6 +3,8 @@ import de from '@/i18n/de.json';
 import {
   faktorFuerLaengstesWort,
   faktorFuerZeile,
+  fassungFuerZeile,
+  zeilenBreite,
   OHNE_TRENNSTELLE,
   TRENNSTELLEN,
   trenneName,
@@ -84,5 +86,70 @@ describe('faktorFuerZeile (Rundenschild der Lobby)', () => {
     expect(f).toBeGreaterThan(0.8);
     expect(f).toBeLessThan(1);
     expect(faktorFuerZeile('Runde 10/10', 0, 17)).toBe(0);
+  });
+});
+
+describe('fassungFuerZeile (Rundenschild am einen Handy)', () => {
+  const fassungen = ['Runde 5 von 6 · Chaos', 'Runde 5/6 · Chaos', '5/6 · Chaos'] as const;
+  const kleinstes = 15 / 17;
+
+  it('nimmt die lange Fassung, solange sie höchstens leicht verkleinert in die Zeile passt', () => {
+    expect(fassungFuerZeile(fassungen, 400, 17, kleinstes)).toEqual({
+      text: 'Runde 5 von 6 · Chaos',
+      verkleinern: 1,
+    });
+    const knapp = fassungFuerZeile(fassungen, 175, 17, kleinstes);
+    expect(knapp.text).toBe('Runde 5 von 6 · Chaos');
+    expect(knapp.verkleinern).toBeGreaterThanOrEqual(kleinstes);
+    expect(knapp.verkleinern).toBeLessThan(1);
+  });
+
+  it('weicht auf die kürzere Fassung aus, statt die Schrift zu klein zu machen oder umzubrechen', () => {
+    expect(fassungFuerZeile(fassungen, 160, 17, kleinstes).text).toBe('Runde 5/6 · Chaos');
+    expect(fassungFuerZeile(fassungen, 120, 17, kleinstes).text).toBe('5/6 · Chaos');
+  });
+
+  it('nimmt die kürzeste Fassung mit der kleinsten erlaubten Schrift, wenn nichts passt', () => {
+    expect(fassungFuerZeile(fassungen, 40, 17, kleinstes)).toEqual({
+      text: '5/6 · Chaos',
+      verkleinern: kleinstes,
+    });
+  });
+
+  it('zeigt die lange Fassung in voller Größe, solange die Breite noch nicht gemessen ist', () => {
+    expect(fassungFuerZeile(fassungen, null, 17, kleinstes)).toEqual({
+      text: 'Runde 5 von 6 · Chaos',
+      verkleinern: 1,
+    });
+  });
+});
+
+describe('zeilenBreite (Schätzung Zeichen für Zeichen)', () => {
+  // In der Web-Vorschau gemessene Breiten in der fetten Text-Schrift bei 17 pt.
+  const gemessen: [string, number][] = [
+    ['Runde 5 von 6 · Chaos', 180.9],
+    ['Runde 10 von 10 · Chaos', 197.2],
+    ['Runde 5/6 · Chaos', 149.3],
+    ['5/6 · Chaos', 94],
+  ];
+
+  it('liegt nie unter der echten Breite und höchstens ein Zehntel darüber', () => {
+    for (const [text, echt] of gemessen) {
+      const geschaetzt = zeilenBreite(text, 17);
+      expect(geschaetzt).toBeGreaterThanOrEqual(echt);
+      expect(geschaetzt).toBeLessThanOrEqual(echt * 1.1);
+    }
+  });
+
+  it('lässt „Runde 5 von 6 · Chaos“ auf einem Handy mit 390 pt Breite in der langen Fassung stehen', () => {
+    // 390 pt breit: Im Schild bleiben neben Symbol und Rändern 174 pt für die Schrift.
+    const wahl = fassungFuerZeile(
+      ['Runde 5 von 6 · Chaos', 'Runde 5/6 · Chaos', '5/6 · Chaos'],
+      174,
+      17,
+      15 / 17,
+    );
+    expect(wahl.text).toBe('Runde 5 von 6 · Chaos');
+    expect(wahl.verkleinern).toBeGreaterThan(0.9);
   });
 });

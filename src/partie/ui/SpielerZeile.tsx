@@ -30,6 +30,11 @@ type Props = {
   avatar: AvatarTyp;
   /** Kleiner Text unter dem Namen. */
   zusatz?: string;
+  /**
+   * Kurzfassung des Zusatzes für die schmale Zeile in zwei Spalten, z. B. nur „Platz 1“. Ohne
+   * Angabe steht dort der erste Teil des Zusatzes (`kurzerZusatz`).
+   */
+  zusatzSchmal?: string;
   /** Mehrere Teile im Zusatz: „(und 1 mehr)“ anhängen statt den Rest still wegzulassen. */
   mehrZeigen?: boolean;
   /** Links vor dem Avatar, z. B. der Platz. */
@@ -63,6 +68,7 @@ export function SpielerZeile({
   name,
   avatar,
   zusatz,
+  zusatzSchmal,
   mehrZeigen = false,
   vorne,
   hinten,
@@ -162,7 +168,7 @@ export function SpielerZeile({
           </View>
           {zusatz && !dicht ? (
             <Schrift art="klein" gedaempft numberOfLines={1}>
-              {kurzerZusatz(kurz ?? '')}
+              {zusatzSchmal ?? kurzerZusatz(kurz ?? '')}
             </Schrift>
           ) : null}
         </View>

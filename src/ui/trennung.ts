@@ -104,3 +104,55 @@ export function faktorFuerZeile(text: string, breitePt: number, schriftPt: numbe
   const noetig = Math.max(1, text.length) * schriftPt * TEXT_ZEICHEN_BREITE;
   return Math.min(1, Math.max(0, breitePt) / noetig);
 }
+
+/**
+ * Breite eines Zeichens der fetten Text-Schrift (Atkinson Hyperlegible) in Schriftgrößen. In der
+ * Web-Vorschau gemessen und so gerundet, dass die Summe nie unter der echten Breite liegt (bei den
+ * Schildern „Runde 5 von 6 · Chaos“, „Frage 2/5“ usw. im Mittel 5 % darüber, höchstens 10 %).
+ */
+function zeichenBreite(zeichen: string): number {
+  if (zeichen === ' ' || zeichen === '\u00a0') return 0.33;
+  if ('·.,:!iljI'.includes(zeichen)) return 0.31;
+  if (zeichen === '/') return 0.45;
+  if ('frt'.includes(zeichen)) return 0.43;
+  if (zeichen >= '0' && zeichen <= '9')
+    return zeichen === '1' ? 0.47 : zeichen === '7' || zeichen === '9' ? 0.58 : 0.65;
+  if ('mwMW'.includes(zeichen)) return 0.9;
+  if (zeichen !== zeichen.toLowerCase()) return 0.7;
+  return 0.585;
+}
+
+/** Geschätzte Breite einer Zeile in der fetten Text-Schrift, Zeichen für Zeichen (siehe oben). */
+export function zeilenBreite(text: string, schriftPt: number): number {
+  let summe = 0;
+  for (const zeichen of text) summe += zeichenBreite(zeichen);
+  return summe * schriftPt;
+}
+
+/**
+ * Wie `faktorFuerZeile`, aber Zeichen für Zeichen geschätzt statt über eine mittlere Breite: für
+ * kurze Schilder mit Ziffern und Leerzeichen, bei denen der Mittelwert zu grob ist.
+ */
+export function faktorFuerZeileGenau(text: string, breitePt: number, schriftPt: number): number {
+  return Math.min(1, Math.max(0, breitePt) / Math.max(1, zeilenBreite(text, schriftPt)));
+}
+
+/**
+ * Wählt für eine einzeilige Stelle die erste Fassung (längste zuerst), die mit höchstens bis
+ * `kleinstes` verkleinerter Schrift in die Breite passt, und nennt den Faktor dazu. Passt keine,
+ * gilt die letzte Fassung mit dem kleinsten Faktor. Ohne bekannte Breite (noch nicht gemessen):
+ * die erste Fassung in voller Größe.
+ */
+export function fassungFuerZeile(
+  fassungen: readonly [string, ...string[]],
+  breitePt: number | null,
+  schriftPt: number,
+  kleinstes: number,
+): { text: string; verkleinern: number } {
+  if (breitePt === null) return { text: fassungen[0], verkleinern: 1 };
+  for (const text of fassungen) {
+    const faktor = faktorFuerZeileGenau(text, breitePt, schriftPt);
+    if (faktor >= kleinstes) return { text, verkleinern: faktor };
+  }
+  return { text: fassungen[fassungen.length - 1]!, verkleinern: kleinstes };
+}

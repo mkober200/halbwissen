@@ -16,6 +16,7 @@ import { abstand } from '@/ui/tokens';
 import { BandBlock, Block, WeiterKnopf } from './gemeinsam';
 import { ChaosWirkung } from './ChaosRunde';
 import { jokerAnsage } from './Joker';
+import { PostenKontext } from './PostenKontext';
 import { plaetzeNachChips, Rangliste } from './Rangliste';
 import { TaschendiebSzene } from './Taschendieb';
 
@@ -104,76 +105,81 @@ export function Zwischenstand({
   }, [z.pausiert, szeneLaeuft, onWeiter, dauerMs]);
 
   return (
-    <Block testID="zwischenstand">
-      <BandBlock>
-        <Schrift art="titel" mittig accessibilityRole="header">
-          {t('partie.zwischenstand')}
-        </Schrift>
-      </BandBlock>
-      <View testID="zwischenstand-liste" onLayout={(e) => setBreite(e.nativeEvent.layout.width)}>
-        <Rangliste
-          hervorheben={fuehrende}
-          onZeileLayout={
-            diebe.length > 0
-              ? (id, lage) =>
-                  setLagen((alt) =>
-                    alt[id]?.y === lage.y && alt[id]?.height === lage.height
-                      ? alt
-                      : { ...alt, [id]: lage },
-                  )
-              : undefined
-          }
-          eintraege={plaetze.map(({ spieler, platz }) => ({
-            spieler,
-            platz,
-            delta: delta[spieler.id],
-            zusatz: ring.has(spieler.id)
-              ? t('partie.rettungsring', { betrag: RETTUNGSRING })
-              : undefined,
-          }))}
-        />
-        {szeneLaeuft && !reduziert ? (
-          <TaschendiebSzene
-            liste={diebe}
-            spieler={z.spieler}
-            lagen={lagen}
-            breite={breite}
-            onSchritt={(n) => setSchritte((alt) => Math.max(alt, n))}
-            onFertig={() => {
-              setSchritte(alleSchritte);
-              setSzeneVorbei(true);
-            }}
+    // Im Zwischenstand steht kein „!“ neben den Chips. Läuft das Spiel danach weiter (Zwischenstand
+    // mitten im Spiel), gilt die Runde hier noch: Ohne diese Zeile stünde in der ersten Runde unter
+    // der Rangliste der Satz „Tippe auf das „!“ …“, obwohl es keines gibt (Prüfung 25.12.2026).
+    <PostenKontext.Provider value={null}>
+      <Block testID="zwischenstand">
+        <BandBlock>
+          <Schrift art="titel" mittig accessibilityRole="header">
+            {t('partie.zwischenstand')}
+          </Schrift>
+        </BandBlock>
+        <View testID="zwischenstand-liste" onLayout={(e) => setBreite(e.nativeEvent.layout.width)}>
+          <Rangliste
+            hervorheben={fuehrende}
+            onZeileLayout={
+              diebe.length > 0
+                ? (id, lage) =>
+                    setLagen((alt) =>
+                      alt[id]?.y === lage.y && alt[id]?.height === lage.height
+                        ? alt
+                        : { ...alt, [id]: lage },
+                    )
+                : undefined
+            }
+            eintraege={plaetze.map(({ spieler, platz }) => ({
+              spieler,
+              platz,
+              delta: delta[spieler.id],
+              zusatz: ring.has(spieler.id)
+                ? t('partie.rettungsring', { betrag: RETTUNGSRING })
+                : undefined,
+            }))}
           />
-        ) : null}
-      </View>
-      {/* Chaos-Runde: was die Sonderregel jedem gebracht hat (DECISIONS.md „Chaos-Runde“). */}
-      <ChaosWirkung zustand={z} />
-      {aufgedeckt.length > 0 ? (
-        <View style={styles.joker} testID="joker-aufgedeckt">
-          <Schrift art="textFett">{t('joker.aufgedeckt')}</Schrift>
-          {aufgedeckt.map((e, i) => (
-            <Schrift key={i}>{jokerAnsage(t, z, e)}</Schrift>
-          ))}
-        </View>
-      ) : null}
-      {!z.pausiert && !szeneLaeuft ? (
-        <Fortschritt key={z.rundeIndex} dauerMs={dauerMs} farbe={band.basis} />
-      ) : null}
-      <WeiterKnopf
-        sofort
-        titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}
-        // Ein Tipp während der Szene springt zur Aufdeckung, statt sie zu überspringen: Sonst
-        // sähe niemand, wer wen bestohlen hat (Durchspieltest 10b). Erst der nächste geht weiter.
-        onPress={
-          szeneLaeuft
-            ? () => {
+          {szeneLaeuft && !reduziert ? (
+            <TaschendiebSzene
+              liste={diebe}
+              spieler={z.spieler}
+              lagen={lagen}
+              breite={breite}
+              onSchritt={(n) => setSchritte((alt) => Math.max(alt, n))}
+              onFertig={() => {
                 setSchritte(alleSchritte);
                 setSzeneVorbei(true);
-              }
-            : onWeiter
-        }
-      />
-    </Block>
+              }}
+            />
+          ) : null}
+        </View>
+        {/* Chaos-Runde: was die Sonderregel jedem gebracht hat (DECISIONS.md „Chaos-Runde“). */}
+        <ChaosWirkung zustand={z} />
+        {aufgedeckt.length > 0 ? (
+          <View style={styles.joker} testID="joker-aufgedeckt">
+            <Schrift art="textFett">{t('joker.aufgedeckt')}</Schrift>
+            {aufgedeckt.map((e, i) => (
+              <Schrift key={i}>{jokerAnsage(t, z, e)}</Schrift>
+            ))}
+          </View>
+        ) : null}
+        {!z.pausiert && !szeneLaeuft ? (
+          <Fortschritt key={z.rundeIndex} dauerMs={dauerMs} farbe={band.basis} />
+        ) : null}
+        <WeiterKnopf
+          sofort
+          titel={finaleNaechstes ? t('partie.zumFinale') : t('partie.weiter')}
+          // Ein Tipp während der Szene springt zur Aufdeckung, statt sie zu überspringen: Sonst
+          // sähe niemand, wer wen bestohlen hat (Durchspieltest 10b). Erst der nächste geht weiter.
+          onPress={
+            szeneLaeuft
+              ? () => {
+                  setSchritte(alleSchritte);
+                  setSzeneVorbei(true);
+                }
+              : onWeiter
+          }
+        />
+      </Block>
+    </PostenKontext.Provider>
   );
 }
 

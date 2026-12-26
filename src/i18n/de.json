@@ -1135,9 +1135,9 @@
     "richtig": "Richtig ist",
     "wetteFrage": "Wer liegt am nächsten?",
     "alleSchaetzungen": "Alle Schätzungen, die beste zuerst:",
-    "hierKlauen": "Bei dieser Frage {{name}}s Antwort klauen",
-    "klautHierOhneEingabe": "Bei dieser Frage zählt {{name}}s Schätzung. Du setzt nur und gibst dann das Handy weiter.",
-    "klautHierLobby": "Bei dieser Frage zählt {{name}}s Schätzung. Du setzt nur."
+    "hierKlauen": "Bei dieser Frage die Antwort von {{name}} klauen",
+    "klautHierOhneEingabe": "Bei dieser Frage zählt die Schätzung von {{name}}. Du setzt nur und gibst dann das Handy weiter.",
+    "klautHierLobby": "Bei dieser Frage zählt die Schätzung von {{name}}. Du setzt nur."
   },
   "werVonUns": {
     "stimme": "Deine Stimme: Wer passt am besten?",
@@ -1149,7 +1149,7 @@
     "niemandRichtig": "Niemand hat richtig getippt.",
     "alleGleich": "Alle haben gleich viele Stimmen. Jeder bekommt seinen Einsatz zurück, einen Bonus gibt es nicht.",
     "einsatzGesetzt": "{{betrag}} Chips gesetzt",
-    "einsatzZurueck": "{{betrag}} Chips zurück (Gleichstand)",
+    "einsatzZurueck": "{{betrag}} Chips zurück",
     "ohneStimme": "Ohne Stimme: {{namen}}",
     "einsatzFrage": "Wie viel setzt du auf deine Wahl?",
     "abgebenMit": "Stimme für {{name}}, {{betrag}} Chips",
@@ -1490,6 +1490,7 @@
   },
   "zeitrennen": {
     "platz": "Platz {{platz}}",
+    "platzMit": "Platz {{platz}}: {{ergebnis}}",
     "chips": "Vorn liegt, wer mehr schafft, bei Gleichstand der Schnellere. {{plaetze}} Alle anderen bekommen nichts."
   },
   "staffel": {
@@ -1888,7 +1889,7 @@
     "gewaehltVon": "gewählt von {{namen}}",
     "keiner": "von niemandem gewählt",
     "gefunden": "hat die wahre Bedeutung gefunden",
-    "aufErfindung": "auf {{name}}s Erfindung hereingefallen",
+    "aufErfindung": "auf die Erfindung von {{name}} hereingefallen",
     "aufKoeder": "auf den Köder hereingefallen",
     "niemandReingelegt": "hat niemanden hereingelegt",
     "reingelegt_one": "hat {{count}} Spieler hereingelegt",
@@ -2094,7 +2095,7 @@
     "jokerAn": "Joker an",
     "jokerAus": "Joker aus",
     "chaos": "Chaos-Runden",
-    "chaosBeschreibung": "In zufälligen Runden gilt überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Auto: bei 6 Runden eine, bei 8 und 10 Runden zwei, bei noch mehr Runden mehr. Welche Runden es trifft, wird in jeder Partie neu ausgelost: ab der dritten Runde, nie das Finale. Hat die Partie dafür zu wenige Runden, gibt es weniger Chaos-Runden.",
+    "chaosBeschreibung": "In zufälligen Runden gilt überraschend eine Sonderregel, z. B. „Alles doppelt“ oder „Jackpot“. Auto: bei 6 Runden eine, bei 8 und 10 Runden zwei, bei noch mehr Runden mehr. Welche Runden es trifft, wird in jeder Partie neu ausgelost: ab der dritten Runde, nie das Finale. Hat die Partie dafür zu wenige Runden, gibt es weniger Chaos-Runden.",
     "chaosWahl": {
       "aus": "Aus",
       "auto": "Auto"
@@ -2105,7 +2106,7 @@
     "chaosAnzahl_other": "{{count}} Chaos-Runden",
     "chaosAus": "Chaos-Runden aus",
     "wortfilter": "Wortfilter",
-    "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt. Besteht eine Antwort nur daraus, zählt sie nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
+    "wortfilterBeschreibung": "An: Schimpfwörter in eingetippten Antworten (z. B. Exot, Einer Meinung, Erfundene Wahrheit) werden als *** gezeigt. Besteht eine Antwort nur daraus, zählt sie nicht. Aus: Alles wird so gezeigt, wie es eingetippt wurde.",
     "wortfilterAn": "Wortfilter an",
     "wortfilterAus": "Wortfilter aus",
     "wortfilterAbgelehnt": "Der Wortfilter lässt diese Antwort nicht zu. Schreibe etwas anderes.",
@@ -2116,7 +2117,7 @@
       "gemuetlich": "Gemütlich"
     },
     "faktor": "{{faktor}}× Zeit",
-    "tempoBeschreibung": "Gilt für die Zeit zum Wetten, Antworten und Abstimmen. Wo die Zeit selbst die Aufgabe ist (z. B. Buchstabensalat, Reaktion, Fragen bei Fachgebiet), bleibt sie gleich.",
+    "tempoBeschreibung": "Gilt für die Zeit zum Wetten, Antworten und Abstimmen. Wo die Zeit selbst die Aufgabe ist (z. B. Buchstabensalat, Reaktion, Fragen bei Fachgebiet), bleibt sie gleich.",
     "tempoKurz": "Tempo {{tempo}}",
     "startchips": "Startchips",
     "chipsKurz": "{{chips}} Chips",

@@ -207,7 +207,8 @@ export default function Hausregeln() {
           {t('hausregeln.spiele', { anzahl: aktiv.length, von: alle.length })}
         </Schrift>
       </View>
-      {vollversion ? null : (
+      {/* Ist die Grenze erreicht, sagt der fette Satz darunter dasselbe: dann nur der (Prüfung 25.12.2026). */}
+      {vollversion || grenze === 'kostenlos' ? null : (
         <Schrift art="klein" gedaempft testID="hausregeln-abwahl-hinweis">
           {t('hausregeln.abwahlKostenlos', { anzahl: ABWAHL_KOSTENLOS })}
         </Schrift>

@@ -4290,3 +4290,22 @@ Format pro Eintrag:
   - In der Lobby („Halbe-halbe“): Schritt 2: Macht laut aus, wie ihr teilt, zum Beispiel 80 für Mia und 120 für Ben. Einer stellt es ein, der andere tippt auf „Passt“. Dann wählt jeder auf seinem Handy geheim: Teilen oder Nehmen.
   - Die Erklärvideos von Kennst du mich? und Halbe-halbe bleiben (keine neue Sprachausgabe). Sie widersprechen den neuen Regeln nicht, erwähnen aber „jeder einmal“ und das Absegnen nicht.
 - **Begründung:** Wünsche des Nutzers nach dem Spielen am 25.12.2026: „Direkt zum Spiel sollte es einen Button geben“, „wie weit die Partie ist als Balken, aber unauffällig, als Add-on, nicht als Video“, „bei Kennst du mich so wie bei [Erfundene Wahrheit], dass jeder mal was sagt, außer bei Handy, da nur bis bestimmten Personen“, „Nur eine Person sollte einstellen bei Halbe-halbe in Absprache, der andere muss absegnen“, „Man sieht bei der Chaos-Runde Sicherheitsnetz −300, aber die Verteilung ist richtig gewesen“ und „bei Android keine Fakten gewesen“ (Ursache nicht sicher; Fachgebiet ließ die Sätze auf kleineren Bildschirmen weg, das trifft viele Android-Handys).
+
+## 2026-12-26 · Kopfschild am einen Handy: immer eine Zeile
+
+- **Betrifft:** SPEC 16 (Kopfband der Partie), DECISIONS „Chaos-Runde“; `app/partie.tsx`, `src/ui/trennung.ts` (`fassungFuerZeile`, `zeilenBreite`).
+- **Entscheidung:** Das Schild oben links („Runde 5 von 6 · Chaos“) bleibt am einen Handy immer einzeilig. Passt die lange Fassung nicht, wird die Schrift zuerst etwas kleiner (höchstens bis zur kleinsten Schrift der App). Reicht das nicht, steht „Runde 5/6 · Chaos“ da und auf sehr schmalen Handys „5/6 · Chaos“, wie im Schild der Lobby. Vorgelesen wird immer die ganze Fassung. Die Breite wird Zeichen für Zeichen geschätzt (in der Web-Vorschau gemessen, nie zu knapp); auf dem Handy schrumpft die Schrift zusätzlich von selbst, falls sie dort breiter ausfällt. Die zweite Zeile („Durchgang 1 von 2“) wird auf dieselbe Art eingepasst.
+- **Begründung:** Fund beim Durchspielen am 25.12.2026: In der Chaos-Runde brach „Runde 5 von 6 · Chaos“ auf Handys mit 390 pt Breite in zwei Zeilen um, mit Durchgangszeile wurde das Schild dreizeilig und schob das Kopfband nach unten.
+
+## 2026-12-26 · Prüfung am 25.12.: Funde am einen Handy (erster Teil)
+
+- **Betrifft:** Auflösungen von „Was fehlt?“ und Buchstabensalat (`SpielerZeile`, Ein Handy und Lobby), „Wer von uns …?“, Erfundene Wahrheit (ein Satz), Zwischenstand, Hausregeln, Spielkarte (`spielerzahlZumStart` in `src/engine/partie.ts`, `RundenStart`, `LobbyPartie`), `src/i18n/de.json`.
+- **Entscheidung:**
+  - **„Was fehlt?“ und Buchstabensalat, Auflösung:** Bei den Plätzen mit Chips steht jetzt „Platz 1: 3 von 3 richtig, 24,0 s gesamt“ statt nur „Platz 1“. Ab 8 Spielern (zwei Spalten) steht dort weiter nur „Platz 1“, weil mehr nicht passt; alles Weitere zeigt das „!“. Gilt auch in der Lobby.
+  - **Erfundene Wahrheit, Auflösung:** „auf die Erfindung von Mia hereingefallen“ statt „auf Mias Erfindung hereingefallen“ (das angehängte s war bei Namen wie Jonas oder Max falsch).
+  - **„Wer von uns …?“:** Haben alle gleich viele Stimmen, steht in der Zeile „100 Chips zurück“ ohne den Zusatz „(Gleichstand)“, der die Zeile umbrach; dass es ein Gleichstand ist, steht darüber.
+  - **Zwischenstand mitten im Spiel** (z. B. Umrisse & Flaggen am Stück): Der Satz „Tippe auf das ‚!‘ neben den Chips …“ steht dort nicht mehr, weil der Zwischenstand kein „!“ hat.
+  - **Hausregeln ohne Vollversion:** Ist die Grenze von 5 abgewählten Spielen erreicht, steht nur noch der fette Satz dazu da, nicht zusätzlich der fast gleiche Hinweis darüber.
+  - **Spielkarte, wenn jemand dazukommt:** Fügt die Spielleitung über das Menü einen Spieler hinzu, während die Spielkarte offen ist, rechnet die Karte ihn schon mit (er spielt die Runde ja mit). Vorher stand z. B. bei Halbe-halbe „eine Gruppe zu dritt“, gespielt wurde dann in drei Paaren, und „Wer von uns …?“ nannte 3 Fragen statt 2. Gilt auch in der Lobby. Ins Finale steigt weiter niemand neu ein.
+  - **Kleinigkeiten in Texten:** „z. B.“ überall mit festem Leerzeichen; drei nicht mehr benutzte Sätze des alten Jokers „Antwort klauen“ sprachlich angeglichen.
+- **Begründung:** Lars am 25.12.2026: alles noch einmal durchspielen und prüfen, klare Fehler beheben. Nichts davon ändert Regeln oder Chips.

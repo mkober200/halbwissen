@@ -47,7 +47,8 @@ describe('WerVonUnsRunde, Auflösung', () => {
     expect(screen.getByTestId('gleichstand')).toHaveTextContent(
       /Alle haben gleich viele Stimmen\. Jeder bekommt seinen Einsatz zurück/,
     );
-    expect(screen.getAllByText('100 Chips zurück (Gleichstand)')).toHaveLength(4);
+    // Der Grund steht im Satz darüber; in der Zeile stand er abgeschnitten (Prüfung 25.12.2026).
+    expect(screen.getAllByText('100 Chips zurück')).toHaveLength(4);
   });
 
   it('nennt bei einem Gleichstand nur an der Spitze die Gleichen', async () => {

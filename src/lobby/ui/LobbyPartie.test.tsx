@@ -265,7 +265,9 @@ describe('Schätz & Wette auf dem eigenen Handy', () => {
 
     const senden = jest.fn();
     const waehlbar = await zeige(mit({ opfer: opfer.id, kannHier: true, hier: false }), senden);
-    expect(screen.getByText(`Bei dieser Frage ${opfer.name}s Antwort klauen`)).toBeOnTheScreen();
+    expect(
+      screen.getByText(`Bei dieser Frage die Antwort von ${opfer.name} klauen`),
+    ).toBeOnTheScreen();
     await fireEvent(screen.getByTestId('hier-klauen'), 'pressIn');
     expect(senden).toHaveBeenCalledWith({ typ: 'hierKlauen', spieler: sicht.ich });
     await waehlbar.unmount();
@@ -285,7 +287,7 @@ describe('Schätz & Wette auf dem eigenen Handy', () => {
     );
     expect(screen.queryByTestId('hier-klauen')).toBeNull();
     expect(screen.getByTestId('klaut-hier')).toHaveTextContent(
-      `Bei dieser Frage zählt ${opfer.name}s Schätzung. Du setzt nur.`,
+      `Bei dieser Frage zählt die Schätzung von ${opfer.name}. Du setzt nur.`,
     );
   });
 

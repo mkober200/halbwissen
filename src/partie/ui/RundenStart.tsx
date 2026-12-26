@@ -2,7 +2,12 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
-import { chaosDerRunde, type PartieAktion, type PartieZustand } from '@/engine/partie';
+import {
+  chaosDerRunde,
+  type PartieAktion,
+  type PartieZustand,
+  spielerzahlZumStart,
+} from '@/engine/partie';
 import { MINISPIELE } from '@/games';
 import { KARTEN, prinzipText } from '@/games/karten';
 import { ErklaerVideo } from '@/erklaerung/ErklaerVideo';
@@ -116,7 +121,7 @@ export function RundenStart({
           onLos={losGehts}
           vorDemKnopf={leiste}
           knopfNebenLos={jokerKnopfDa(z) ? jokerTeil('knopf') : null}
-          spielerzahl={z.spieler.length}
+          spielerzahl={spielerzahlZumStart(z)}
         />
         {video ? (
           <ErklaerVideo

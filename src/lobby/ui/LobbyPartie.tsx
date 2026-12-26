@@ -10,6 +10,7 @@ import {
   neuerSpielerSpieltNochMit,
   nochNichtBereit,
   videoSchauerJetzt,
+  spielerzahlZumStart,
 } from '@/engine/partie';
 import type { PartieAktion, PartieZustand } from '@/engine/partie';
 import { ZWISCHENSTAND_LOBBY_MS } from '@/engine/timer';
@@ -613,7 +614,7 @@ export function LobbyPartie({ sicht, onVerlassen, gross = false }: Props) {
               <SpielkartenAnsicht
                 id={plan.id}
                 onLos={() => setAnleitung(false)}
-                spielerzahl={partie.spieler.length}
+                spielerzahl={spielerzahlZumStart(alsZustand(partie))}
                 lobby
               />
             </SafeAreaView>
@@ -924,7 +925,7 @@ function RundenStart({ sicht, zustand: z, onGelost }: TeilProps & { onGelost: ()
           ) : null
         }
         unterDemKnopf={bereitStand}
-        spielerzahl={partie.spieler.length}
+        spielerzahl={spielerzahlZumStart(alsZustand(partie))}
         lobby
       />
     </>
